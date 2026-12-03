@@ -436,8 +436,6 @@
     const updateCalc=()=>{const a=Number($("#calcA").value),b=Number($("#calcB").value),op=$("#calcOp").value;const result=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:(b===0?"∞":a/b);$("#calcResult").textContent=typeof result==="number"&&Number.isFinite(result)?String(Math.round(result*100)/100):result;};
     calc.forEach(el=>el.addEventListener("input",updateCalc));
     $$('[data-type]').forEach(button=>button.addEventListener("click",()=>{const correct=button.dataset.type==="string";$("#typeResult").textContent=correct?dict().typeCorrect:dict().typeWrong;$("#typeResult").className="demo-result "+(correct?"success":"error");$$('[data-type]').forEach(b=>b.classList.toggle("selected",b===button));}));
-    $$('[data-open-exam]').forEach(button=>button.addEventListener("click",()=>renderExam(button.dataset.openExam)));
-    $$('[data-open-review]').forEach(button=>button.addEventListener("click",()=>renderReview(button.dataset.openReview)));
   }
   function renderExam(chapterId){
     const questions=chapterId==="chapter-05"?EXAM_CH5[state.language]:(chapterId==="chapter-04"?EXAM_CH4[state.language]:(chapterId==="chapter-03"?EXAM_CH3[state.language]:(chapterId==="chapter-02"?EXAM_CH2[state.language]:EXAM[state.language])));
@@ -472,7 +470,14 @@
   }
   function applyLanguage(lang){
     state.language=lang;localStorage.setItem("pf-language",lang);
-    document.documentElement.lang=lang;document.documentElement.dir="rtl";$("#languageSelect").value=lang;
+    document.documentElement.lang=lang;document.documentElement.dir="rtl";
+    const languageNames={fa:"دری",ps:"پښتو"};
+    $("#languageCurrent").textContent=languageNames[lang]||languageNames.fa;
+    $$("#languageOptions [data-language]").forEach(option=>{
+      const active=option.dataset.language===lang;
+      option.setAttribute("aria-selected",String(active));
+      option.classList.toggle("selected",active);
+    });
     $$("[data-i18n]").forEach(el=>{const value=dict()[el.dataset.i18n];if(value!==undefined)el.innerHTML=value;});
     renderDashboard();
     if($("#lessonView").classList.contains("active")) renderLesson(state.currentLesson);
@@ -480,7 +485,24 @@
   }
   function init(){
     loadProgress();
-    $("#languageSelect").addEventListener("change",e=>applyLanguage(e.target.value));
+    const languagePicker=$("#languagePicker"), languageTrigger=$("#languageTrigger"), languageOptions=$("#languageOptions");
+    const closeLanguageMenu=()=>{languageOptions.hidden=true;languageTrigger.setAttribute("aria-expanded","false");};
+    languageTrigger.addEventListener("click",()=>{
+      const willOpen=languageOptions.hidden;
+      languageOptions.hidden=!willOpen;
+      languageTrigger.setAttribute("aria-expanded",String(willOpen));
+    });
+    languageOptions.addEventListener("click",e=>{
+      const option=e.target.closest("[data-language]");
+      if(!option)return;
+      applyLanguage(option.dataset.language);
+      closeLanguageMenu();
+      languageTrigger.focus();
+    });
+    document.addEventListener("click",e=>{if(!languagePicker.contains(e.target))closeLanguageMenu();});
+    languagePicker.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){closeLanguageMenu();languageTrigger.focus();}
+    });
     $("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
     $("#startLearning").addEventListener("click",()=>renderLesson(lessonIds()[0]));
     $$(".nav-item").forEach(btn=>btn.addEventListener("click",()=>btn.dataset.view==="lesson"?renderLesson(state.currentLesson):showView("home")));
@@ -495,8 +517,19 @@
       renderLesson(chapter.lessons[0]);
     });
     $("#lessonOutlineList").addEventListener("click",e=>{
-      const exam=e.target.closest("[data-open-exam]"); if(exam){renderExam(exam.dataset.openExam);return;}
-      const button=e.target.closest("[data-lesson]");if(button)renderLesson(button.dataset.lesson);
+      const review=e.target.closest("[data-open-review]");
+      if(review){renderReview(review.dataset.openReview);return;}
+      const exam=e.target.closest("[data-open-exam]");
+      if(exam){renderExam(exam.dataset.openExam);return;}
+      const button=e.target.closest("[data-lesson]");
+      if(button)renderLesson(button.dataset.lesson);
+    });
+    // Delegate chapter review clicks so buttons remain functional after lesson HTML is re-rendered.
+    $("#lessonContent").addEventListener("click",e=>{
+      const review=e.target.closest("[data-open-review]");
+      if(review)renderReview(review.dataset.openReview);
+      const exam=e.target.closest("[data-open-exam]");
+      if(exam)renderExam(exam.dataset.openExam);
     });
     applyLanguage(state.language);
   }

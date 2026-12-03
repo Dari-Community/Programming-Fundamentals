@@ -45,13 +45,17 @@
         <div class="breadcrumb"><span data-i18n="courseName">مبانی برنامه‌نویسی</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent" data-i18n="overview">نمای کلی</strong></div>
         <div class="topbar-actions">
           
-          <label class="language-select-wrap" aria-label="Language">
-            <span class="language-symbol">文</span>
-            <select id="languageSelect">
-              <option value="fa">دری</option>
-              <option value="ps">پښتو</option>
-            </select>
-          </label>
+          <div class="language-select-wrap custom-language-select" id="languagePicker">
+            <span class="language-symbol" aria-hidden="true">文</span>
+            <button class="language-trigger" id="languageTrigger" type="button"
+              aria-haspopup="listbox" aria-expanded="false" aria-controls="languageOptions">
+              <span id="languageCurrent">دری</span><span class="language-chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="language-options" id="languageOptions" role="listbox" aria-label="انتخاب زبان" hidden>
+              <button type="button" role="option" data-language="fa" aria-selected="true">دری</button>
+              <button type="button" role="option" data-language="ps" aria-selected="false">پښتو</button>
+            </div>
+          </div>
           <button class="avatar" title="Learner">✦</button>
         </div>
       </header>

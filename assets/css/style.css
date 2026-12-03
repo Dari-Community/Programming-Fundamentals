@@ -68,3 +68,15 @@ html[dir="ltr"] body{font-family:'DM Sans','Vazirmatn',sans-serif}html[dir="ltr"
 @media(max-width:520px){.review-panel{padding:12px}.matching-board{gap:8px}.match-chip{padding:8px;font-size:9px}.sortable-item{font-size:9px}}
 
 .lesson-replay{display:flex;width:100%;justify-content:center;margin:12px 0;border-style:dashed}
+
+/* Custom Dari / Pashto language picker */
+.custom-language-select{position:relative;z-index:30;gap:7px}
+.custom-language-select .language-trigger{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#554e67;padding:2px 0;font-size:12px;font-weight:700;cursor:pointer}
+.custom-language-select .language-trigger:focus-visible,
+.custom-language-select .language-options button:focus-visible{outline:2px solid #9279e9;outline-offset:3px;border-radius:6px}
+.custom-language-select .language-chevron{font-size:15px;color:#938ba5;line-height:1}
+.custom-language-select .language-options{position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:112px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 30px #251e3b1c;display:grid;gap:3px}
+.custom-language-select .language-options[hidden]{display:none}
+.custom-language-select .language-options button{width:100%;border:0;border-radius:7px;background:transparent;padding:9px 10px;text-align:start;color:#625a73;font-size:12px;cursor:pointer}
+.custom-language-select .language-options button:hover,
+.custom-language-select .language-options button.selected{background:#f1edff;color:#694bd0}
