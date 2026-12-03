@@ -80,3 +80,20 @@ html[dir="ltr"] body{font-family:'DM Sans','Vazirmatn',sans-serif}html[dir="ltr"
 .custom-language-select .language-options button{width:100%;border:0;border-radius:7px;background:transparent;padding:9px 10px;text-align:start;color:#625a73;font-size:12px;cursor:pointer}
 .custom-language-select .language-options button:hover,
 .custom-language-select .language-options button.selected{background:#f1edff;color:#694bd0}
+
+
+/* Mobile sidebar spacing and comfortable scrolling */
+@media(max-width:760px){
+  .sidebar{
+    top:14px;
+    bottom:14px;
+    max-height:calc(100dvh - 28px);
+    height:auto;
+    padding-top:24px;
+    padding-bottom:18px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    border-radius:16px;
+  }
+  .sidebar-bottom{margin-top:auto;padding-top:18px}
+}

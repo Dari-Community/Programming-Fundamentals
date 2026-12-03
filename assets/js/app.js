@@ -372,8 +372,18 @@
     if(done) $("#finishLesson").disabled=false;
   }
   function updateExerciseCompletion() {
-    const total=$$(".exercise-card").length, solved=Object.values(state.exerciseResults).filter(Boolean).length;
-    if(solved===total){state.answered=true;$("#finishLesson").disabled=false;}
+    const cards=$$(".exercise-card");
+    const total=cards.length;
+    const solved=cards.filter(card=>state.exerciseResults[card.dataset.exercise]===true).length;
+    const finishButton=$("#finishLesson");
+    if(total>0 && solved===total){
+      state.answered=true;
+      if(finishButton){
+        finishButton.disabled=false;
+        const label=finishButton.querySelector("span:first-child");
+        if(label && !state.reviewOnly) label.textContent=complete(state.currentLesson)?dict().nextLesson:dict().nextLesson;
+      }
+    }
   }
   function markExercise(id, correct, message) {
     const card=$(`[data-exercise="${id}"]`), feedback=$(`#feedback-${id}`);
@@ -431,8 +441,21 @@
       revealExerciseAnswer(qid,q);
     }));
     $("#finishLesson").addEventListener("click",()=>{
-      if(!complete(id)){if(!state.answered)return;state.completed.push(id);state.xp+=20;saveProgress();renderProgress();$("#completePanel").classList.add("show");toast(dict().completedToast||dict().lessonComplete);}
-      if(nextId && !reviewOnly)renderLesson(nextId);else showView("home");
+      if(reviewOnly){
+        showView("home");
+        return;
+      }
+      if(!complete(id)){
+        if(!state.answered)return;
+        state.completed.push(id);
+        state.xp+=20;
+        saveProgress();
+        renderProgress();
+        $("#completePanel").classList.add("show");
+        toast(dict().completedToast||dict().lessonComplete);
+      }
+      if(nextId) renderLesson(nextId);
+      else showView("home");
     });
     $("#replayLesson")?.addEventListener("click",()=>renderLesson(id,true));
     const variable=$("#variableInput"); if(variable)variable.addEventListener("input",()=>$("#variableOutput").textContent=variable.value||"0");
@@ -507,7 +530,16 @@
     languagePicker.addEventListener("keydown",e=>{
       if(e.key==="Escape"){closeLanguageMenu();languageTrigger.focus();}
     });
-    $("#menuToggle").addEventListener("click",()=>$("#sidebar").classList.toggle("open"));
+    const sidebar=$("#sidebar"), menuToggle=$("#menuToggle");
+    menuToggle.addEventListener("click",()=>sidebar.classList.toggle("open"));
+    document.addEventListener("pointerdown",e=>{
+      if(window.matchMedia("(max-width: 760px)").matches &&
+         sidebar.classList.contains("open") &&
+         !sidebar.contains(e.target) &&
+         !menuToggle.contains(e.target)){
+        sidebar.classList.remove("open");
+      }
+    });
     $("#startLearning").addEventListener("click",()=>renderLesson(lessonIds()[0]));
     $$(".nav-item").forEach(btn=>btn.addEventListener("click",()=>btn.dataset.view==="lesson"?renderLesson(state.currentLesson):showView("home")));
     $("#sidebarChapters").addEventListener("click",e=>{
