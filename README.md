@@ -1,40 +1,107 @@
-# Programming Fundamentals — v0.1.0
+# مبانی برنامه‌نویسی
 
-A lightweight, bilingual (Dari and Pashto) introduction to programming fundamentals. Built with plain HTML, CSS, and JavaScript for GitHub Pages.
+این پروژه کمک می‌کند مفاهیم برنامه‌نویسی را به‌صورت ساده، مرحله‌به‌مرحله و با مثال‌های قابل لمس یاد بگیری. درس‌ها کوتاه‌اند و در کنار توضیح، تمرین و بازخورد فوری هم دارند تا یادگیری فقط به خواندن محدود نماند.
 
-## v0.1.0 scope
+رابط کاربری و محتوای درس‌ها به دو زبان **دری** و **پښتو** در دسترس است.
 
-- One chapter: Introduction to Programming
-- One lesson: What is Programming?
-- Short explanation, everyday example, and a small multiple-choice challenge
-- Dari and Pashto interface/content
-- Local progress and XP using `localStorage`
-- Responsive layout and lightweight CSS animations
-- No framework, backend, account, or build step
+## امکانات
 
-## Run locally
+- پنج فصل آموزشی با درس‌های کوتاه و کاربردی
+- چهارده درس دربارهٔ مفاهیم پایهٔ برنامه‌نویسی
+- پشتیبانی از زبان دری و پشتو با انتخاب‌گر اختصاصی
+- تمرین‌های چندگزینه‌ای، درست/نادرست و پاسخ‌نوشتاری
+- سه پرسش تمرینی اضافه برای هر درس
+- مرور تعاملی پایان فصل برای وصل‌کردن مفاهیم و مرتب‌سازی مراحل
+- آزمون پایانی فصل و نمایش نتیجه
+- بازخورد فوری، امکان تلاش دوباره و نمایش پاسخ پس از چند اشتباه
+- سیستم امتیاز (XP) و ذخیرهٔ پیشرفت در مرورگر
+- نمایش تعداد فصل‌های تکمیل‌شده در صفحهٔ نخست
+- طراحی واکنش‌گرا برای موبایل، تبلت و کمپیوتر
+- بدون نیاز به فریم‌ورک، سرور، حساب کاربری یا مرحلهٔ ساخت (Build)
 
-Open `index.html` in a browser. For the most reliable local testing, use a small static server (for example VS Code Live Server).
+## ساختار دوره
 
-## Deploy to GitHub Pages
+دوره از پنج فصل تشکیل شده است:
 
-1. Push the repository to GitHub.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**.
-4. Choose `main` and `/ (root)`, then save.
+1. **آشنایی با برنامه‌نویسی** — مفهوم برنامه‌نویسی، دستورها و ترتیب اجرا
+2. **بلوک‌های سازنده** — متغیرها، نوع‌های داده و عملگرها
+3. **تصمیم‌گیری و تکرار** — شرط‌ها، حلقه‌ها و منطق اجرای دستورها
+4. **سازمان‌دهی کد** — آشنایی با تابع‌ها و شیوهٔ استفادهٔ دوباره از کد
+5. **ترکیب مفاهیم** — استفاده از مفاهیم آموخته‌شده برای حل مسئله
 
-## Content structure
+## ساختار فایل‌ها
 
-- `content/fa/` contains Dari chapter metadata.
-- `content/ps/` contains Pashto chapter metadata.
-- `assets/js/translations.js` contains the current UI and lesson translations.
+```text
+Programming-Fundamentals/
+├── index.html
+├── assets/
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       ├── app.js
+│       ├── course-data.js
+│       └── translations.js
+├── content/
+│   ├── fa/
+│   └── ps/
+├── LICENSE
+└── README.md
+```
 
-The first release keeps the lesson renderer intentionally simple. As more lessons are added, content types can be extracted into reusable lesson blocks.
+- `index.html` — ساختار اصلی برنامه
+- `assets/css/style.css` — استایل‌ها و طراحی واکنش‌گرا
+- `assets/js/app.js` — منطق برنامه، نمایش درس‌ها، تمرین‌ها و پیشرفت
+- `assets/js/translations.js` — متن‌های رابط کاربری به دری و پشتو
+- `assets/js/course-data.js` — محتوای درس‌ها به هر دو زبان
+- `content/` — اطلاعات فصل‌ها و محتوای جداگانهٔ هر فصل
 
-## Progress storage
+## اجرا در کمپیوتر
 
-Progress is saved in the current browser using `localStorage`. It is not synced across browsers or devices and may be lost if browser data is cleared.
+۱. مخزن را دریافت یا Clone کن:
 
-## License
+```bash
+git clone https://github.com/Dari-Community/Programming-Fundamentals.git
+```
 
-See `LICENSE`.
+۲. وارد پوشهٔ پروژه شو.
+
+۳. فایل `index.html` را در مرورگر باز کن.
+
+برای اجرای محلی می‌توانی از هر سرور سادهٔ فایل‌های استاتیک نیز استفاده کنی. پروژه بدون تنظیمات اضافی روی GitHub Pages قابل نشر است.
+
+## ذخیرهٔ پیشرفت و حریم خصوصی
+
+پیشرفت درس‌ها، امتیازها و اطلاعات مربوط به یادگیری در حافظهٔ محلی مرورگر (`localStorage`) ذخیره می‌شوند. برای استفاده از دوره نیازی به ساخت حساب یا ارسال اطلاعات به سرور نیست.
+
+پاک‌کردن داده‌های مرورگر می‌تواند باعث حذف پیشرفت ذخیره‌شده شود.
+
+## افزودن یا ویرایش درس‌ها
+
+محتوای دوره به شکل داده‌محور تنظیم شده است. برای افزودن درس:
+
+1. شناسهٔ درس را در بخش درس‌های هر دو زبان در `assets/js/course-data.js` اضافه کن.
+2. شناسهٔ درس را در فهرست درس‌های فصل مربوط قرار بده.
+3. عنوان، توضیح، مثال و تمرین را به هر دو زبان دری و پشتو تکمیل کن.
+4. پرسش‌های تمرینی اضافه را در بخش `EXTRA` فایل `assets/js/app.js` برای هر دو زبان تعریف کن.
+5. در پایان، نمایش درس، مرور تعاملی و آزمون فصل را بررسی کن.
+
+## راهنمای تمرین‌ها
+
+- هر پرسش تمرینی تا سه بار فرصت پاسخ اشتباه دارد.
+- پس از چهارمین پاسخ اشتباه، پاسخ درست نمایش داده می‌شود تا یادگیرنده بتواند ادامه دهد.
+- در پرسش‌های جای‌خالی، گزینهٔ نمایش پاسخ نیز در دسترس است.
+- نمایش پاسخ کمک می‌کند تمرین ادامه پیدا کند؛ اما به معنای پاسخ درست از سوی یادگیرنده نیست.
+
+## مرور تعاملی فصل‌ها
+
+پیش از آزمون هر فصل، یک مرور تعاملی قرار دارد. در این بخش باید مفهوم‌ها را به تعریف درست وصل کنی و مراحل یک فرایند را مرتب بسازی. این مرور با لمس‌کردن یا کشیدن موارد قابل انجام است.
+
+اگر مرور را با تعداد اشتباه کم به پایان برسانی، درس‌های باقی‌ماندهٔ همان فصل تکمیل‌شده علامت می‌خورند و می‌توانی به آزمون بروی. مرور دوباره نیز ممکن است، اما برای تکمیل دوباره امتیاز XP دریافت نمی‌کنی.
+
+## مشارکت
+
+اگر پیشنهادی برای بهترشدن محتوا، ترجمه یا تجربهٔ یادگیری داری، می‌توانی از بخش Issues مخزن استفاده کنی. لطفاً پیش از فرستادن تغییرات، ساختار سادهٔ پروژه و پشتیبانی هم‌زمان از دری و پشتو را حفظ کن.
+
+## مجوز
+
+برای جزئیات استفاده از کد و محتوا، فایل [LICENSE](LICENSE) را بخوان.
