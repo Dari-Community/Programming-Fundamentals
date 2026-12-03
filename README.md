@@ -1,26 +1,40 @@
-# Dari Community Starter
+# Programming Fundamentals — v0.1.0
 
-این ریپازیتوری یک قالب ابتدایی (Starter Template) برای پروژه‌های Dari Community است که با هدف ایجاد ساختار اولیه، یک‌سان و منظم برای پروژه‌های اوپن‌سورس ساخته شده است.
+A lightweight, bilingual (Dari and Pashto) introduction to programming fundamentals. Built with plain HTML, CSS, and JavaScript for GitHub Pages.
 
-این قالب شامل فایل‌ها، راهنماها و قالب‌های عمومی است که می‌توانند در پروژه‌های مختلف استفاده شوند؛ از جمله قوانین مشارکت، امنیت، پشتیبانی، رفتار جامعه و قالب‌های گزارش‌دهی.
+## v0.1.0 scope
 
-## استفاده
+- One chapter: Introduction to Programming
+- One lesson: What is Programming?
+- Short explanation, everyday example, and a small multiple-choice challenge
+- Dari and Pashto interface/content
+- Local progress and XP using `localStorage`
+- Responsive layout and lightweight CSS animations
+- No framework, backend, account, or build step
 
-این ریپازیتوری به‌عنوان Template در نظر گرفته شده است. هنگام ایجاد یک پروژه جدید از این قالب، فایل‌ها و محتوای آن را متناسب با نیازهای پروژه خود تنظیم کنید.
+## Run locally
 
-به‌خصوص، فایل `README.md` را با توضیحات، هدف، نحوه استفاده و مستندات مربوط به پروژه جدید جایگزین کنید.
+Open `index.html` in a browser. For the most reliable local testing, use a small static server (for example VS Code Live Server).
 
-همچنین، در فایل‌هایی که نام `Programming Fundamentals` یا `مبانی برنامه‌نویسی` استفاده شده است، نام واقعی پروژه خود را جایگزین کنید.
+## Deploy to GitHub Pages
 
-## فایل‌های موجود
+1. Push the repository to GitHub.
+2. Open **Settings → Pages**.
+3. Select **Deploy from a branch**.
+4. Choose `main` and `/ (root)`, then save.
 
-- `LICENSE` — شرایط استفاده از پروژه.
-- `CONTRIBUTING.md` — راهنمای مشارکت در پروژه.
-- `CODE_OF_CONDUCT.md` — اصول رفتار در جامعه.
-- `SECURITY.md` — راهنمای گزارش مشکلات امنیتی.
-- `SUPPORT.md` — راهنمای دریافت پشتیبانی.
-- `.gitignore` — جلوگیری از اضافه‌شدن فایل‌های غیرضروری.
-- `.github/ISSUE_TEMPLATE/bug_report.yml` — قالب گزارش باگ.
-- `.github/ISSUE_TEMPLATE/feature_request.yml` — قالب پیشنهاد قابلیت جدید.
-- `.github/ISSUE_TEMPLATE/documentation.yml` — قالب درخواست یا گزارش مستندات.
-- `.github/PULL_REQUEST_TEMPLATE.md` — قالب Pull Request.
+## Content structure
+
+- `content/fa/` contains Dari chapter metadata.
+- `content/ps/` contains Pashto chapter metadata.
+- `assets/js/translations.js` contains the current UI and lesson translations.
+
+The first release keeps the lesson renderer intentionally simple. As more lessons are added, content types can be extracted into reusable lesson blocks.
+
+## Progress storage
+
+Progress is saved in the current browser using `localStorage`. It is not synced across browsers or devices and may be lost if browser data is cleared.
+
+## License
+
+See `LICENSE`.

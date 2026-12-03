@@ -1,0 +1,15 @@
+{
+  "id": "chapter-01",
+  "title": "آشنایی با برنامه‌نویسی",
+  "description": "اولین قدم برای فهمیدن این‌که برنامه‌نویسی چیست.",
+  "order": 1,
+  "lessons": [
+    {
+      "id": "what-is-programming",
+      "title": "برنامه‌نویسی چیست؟",
+      "duration": "3-5 min",
+      "xp": 20,
+      "type": "concept + challenge"
+    }
+  ]
+}
