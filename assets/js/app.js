@@ -103,6 +103,64 @@
       {type:"mcq",q:"د یوې ښې لارښوونې ځانګړنه څه ده؟",o:["مبهمه وي","څو ماناوې ولري","روښانه او د اجرا وړ وي","ترتیب ونه لري"],a:2}
     ]
   };
+
+  const REVIEW = {
+    fa: {
+      "chapter-01": {title:"مرور تعاملی فصل اول",intro:"مفهوم‌ها را به تعریف درست وصل کن و مراحل را مرتب بساز.",pairs:[["برنامه‌نویسی","نوشتن دستورهای روشن برای حل مسئله"],["الگوریتم","مجموعه‌ای از قدم‌های مشخص برای رسیدن به راه‌حل"],["دستور","یک فرمان مشخص برای انجام یک کار"],["توالی","اجرای دستورها با ترتیب تعیین‌شده"]],orderTitle:"مراحل حل یک مسئله را مرتب کن",order:["شناخت مسئله","تقسیم مسئله به قدم‌ها","نوشتن دستورها","اجرای دستورها و بررسی نتیجه"],orderHint:"با دکمه‌های بالا و پایین یا کشیدن هر مورد، ترتیب را تغییر بده."},
+      "chapter-02": {title:"مرور تعاملی فصل دوم",intro:"مفهوم‌های پایه را به تعریف‌شان وصل کن و ترتیب کار با یک متغیر را مرتب بساز.",pairs:[["متغیر","نامی برای نگهداری یک مقدار"],["مقدار","داده‌ای که در متغیر ذخیره می‌شود"],["نوع داده","مشخص می‌کند داده از چه جنسی است"],["عملگر","نمادی برای انجام عملیات روی مقدارها"]],orderTitle:"مراحل کار با یک متغیر را مرتب کن",order:["انتخاب نام متغیر","تعیین مقدار","استفاده از مقدار در عملیات","بررسی نتیجه"],orderHint:"با دکمه‌های بالا و پایین یا کشیدن هر مورد، ترتیب را تغییر بده."}
+    },
+    ps: {
+      "chapter-01": {title:"د لومړي څپرکي متقابل تکرار",intro:"مفاهیم له سمو تعریفونو سره ونښلوه او ګامونه منظم کړه.",pairs:[["پروګرام‌لیکنه","د ستونزې د حل لپاره د روښانه لارښوونو لیکل"],["الګوریتم","حل ته د رسېدو لپاره د ټاکلو ګامونو ټولګه"],["لارښوونه","د یوه کار د ترسره کولو لپاره مشخص امر"],["ترتیب","د لارښوونو په ټاکلي ترتیب اجرا"]],orderTitle:"د ستونزې د حل ګامونه منظم کړه",order:["ستونزه پېژندل","ستونزه په کوچنیو ګامونو وېشل","لارښوونې لیکل","لارښوونې اجرا او پایله ارزول"],orderHint:"د پورته او ښکته تڼیو یا کشولو له لارې ترتیب بدل کړه."},
+      "chapter-02": {title:"د دویم څپرکي متقابل تکرار",intro:"بنسټیز مفاهیم له خپلو تعریفونو سره ونښلوه او د متغیر د کارولو ګامونه منظم کړه.",pairs:[["متغیر","د یوه ارزښت د ساتلو لپاره نوم"],["ارزښت","هغه معلومات چې په متغیر کې ساتل کېږي"],["د معلوماتو ډول","ښيي چې معلومات له کوم ډول څخه دي"],["عملګر","هغه نښه چې پر ارزښتونو عملیات ترسره کوي"]],orderTitle:"د متغیر د کارولو ګامونه منظم کړه",order:["د متغیر نوم ټاکل","ارزښت ټاکل","په عملیاتو کې د ارزښت کارول","پایله ارزول"],orderHint:"د پورته او ښکته تڼیو یا کشولو له لارې ترتیب بدل کړه."}
+    }
+  };
+  const EXAM_CH2 = {
+    fa:[
+      {type:"mcq",q:"متغیر برای چه استفاده می‌شود؟",o:["نگهداری یک مقدار","تغییر رنگ صفحه","خاموش‌کردن کمپیوتر","حذف همه دستورها"],a:0},
+      {type:"tf",q:"نام متغیر می‌تواند ثابت بماند، اما مقدار آن تغییر کند.",a:true},
+      {type:"fill",q:"نوع دادهٔ مناسب برای نگهداری جمله چیست؟",a:["string"]},
+      {type:"mcq",q:"کدام گزینه یک مقدار عددی است؟",o:['"۲۵"',"۲۵","true","سلام"],a:1},
+      {type:"tf",q:"Boolean معمولاً دو حالت درست و نادرست دارد.",a:true},
+      {type:"mcq",q:"کدام عملگر برای ضرب استفاده می‌شود؟",o:["+","-","*","/"],a:2},
+      {type:"fill",q:"حاصل ۶ × ۷ چند است؟",a:["42","۴۲"]},
+      {type:"mcq",q:"اگر score برابر ۱۰ باشد و ۵ به آن اضافه کنیم، مقدار تازه چیست؟",o:["۵","۱۰","۱۵","۵۰"],a:2},
+      {type:"tf",q:"عملگرها برای انجام عملیات روی مقدارها استفاده می‌شوند.",a:true},
+      {type:"mcq",q:"کدام مورد نمونهٔ دادهٔ متنی است؟",o:["۳۲","false",'"افغانستان"',"۸.۵"],a:2}
+    ],
+    ps:[
+      {type:"mcq",q:"متغیر د څه لپاره کارېږي؟",o:["د یوه ارزښت ساتلو لپاره","د پاڼې رنګ بدلولو لپاره","د کمپیوټر بندولو لپاره","د ټولو لارښوونو حذفولو لپاره"],a:0},
+      {type:"tf",q:"د متغیر نوم ثابت پاتې کېدای شي، خو ارزښت یې بدلېدای شي.",a:true},
+      {type:"fill",q:"د جملې د ساتلو لپاره کوم ډول معلومات مناسب دي؟",a:["string"]},
+      {type:"mcq",q:"کوم یو عددي ارزښت دی؟",o:['"۲۵"',"۲۵","true","سلام"],a:1},
+      {type:"tf",q:"Boolean عموماً دوه حالتونه لري: سم او ناسم.",a:true},
+      {type:"mcq",q:"د ضرب لپاره کوم عملګر کارېږي؟",o:["+","-","*","/"],a:2},
+      {type:"fill",q:"د ۶ × ۷ پایله څو ده؟",a:["42","۴۲"]},
+      {type:"mcq",q:"که score لس وي او پنځه ورزیات کړو، نوی ارزښت څو کېږي؟",o:["۵","۱۰","۱۵","۵۰"],a:2},
+      {type:"tf",q:"عملګرونه پر ارزښتونو د عملیاتو لپاره کارېږي.",a:true},
+      {type:"mcq",q:"کوم یو د متني معلوماتو بېلګه ده؟",o:["۳۲","false",'"افغانستان"',"۸.۵"],a:2}
+    ]
+  };
+  function renderReview(chapterId) {
+    const data=REVIEW[state.language][chapterId];
+    let selected=null, matched=new Set(), order=[...data.order].reverse(), dragged=null;
+    const fa=state.language==="fa";
+    const labels=fa?{match:"وصل‌کردن مفهوم‌ها",left:"مفهوم‌ها",right:"تعریف‌ها",order:"مرتب‌سازی",check:"بررسی مرور",done:"آفرین! مرور فصل کامل شد.",wrong:"هنوز همهٔ اتصال‌ها یا ترتیب درست نیست. دوباره تلاش کن.",next:"رفتن به آزمون پایانی",select:"حالا تعریف درست را انتخاب کن."}:{match:"د مفاهیم نښلول",left:"مفاهیم",right:"تعریفونه",order:"ترتیب جوړول",check:"بیاکتنه وګوره",done:"آفرین! د څپرکي بیاکتنه بشپړه شوه.",wrong:"ټولې اړیکې یا ترتیب لا سم نه دي. بیا هڅه وکړه.",next:"وروستۍ ازموینې ته تلل",select:"اوس سم تعریف وټاکه."};
+    const shuffled=[...data.pairs].reverse();
+    const matchHTML=`<section class="review-panel"><div class="review-section-title"><span>01</span><div><strong>${labels.match}</strong><small>${labels.select}</small></div></div><div class="matching-board"><div><h4>${labels.left}</h4>${data.pairs.map((pair,i)=>`<button class="match-chip match-left" data-match-left="${i}" draggable="true">${escapeHTML(pair[0])}</button>`).join("")}</div><div><h4>${labels.right}</h4>${shuffled.map(pair=>{const idx=data.pairs.findIndex(p=>p[0]===pair[0]);return `<button class="match-chip match-right" data-match-right="${idx}">${escapeHTML(pair[1])}</button>`;}).join("")}</div></div><p class="review-progress" id="matchProgress">۰ / ${digits(data.pairs.length)}</p></section>`;
+    const orderHTML=`<section class="review-panel"><div class="review-section-title"><span>02</span><div><strong>${labels.order}: ${escapeHTML(data.orderTitle)}</strong><small>${escapeHTML(data.orderHint)}</small></div></div><div class="sortable-list" id="sortableList"></div></section>`;
+    $("#lessonContent").innerHTML=`<div class="lesson-topline"><span class="lesson-tag">${fa?"مرور پیش از آزمون":"له ازموینې مخکې بیاکتنه"}</span><span class="reading-time">✦ ${digits(data.pairs.length+1)} ${fa?"فعالیت":"فعالیتونه"}</span></div><h2>${escapeHTML(data.title)}</h2><p class="lesson-lead">${escapeHTML(data.intro)}</p>${matchHTML}${orderHTML}<button class="primary-button review-check" id="checkReview">${labels.check}</button><div class="review-feedback" id="reviewFeedback" aria-live="polite"></div><button class="primary-button review-next" id="goExam" hidden>${labels.next} ←</button>`;
+    const updateMatches=()=>{$("#matchProgress").textContent=`${digits(matched.size)} / ${digits(data.pairs.length)}`;};
+    const match=(idx)=>{if(matched.has(idx))return;matched.add(idx);$$(`[data-match-left="${idx}"],[data-match-right="${idx}"]`).forEach(b=>{b.classList.add("matched");b.disabled=true;});selected=null;$$("[data-match-left]").forEach(b=>b.classList.remove("selected"));updateMatches();};
+    $$("[data-match-left]").forEach(btn=>{btn.addEventListener("click",()=>{selected=Number(btn.dataset.matchLeft);$$("[data-match-left]").forEach(b=>b.classList.toggle("selected",b===btn));});btn.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",btn.dataset.matchLeft));});
+    $$("[data-match-right]").forEach(btn=>{btn.addEventListener("click",()=>{if(selected===null)return;const idx=Number(btn.dataset.matchRight);if(idx===selected)match(idx);else{btn.classList.add("match-wrong");setTimeout(()=>btn.classList.remove("match-wrong"),450);}});btn.addEventListener("dragover",e=>e.preventDefault());btn.addEventListener("drop",e=>{e.preventDefault();const idx=Number(e.dataTransfer.getData("text/plain"));if(idx===Number(btn.dataset.matchRight))match(idx);});});
+    const drawOrder=()=>{$("#sortableList").innerHTML=order.map((item,i)=>`<div class="sortable-item" draggable="true" data-order-index="${i}"><span class="drag-grip">⠿</span><span class="order-number">${digits(i+1)}</span><span>${escapeHTML(item)}</span><span class="order-actions"><button data-move="-1" ${i===0?"disabled":""}>↑</button><button data-move="1" ${i===order.length-1?"disabled":""}>↓</button></span></div>`).join("");bindOrder();};
+    const bindOrder=()=>{$$(".sortable-item").forEach(item=>{item.addEventListener("dragstart",()=>{dragged=Number(item.dataset.orderIndex);item.classList.add("dragging");});item.addEventListener("dragend",()=>item.classList.remove("dragging"));item.addEventListener("dragover",e=>e.preventDefault());item.addEventListener("drop",e=>{e.preventDefault();const target=Number(item.dataset.orderIndex);if(dragged===null||dragged===target)return;const moved=order.splice(dragged,1)[0];order.splice(target,0,moved);dragged=null;drawOrder();});});$$("[data-move]").forEach(btn=>btn.addEventListener("click",()=>{const idx=Number(btn.closest(".sortable-item").dataset.orderIndex),to=idx+Number(btn.dataset.move);if(to<0||to>=order.length)return;[order[idx],order[to]]=[order[to],order[idx]];drawOrder();}));};
+    drawOrder();
+    $("#checkReview").addEventListener("click",()=>{const correct=matched.size===data.pairs.length&&order.every((item,i)=>item===data.order[i]);const feedback=$("#reviewFeedback");feedback.textContent=correct?labels.done:labels.wrong;feedback.className="review-feedback "+(correct?"success":"error");if(correct){$("#goExam").hidden=false;$("#checkReview").disabled=true;}});
+    $("#goExam").addEventListener("click",()=>renderExam(chapterId));
+    showView("lesson");$("#breadcrumbCurrent").textContent=data.title;
+  }
+
   const normalize = value => String(value).trim().toLocaleLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
   function exerciseMarkup(q, index, prefix="lesson") {
     const id = `${prefix}-${index}`;
@@ -187,7 +245,7 @@
         <span class="outline-check">${done?"✓":"○"}</span>
         <span><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.duration)}${done?" · "+dict().completed:""}</small></span>
       </button>`;
-    }).join("") + (chapter.id === "chapter-01" ? `<button class="chapter-exam-link" data-open-exam="chapter-01">✦ ${state.language==="fa"?"آزمون پایانی فصل":"د څپرکي وروستۍ ازموینه"}</button>` : "");
+    }).join("") + `<button class="chapter-exam-link" data-open-review="${chapter.id}">✦ ${state.language==="fa"?"مرور تعاملی و آزمون فصل":"متقابل تکرار او د څپرکي ازموینه"}</button>`;
   }
   function demoMarkup(demo) {
     if(!demo) return "";
@@ -209,7 +267,7 @@
     const ids=lessonIds(), nextId=ids[ids.indexOf(id)+1], done=complete(id);
     const chapter=content().chapters.find(ch=>ch.id===lesson.chapter);
     const chapterLast=chapter.lessons[chapter.lessons.length-1]===id;
-    const examButton=chapterLast?`<button class="chapter-exam-link" data-open-exam="${chapter.id}">✦ ${state.language==="fa"?"آزمون پایانی فصل":"د څپرکي وروستۍ ازموینه"}</button>`:"";
+    const examButton=chapterLast?`<button class="chapter-exam-link" data-open-review="${chapter.id}">✦ ${state.language==="fa"?"مرور تعاملی و آزمون فصل":"متقابل تکرار او د څپرکي ازموینه"}</button>`:"";
     $("#lessonContent").innerHTML=`
       <div class="lesson-topline"><span class="lesson-tag">${d.firstLesson} ${digits(lesson.number)}</span><span class="reading-time">◷ ${escapeHTML(lesson.duration)}</span></div>
       <h2>${escapeHTML(lesson.title)}</h2><p class="lesson-lead">${escapeHTML(lesson.lead)}</p>
@@ -292,9 +350,10 @@
     calc.forEach(el=>el.addEventListener("input",updateCalc));
     $$('[data-type]').forEach(button=>button.addEventListener("click",()=>{const correct=button.dataset.type==="string";$("#typeResult").textContent=correct?dict().typeCorrect:dict().typeWrong;$("#typeResult").className="demo-result "+(correct?"success":"error");$$('[data-type]').forEach(b=>b.classList.toggle("selected",b===button));}));
     $$('[data-open-exam]').forEach(button=>button.addEventListener("click",()=>renderExam(button.dataset.openExam)));
+    $$('[data-open-review]').forEach(button=>button.addEventListener("click",()=>renderReview(button.dataset.openReview)));
   }
   function renderExam(chapterId){
-    const questions=EXAM[state.language], existing=JSON.parse(localStorage.getItem("pf-exam-"+chapterId+"-"+state.language)||"null");
+    const questions=chapterId==="chapter-02"?EXAM_CH2[state.language]:EXAM[state.language];
     const items=questions.map((q,i)=>{
       const id="exam-"+i;let control="";
       if(q.type==="mcq")control=`<div class="answer-options">${q.o.map((o,j)=>`<label class="exam-option"><input type="radio" name="${id}" value="${j}"> ${escapeHTML(o)}</label>`).join("")}</div>`;
@@ -302,7 +361,7 @@
       if(q.type==="fill")control=`<input class="exercise-input" name="${id}" type="text" placeholder="${state.language==="fa"?"پاسخ...":"ځواب..."}">`;
       return `<article class="challenge-card exam-question"><div class="challenge-top"><span class="challenge-label">${state.language==="fa"?"پرسش":"پوښتنه"} ${digits(i+1)} / ${digits(questions.length)}</span></div><div class="challenge-question">${escapeHTML(q.q)}</div>${control}<div class="exam-result" id="result-${id}"></div></article>`;
     }).join("");
-    $("#lessonContent").innerHTML=`<div class="lesson-topline"><span class="lesson-tag">${state.language==="fa"?"آزمون پایانی":"وروستۍ ازموینه"}</span><span class="reading-time">${digits(questions.length)} ${state.language==="fa"?"پرسش":"پوښتنې"}</span></div><h2>${state.language==="fa"?"آزمون فصل اول":"د لومړي څپرکي ازموینه"}</h2><p class="lesson-lead">${state.language==="fa"?"این آزمون از مفاهیم برنامه‌نویسی، الگوریتم و ترتیب دستورها است. برای قبولی حداقل ۷۰٪ امتیاز بگیر. می‌توانی دوباره امتحان بدهی.":"دا ازموینه د پروګرام‌لیکنې، الګوریتم او د لارښوونو د ترتیب په اړه ده. د بریا لپاره لږ تر لږه ۷۰٪ نمرې واخله. بیا یې هم ورکولای شې."}</p><div class="exam-stack">${items}</div><button class="primary-button" id="submitExam">${state.language==="fa"?"ثبت پاسخ‌ها و دیدن نتیجه":"ځوابونه وسپاره او پایله وګوره"}</button><div id="examSummary" class="exam-summary" aria-live="polite"></div>`;
+    $("#lessonContent").innerHTML=`<div class="lesson-topline"><span class="lesson-tag">${state.language==="fa"?"آزمون پایانی":"وروستۍ ازموینه"}</span><span class="reading-time">${digits(questions.length)} ${state.language==="fa"?"پرسش":"پوښتنې"}</span></div><h2>${state.language==="fa"?(chapterId==="chapter-02"?"آزمون فصل دوم":"آزمون فصل اول"):(chapterId==="chapter-02"?"د دویم څپرکي ازموینه":"د لومړي څپرکي ازموینه")}</h2><p class="lesson-lead">${state.language==="fa"?"این آزمون از مفاهیم برنامه‌نویسی، الگوریتم و ترتیب دستورها است. برای قبولی حداقل ۷۰٪ امتیاز بگیر. می‌توانی دوباره امتحان بدهی.":"دا ازموینه د پروګرام‌لیکنې، الګوریتم او د لارښوونو د ترتیب په اړه ده. د بریا لپاره لږ تر لږه ۷۰٪ نمرې واخله. بیا یې هم ورکولای شې."}</p><div class="exam-stack">${items}</div><button class="primary-button" id="submitExam">${state.language==="fa"?"ثبت پاسخ‌ها و دیدن نتیجه":"ځوابونه وسپاره او پایله وګوره"}</button><div id="examSummary" class="exam-summary" aria-live="polite"></div>`;
     $("#submitExam").addEventListener("click",()=>{
       let score=0, unanswered=0;
       questions.forEach((q,i)=>{const name="exam-"+i;let value="";if(q.type==="fill")value=normalize($(`[name="${name}"]`).value);else value=$(`input[name="${name}"]:checked`)?.value??"";
@@ -318,7 +377,7 @@
       if(passed&&!state.completed.includes("exam-"+chapterId)){state.completed.push("exam-"+chapterId);state.xp+=50;saveProgress();renderProgress();toast(state.language==="fa"?"۵۰ امتیاز آزمون دریافت کردی!":"۵۰ نمرې دې ترلاسه کړې!");}
     });
     showView("lesson");
-    $("#breadcrumbCurrent").textContent=state.language==="fa"?"آزمون پایانی فصل اول":"د لومړي څپرکي وروستۍ ازموینه";
+    $("#breadcrumbCurrent").textContent=state.language==="fa"?(chapterId==="chapter-02"?"آزمون پایانی فصل دوم":"آزمون پایانی فصل اول"):(chapterId==="chapter-02"?"د دویم څپرکي وروستۍ ازموینه":"د لومړي څپرکي وروستۍ ازموینه");
   }
   function toast(message){
     const el=$("#toast");el.textContent=message;el.classList.add("show");
