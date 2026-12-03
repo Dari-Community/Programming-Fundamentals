@@ -66,3 +66,5 @@ html[dir="ltr"] body{font-family:'DM Sans','Vazirmatn',sans-serif}html[dir="ltr"
 .review-next{width:100%;justify-content:center;margin-top:12px}
 .review-next[hidden]{display:none}
 @media(max-width:520px){.review-panel{padding:12px}.matching-board{gap:8px}.match-chip{padding:8px;font-size:9px}.sortable-item{font-size:9px}}
+
+.lesson-replay{display:flex;width:100%;justify-content:center;margin:12px 0;border-style:dashed}

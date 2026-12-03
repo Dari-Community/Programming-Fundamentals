@@ -12,7 +12,8 @@
     answered: false,
     exerciseResults: {},
     exerciseAttempts: {},
-    examAnswers: {}
+    examAnswers: {},
+    reviewOnly: false
   };
   const dict = () => window.TRANSLATIONS[state.language];
   const content = () => window.COURSE_CONTENT[state.language];
@@ -142,9 +143,9 @@
   };
   function renderReview(chapterId) {
     const data=REVIEW[state.language][chapterId];
-    let selected=null, matched=new Set(), order=[...data.order].reverse(), dragged=null;
+    let selected=null, matched=new Set(), order=[...data.order].reverse(), dragged=null, mistakes=0;
     const fa=state.language==="fa";
-    const labels=fa?{match:"وصل‌کردن مفهوم‌ها",left:"مفهوم‌ها",right:"تعریف‌ها",order:"مرتب‌سازی",check:"بررسی مرور",done:"آفرین! مرور فصل کامل شد.",wrong:"هنوز همهٔ اتصال‌ها یا ترتیب درست نیست. دوباره تلاش کن.",next:"رفتن به آزمون پایانی",select:"حالا تعریف درست را انتخاب کن."}:{match:"د مفاهیم نښلول",left:"مفاهیم",right:"تعریفونه",order:"ترتیب جوړول",check:"بیاکتنه وګوره",done:"آفرین! د څپرکي بیاکتنه بشپړه شوه.",wrong:"ټولې اړیکې یا ترتیب لا سم نه دي. بیا هڅه وکړه.",next:"وروستۍ ازموینې ته تلل",select:"اوس سم تعریف وټاکه."};
+    const labels=fa?{match:"وصل‌کردن مفهوم‌ها",left:"مفهوم‌ها",right:"تعریف‌ها",order:"مرتب‌سازی",check:"بررسی مرور",done:"آفرین! مرور فصل کامل شد.",wrong:"هنوز همهٔ اتصال‌ها یا ترتیب درست نیست. دوباره تلاش کن.",next:"رفتن به آزمون پایانی",select:"حالا تعریف درست را انتخاب کن.",auto:"مرور موفق بود! درس‌های باقی‌ماندهٔ این فصل تکمیل شدند. حالا می‌توانی آزمون بدهی."}:{match:"د مفاهیم نښلول",left:"مفاهیم",right:"تعریفونه",order:"ترتیب جوړول",check:"بیاکتنه وګوره",done:"آفرین! د څپرکي بیاکتنه بشپړه شوه.",wrong:"ټولې اړیکې یا ترتیب لا سم نه دي. بیا هڅه وکړه.",next:"وروستۍ ازموینې ته تلل",select:"اوس سم تعریف وټاکه.",auto:"بیاکتنه بریالۍ وه! د دې څپرکي پاتې درسونه بشپړ شول. اوس ازموینه ورکولای شې."};
     const shuffled=[...data.pairs].reverse();
     const matchHTML=`<section class="review-panel"><div class="review-section-title"><span>01</span><div><strong>${labels.match}</strong><small>${labels.select}</small></div></div><div class="matching-board"><div><h4>${labels.left}</h4>${data.pairs.map((pair,i)=>`<button class="match-chip match-left" data-match-left="${i}" draggable="true">${escapeHTML(pair[0])}</button>`).join("")}</div><div><h4>${labels.right}</h4>${shuffled.map(pair=>{const idx=data.pairs.findIndex(p=>p[0]===pair[0]);return `<button class="match-chip match-right" data-match-right="${idx}">${escapeHTML(pair[1])}</button>`;}).join("")}</div></div><p class="review-progress" id="matchProgress">۰ / ${digits(data.pairs.length)}</p></section>`;
     const orderHTML=`<section class="review-panel"><div class="review-section-title"><span>02</span><div><strong>${labels.order}: ${escapeHTML(data.orderTitle)}</strong><small>${escapeHTML(data.orderHint)}</small></div></div><div class="sortable-list" id="sortableList"></div></section>`;
@@ -152,11 +153,31 @@
     const updateMatches=()=>{$("#matchProgress").textContent=`${digits(matched.size)} / ${digits(data.pairs.length)}`;};
     const match=(idx)=>{if(matched.has(idx))return;matched.add(idx);$$(`[data-match-left="${idx}"],[data-match-right="${idx}"]`).forEach(b=>{b.classList.add("matched");b.disabled=true;});selected=null;$$("[data-match-left]").forEach(b=>b.classList.remove("selected"));updateMatches();};
     $$("[data-match-left]").forEach(btn=>{btn.addEventListener("click",()=>{selected=Number(btn.dataset.matchLeft);$$("[data-match-left]").forEach(b=>b.classList.toggle("selected",b===btn));});btn.addEventListener("dragstart",e=>e.dataTransfer.setData("text/plain",btn.dataset.matchLeft));});
-    $$("[data-match-right]").forEach(btn=>{btn.addEventListener("click",()=>{if(selected===null)return;const idx=Number(btn.dataset.matchRight);if(idx===selected)match(idx);else{btn.classList.add("match-wrong");setTimeout(()=>btn.classList.remove("match-wrong"),450);}});btn.addEventListener("dragover",e=>e.preventDefault());btn.addEventListener("drop",e=>{e.preventDefault();const idx=Number(e.dataTransfer.getData("text/plain"));if(idx===Number(btn.dataset.matchRight))match(idx);});});
+    $$("[data-match-right]").forEach(btn=>{btn.addEventListener("click",()=>{if(selected===null)return;const idx=Number(btn.dataset.matchRight);if(idx===selected)match(idx);else{mistakes++;btn.classList.add("match-wrong");setTimeout(()=>btn.classList.remove("match-wrong"),450);}});btn.addEventListener("dragover",e=>e.preventDefault());btn.addEventListener("drop",e=>{e.preventDefault();const idx=Number(e.dataTransfer.getData("text/plain"));if(idx===Number(btn.dataset.matchRight))match(idx);});});
     const drawOrder=()=>{$("#sortableList").innerHTML=order.map((item,i)=>`<div class="sortable-item" draggable="true" data-order-index="${i}"><span class="drag-grip">⠿</span><span class="order-number">${digits(i+1)}</span><span>${escapeHTML(item)}</span><span class="order-actions"><button data-move="-1" ${i===0?"disabled":""}>↑</button><button data-move="1" ${i===order.length-1?"disabled":""}>↓</button></span></div>`).join("");bindOrder();};
     const bindOrder=()=>{$$(".sortable-item").forEach(item=>{item.addEventListener("dragstart",()=>{dragged=Number(item.dataset.orderIndex);item.classList.add("dragging");});item.addEventListener("dragend",()=>item.classList.remove("dragging"));item.addEventListener("dragover",e=>e.preventDefault());item.addEventListener("drop",e=>{e.preventDefault();const target=Number(item.dataset.orderIndex);if(dragged===null||dragged===target)return;const moved=order.splice(dragged,1)[0];order.splice(target,0,moved);dragged=null;drawOrder();});});$$("[data-move]").forEach(btn=>btn.addEventListener("click",()=>{const idx=Number(btn.closest(".sortable-item").dataset.orderIndex),to=idx+Number(btn.dataset.move);if(to<0||to>=order.length)return;[order[idx],order[to]]=[order[to],order[idx]];drawOrder();}));};
     drawOrder();
-    $("#checkReview").addEventListener("click",()=>{const correct=matched.size===data.pairs.length&&order.every((item,i)=>item===data.order[i]);const feedback=$("#reviewFeedback");feedback.textContent=correct?labels.done:labels.wrong;feedback.className="review-feedback "+(correct?"success":"error");if(correct){$("#goExam").hidden=false;$("#checkReview").disabled=true;}});
+    $("#checkReview").addEventListener("click",()=>{
+      const orderCorrect=order.every((item,i)=>item===data.order[i]);
+      const correct=matched.size===data.pairs.length&&orderCorrect;
+      const feedback=$("#reviewFeedback");
+      if(!correct) mistakes++;
+      feedback.textContent=(correct?labels.done:labels.wrong)+(state.language==="fa"?` (اشتباه‌ها: ${digits(mistakes)})`:` (تېروتنې: ${digits(mistakes)})`);
+      feedback.className="review-feedback "+(correct?"success":"error");
+      if(correct){
+        const chapter=content().chapters.find(ch=>ch.id===chapterId);
+        const cleanRun=mistakes<=2;
+        if(cleanRun){
+          let newlyCompleted=0;
+          chapter.lessons.forEach(lessonId=>{if(!complete(lessonId)){state.completed.push(lessonId);newlyCompleted++;}});
+          state.xp+=newlyCompleted*20;
+          saveProgress();
+          feedback.textContent += " "+labels.auto;
+          renderProgress();
+        }
+        $("#goExam").hidden=false;$("#checkReview").disabled=true;
+      }
+    });
     $("#goExam").addEventListener("click",()=>renderExam(chapterId));
     showView("lesson");$("#breadcrumbCurrent").textContent=data.title;
   }
@@ -256,8 +277,8 @@
     if(demo.type==="sequence") return `<div class="interactive-demo"><strong>${escapeHTML(demo.title)}</strong><p>${escapeHTML(demo.description)}</p><div class="sequence-demo"><span>۱. ${state.language==="fa"?"جوراب":"جرابې"}</span><span>۲. ${state.language==="fa"?"کفش":"بوټان"}</span><span>۳. ${state.language==="fa"?"بستن بندها":"د تسمو تړل"}</span></div></div>`;
     return "";
   }
-  function renderLesson(id) {
-    state.currentLesson=id; state.answered=false; state.exerciseResults={}; state.exerciseAttempts={};
+  function renderLesson(id, reviewOnly=false) {
+    state.currentLesson=id; state.answered=false; state.exerciseResults={}; state.exerciseAttempts={}; state.reviewOnly=reviewOnly;
     const lesson=content().lessons[id], d=dict();
     renderOutline();
     const concept=lesson.concept.map((item,i)=>`<div class="concept-step"><span class="step-icon">${item[0]}</span><strong>${escapeHTML(item[1])}</strong><small>${escapeHTML(item[2])}</small></div>${i<lesson.concept.length-1?'<span class="concept-connector">←</span>':""}`).join("");
@@ -274,9 +295,11 @@
       <div class="concept-visual">${concept}</div>${sections}
       ${lesson.demo?`<div class="lesson-section">${demoMarkup(lesson.demo)}</div>`:""}
       <div class="lesson-section"><h3><span class="heading-marker"></span>${state.language==="fa"?"تمرین کن و یاد بگیر":"تمرین وکړه او زده کړه"}</h3><p>${state.language==="fa"?"برای تکمیل درس، به همهٔ تمرین‌ها پاسخ درست بده. هر تمرین نوع متفاوتی دارد.":"د درس د بشپړولو لپاره ټولو تمرینونو ته سم ځواب ورکړه. هر تمرین بېل ډول لري."}</p><div class="exercise-stack">${exerciseHTML}</div></div>
-      <div class="lesson-complete ${done?"show":""}" id="completePanel"><div class="complete-icon">✦</div><div><strong>${d.lessonComplete}</strong><p>${d.completeDescription}</p></div><span class="complete-xp">+۲۰ XP</span></div>
+      <div class="lesson-complete ${done?"show":""}" id="completePanel"><div class="complete-icon">✦</div><div><strong>${d.lessonComplete}</strong><p>${d.completeDescription}</p></div><span class="complete-xp">${done?(state.language==="fa"?"تکمیل‌شده":"بشپړ شوی"):"+۲۰ XP"}</span></div>
+      ${done?`<button class="chapter-exam-link lesson-replay" id="replayLesson">↻ ${state.language==="fa"?"مرور دوبارهٔ این درس (بدون XP)":"دا درس بیا وګوره (بې XP)"}</button>`:""}
       <div class="lesson-footer"><span class="footer-hint">${d.footerHint}</span><button class="primary-button" id="finishLesson" disabled><span>${done?(nextId?d.nextLesson:d.backToCourse):d.completeLesson}</span><span class="button-arrow">←</span></button></div>${examButton}`;
-    if(done){ $$(".exercise-card").forEach(card=>{card.querySelectorAll("button,input").forEach(el=>el.disabled=true);}); }
+    if(done && !reviewOnly){ $$(".exercise-card").forEach(card=>{card.querySelectorAll("button,input").forEach(el=>el.disabled=true);}); }
+    if(done && reviewOnly){ $("#finishLesson span:first-child").textContent=state.language==="fa"?"پایان مرور و بازگشت":"بیاکتنه پای ته ورسوه"; }
     bindLessonEvents(id,nextId,questions);
     $("#breadcrumbCurrent").textContent=lesson.title; renderProgress(); showView("lesson");
     if(done) $("#finishLesson").disabled=false;
@@ -342,8 +365,9 @@
     }));
     $("#finishLesson").addEventListener("click",()=>{
       if(!complete(id)){if(!state.answered)return;state.completed.push(id);state.xp+=20;saveProgress();renderProgress();$("#completePanel").classList.add("show");toast(dict().completedToast||dict().lessonComplete);}
-      if(nextId)renderLesson(nextId);else showView("home");
+      if(nextId && !reviewOnly)renderLesson(nextId);else showView("home");
     });
+    $("#replayLesson")?.addEventListener("click",()=>renderLesson(id,true));
     const variable=$("#variableInput"); if(variable)variable.addEventListener("input",()=>$("#variableOutput").textContent=variable.value||"0");
     const calc=[$("#calcA"),$("#calcB"),$("#calcOp")].filter(Boolean);
     const updateCalc=()=>{const a=Number($("#calcA").value),b=Number($("#calcB").value),op=$("#calcOp").value;const result=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:(b===0?"∞":a/b);$("#calcResult").textContent=typeof result==="number"&&Number.isFinite(result)?String(Math.round(result*100)/100):result;};
