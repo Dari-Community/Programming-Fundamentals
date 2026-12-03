@@ -285,6 +285,10 @@
     $("#progressPercent").textContent = digits(percent)+"٪";
     $("#progressBar").style.width = percent+"%";
     $("#xpValue").textContent = state.xp+" XP";
+    const chapters=content().chapters;
+    const completedChapters=chapters.filter(ch=>ch.lessons.length>0&&ch.lessons.every(complete)).length;
+    const chapterCounter=$("#chapterCountChip");
+    if(chapterCounter)chapterCounter.textContent=`${digits(completedChapters).padStart(2,"۰")} / ${digits(chapters.length).padStart(2,"۰")}`;
     $$("#chapterCards .chapter-card").forEach(card=>{
       const ids=card.dataset.lessons.split(",");
       const count=ids.filter(complete).length;
