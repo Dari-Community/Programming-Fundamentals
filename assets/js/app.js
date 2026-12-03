@@ -352,7 +352,11 @@
     const sections=lesson.sections.map(section=>`<div class="lesson-section"><h3><span class="heading-marker"></span>${escapeHTML(section.title)}</h3><p>${escapeHTML(section.text)}</p><div class="example-box"><div class="example-label"><span class="example-dot"></span>${escapeHTML(section.exampleTitle)}</div><ol class="steps-list">${section.steps.map((step,i)=>`<li><span>${digits(i+1)}</span><span>${escapeHTML(step)}</span></li>`).join("")}</ol></div></div>`).join("");
     const questions=[{type:"mcq",question:lesson.challenge.question,options:lesson.challenge.options,answer:lesson.challenge.correct,success:lesson.challenge.success,retry:lesson.challenge.retry},...(EXTRA[state.language][id]||[])];
     const exerciseHTML=questions.map((q,i)=>exerciseMarkup(q,i)).join("");
-    const ids=lessonIds(), nextId=ids[ids.indexOf(id)+1], done=complete(id);
+    // Keep navigation in the explicit chapter/lesson order, not object-key order.
+    const orderedLessonIds=content().chapters.flatMap(chapter=>chapter.lessons);
+    const currentIndex=orderedLessonIds.indexOf(id);
+    const nextId=currentIndex>=0?orderedLessonIds[currentIndex+1]:undefined;
+    const done=complete(id);
     const chapter=content().chapters.find(ch=>ch.id===lesson.chapter);
     const chapterLast=chapter.lessons[chapter.lessons.length-1]===id;
     const examButton=chapterLast?`<button class="chapter-exam-link" data-open-review="${chapter.id}">✦ ${state.language==="fa"?"مرور تعاملی و آزمون فصل":"متقابل تکرار او د څپرکي ازموینه"}</button>`:"";
@@ -441,21 +445,32 @@
       revealExerciseAnswer(qid,q);
     }));
     $("#finishLesson").addEventListener("click",()=>{
-      if(reviewOnly){
+      // The review-mode flag lives on state; referencing renderLesson's local
+      // parameter here caused a ReferenceError and stopped lesson navigation.
+      if(state.reviewOnly){
         showView("home");
         return;
       }
+
+      // Never advance an unfinished lesson, even if the button is triggered
+      // programmatically while disabled in the UI.
       if(!complete(id)){
-        if(!state.answered)return;
+        const cards=$$(".exercise-card");
+        const allSolved=cards.length>0 && cards.every(card=>state.exerciseResults[card.dataset.exercise]===true);
+        if(!allSolved) return;
         state.completed.push(id);
         state.xp+=20;
         saveProgress();
         renderProgress();
-        $("#completePanel").classList.add("show");
+        $("#completePanel")?.classList.add("show");
         toast(dict().completedToast||dict().lessonComplete);
       }
-      if(nextId) renderLesson(nextId);
-      else showView("home");
+
+      if(nextId){
+        renderLesson(nextId);
+      } else {
+        showView("home");
+      }
     });
     $("#replayLesson")?.addEventListener("click",()=>renderLesson(id,true));
     const variable=$("#variableInput"); if(variable)variable.addEventListener("input",()=>$("#variableOutput").textContent=variable.value||"0");
