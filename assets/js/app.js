@@ -11,6 +11,7 @@
     xp: 0,
     answered: false,
     exerciseResults: {},
+    exerciseAttempts: {},
     examAnswers: {}
   };
   const dict = () => window.TRANSLATIONS[state.language];
@@ -108,7 +109,7 @@
     let control = "";
     if(q.type === "mcq") control = `<div class="answer-options">${q.options.map((o,i)=>`<button class="answer-option" data-answer="${i}" data-qid="${id}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(o)}</span></button>`).join("")}</div>`;
     if(q.type === "tf") control = `<div class="answer-options"><button class="answer-option" data-answer="true" data-qid="${id}">✓ ${state.language==="fa"?"درست":"سم"}</button><button class="answer-option" data-answer="false" data-qid="${id}">✕ ${state.language==="fa"?"نادرست":"ناسم"}</button></div>`;
-    if(q.type === "fill") control = `<div class="fill-answer"><input class="exercise-input" id="input-${id}" type="text" placeholder="${state.language==="fa"?"پاسخ خود را بنویس...":"خپل ځواب ولیکئ..."}"><button class="primary-button exercise-check" data-check="${id}">${state.language==="fa"?"بررسی پاسخ":"ځواب وګوره"}</button></div>`;
+    if(q.type === "fill") control = `<div class="fill-answer"><input class="exercise-input" id="input-${id}" type="text" placeholder="${state.language==="fa"?"پاسخ خود را بنویس...":"خپل ځواب ولیکئ..."}"><button class="primary-button exercise-check" data-check="${id}">${state.language==="fa"?"بررسی پاسخ":"ځواب وګوره"}</button><button class="show-answer-button" type="button" data-reveal="${id}">${state.language==="fa"?"نمایش پاسخ":"سم ځواب وښیه"}</button></div>`;
     return `<article class="challenge-card exercise-card" data-exercise="${id}"><div class="challenge-top"><span class="challenge-icon">${q.type==="tf"?"✓":q.type==="fill"?"✎":"✳"}</span><span class="challenge-label">${state.language==="fa"?"تمرین":"تمرین"} ${digits(index+1)} · ${q.type==="tf"?(state.language==="fa"?"درست / نادرست":"سم / ناسم"):q.type==="fill"?(state.language==="fa"?"جای خالی":"تش ځای"): (state.language==="fa"?"چندگزینه‌ای":"څو انتخابه")}</span><span class="challenge-xp">${state.language==="fa"?"تمرین":"تمرین"}</span></div><div class="challenge-question">${escapeHTML(q.question || q.q)}</div>${control}<div class="challenge-feedback" id="feedback-${id}" aria-live="polite"></div></article>`;
   }
   function loadProgress() {
@@ -198,7 +199,7 @@
     return "";
   }
   function renderLesson(id) {
-    state.currentLesson=id; state.answered=false; state.exerciseResults={};
+    state.currentLesson=id; state.answered=false; state.exerciseResults={}; state.exerciseAttempts={};
     const lesson=content().lessons[id], d=dict();
     renderOutline();
     const concept=lesson.concept.map((item,i)=>`<div class="concept-step"><span class="step-icon">${item[0]}</span><strong>${escapeHTML(item[1])}</strong><small>${escapeHTML(item[2])}</small></div>${i<lesson.concept.length-1?'<span class="concept-connector">←</span>':""}`).join("");
@@ -222,14 +223,45 @@
     $("#breadcrumbCurrent").textContent=lesson.title; renderProgress(); showView("lesson");
     if(done) $("#finishLesson").disabled=false;
   }
+  function updateExerciseCompletion() {
+    const total=$$(".exercise-card").length, solved=Object.values(state.exerciseResults).filter(Boolean).length;
+    if(solved===total){state.answered=true;$("#finishLesson").disabled=false;}
+  }
   function markExercise(id, correct, message) {
     const card=$(`[data-exercise="${id}"]`), feedback=$(`#feedback-${id}`);
     if(!card||state.exerciseResults[id]===true)return;
     feedback.textContent=message; feedback.className="challenge-feedback "+(correct?"success":"error");
     if(correct){state.exerciseResults[id]=true;card.classList.add("exercise-solved");card.querySelectorAll("button,input").forEach(el=>el.disabled=true);}
     else card.classList.add("exercise-retry");
-    const total=$$(".exercise-card").length, solved=Object.values(state.exerciseResults).filter(Boolean).length;
-    if(solved===total){state.answered=true;$("#finishLesson").disabled=false;}
+    updateExerciseCompletion();
+  }
+  function revealExerciseAnswer(id, q) {
+    const card=$(`[data-exercise="${id}"]`), feedback=$(`#feedback-${id}`);
+    if(!card||state.exerciseResults[id]===true)return;
+    let answer="";
+    if(q.type==="mcq") answer=q.options[q.answer];
+    else if(q.type==="tf") answer=(q.answer ? (state.language==="fa"?"درست":"سم") : (state.language==="fa"?"نادرست":"ناسم"));
+    else answer=(q.answer||[])[0] || "";
+    const label=state.language==="fa"?"پاسخ درست: ":"سم ځواب: ";
+    feedback.textContent=label+answer+(state.language==="fa"?" — پاسخ را به خاطر بسپار و ادامه بده.":" — ځواب په یاد وساته او دوام ورکړه.");
+    feedback.className="challenge-feedback success";
+    state.exerciseResults[id]=true;
+    card.classList.add("exercise-solved","answer-revealed");
+    card.querySelectorAll("button,input").forEach(el=>el.disabled=true);
+    updateExerciseCompletion();
+  }
+  function registerWrongAnswer(id, q) {
+    const attempts=(state.exerciseAttempts[id]||0)+1;
+    state.exerciseAttempts[id]=attempts;
+    if(attempts>3) revealExerciseAnswer(id,q);
+    else {
+      const remaining=4-attempts;
+      const note=state.language==="fa"?` (تلاش ${digits(attempts)} از ۴)`:` ( ${digits(attempts)} له ۴ هڅو)`;
+      const feedback=$(`#feedback-${id}`);
+      if(feedback) feedback.textContent=(q.retry|| (state.language==="fa"?"یک بار دیگر تلاش کن.":"بیا هڅه وکړه."))+note;
+      if(feedback) feedback.className="challenge-feedback error";
+      $(`[data-exercise="${id}"]`)?.classList.add("exercise-retry");
+    }
   }
   function bindLessonEvents(id,nextId,questions) {
     $$("[data-answer]").forEach(button=>button.addEventListener("click",()=>{
@@ -237,12 +269,18 @@
       const value=button.dataset.answer;
       const correct=q.type==="tf"?String(q.answer)===value:Number(value)===q.answer;
       button.classList.add(correct?"correct":"incorrect");
-      markExercise(qid,correct,correct?(q.success||"آفرین!"):(q.retry||"یک بار دیگر تلاش کن."));
+      if(correct) markExercise(qid,true,q.success||"آفرین!");
+      else registerWrongAnswer(qid,q);
     }));
     $$("[data-check]").forEach(button=>button.addEventListener("click",()=>{
       const qid=button.dataset.check, q=questions[Number(qid.split("-").pop())], value=normalize($(`#input-${qid}`).value);
       const correct=(q.answer||[]).some(a=>normalize(a)===value);
-      markExercise(qid,correct,correct?(q.success||"آفرین!"):(q.retry||"پاسخت را دوباره بررسی کن."));
+      if(correct) markExercise(qid,true,q.success||"آفرین!");
+      else registerWrongAnswer(qid,q);
+    }));
+    $$("[data-reveal]").forEach(button=>button.addEventListener("click",()=>{
+      const qid=button.dataset.reveal, q=questions[Number(qid.split("-").pop())];
+      revealExerciseAnswer(qid,q);
     }));
     $("#finishLesson").addEventListener("click",()=>{
       if(!complete(id)){if(!state.answered)return;state.completed.push(id);state.xp+=20;saveProgress();renderProgress();$("#completePanel").classList.add("show");toast(dict().completedToast||dict().lessonComplete);}
