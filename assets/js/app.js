@@ -1,15 +1,17 @@
 (() => {
   "use strict";
-  const STORAGE_KEY = "programming-fundamentals-progress-v020";
+  const STORAGE_KEY = "programming-fundamentals-progress";
   const OLD_KEY = "pf-v010-progress";
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const state = {
-    language: localStorage.getItem("pf-v010-language") || "fa",
+    language: localStorage.getItem("pf-language") || localStorage.getItem("pf-v010-language") || "fa",
     currentLesson: "what-is-programming",
     completed: [],
     xp: 0,
-    answered: false
+    answered: false,
+    exerciseResults: {},
+    examAnswers: {}
   };
   const dict = () => window.TRANSLATIONS[state.language];
   const content = () => window.COURSE_CONTENT[state.language];
@@ -18,12 +20,103 @@
   const digits = value => state.language === "fa" ? String(value).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[Number(d)]) : String(value);
   const complete = id => state.completed.includes(id);
 
+  const EXTRA = {
+    fa: {
+      "what-is-programming": [
+        {type:"tf", question:"برنامه‌نویسی یعنی نوشتن دستورهای روشن برای حل یک مسئله.", answer:true, success:"درست است؛ دستورها باید هدف و ترتیب مشخص داشته باشند.", retry:"به تعریف برنامه‌نویسی در درس برگرد."},
+        {type:"fill", question:"به مجموعه‌ای از قدم‌های مشخص برای حل یک مسئله چه می‌گوییم؟", answer:["الگوریتم","algorithm"], success:"آفرین! الگوریتم راه‌حل را به قدم‌های روشن تقسیم می‌کند.", retry:"واژه‌ای را به یاد بیاور که برای مراحل حل مسئله استفاده کردیم."},
+        {type:"mcq", question:"کدام مورد نمونه‌ای از برنامه‌نویسی در زندگی روزمره است؟", options:["انجام کارها بدون ترتیب","دادن دستورهای دقیق به یک دستگاه","حدس‌زدن نتیجه بدون اطلاعات","خاموش‌کردن دستگاه هنگام کار"], answer:1, success:"درست است؛ دستگاه با دستورهای دقیق می‌تواند کار مشخصی انجام دهد.", retry:"به کاری فکر کن که در آن دستورهای روشن به یک دستگاه می‌دهی."}
+      ],
+      "instructions-sequence": [
+        {type:"tf", question:"اگر ترتیب دستورها تغییر کند، ممکن است نتیجه هم تغییر کند.", answer:true, success:"درست است؛ ترتیب اجرای دستورها مهم است.", retry:"مثال پوشیدن کفش را دوباره مرور کن."},
+        {type:"fill", question:"اجرای دستورها به ترتیب تعیین‌شده را چه می‌نامیم؟", answer:["sequence","توالی","ترتیب"], success:"آفرین! Sequence یعنی اجرای دستورها به ترتیب.", retry:"نام انگلیسی مفهوم ترتیب اجرای دستورها را به یاد بیاور."},
+        {type:"mcq", question:"کدام ترتیب برای آماده‌شدن و بیرون‌رفتن منطقی است؟", options:["کفش، جوراب، بیرون‌رفتن","جوراب، کفش، بستن بندها، بیرون‌رفتن","بیرون‌رفتن، جوراب، کفش","بستن بندها، کفش، جوراب"], answer:1, success:"عالی است؛ هر قدم پیش‌نیاز قدم بعدی را فراهم می‌کند.", retry:"کارها را از اولین قدم واقعی مرتب کن."}
+      ],
+      variables: [
+        {type:"tf", question:"نام یک متغیر می‌تواند ثابت بماند، در حالی که مقدار آن تغییر می‌کند.", answer:true, success:"درست است؛ متغیر یک نام و یک مقدار دارد.", retry:"مثال قلک و پس‌انداز را به یاد بیاور."},
+        {type:"fill", question:"در مثال درس، نام متغیر نگهدارندهٔ پول چه بود؟", answer:["savings"], success:"درست است؛ savings نام متغیر بود.", retry:"نام انگلیسی متغیر مثال را از درس پیدا کن."},
+        {type:"mcq", question:"اگر مقدار balance ابتدا ۲۰ و سپس ۳۵ شود، مقدار تازه چیست؟", options:["۲۰","۱۵","۳۵","۵۵"], answer:2, success:"درست است؛ مقدار تازه ۳۵ است.", retry:"مقداری را انتخاب کن که آخرین بار به متغیر داده شده است."}
+      ],
+      "data-types": [
+        {type:"tf", question:"عبارت true یک مقدار از نوع Boolean است.", answer:true, success:"درست است؛ Boolean دو حالت درست و نادرست دارد.", retry:"سه نوع دادهٔ معرفی‌شده را مرور کن."},
+        {type:"fill", question:"نوع داده‌ای که برای نگهداری نام و جمله استفاده می‌شود چیست؟", answer:["string","متن"], success:"آفرین! String برای متن استفاده می‌شود.", retry:"نام انگلیسی نوع دادهٔ متن را بنویس."},
+        {type:"mcq", question:"مقدار ۲۵ از کدام نوع داده است؟", options:["String","Boolean","Number","هیچ‌کدام"], answer:2, success:"درست است؛ ۲۵ یک عدد است.", retry:"به این فکر کن که آیا ۲۵ را می‌توان در محاسبه استفاده کرد."}
+      ],
+      operators: [
+        {type:"tf", question:"عملگر تقسیم را معمولاً با علامت / نشان می‌دهند.", answer:true, success:"درست است؛ / عملگر تقسیم است.", retry:"علامت تقسیم را در ماشین‌حساب درس ببین."},
+        {type:"fill", question:"نتیجهٔ ۸ + ۴ چند می‌شود؟", answer:["12","۱۲"], success:"درست است؛ حاصل ۱۲ است.", retry:"دو عدد را با هم جمع کن."},
+        {type:"mcq", question:"کدام عملگر برای ضرب استفاده می‌شود؟", options:["+","-","*","/"], answer:2, success:"درست است؛ ستاره در مثال‌های برنامه‌نویسی برای ضرب استفاده می‌شود.", retry:"علامت ضرب را در ماشین‌حساب تعاملی امتحان کن."}
+      ]
+    },
+    ps: {
+      "what-is-programming": [
+        {type:"tf", question:"پروګرام‌لیکنه د یوې ستونزې د حل لپاره د روښانه لارښوونو لیکل دي.", answer:true, success:"سمه ده؛ لارښوونې باید روښانه او منظمې وي.", retry:"په درس کې د پروګرام‌لیکنې تعریف بیا وګوره."},
+        {type:"fill", question:"د ستونزې د حل لپاره ټاکلو ګامونو ته څه ویل کېږي؟", answer:["الګوریتم","algorithm"], success:"آفرین! الګوریتم د حل لارې ګامونه روښانوي.", retry:"هغه نوم راپه یاد کړه چې د حل د ګامونو لپاره کارېږي."},
+        {type:"mcq", question:"کوم یو په ورځني ژوند کې د پروګرام‌لیکنې بېلګه ده؟", options:["بې ترتیبه کار کول","ماشین ته روښانه لارښوونې ورکول","بې له معلوماتو اټکل کول","د کار پر مهال ماشین بندول"], answer:1, success:"سمه ده؛ ماشین د روښانه لارښوونو له مخې کار کوي.", retry:"داسې کار په یاد کړه چې ماشین ته پکې لارښوونې ورکوې."}
+      ],
+      "instructions-sequence": [
+        {type:"tf", question:"د لارښوونو په ترتیب کې بدلون د پایلې د بدلېدو لامل کېدای شي.", answer:true, success:"سمه ده؛ د لارښوونو ترتیب مهم دی.", retry:"د بوټونو د اغوستلو بېلګه بیا وګوره."},
+        {type:"fill", question:"د لارښوونو په ټاکلي ترتیب اجرا ته څه ویل کېږي؟", answer:["sequence","ترتیب","توالی"], success:"آفرین! Sequence د لارښوونو ټاکلی ترتیب دی.", retry:"د ترتیب لپاره انګلیسي نوم ولیکه."},
+        {type:"mcq", question:"له کوره د وتلو لپاره کوم ترتیب سم دی؟", options:["بوټان، جرابې، وتل","جرابې، بوټان، تسمې تړل، وتل","وتل، جرابې، بوټان","تسمې تړل، بوټان، جرابې"], answer:1, success:"ډېر ښه؛ هر ګام بل ګام ته لاره هواروي.", retry:"کارونه له لومړي واقعي ګام څخه پیل کړه."}
+      ],
+      variables: [
+        {type:"tf", question:"د متغیر نوم ثابت پاتې کېدای شي، خو ارزښت یې بدلېدای شي.", answer:true, success:"سمه ده؛ متغیر نوم او ارزښت لري.", retry:"د سپما د صندوق بېلګه په یاد کړه."},
+        {type:"fill", question:"په درس کې د پیسو د متغیر نوم څه و؟", answer:["savings"], success:"سمه ده؛ د متغیر نوم savings و.", retry:"د بېلګې انګلیسي نوم بیا وګوره."},
+        {type:"mcq", question:"که balance لومړی ۲۰ او بیا ۳۵ شي، نوی ارزښت یې څو دی؟", options:["۲۰","۱۵","۳۵","۵۵"], answer:2, success:"سمه ده؛ نوی ارزښت ۳۵ دی.", retry:"هغه ارزښت وټاکه چې وروستی ځل ورکړل شوی."}
+      ],
+      "data-types": [
+        {type:"tf", question:"true د Boolean ډول ارزښت دی.", answer:true, success:"سمه ده؛ Boolean رښتیا یا ناسم وي.", retry:"په درس کې درې ډوله معلومات بیا وګوره."},
+        {type:"fill", question:"د نومونو او جملو د ساتلو لپاره کوم ډول کارېږي؟", answer:["string","متن"], success:"آفرین! String د متن لپاره دی.", retry:"د متن انګلیسي نوم ولیکه."},
+        {type:"mcq", question:"۲۵ د کوم ډول معلوماتو بېلګه ده؟", options:["String","Boolean","Number","هېڅ یو"], answer:2, success:"سمه ده؛ ۲۵ یوه شمېره ده.", retry:"فکر وکړه چې ایا ۲۵ په محاسبه کې کارېږي؟"}
+      ],
+      operators: [
+        {type:"tf", question:"د وېش لپاره عموماً / نښه کارېږي.", answer:true, success:"سمه ده؛ / د وېش نښه ده.", retry:"په محاسبه‌کوونکي کې د وېش نښه وګوره."},
+        {type:"fill", question:"د ۸ + ۴ پایله څو ده؟", answer:["12","۱۲"], success:"سمه ده؛ پایله ۱۲ ده.", retry:"دواړه شمېرې سره جمع کړه."},
+        {type:"mcq", question:"د ضرب لپاره کومه نښه کارېږي؟", options:["+","-","*","/"], answer:2, success:"سمه ده؛ په پروګرام‌لیکنه کې * د ضرب لپاره کارېږي.", retry:"د درس په محاسبه‌کوونکي کې د ضرب نښه وازمویه."}
+      ]
+    }
+  };
+  const EXAM = {
+    fa: [
+      {type:"mcq",q:"برنامه‌نویسی چه کاری انجام می‌دهد؟",o:["حل مسئله با دستورهای مشخص","ذخیرهٔ تصادفی فایل‌ها","فقط طراحی تصویر","خاموش‌کردن کمپیوتر"],a:0},
+      {type:"tf",q:"الگوریتم می‌تواند یک مسئله را به قدم‌های کوچک‌تر تقسیم کند.",a:true},
+      {type:"fill",q:"نام مجموعه‌ای از قدم‌های مشخص برای حل مسئله چیست؟",a:["الگوریتم","algorithm"]},
+      {type:"mcq",q:"در آماده‌کردن چای، کدام کار باید پیش از ریختن چای در پیاله انجام شود؟",o:["آب را بجوشانیم","پیاله را بشوییم","چای را بنوشیم","از خانه بیرون برویم"],a:0},
+      {type:"tf",q:"کمپیوتر دستورها را بر اساس ترتیب تعیین‌شده اجرا می‌کند.",a:true},
+      {type:"mcq",q:"بعد از پوشیدن جوراب، کدام کار منطقی است؟",o:["بستن بند کفش","پوشیدن کفش","بیرون‌رفتن","درآوردن جوراب"],a:1},
+      {type:"fill",q:"ترتیب اجرای دستورها در برنامه‌نویسی به انگلیسی چه نام دارد؟",a:["sequence"]},
+      {type:"mcq",q:"اگر ترتیب دو دستور وابسته را جابه‌جا کنیم چه ممکن است رخ دهد؟",o:["هیچ‌وقت چیزی تغییر نمی‌کند","نتیجه نادرست شود","کمپیوتر سریع‌تر می‌شود","دستورها حذف می‌شوند"],a:1},
+      {type:"tf",q:"برای انجام یک کار پیچیده، تقسیم آن به قدم‌های کوچک می‌تواند کمک‌کننده باشد.",a:true},
+      {type:"mcq",q:"کدام ویژگی یک دستور خوب است؟",o:["مبهم باشد","چند معنی داشته باشد","روشن و قابل اجرا باشد","ترتیب نداشته باشد"],a:2}
+    ],
+    ps: [
+      {type:"mcq",q:"پروګرام‌لیکنه څه کوي؟",o:["د روښانه لارښوونو له لارې ستونزه حلوي","فایلونه تصادفي ساتي","یوازې انځور جوړوي","کمپیوټر بندوي"],a:0},
+      {type:"tf",q:"الګوریتم یوه ستونزه په کوچنیو ګامونو وېشلای شي.",a:true},
+      {type:"fill",q:"د ستونزې د حل د ټاکلو ګامونو ټولګې ته څه ویل کېږي؟",a:["الګوریتم","algorithm"]},
+      {type:"mcq",q:"د چای جوړولو پر مهال، په پیاله کې تر اچولو مخکې څه باید وشي؟",o:["اوبه وایشوو","پیاله ومینځو","چای وڅښو","له کوره ووځو"],a:0},
+      {type:"tf",q:"کمپیوټر لارښوونې د ټاکلي ترتیب له مخې اجرا کوي.",a:true},
+      {type:"mcq",q:"د جرابو له اغوستلو وروسته کوم کار سم دی؟",o:["د بوټونو تسمې تړل","بوټان اغوستل","بهر وتل","جرابې ایستل"],a:1},
+      {type:"fill",q:"په پروګرام‌لیکنه کې د لارښوونو ترتیب په انګلیسي څه نومېږي؟",a:["sequence"]},
+      {type:"mcq",q:"که د دوو تړلو لارښوونو ترتیب بدل کړو، څه پېښېدای شي؟",o:["هېڅ بدلون نه راځي","پایله ناسمه شي","کمپیوټر چټک شي","لارښوونې حذف شي"],a:1},
+      {type:"tf",q:"د یوې پېچلې دندې په کوچنیو ګامونو وېشل ګټور دي.",a:true},
+      {type:"mcq",q:"د یوې ښې لارښوونې ځانګړنه څه ده؟",o:["مبهمه وي","څو ماناوې ولري","روښانه او د اجرا وړ وي","ترتیب ونه لري"],a:2}
+    ]
+  };
+  const normalize = value => String(value).trim().toLocaleLowerCase().replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  function exerciseMarkup(q, index, prefix="lesson") {
+    const id = `${prefix}-${index}`;
+    let control = "";
+    if(q.type === "mcq") control = `<div class="answer-options">${q.options.map((o,i)=>`<button class="answer-option" data-answer="${i}" data-qid="${id}"><span class="answer-letter">${String.fromCharCode(65+i)}</span><span>${escapeHTML(o)}</span></button>`).join("")}</div>`;
+    if(q.type === "tf") control = `<div class="answer-options"><button class="answer-option" data-answer="true" data-qid="${id}">✓ ${state.language==="fa"?"درست":"سم"}</button><button class="answer-option" data-answer="false" data-qid="${id}">✕ ${state.language==="fa"?"نادرست":"ناسم"}</button></div>`;
+    if(q.type === "fill") control = `<div class="fill-answer"><input class="exercise-input" id="input-${id}" type="text" placeholder="${state.language==="fa"?"پاسخ خود را بنویس...":"خپل ځواب ولیکئ..."}"><button class="primary-button exercise-check" data-check="${id}">${state.language==="fa"?"بررسی پاسخ":"ځواب وګوره"}</button></div>`;
+    return `<article class="challenge-card exercise-card" data-exercise="${id}"><div class="challenge-top"><span class="challenge-icon">${q.type==="tf"?"✓":q.type==="fill"?"✎":"✳"}</span><span class="challenge-label">${state.language==="fa"?"تمرین":"تمرین"} ${digits(index+1)} · ${q.type==="tf"?(state.language==="fa"?"درست / نادرست":"سم / ناسم"):q.type==="fill"?(state.language==="fa"?"جای خالی":"تش ځای"): (state.language==="fa"?"چندگزینه‌ای":"څو انتخابه")}</span><span class="challenge-xp">${state.language==="fa"?"تمرین":"تمرین"}</span></div><div class="challenge-question">${escapeHTML(q.question || q.q)}</div>${control}<div class="challenge-feedback" id="feedback-${id}" aria-live="polite"></div></article>`;
+  }
   function loadProgress() {
     try {
       let saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!saved) {
-        const old = JSON.parse(localStorage.getItem(OLD_KEY) || "{}");
-        saved = { completed: old.completed ? ["what-is-programming"] : [], xp: old.completed ? 20 : 0 };
+        const old = JSON.parse(localStorage.getItem("programming-fundamentals-progress-v020") || localStorage.getItem(OLD_KEY) || "{}");
+        saved = { completed: Array.isArray(old.completed) ? old.completed : (old.completed ? ["what-is-programming"] : []), xp: Number(old.xp || (old.completed ? 20 : 0)) };
       }
       state.completed = Array.isArray(saved.completed) ? saved.completed : [];
       state.xp = Number(saved.xp || 0);
@@ -44,7 +137,7 @@
   }
   function renderProgress() {
     const total = lessonIds().length;
-    const done = state.completed.length;
+    const done = state.completed.filter(id=>lessonIds().includes(id)).length;
     const percent = Math.round(done/total*100);
     $("#progressPercent").textContent = digits(percent)+"٪";
     $("#progressBar").style.width = percent+"%";
@@ -93,7 +186,7 @@
         <span class="outline-check">${done?"✓":"○"}</span>
         <span><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.duration)}${done?" · "+dict().completed:""}</small></span>
       </button>`;
-    }).join("");
+    }).join("") + (chapter.id === "chapter-01" ? `<button class="chapter-exam-link" data-open-exam="chapter-01">✦ ${state.language==="fa"?"آزمون پایانی فصل":"د څپرکي وروستۍ ازموینه"}</button>` : "");
   }
   function demoMarkup(demo) {
     if(!demo) return "";
@@ -105,89 +198,96 @@
     return "";
   }
   function renderLesson(id) {
-    state.currentLesson=id;
-    state.answered=false;
-    const lesson=content().lessons[id], d=dict(), challenge=lesson.challenge;
+    state.currentLesson=id; state.answered=false; state.exerciseResults={};
+    const lesson=content().lessons[id], d=dict();
     renderOutline();
     const concept=lesson.concept.map((item,i)=>`<div class="concept-step"><span class="step-icon">${item[0]}</span><strong>${escapeHTML(item[1])}</strong><small>${escapeHTML(item[2])}</small></div>${i<lesson.concept.length-1?'<span class="concept-connector">←</span>':""}`).join("");
     const sections=lesson.sections.map(section=>`<div class="lesson-section"><h3><span class="heading-marker"></span>${escapeHTML(section.title)}</h3><p>${escapeHTML(section.text)}</p><div class="example-box"><div class="example-label"><span class="example-dot"></span>${escapeHTML(section.exampleTitle)}</div><ol class="steps-list">${section.steps.map((step,i)=>`<li><span>${digits(i+1)}</span><span>${escapeHTML(step)}</span></li>`).join("")}</ol></div></div>`).join("");
-    const options=challenge.options.map((option,i)=>`<button class="answer-option" data-option="${i}"><span class="answer-letter">${"ABC"[i]}</span><span>${escapeHTML(option)}</span></button>`).join("");
+    const questions=[{type:"mcq",question:lesson.challenge.question,options:lesson.challenge.options,answer:lesson.challenge.correct,success:lesson.challenge.success,retry:lesson.challenge.retry},...(EXTRA[state.language][id]||[])];
+    const exerciseHTML=questions.map((q,i)=>exerciseMarkup(q,i)).join("");
     const ids=lessonIds(), nextId=ids[ids.indexOf(id)+1], done=complete(id);
+    const chapter=content().chapters.find(ch=>ch.id===lesson.chapter);
+    const chapterLast=chapter.lessons[chapter.lessons.length-1]===id;
+    const examButton=chapterLast?`<button class="chapter-exam-link" data-open-exam="${chapter.id}">✦ ${state.language==="fa"?"آزمون پایانی فصل":"د څپرکي وروستۍ ازموینه"}</button>`:"";
     $("#lessonContent").innerHTML=`
       <div class="lesson-topline"><span class="lesson-tag">${d.firstLesson} ${digits(lesson.number)}</span><span class="reading-time">◷ ${escapeHTML(lesson.duration)}</span></div>
       <h2>${escapeHTML(lesson.title)}</h2><p class="lesson-lead">${escapeHTML(lesson.lead)}</p>
       <div class="concept-visual">${concept}</div>${sections}
       ${lesson.demo?`<div class="lesson-section">${demoMarkup(lesson.demo)}</div>`:""}
-      <div class="lesson-section"><h3><span class="heading-marker"></span>${d.tryIt}</h3><p>${escapeHTML(challenge.intro)}</p>
-        <div class="challenge-card"><div class="challenge-top"><span class="challenge-icon">✳</span><span class="challenge-label">${d.quickChallenge}</span><span class="challenge-xp">+۲۰ XP</span></div>
-        <div class="challenge-question">${escapeHTML(challenge.question)}</div><div class="answer-options">${options}</div><div class="challenge-feedback" id="challengeFeedback" aria-live="polite"></div></div>
-      </div>
+      <div class="lesson-section"><h3><span class="heading-marker"></span>${state.language==="fa"?"تمرین کن و یاد بگیر":"تمرین وکړه او زده کړه"}</h3><p>${state.language==="fa"?"برای تکمیل درس، به همهٔ تمرین‌ها پاسخ درست بده. هر تمرین نوع متفاوتی دارد.":"د درس د بشپړولو لپاره ټولو تمرینونو ته سم ځواب ورکړه. هر تمرین بېل ډول لري."}</p><div class="exercise-stack">${exerciseHTML}</div></div>
       <div class="lesson-complete ${done?"show":""}" id="completePanel"><div class="complete-icon">✦</div><div><strong>${d.lessonComplete}</strong><p>${d.completeDescription}</p></div><span class="complete-xp">+۲۰ XP</span></div>
-      <div class="lesson-footer"><span class="footer-hint">${d.footerHint}</span><button class="primary-button" id="finishLesson" ${(!done&&!state.answered)?"disabled":""}><span>${done?(nextId?d.nextLesson:d.backToCourse):d.completeLesson}</span><span class="button-arrow">←</span></button></div>`;
-    if(done){
-      $("#challengeFeedback").textContent=challenge.success;
-      $("#challengeFeedback").className="challenge-feedback success";
-      $$(".answer-option").forEach(b=>{b.disabled=true;if(Number(b.dataset.option)===challenge.correct)b.classList.add("correct");});
-    }
-    bindLessonEvents(id,nextId);
-    $("#breadcrumbCurrent").textContent=lesson.title;
-    renderProgress();
-    showView("lesson");
+      <div class="lesson-footer"><span class="footer-hint">${d.footerHint}</span><button class="primary-button" id="finishLesson" disabled><span>${done?(nextId?d.nextLesson:d.backToCourse):d.completeLesson}</span><span class="button-arrow">←</span></button></div>${examButton}`;
+    if(done){ $$(".exercise-card").forEach(card=>{card.querySelectorAll("button,input").forEach(el=>el.disabled=true);}); }
+    bindLessonEvents(id,nextId,questions);
+    $("#breadcrumbCurrent").textContent=lesson.title; renderProgress(); showView("lesson");
+    if(done) $("#finishLesson").disabled=false;
   }
-  function bindLessonEvents(id,nextId) {
-    const lesson=content().lessons[id];
-    $$(".answer-option").forEach(button=>button.addEventListener("click",()=>{
-      if(state.answered||complete(id)) return;
-      const correct=Number(button.dataset.option)===lesson.challenge.correct;
-      if(correct){
-        state.answered=true;
-        $$(".answer-option").forEach(b=>{b.disabled=true;if(Number(b.dataset.option)===lesson.challenge.correct)b.classList.add("correct");});
-        $("#challengeFeedback").textContent=lesson.challenge.success;
-        $("#challengeFeedback").className="challenge-feedback success";
-        $("#finishLesson").disabled=false;
-      }else{
-        button.disabled=true;button.classList.add("incorrect");
-        $("#challengeFeedback").textContent=lesson.challenge.retry;
-        $("#challengeFeedback").className="challenge-feedback error";
-      }
+  function markExercise(id, correct, message) {
+    const card=$(`[data-exercise="${id}"]`), feedback=$(`#feedback-${id}`);
+    if(!card||state.exerciseResults[id]===true)return;
+    feedback.textContent=message; feedback.className="challenge-feedback "+(correct?"success":"error");
+    if(correct){state.exerciseResults[id]=true;card.classList.add("exercise-solved");card.querySelectorAll("button,input").forEach(el=>el.disabled=true);}
+    else card.classList.add("exercise-retry");
+    const total=$$(".exercise-card").length, solved=Object.values(state.exerciseResults).filter(Boolean).length;
+    if(solved===total){state.answered=true;$("#finishLesson").disabled=false;}
+  }
+  function bindLessonEvents(id,nextId,questions) {
+    $$("[data-answer]").forEach(button=>button.addEventListener("click",()=>{
+      const qid=button.dataset.qid, q=questions[Number(qid.split("-").pop())];
+      const value=button.dataset.answer;
+      const correct=q.type==="tf"?String(q.answer)===value:Number(value)===q.answer;
+      button.classList.add(correct?"correct":"incorrect");
+      markExercise(qid,correct,correct?(q.success||"آفرین!"):(q.retry||"یک بار دیگر تلاش کن."));
+    }));
+    $$("[data-check]").forEach(button=>button.addEventListener("click",()=>{
+      const qid=button.dataset.check, q=questions[Number(qid.split("-").pop())], value=normalize($(`#input-${qid}`).value);
+      const correct=(q.answer||[]).some(a=>normalize(a)===value);
+      markExercise(qid,correct,correct?(q.success||"آفرین!"):(q.retry||"پاسخت را دوباره بررسی کن."));
     }));
     $("#finishLesson").addEventListener("click",()=>{
-      if(!complete(id)){
-        if(!state.answered)return;
-        state.completed.push(id);state.xp+=20;saveProgress();renderProgress();
-        $("#completePanel").classList.add("show");
-        if(nextId){renderLesson(nextId);toast(dict().completedToast||dict().lessonComplete);}
-        else{
-          $("#finishLesson span:first-child").textContent=dict().backToCourse;
-          $("#finishLesson").disabled=false;
-          $("#finishLesson").onclick=()=>showView("home");
-          toast(dict().courseFinished);
-        }
-      }else if(nextId) renderLesson(nextId);
-      else showView("home");
+      if(!complete(id)){if(!state.answered)return;state.completed.push(id);state.xp+=20;saveProgress();renderProgress();$("#completePanel").classList.add("show");toast(dict().completedToast||dict().lessonComplete);}
+      if(nextId)renderLesson(nextId);else showView("home");
     });
-    const variable=$("#variableInput");
-    if(variable) variable.addEventListener("input",()=>$("#variableOutput").textContent=variable.value||"0");
+    const variable=$("#variableInput"); if(variable)variable.addEventListener("input",()=>$("#variableOutput").textContent=variable.value||"0");
     const calc=[$("#calcA"),$("#calcB"),$("#calcOp")].filter(Boolean);
-    const updateCalc=()=>{
-      const a=Number($("#calcA").value),b=Number($("#calcB").value),op=$("#calcOp").value;
-      const result=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:(b===0?"∞":a/b);
-      $("#calcResult").textContent=typeof result==="number"&&Number.isFinite(result)?String(Math.round(result*100)/100):result;
-    };
+    const updateCalc=()=>{const a=Number($("#calcA").value),b=Number($("#calcB").value),op=$("#calcOp").value;const result=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:(b===0?"∞":a/b);$("#calcResult").textContent=typeof result==="number"&&Number.isFinite(result)?String(Math.round(result*100)/100):result;};
     calc.forEach(el=>el.addEventListener("input",updateCalc));
-    $$("[data-type]").forEach(button=>button.addEventListener("click",()=>{
-      const correct=button.dataset.type==="string";
-      $("#typeResult").textContent=correct?dict().typeCorrect:dict().typeWrong;
-      $("#typeResult").className="demo-result "+(correct?"success":"error");
-      $$("[data-type]").forEach(b=>b.classList.toggle("selected",b===button));
-    }));
+    $$('[data-type]').forEach(button=>button.addEventListener("click",()=>{const correct=button.dataset.type==="string";$("#typeResult").textContent=correct?dict().typeCorrect:dict().typeWrong;$("#typeResult").className="demo-result "+(correct?"success":"error");$$('[data-type]').forEach(b=>b.classList.toggle("selected",b===button));}));
+    $$('[data-open-exam]').forEach(button=>button.addEventListener("click",()=>renderExam(button.dataset.openExam)));
+  }
+  function renderExam(chapterId){
+    const questions=EXAM[state.language], existing=JSON.parse(localStorage.getItem("pf-exam-"+chapterId+"-"+state.language)||"null");
+    const items=questions.map((q,i)=>{
+      const id="exam-"+i;let control="";
+      if(q.type==="mcq")control=`<div class="answer-options">${q.o.map((o,j)=>`<label class="exam-option"><input type="radio" name="${id}" value="${j}"> ${escapeHTML(o)}</label>`).join("")}</div>`;
+      if(q.type==="tf")control=`<div class="answer-options"><label class="exam-option"><input type="radio" name="${id}" value="true"> ${state.language==="fa"?"درست":"سم"}</label><label class="exam-option"><input type="radio" name="${id}" value="false"> ${state.language==="fa"?"نادرست":"ناسم"}</label></div>`;
+      if(q.type==="fill")control=`<input class="exercise-input" name="${id}" type="text" placeholder="${state.language==="fa"?"پاسخ...":"ځواب..."}">`;
+      return `<article class="challenge-card exam-question"><div class="challenge-top"><span class="challenge-label">${state.language==="fa"?"پرسش":"پوښتنه"} ${digits(i+1)} / ${digits(questions.length)}</span></div><div class="challenge-question">${escapeHTML(q.q)}</div>${control}<div class="exam-result" id="result-${id}"></div></article>`;
+    }).join("");
+    $("#lessonContent").innerHTML=`<div class="lesson-topline"><span class="lesson-tag">${state.language==="fa"?"آزمون پایانی":"وروستۍ ازموینه"}</span><span class="reading-time">${digits(questions.length)} ${state.language==="fa"?"پرسش":"پوښتنې"}</span></div><h2>${state.language==="fa"?"آزمون فصل اول":"د لومړي څپرکي ازموینه"}</h2><p class="lesson-lead">${state.language==="fa"?"این آزمون از مفاهیم برنامه‌نویسی، الگوریتم و ترتیب دستورها است. برای قبولی حداقل ۷۰٪ امتیاز بگیر. می‌توانی دوباره امتحان بدهی.":"دا ازموینه د پروګرام‌لیکنې، الګوریتم او د لارښوونو د ترتیب په اړه ده. د بریا لپاره لږ تر لږه ۷۰٪ نمرې واخله. بیا یې هم ورکولای شې."}</p><div class="exam-stack">${items}</div><button class="primary-button" id="submitExam">${state.language==="fa"?"ثبت پاسخ‌ها و دیدن نتیجه":"ځوابونه وسپاره او پایله وګوره"}</button><div id="examSummary" class="exam-summary" aria-live="polite"></div>`;
+    $("#submitExam").addEventListener("click",()=>{
+      let score=0, unanswered=0;
+      questions.forEach((q,i)=>{const name="exam-"+i;let value="";if(q.type==="fill")value=normalize($(`[name="${name}"]`).value);else value=$(`input[name="${name}"]:checked`)?.value??"";
+        if(value==="")unanswered++;
+        const correct=value!=="" && (q.type==="fill"?(q.a||[]).some(a=>normalize(a)===value):(q.type==="tf"?String(q.a)===value:Number(value)===q.a));
+        if(correct)score++;
+        $(`#result-${name}`).textContent=correct?(state.language==="fa"?"درست":"سم"):(state.language==="fa"?"نیاز به مرور":"بیا بیاکتنې ته اړتیا لري");
+      });
+      const percent=Math.round(score/questions.length*100), passed=percent>=70;
+      $("#examSummary").innerHTML=`<strong>${state.language==="fa"?(passed?"آفرین! آزمون را با موفقیت گذراندی.":"هنوز به حد نصاب نرسیدی؛ دوباره تلاش کن."):(passed?"آفرین! ازموینه دې بریالۍ کړه.":"لا تر اوسه بریالی شوی نه یې؛ بیا هڅه وکړه.")}</strong><p>${state.language==="fa"?"پاسخ درست":"سم ځوابونه"}: ${digits(score)} / ${digits(questions.length)} · ${digits(percent)}٪</p>${unanswered?`<small>${digits(unanswered)} ${state.language==="fa"?"پرسش بی‌پاسخ":"بې ځوابه پوښتنې"}</small>`:""}`;
+      $("#examSummary").className="exam-summary "+(passed?"success":"error");
+      localStorage.setItem("pf-exam-"+chapterId+"-"+state.language,JSON.stringify({score,percent,passed}));
+      if(passed&&!state.completed.includes("exam-"+chapterId)){state.completed.push("exam-"+chapterId);state.xp+=50;saveProgress();renderProgress();toast(state.language==="fa"?"۵۰ امتیاز آزمون دریافت کردی!":"۵۰ نمرې دې ترلاسه کړې!");}
+    });
+    showView("lesson");
+    $("#breadcrumbCurrent").textContent=state.language==="fa"?"آزمون پایانی فصل اول":"د لومړي څپرکي وروستۍ ازموینه";
   }
   function toast(message){
     const el=$("#toast");el.textContent=message;el.classList.add("show");
     clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2400);
   }
   function applyLanguage(lang){
-    state.language=lang;localStorage.setItem("pf-v010-language",lang);
+    state.language=lang;localStorage.setItem("pf-language",lang);
     document.documentElement.lang=lang;document.documentElement.dir="rtl";$("#languageSelect").value=lang;
     $$("[data-i18n]").forEach(el=>{const value=dict()[el.dataset.i18n];if(value!==undefined)el.innerHTML=value;});
     renderDashboard();
@@ -211,6 +311,7 @@
       renderLesson(chapter.lessons[0]);
     });
     $("#lessonOutlineList").addEventListener("click",e=>{
+      const exam=e.target.closest("[data-open-exam]"); if(exam){renderExam(exam.dataset.openExam);return;}
       const button=e.target.closest("[data-lesson]");if(button)renderLesson(button.dataset.lesson);
     });
     applyLanguage(state.language);
