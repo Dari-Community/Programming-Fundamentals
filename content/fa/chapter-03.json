@@ -1,0 +1,23 @@
+{
+  "id": "chapter-03",
+  "title": "کنترل جریان برنامه",
+  "description": "با مقایسه، تصمیم‌گیری و تکرار دستورها آشنا شو.",
+  "order": 3,
+  "lessons": [
+    {
+      "id": "comparison-logic",
+      "title": "مقایسه و شرط‌های منطقی (Comparisons)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "conditions",
+      "title": "شرط‌ها؛ اگر و در غیر آن (If / Else)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "loops",
+      "title": "حلقه‌ها؛ تکرار دستورها (Loops)",
+      "duration": "۴ تا ۶ دقیقه"
+    }
+  ]
+}

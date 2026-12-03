@@ -1,0 +1,23 @@
+{
+  "id": "chapter-03",
+  "title": "د پروګرام د بهیر کنټرول",
+  "description": "له پرتله کولو، پرېکړې او د لارښوونو له تکرار سره بلد شه.",
+  "order": 3,
+  "lessons": [
+    {
+      "id": "comparison-logic",
+      "title": "پرتله او منطقي شرطونه (Comparisons)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "conditions",
+      "title": "شرطونه؛ که او که نه (If / Else)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "loops",
+      "title": "حلقې؛ د لارښوونو تکرار (Loops)",
+      "duration": "۴ تر ۶ دقیقو"
+    }
+  ]
+}
