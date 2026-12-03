@@ -1,0 +1,23 @@
+{
+  "id": "chapter-04",
+  "title": "توابع، پارامترها و مقدار بازگشتی",
+  "description": "با ساخت تابع، دریافت ورودی و برگرداندن نتیجه آشنا شو.",
+  "order": 4,
+  "lessons": [
+    {
+      "id": "functions",
+      "title": "توابع چیست؟ (Functions)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "parameters",
+      "title": "پارامترها و آرگومان‌ها (Parameters)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "return-values",
+      "title": "مقدار بازگشتی (Return Values)",
+      "duration": "۴ تا ۶ دقیقه"
+    }
+  ]
+}

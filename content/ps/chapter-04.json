@@ -1,0 +1,23 @@
+{
+  "id": "chapter-04",
+  "title": "فنکشنونه، پارامترونه او راګرځېدونکی ارزښت",
+  "description": "د فنکشن جوړولو، ننوتونکو ترلاسه کولو او پایلې بېرته لېږلو سره بلد شه.",
+  "order": 4,
+  "lessons": [
+    {
+      "id": "functions",
+      "title": "توابع څه دي؟ (Functions)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "parameters",
+      "title": "پارامترونه او ارګومېنټونه (Parameters)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "return-values",
+      "title": "راګرځېدونکی ارزښت (Return Values)",
+      "duration": "۴ تر ۶ دقیقو"
+    }
+  ]
+}
