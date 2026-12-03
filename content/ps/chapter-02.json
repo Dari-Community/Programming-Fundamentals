@@ -1,0 +1,23 @@
+{
+  "id": "chapter-02",
+  "title": "د پروګرام اساسي برخې",
+  "description": "له متغیرونو، د معلوماتو ډولونو او عملګرونو سره بلد شه.",
+  "order": 2,
+  "lessons": [
+    {
+      "id": "variables",
+      "title": "متغیر څه شی دی؟ (Variables)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "data-types",
+      "title": "د معلوماتو ډولونه (Data Types)",
+      "duration": "۴ تر ۶ دقیقو"
+    },
+    {
+      "id": "operators",
+      "title": "عملګرونه (Operators)",
+      "duration": "۴ تر ۶ دقیقو"
+    }
+  ]
+}

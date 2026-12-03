@@ -1,15 +1,18 @@
 {
   "id": "chapter-01",
   "title": "له پروګرام‌لیکنې سره پېژندنه",
-  "description": "لومړی ګام د دې لپاره چې پوه شې پروګرام‌لیکنه څه ده.",
+  "description": "د پروګرام‌لیکنې له مفهومه د لارښوونو تر ترتیب پورې.",
   "order": 1,
   "lessons": [
     {
       "id": "what-is-programming",
       "title": "پروګرام‌لیکنه څه ده؟",
-      "duration": "3-5 min",
-      "xp": 20,
-      "type": "concept + challenge"
+      "duration": "۳ تر ۵ دقیقو"
+    },
+    {
+      "id": "instructions-sequence",
+      "title": "لارښوونې او د هغوی ترتیب",
+      "duration": "۳ تر ۵ دقیقو"
     }
   ]
 }

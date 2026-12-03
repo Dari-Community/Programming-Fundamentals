@@ -1,0 +1,23 @@
+{
+  "id": "chapter-02",
+  "title": "اجزای اصلی برنامه",
+  "description": "با متغیرها، نوع داده‌ها و عملگرها آشنا شو.",
+  "order": 2,
+  "lessons": [
+    {
+      "id": "variables",
+      "title": "متغیر چیست؟ (Variables)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "data-types",
+      "title": "نوع داده چیست؟ (Data Types)",
+      "duration": "۴ تا ۶ دقیقه"
+    },
+    {
+      "id": "operators",
+      "title": "عملگرها (Operators)",
+      "duration": "۴ تا ۶ دقیقه"
+    }
+  ]
+}

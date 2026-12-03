@@ -1,15 +1,18 @@
 {
   "id": "chapter-01",
   "title": "آشنایی با برنامه‌نویسی",
-  "description": "اولین قدم برای فهمیدن این‌که برنامه‌نویسی چیست.",
+  "description": "از مفهوم برنامه‌نویسی تا فهمیدن ترتیب اجرای دستورها.",
   "order": 1,
   "lessons": [
     {
       "id": "what-is-programming",
       "title": "برنامه‌نویسی چیست؟",
-      "duration": "3-5 min",
-      "xp": 20,
-      "type": "concept + challenge"
+      "duration": "۳ تا ۵ دقیقه"
+    },
+    {
+      "id": "instructions-sequence",
+      "title": "دستورها و ترتیب اجرای آن‌ها",
+      "duration": "۳ تا ۵ دقیقه"
     }
   ]
 }

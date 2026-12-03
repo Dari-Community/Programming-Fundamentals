@@ -28,18 +28,14 @@
       </nav>
 
       <div class="sidebar-label chapter-label" data-i18n="yourCourse">دوره تو</div>
-      <button class="chapter-link active" data-view="lesson">
-        <span class="chapter-number">01</span>
-        <span class="chapter-link-copy"><strong data-i18n="chapterTitle">آشنایی با برنامه‌نویسی</strong><small data-i18n="oneLesson">۱ درس · سطح شروع</small></span>
-        <span class="chapter-dot"></span>
-      </button>
+<div id="sidebarChapters" class="sidebar-chapters"></div>
 
       <div class="sidebar-bottom">
         <div class="offline-card">
           <span class="offline-icon">✦</span>
           <div><strong data-i18n="learnAtYourPace">با سرعت خودت یاد بگیر</strong><small data-i18n="progressSaved">پیشرفتت در همین مرورگر ذخیره می‌شود.</small></div>
         </div>
-        <div class="sidebar-footer"><span class="status-dot"></span><span>v0.1.0</span><span class="footer-separator">·</span><span>Dari Community</span></div>
+        <div class="sidebar-footer"><span class="status-dot"></span><span>v0.2.0</span><span class="footer-separator">·</span><span>Dari Community</span></div>
       </div>
     </aside>
 
@@ -48,7 +44,7 @@
         <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
         <div class="breadcrumb"><span data-i18n="courseName">مبانی برنامه‌نویسی</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent" data-i18n="overview">نمای کلی</strong></div>
         <div class="topbar-actions">
-          <div class="version-pill"><span class="status-dot"></span> VERSION 0.1.0</div>
+          <div class="version-pill"><span class="status-dot"></span> VERSION 0.2.0</div>
           <label class="language-select-wrap" aria-label="Language">
             <span class="language-symbol">文</span>
             <select id="languageSelect">
@@ -101,83 +97,23 @@
           <span class="chapter-count" data-i18n="oneChapter">۰۱ فصل</span>
         </div>
 
-        <article class="chapter-card">
-          <div class="chapter-visual"><div class="chapter-visual-ring"></div><div class="chapter-visual-number">01</div><span class="chapter-spark spark-a">✳</span><span class="chapter-spark spark-b">✧</span></div>
-          <div class="chapter-info">
-            <div class="chapter-meta"><span class="level-tag" data-i18n="beginner">مقدماتی</span><span>·</span><span data-i18n="oneLesson">۱ درس</span><span>·</span><span data-i18n="fiveMinutes">۵ دقیقه</span></div>
-            <h3 data-i18n="chapterTitle">آشنایی با برنامه‌نویسی</h3>
-            <p data-i18n="chapterDescription">اولین قدم برای فهمیدن این‌که برنامه‌نویسی چیست و چطور می‌توانیم با آن مسئله‌ها را حل کنیم.</p>
-            <div class="chapter-progress-row"><div class="progress-track"><span id="chapterProgressBar"></span></div><small id="chapterProgressText">۰ از ۱ درس</small></div>
-          </div>
-          <button class="round-arrow" data-view="lesson" aria-label="Open chapter">←</button>
-        </article>
+        <div id="chapterCards" class="chapter-cards"></div>
 
         <div class="bottom-note"><span>✦</span><p data-i18n="encouragement">یادگیری مسابقه نیست؛ هر قدم کوچک، یک پیشرفت واقعی است.</p></div>
       </section>
 
       <section class="view lesson-view" id="lessonView">
         <div class="lesson-header">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="chapterOne">فصل ۰۱</span></div><h1 data-i18n="chapterTitle">آشنایی با برنامه‌نویسی</h1><p data-i18n="chapterDescription">اولین قدم برای ورود به دنیای برنامه‌نویسی.</p></div>
+          <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="lessonChapterNumber">فصل ۰۱</span></div><h1 id="lessonChapterTitle">آشنایی با برنامه‌نویسی</h1><p id="lessonChapterDescription">مسیر یادگیری تو</p></div>
           <div class="lesson-header-badge"><span>✦</span><span data-i18n="startHere">از این‌جا شروع کن</span></div>
         </div>
         <div class="lesson-layout">
           <aside class="lesson-outline">
-            <div class="outline-heading"><strong data-i18n="chapterContent">محتوای فصل</strong><span>01</span></div>
-            <button class="outline-lesson active"><span class="outline-check" id="outlineCheck">○</span><span><strong data-i18n="lessonTitle">برنامه‌نویسی چیست؟</strong><small data-i18n="fiveMinutes">۵ دقیقه</small></span></button>
+            <div class="outline-heading"><strong data-i18n="chapterContent">محتوای فصل</strong><span id="outlineChapterNumber">01</span></div>
+            <div id="lessonOutlineList"></div>
             <div class="outline-foot"><span class="status-dot"></span><span data-i18n="yourProgress">پیشرفت تو ذخیره می‌شود</span></div>
           </aside>
-
-          <article class="lesson-content">
-            <div class="lesson-topline"><span class="lesson-tag" data-i18n="lessonOne">درس ۱</span><span class="reading-time">◷ <span data-i18n="fiveMinutes">۵ دقیقه</span></span></div>
-            <h2 data-i18n="lessonTitle">برنامه‌نویسی چیست؟</h2>
-            <p class="lesson-lead" data-i18n="lessonLead">برنامه‌نویسی یعنی به کمپیوتر قدم‌به‌قدم بگوییم چه کاری انجام بدهد.</p>
-
-            <div class="concept-visual">
-              <div class="concept-step"><span class="step-icon">🧠</span><strong data-i18n="stepThink">فکر کن</strong><small data-i18n="stepThinkDesc">می‌خواهی چه مسئله‌ای را حل کنی؟</small></div>
-              <span class="concept-connector">←</span>
-              <div class="concept-step"><span class="step-icon">📝</span><strong data-i18n="stepPlan">دستور بده</strong><small data-i18n="stepPlanDesc">راه‌حل را به قدم‌های کوچک تقسیم کن.</small></div>
-              <span class="concept-connector">←</span>
-              <div class="concept-step"><span class="step-icon">⚡</span><strong data-i18n="stepResult">نتیجه بگیر</strong><small data-i18n="stepResultDesc">کمپیوتر دستورها را اجرا می‌کند.</small></div>
-            </div>
-
-            <div class="lesson-section">
-              <h3><span class="heading-marker"></span><span data-i18n="everydayExample">یک مثال از زندگی روزمره</span></h3>
-              <p data-i18n="everydayText">فرض کن می‌خواهی یک پیاله چای آماده کنی. این کار را به چند دستور ساده تقسیم می‌کنی: آب را بجوشان، چای را اضافه کن، چند دقیقه صبر کن و سپس چای را در پیاله بریز.</p>
-              <div class="example-box">
-                <div class="example-label"><span class="example-dot"></span><span data-i18n="algorithmExample">یک الگوریتم ساده برای چای</span></div>
-                <ol class="steps-list" id="teaSteps">
-                  <li><span>۱</span><span data-i18n="teaStep1">آب را بجوشان.</span></li>
-                  <li><span>۲</span><span data-i18n="teaStep2">چای را اضافه کن.</span></li>
-                  <li><span>۳</span><span data-i18n="teaStep3">چند دقیقه صبر کن.</span></li>
-                  <li><span>۴</span><span data-i18n="teaStep4">چای را در پیاله بریز.</span></li>
-                </ol>
-              </div>
-            </div>
-
-            <div class="lesson-section">
-              <h3><span class="heading-marker"></span><span data-i18n="tryIt">حالا خودت امتحان کن</span></h3>
-              <p data-i18n="challengeIntro">برای آماده‌کردن چای، کدام کار باید اول انجام شود؟</p>
-              <div class="challenge-card" id="challengeCard">
-                <div class="challenge-top"><span class="challenge-icon">✳</span><span class="challenge-label" data-i18n="quickChallenge">چالش کوتاه</span><span class="challenge-xp">+۲۰ XP</span></div>
-                <div class="challenge-question" data-i18n="challengeQuestion">اولین قدم برای آماده‌کردن چای چیست؟</div>
-                <div class="answer-options" id="answerOptions">
-                  <button class="answer-option" data-answer="wrong"><span class="answer-letter">A</span><span data-i18n="answerA">چای را در پیاله بریزیم</span></button>
-                  <button class="answer-option" data-answer="correct"><span class="answer-letter">B</span><span data-i18n="answerB">آب را بجوشانیم</span></button>
-                  <button class="answer-option" data-answer="wrong"><span class="answer-letter">C</span><span data-i18n="answerC">چند دقیقه صبر کنیم</span></button>
-                </div>
-                <div class="challenge-feedback" id="challengeFeedback" aria-live="polite"></div>
-              </div>
-            </div>
-
-            <div class="lesson-complete" id="completePanel">
-              <div class="complete-icon">✦</div><div><strong data-i18n="lessonComplete">آفرین! اولین قدم را برداشتی.</strong><p data-i18n="completeDescription">این درس را با موفقیت تمام کردی. ادامه بده!</p></div>
-              <span class="complete-xp">+۲۰ XP</span>
-            </div>
-            <div class="lesson-footer">
-              <span class="footer-hint" data-i18n="footerHint">هر بار که چیزی یاد می‌گیری، یک قدم جلوتر هستی.</span>
-              <button class="primary-button" id="finishLesson" disabled><span data-i18n="finishLesson">تکمیل درس</span><span class="button-arrow">←</span></button>
-            </div>
-          </article>
+          <article class="lesson-content" id="lessonContent"></article>
         </div>
       </section>
 
@@ -186,6 +122,7 @@
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="assets/js/translations.js"></script>
+  <script src="assets/js/course-data.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
