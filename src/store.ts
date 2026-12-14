@@ -2,12 +2,14 @@ import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import type { CourseId, Lang } from "./content/schema";
 import { daysBetween, today } from "./lib/text";
+import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
+import { setSoundEnabled } from "./lib/sound";
 
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
 export const XP = { lesson: 20, review: 30, exam: 50, replay: 5 } as const;
 export const MAX_HEARTS = 5;
 
-export interface Profile { name: string; level: number | null; reason: number | null; goal: number }
+export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
 interface Progress {
   language: Lang | null;
   course: CourseId;
@@ -16,18 +18,23 @@ interface Progress {
   streak: { count: number; last: string };
   profile: Profile | null;
   today: { date: string; xp: number };
+  sound: boolean;
+  bestStreak: number;
 }
 interface Actions {
   setLanguage(l: Lang | null): void;
   setCourse(c: CourseId): void;
   setGoal(g: number): void;
+  setName(n: string): void;
+  setAvatar(a: AvatarConfig): void;
+  setSound(on: boolean): void;
   finishOnboarding(p: Profile, course: CourseId, skip: string[]): void;
   /** Record a finished item; returns the XP earned and whether today's goal was just reached. */
   complete(id: string, xp: number, alsoComplete?: string[]): { goalHit: boolean };
   reset(): void;
 }
 
-const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 } };
+const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, sound: true, bestStreak: 0 };
 
 // v0.1 saved a plain object (and the first version used another key); read both so nobody loses progress.
 const storage: StateStorage = {
@@ -50,6 +57,9 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => ({
   ...fresh,
   setLanguage: (language) => set({ language }),
   setCourse: (course) => set({ course }),
+  setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile })),
+  setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile })),
+  setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
   setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile })),
   finishOnboarding: (profile, course, skip) => set((s) => ({ profile, course, completed: [...new Set([...s.completed, ...skip])] })),
   complete(id, xp, alsoComplete = []) {
@@ -63,12 +73,15 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => ({
     }
     set({
       completed: [...new Set([...s.completed, id, ...alsoComplete])],
-      xp: s.xp + xp, streak, today: { date: d, xp: before + xp },
+      xp: s.xp + xp, streak, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp },
     });
     return { goalHit: before < goalXp && before + xp >= goalXp };
   },
-  reset: () => set({ ...fresh }),
-}), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => storage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }) }));
+  reset: () => set({ ...fresh, sound: get().sound }),
+}), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => storage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }),
+  onRehydrateStorage: () => (s) => { if (s) setSoundEnabled(s.sound !== false); } }));
+
+export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
 
 // Derived values.
 export const streakNow = (s: Progress) => {

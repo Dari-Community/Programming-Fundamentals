@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { useStore, streakNow, xpToday, goalOf, GOALS, XP } from "../store";
+import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf } from "../store";
 import { Icon, GoalRing, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd } from "../lib/text";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
-import { COURSE_IDS, characters, img } from "../content";
+import { COURSE_IDS, characters, img, getCourse } from "../content";
+import { Avatar } from "../components/Avatar";
+import { AvatarBuilder } from "../components/AvatarBuilder";
 import { InstallButton } from "../components/Install";
 
 export type Tab = "learn" | "friends" | "profile";
@@ -22,10 +24,11 @@ function usePath() {
 
 export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void; onStart(id: string): void }) {
   const t = useT(), lang = useLang();
+  const avatar = useStore(avatarOf);
   const go = (x: Tab) => { setTab(x); window.scrollTo({ top: 0 }); };
   const nav = (["learn", "friends", "profile"] as const).map((id) => {
     const ic: IconName = id === "learn" ? "home" : id === "friends" ? "users" : "user";
-    return <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} onClick={() => go(id)}><Icon name={ic} /><span>{t[id]}</span></button>;
+    return <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} onClick={() => go(id)}>{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={ic} />}<span>{t[id]}</span></button>;
   });
   return (
     <div className="shell">
@@ -57,6 +60,7 @@ function Stats({ className = "", onLang }: { className?: string; onLang(): void 
       <span className={`stat fire ${streakNow(s) ? "on" : ""}`} title={t.streak}><Icon name="fire" />{fd(streakNow(s))}</span>
       <span className="stat goal" title={t.dailyGoal}><GoalRing size={30} />{fd(xpToday(s))}/{fd(goalOf(s).xp)}</span>
       <span className="stat gem" title={t.xp}><Icon name="gem" />{fd(s.xp)}</span>
+      <InstallButton compact />
     </div>
   );
 }
@@ -168,7 +172,7 @@ function Friends() {
           return (
             <article key={c.id} className="card friend"><img src={img(c.image)} alt={c.name[lang]} />
               <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>
-                <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span></div>
+                {nums.length > 0 && <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span>}</div>
             </article>
           );
         })}
@@ -178,26 +182,99 @@ function Friends() {
 }
 
 function Profile() {
-  const t = useT(), s = useStore(), course = useCourse();
-  const lessonsDone = Object.keys(course.lessons).filter((id) => s.completed.includes(id)).length;
-  const unitsDone = course.units.filter((u) => s.completed.includes(`exam-${u.id}`)).length;
+  const t = useT(), s = useStore(), lang = useLang();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(avatarOf(s));
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
   const box = (ic: IconName, val: number, label: string, cls: string) => <div className={`card stat-box ${cls}`}><Icon name={ic} /><strong>{fd(val)}</strong><span>{label}</span></div>;
   const reason = t.onb.reasons[s.profile?.reason ?? 3];
+  const done = new Set(s.completed);
+  const courses = COURSE_IDS.map((id) => {
+    const c = getCourse(id, lang);
+    const ids = Object.keys(c.lessons);
+    const items = pathItems(c);
+    return { id, total: ids.length, done: ids.filter((x) => done.has(x)).length, complete: items.every((it) => done.has(it.id)) };
+  });
+  const totalLessons = courses.reduce((n, c) => n + c.done, 0);
+  const examsPassed = s.completed.filter((id) => id.startsWith("exam-")).length;
+  const earned = [
+    totalLessons >= 1,
+    Math.max(s.bestStreak ?? 0, streakNow(s)) >= 3,
+    s.xp >= 100,
+    examsPassed >= 1,
+    courses.every((c) => c.done > 0),
+    courses.some((c) => c.complete),
+  ];
+
+  if (editing) return (
+    <>
+      <h1 className="page-title">{t.editCharacter}</h1>
+      <AvatarBuilder value={draft} onChange={setDraft} />
+      <div className="builder-actions">
+        <button className="btn ghost" onClick={() => setEditing(false)}>{t.onb.back}</button>
+        <button className="btn primary" onClick={() => { s.setAvatar(draft); setEditing(false); }}>{t.saveCharacter}</button>
+      </div>
+    </>
+  );
+
   return (
     <>
-      <h1 className="page-title">{t.profile}</h1>
+      <div className="card profile-hero">
+        <button className="avatar-edit" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
+          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen">✏️</span>
+        </button>
+        <div className="profile-info">
+          {nameEdit === null
+            ? <h1>{s.profile?.name} <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
+            : <form className="name-form" onSubmit={(e) => { e.preventDefault(); if (nameEdit.trim()) s.setName(nameEdit.trim()); setNameEdit(null); }}>
+                <input className="answer-input" value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
+                <button className="btn primary small">{t.saveCharacter}</button>
+              </form>}
+          <span>{reason[0]} {reason[1]}</span>
+          <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}>🎨 {t.editCharacter}</button>
+        </div>
+      </div>
+
       <h2 className="section-title">{t.stats}</h2>
-      <div className="stat-grid">{box("fire", streakNow(s), t.streak, "fire")}{box("gem", s.xp, t.xp, "gem")}{box("star", lessonsDone, t.lessons, "star")}{box("trophy", unitsDone, t.units, "trophy")}</div>
-      <div className="card profile-head"><img src={mascotImg("wave")} alt="" /><div><strong>{s.profile?.name}</strong><span>{reason[0]} {reason[1]}</span></div></div>
+      <div className="stat-grid">{box("fire", streakNow(s), t.streak, "fire")}{box("gem", s.xp, t.xp, "gem")}{box("star", totalLessons, t.lessons, "star")}{box("trophy", examsPassed, t.units, "trophy")}</div>
+
+      <h2 className="section-title">{t.progress}</h2>
+      <div className="card course-progress">
+        {courses.map((c) => (
+          <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>
+            <span className="cp-emoji">{t.courses[c.id][0]}</span>
+            <span className="cp-main"><strong>{t.courses[c.id][1]}</strong><small>{t.lessonsDoneOf(fd(c.done), fd(c.total))}</small>
+              <span className="bar"><span style={{ width: `${Math.round((c.done / c.total) * 100)}%` }} /></span></span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="section-title">{t.achievements}</h2>
+      <div className="badges">
+        {t.badges.map(([emoji, name, how], i) => (
+          <div key={i} className={`badge ${earned[i] ? "earned" : ""}`} title={how}>
+            <span className="badge-ic">{emoji}</span><strong>{name}</strong><small>{how}</small>
+          </div>
+        ))}
+      </div>
+
       <h2 className="section-title">{t.changeGoal}</h2>
       <div className="goal-chips">{GOALS.map((g, i) => (
         <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
       ))}</div>
+
       <h2 className="section-title">{t.language}</h2>
       <div className="lang-choices small">
         <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
         <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
       </div>
+
+      <h2 className="section-title">{t.sound}</h2>
+      <div className="goal-chips two">
+        <button className={`chip-btn ${s.sound ? "active" : ""}`} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
+        <button className={`chip-btn ${!s.sound ? "active" : ""}`} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
+      </div>
+
       <InstallButton />
       <button className="btn danger-outline" onClick={() => { if (confirm(t.resetConfirm)) s.reset(); }}>{t.reset}</button>
     </>

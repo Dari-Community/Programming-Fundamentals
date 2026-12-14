@@ -6,15 +6,17 @@ import { characters, img, getCourse, COURSE_IDS } from "../content";
 import type { CourseId } from "../content/schema";
 import { fd } from "../lib/text";
 import { pathItems } from "../lib/path";
+import { AvatarBuilder } from "../components/AvatarBuilder";
+import { randomAvatar, type AvatarConfig } from "../components/Avatar";
 
-type Step = "lang" | "course" | "name" | "level" | "reason" | "goal" | "start" | "done";
+type Step = "lang" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
 
 // Barfi asks a few friendly questions on the first visit, like Duolingo's onboarding.
 export function Onboarding() {
   const store = useStore();
   const t = useT(), lang = useLang();
-  const [o, setO] = useState({ step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0 });
-  const steps: Step[] = ["lang", "course", "name", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
+  const [o, setO] = useState({ step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0, avatar: randomAvatar() as AvatarConfig });
+  const steps: Step[] = ["lang", "course", "name", "avatar", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
   const key = steps[o.step];
   const set = (p: Partial<typeof o>) => setO((x) => ({ ...x, ...p }));
   const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt={c.name[lang]} title={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
@@ -41,6 +43,7 @@ export function Onboarding() {
   let q = "", body: React.ReactNode = null, ready = true, image = mascotImg("wave");
   if (key === "course") { q = t.courseQ; body = <div className="choices">{COURSE_IDS.map((k) => { const [e, ti, sub] = t.courses[k]; return <Option key={k} selected={o.course === k} emoji={e} title={ti} sub={sub} onClick={() => set({ course: k, level: null })} />; })}</div>; }
   if (key === "name") { q = ob.nameQ; ready = !!o.name.trim(); body = <input className="answer-input name-input" maxLength={24} autoComplete="given-name" placeholder={ob.namePh} value={o.name} dir="auto" autoFocus onChange={(e) => set({ name: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && o.name.trim()) next(); }} />; }
+  if (key === "avatar") { q = t.avatarQ; body = <AvatarBuilder value={o.avatar} onChange={(avatar) => set({ avatar })} />; }
   if (key === "level") { const en = o.course === "en"; q = en ? t.levelQEn(o.name) : ob.levelQ(o.name); ready = o.level !== null; body = <div className="choices">{(en ? t.levelsEn : ob.levels).map(([e, ti, sub], i) => <Option key={i} selected={o.level === i} emoji={e} title={ti} sub={sub} onClick={() => set({ level: i })} />)}</div>; }
   if (key === "reason") { q = ob.reasonQ; ready = o.reason !== null; body = <div className="choices">{ob.reasons.map(([e, ti], i) => <Option key={i} selected={o.reason === i} emoji={e} title={ti} onClick={() => set({ reason: i })} />)}</div>; }
   if (key === "goal") { q = ob.goalQ; body = <div className="choices">{GOALS.map((g, i) => <button key={i} className={`choice opt goal-opt ${o.goal === i ? "selected" : ""}`} onClick={() => set({ goal: i })}><strong>{ob.minutes(fd(g.min))}</strong><small>{ob.goals[i]}</small></button>)}</div>; }
@@ -51,7 +54,7 @@ export function Onboarding() {
     if (key !== "done") return set({ step: o.step + 1 });
     const skip = o.start === 1 && o.level === 2 && o.course === "code"
       ? pathItems(getCourse("code", lang)).filter((it) => it.unit === 0).map((it) => it.id) : [];
-    store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal }, o.course, skip);
+    store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal, avatar: o.avatar }, o.course, skip);
   }
   function back() {
     if (o.step === 0) return;

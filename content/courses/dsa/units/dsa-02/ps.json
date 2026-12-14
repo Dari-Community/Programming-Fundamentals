@@ -1,0 +1,72 @@
+{
+  "review": {
+    "title": "د کرښه‌یي جوړښتونو بیاکتنه",
+    "intro": "هر جوړښت له خپل کار سره ونښلوه او د Stack کارونه ترتیب کړه.",
+    "pairs": [
+      [
+        "Stack",
+        "وروستی ننوتی، لومړی وتلی"
+      ],
+      [
+        "Queue",
+        "لومړی ننوتی، لومړی وتلی"
+      ],
+      [
+        "Linked List",
+        "هره غوټه راتلونکې ته اشاره کوي"
+      ],
+      [
+        "Undo",
+        "د Stack یوه کارونه"
+      ]
+    ],
+    "orderTitle": "push(1)، push(2)، push(3)؛ په pop د وتلو ترتیب جوړ کړه",
+    "order": [
+      "3",
+      "2",
+      "1"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د براوزر Back تڼۍ له کوم جوړښت سره کار کوي؟",
+      "options": [
+        "Queue",
+        "Stack",
+        "اره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د چاپګر کتار کوم جوړښت دی؟",
+      "options": [
+        "Queue",
+        "Stack",
+        "ونه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "په Stack کې push او pop دواړه O(1) دي.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "په تړلي لیست کې k عنصر ته رسېدل تل O(1) دي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "له enqueue(5)، enqueue(7) وروسته dequeue() څه راګرځوي؟",
+      "options": [
+        "5",
+        "7",
+        "12"
+      ],
+      "answer": 0
+    }
+  ]
+}

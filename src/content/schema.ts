@@ -44,7 +44,7 @@ export const UnitFileSchema = z.object({
 });
 
 export const CourseSchema = z.object({
-  id: z.enum(["code", "en"]),
+  id: z.enum(["code", "en", "dsa"]),
   name: both,
   speech: z.string().optional(),
   units: z.array(z.object({ id: text, title: both, description: both, lessons: z.array(text).min(1) })).min(1),

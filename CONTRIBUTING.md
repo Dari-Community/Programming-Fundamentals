@@ -26,7 +26,7 @@ content/courses/<course>/units/<unit-id>/fa.json  review + exam for the unit
 content/courses/<course>/units/<unit-id>/ps.json
 ```
 
-`<course>` is `code` (programming) or `en` (English).
+`<course>` is `code` (programming), `dsa` (data structures and algorithms) or `en` (English).
 
 ### Add a lesson
 

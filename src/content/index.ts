@@ -47,7 +47,7 @@ export function getCourse(id: CourseId, lang: Lang): Course {
   return cache.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en"];
+export const COURSE_IDS: CourseId[] = ["code", "en", "dsa"];
 export const characters = charactersJson as Characters;
 export const demoStrings = demoStringsJson as Record<Lang, Record<string, string>>;
 export const img = (file: string) => `${import.meta.env.BASE_URL}img/${file}`;

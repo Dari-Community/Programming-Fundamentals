@@ -5,6 +5,7 @@ import { Icon, GoalRing, SayButton, Speech, useT, useCourse, useLang, mascotImg 
 import { fd, pick, shuffle } from "../lib/text";
 import { isCorrect } from "../lib/grading";
 import { say } from "../lib/speech";
+import { sfx } from "../lib/sound";
 import { pathItems, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
@@ -51,14 +52,15 @@ export function Session({ itemId, onExit, onRestart }: Props) {
 
   const answer = (ok: boolean, step?: Step) => {
     const s = stats.current; s.answered++;
-    if (ok) { s.correct++; return; }
+    if (ok) { s.correct++; sfx.correct(); return; }
+    sfx.wrong();
     s.mistakes++;
     if (step?.kind === "question" && step.exam) return;
     setHearts((h) => h - 1);
     if (step?.kind === "question") setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
   const advance = () => {
-    if (hearts <= 0) return setPhase("dead");
+    if (hearts <= 0) { sfx.lose(); return setPhase("dead"); }
     if (pos + 1 < steps.length) return setPos(pos + 1);
     finish();
   };
@@ -74,6 +76,7 @@ export function Session({ itemId, onExit, onRestart }: Props) {
       const extra = it.kind === "review" && s.mistakes <= 2 ? course.units[it.unit].lessons : [];
       goalHit = store.complete(it.id, earned, extra).goalHit;
     }
+    if (passed) { sfx.win(); if (goalHit) sfx.goal(); } else sfx.lose();
     setResult({ passed, earned, accuracy, secs: Math.round((Date.now() - s.started) / 1000), goalHit });
     setPhase("end");
   }
@@ -140,8 +143,8 @@ export function Session({ itemId, onExit, onRestart }: Props) {
     }
     case "tryit": return frame(<><p className="kicker">{t.tryIt}</p><TryIt html={step.html} chapter={step.chapter} lang={lang} /></>, cont);
     case "question": return <QuestionStep key={pos} step={step} {...common} onAnswer={(ok) => answer(ok, step)} onNext={advance} />;
-    case "match": return <MatchStep key={pos} data={step.data} {...common} onAnswer={(ok) => answer(ok)} onNext={advance} outOfHearts={() => setPhase("dead")} hearts={hearts} />;
-    case "order": return <OrderStep key={pos} data={step.data} {...common} onAnswer={(ok) => answer(ok)} onNext={advance} hearts={hearts} outOfHearts={() => setPhase("dead")} />;
+    case "match": return <MatchStep key={pos} data={step.data} {...common} onAnswer={(ok) => answer(ok)} onNext={advance} outOfHearts={() => { sfx.lose(); setPhase("dead"); }} hearts={hearts} />;
+    case "order": return <OrderStep key={pos} data={step.data} {...common} onAnswer={(ok) => answer(ok)} onNext={advance} hearts={hearts} outOfHearts={() => { sfx.lose(); setPhase("dead"); }} />;
   }
 }
 

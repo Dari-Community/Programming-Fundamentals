@@ -1,0 +1,89 @@
+{
+  "id": "dsa",
+  "name": {
+    "fa": "ساختار داده و الگوریتم",
+    "ps": "ډېټا جوړښت او الګوریتم"
+  },
+  "units": [
+    {
+      "id": "dsa-01",
+      "title": {
+        "fa": "آشنایی با DSA",
+        "ps": "له DSA سره پېژندنه"
+      },
+      "description": {
+        "fa": "ساختار داده، الگوریتم، Big O و آرایه.",
+        "ps": "ډېټا جوړښت، الګوریتم، Big O او اره."
+      },
+      "lessons": [
+        "dsa-what",
+        "dsa-bigo",
+        "dsa-arrays"
+      ]
+    },
+    {
+      "id": "dsa-02",
+      "title": {
+        "fa": "ساختارهای خطی",
+        "ps": "کرښه‌یي جوړښتونه"
+      },
+      "description": {
+        "fa": "لیست پیوندی، پشته و صف.",
+        "ps": "تړلی لیست، Stack او Queue."
+      },
+      "lessons": [
+        "dsa-linked",
+        "dsa-stack",
+        "dsa-queue"
+      ]
+    },
+    {
+      "id": "dsa-03",
+      "title": {
+        "fa": "جستجو و مرتب‌سازی",
+        "ps": "لټون او ترتیبول"
+      },
+      "description": {
+        "fa": "جستجوی دودویی، Bubble Sort و Merge Sort.",
+        "ps": "دوه‌ګونی لټون، Bubble Sort او Merge Sort."
+      },
+      "lessons": [
+        "dsa-search",
+        "dsa-bubble",
+        "dsa-merge"
+      ]
+    },
+    {
+      "id": "dsa-04",
+      "title": {
+        "fa": "هش و درخت",
+        "ps": "هش او ونه"
+      },
+      "description": {
+        "fa": "جدول هش، درخت و درخت جستجوی دودویی.",
+        "ps": "هش جدول، ونه او دوه‌ګونې لټون ونه."
+      },
+      "lessons": [
+        "dsa-hash",
+        "dsa-tree",
+        "dsa-bst"
+      ]
+    },
+    {
+      "id": "dsa-05",
+      "title": {
+        "fa": "بازگشت و گراف",
+        "ps": "بیاتکرار او ګراف"
+      },
+      "description": {
+        "fa": "بازگشت، گراف، BFS و DFS.",
+        "ps": "بیاتکرار، ګراف، BFS او DFS."
+      },
+      "lessons": [
+        "dsa-recursion",
+        "dsa-graph",
+        "dsa-bfs"
+      ]
+    }
+  ]
+}
