@@ -33,7 +33,7 @@ export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>
-        <a className="logo" href="#" onClick={(e) => { e.preventDefault(); go("learn"); }}><img src={mascotImg("wave")} alt="" /><span>{mascot.name[lang]}</span></a>
+        <a className="logo" href="#" onClick={(e) => { e.preventDefault(); go("learn"); }}><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><span>{mascot.name[lang]}</span></a>
         {nav}
       </nav>
       <main className="main">
@@ -112,7 +112,7 @@ function PathView({ onStart }: { onStart(id: string): void }) {
           </button>
         ))}
       </div>
-      <div className="greet"><img src={mascotImg("wave")} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</div></div>
+      <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</div></div>
       {course.units.map((unit, u) => {
         const guide = guideFor(course, unit.id, lang);
         const unitItems = items.filter((it) => it.unit === u);
@@ -165,7 +165,7 @@ function Friends() {
   return (
     <>
       <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
-      <article className="card friend mascot-card"><img src={mascotImg("wave")} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
+      <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
       <div className="friends-grid">
         {characters.guides.map((c) => {
           const nums = course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? fd(i + 1) : null)).filter(Boolean);

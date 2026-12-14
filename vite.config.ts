@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["img/*.webp", "img/*.png"],
+      includeAssets: ["img/*.webp", "img/*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
         name: "برفی · Barfi",
         short_name: "برفی",
@@ -25,8 +25,8 @@ export default defineConfig({
         background_color: "#f7f9fc",
         theme_color: "#3b78c2",
         icons: [
-          { src: "img/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "img/icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: "img/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: "img/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
           { src: "img/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
