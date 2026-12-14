@@ -1,0 +1,113 @@
+{
+  "title": "و او درلود",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "was او were یعنې «و»؛ had یعنې «درلود».",
+  "concept": [
+    {
+      "emoji": "🧍",
+      "term": "Was",
+      "meaning": "و (مفرد)"
+    },
+    {
+      "emoji": "👥",
+      "term": "Were",
+      "meaning": "وو"
+    },
+    {
+      "emoji": "🎒",
+      "term": "Had",
+      "meaning": "درلود"
+    },
+    {
+      "emoji": "✔️",
+      "term": "Did",
+      "meaning": "وکړل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I was at home.",
+          "meaning": "زه کور کې وم."
+        },
+        {
+          "text": "They were happy.",
+          "meaning": "هغوی خوشحاله وو."
+        },
+        {
+          "text": "I had a red bag.",
+          "meaning": "ما یو سور بکس درلود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وو",
+      "درلود",
+      "و (مفرد)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Had",
+        "Were",
+        "Did"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Did",
+      "options": [
+        "وکړل",
+        "و (مفرد)",
+        "وو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was at home.» یعنې «هغوی خوشحاله وو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I was at home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They were happy.» یعنې «هغوی خوشحاله وو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "They were happy.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درلود»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "had",
+        "had"
+      ]
+    }
+  ]
+}

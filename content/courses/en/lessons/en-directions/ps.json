@@ -1,0 +1,113 @@
+{
+  "title": "لورې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کیڼ، ښي، نږدې، لرې؛ لار پیدا کړه.",
+  "concept": [
+    {
+      "emoji": "⬅️",
+      "term": "Left",
+      "meaning": "کیڼ"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Right",
+      "meaning": "ښي"
+    },
+    {
+      "emoji": "📌",
+      "term": "Near",
+      "meaning": "نږدې"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "Far",
+      "meaning": "لرې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Turn left.",
+          "meaning": "کیڼ لور ته تاو شه."
+        },
+        {
+          "text": "The shop is near.",
+          "meaning": "دوکان نږدې دی."
+        },
+        {
+          "text": "Is it far?",
+          "meaning": "لرې دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Left» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ښي",
+      "نږدې",
+      "کیڼ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Near",
+        "Right",
+        "Far"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Far",
+      "options": [
+        "لرې",
+        "کیڼ",
+        "ښي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Turn left.» یعنې «دوکان نږدې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Turn left.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The shop is near.» یعنې «دوکان نږدې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The shop is near.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «نږدې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "near",
+        "near"
+      ]
+    }
+  ]
+}

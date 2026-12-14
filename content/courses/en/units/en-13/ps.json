@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۱۳ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Went",
+        "لاړ"
+      ],
+      [
+        "Ate",
+        "وخوړل"
+      ],
+      [
+        "Was",
+        "و (مفرد)"
+      ],
+      [
+        "Last week",
+        "تېره اونۍ"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه کور کې وم.»",
+    "order": [
+      "I",
+      "was",
+      "at",
+      "home."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Ate» څه مانا لري؟",
+      "speak": "Ate",
+      "options": [
+        "وخوړل",
+        "ولیدل",
+        "ولیکل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولیکل» په انګلیسي کوم دی؟",
+      "options": [
+        "Ate",
+        "Wrote",
+        "Saw"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Were» څه مانا لري؟",
+      "speak": "Were",
+      "options": [
+        "درلود",
+        "وو",
+        "وکړل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وکړل» په انګلیسي کوم دی؟",
+      "options": [
+        "Were",
+        "Had",
+        "Did"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ago» څه مانا لري؟",
+      "speak": "Ago",
+      "options": [
+        "مخکې له",
+        "وروسته له",
+        "مخکې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وروسته له» په انګلیسي کوم دی؟",
+      "options": [
+        "After",
+        "Ago",
+        "Before"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I had a red bag.» یعنې «ما یو سور بکس درلود.».",
+      "speak": "I had a red bag.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تېره اونۍ»",
+      "answer": [
+        "last week"
+      ]
+    }
+  ]
+}

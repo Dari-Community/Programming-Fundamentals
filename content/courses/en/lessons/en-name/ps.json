@@ -1,0 +1,113 @@
+{
+  "title": "ځان وروپېژنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په درې لنډو جملو کولای شې ځان هر چا ته وروپېژنې.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "I am",
+      "meaning": "زه یم"
+    },
+    {
+      "emoji": "📛",
+      "term": "My name is",
+      "meaning": "زما نوم … دی"
+    },
+    {
+      "emoji": "🌍",
+      "term": "I am from",
+      "meaning": "زه د … یم"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Nice to meet you",
+      "meaning": "ستا په لیدو خوښ شوم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "My name is Gulnaz.",
+          "meaning": "زما نوم ګلناز دی."
+        },
+        {
+          "text": "I am from Herat.",
+          "meaning": "زه د هرات یم."
+        },
+        {
+          "text": "Nice to meet you, Aryan.",
+          "meaning": "ستا په لیدو خوښ شوم، آرین."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I am» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "زما نوم … دی",
+      "زه د … یم",
+      "زه یم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زما نوم … دی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "I am from",
+        "My name is",
+        "Nice to meet you"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nice to meet you",
+      "options": [
+        "ستا په لیدو خوښ شوم",
+        "زه یم",
+        "زما نوم … دی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My name is Gulnaz.» یعنې «زه د هرات یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My name is Gulnaz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Herat.» یعنې «زه د هرات یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am from Herat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «زه د … یم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "i am from",
+        "i am from"
+      ]
+    }
+  ]
+}

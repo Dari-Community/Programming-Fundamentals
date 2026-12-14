@@ -1,0 +1,113 @@
+{
+  "title": "سفر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با موتر یا طیاره؟ کلمه‌های سفر را یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "🚗",
+      "term": "Car",
+      "meaning": "موتر"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Airport",
+      "meaning": "میدان هوایی"
+    },
+    {
+      "emoji": "🎫",
+      "term": "Ticket",
+      "meaning": "تکت"
+    },
+    {
+      "emoji": "🧳",
+      "term": "Bag",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Where is the airport?",
+          "meaning": "میدان هوایی کجاست؟"
+        },
+        {
+          "text": "I have a ticket.",
+          "meaning": "من تکت دارم."
+        },
+        {
+          "text": "My bag is heavy.",
+          "meaning": "بکسم سنگین است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Car» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "موتر",
+      "میدان هوایی",
+      "تکت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«میدان هوایی» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ticket",
+        "Bag",
+        "Airport"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bag",
+      "options": [
+        "موتر",
+        "بکس",
+        "میدان هوایی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the airport?» یعنی «من تکت دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Where is the airport?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a ticket.» یعنی «من تکت دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have a ticket.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تکت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ticket",
+        "ticket"
+      ]
+    }
+  ]
+}

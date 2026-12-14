@@ -1,0 +1,113 @@
+{
+  "title": "روغبړ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له سلام وروسته روغبړ کوو. وګوره څنګه ځواب ورکړې.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "How are you?",
+      "meaning": "څنګه یې؟"
+    },
+    {
+      "emoji": "😊",
+      "term": "I am fine",
+      "meaning": "زه ښه یم"
+    },
+    {
+      "emoji": "👍",
+      "term": "Good",
+      "meaning": "ښه"
+    },
+    {
+      "emoji": "😴",
+      "term": "Tired",
+      "meaning": "ستړی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "How are you, Gulnaz?",
+          "meaning": "څنګه یې، ګلنازې؟"
+        },
+        {
+          "text": "I am fine, thank you.",
+          "meaning": "ښه یم، مننه."
+        },
+        {
+          "text": "I am tired today.",
+          "meaning": "نن ستړی یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«How are you?» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څنګه یې؟",
+      "زه ښه یم",
+      "ښه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زه ښه یم» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Good",
+        "Tired",
+        "I am fine"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Tired",
+      "options": [
+        "څنګه یې؟",
+        "ستړی",
+        "زه ښه یم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«How are you, Gulnaz?» یعنې «ښه یم، مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "How are you, Gulnaz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am fine, thank you.» یعنې «ښه یم، مننه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am fine, thank you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "good",
+        "good"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "د ۲ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "One",
+        "یو"
+      ],
+      [
+        "Two",
+        "دوه"
+      ],
+      [
+        "Six",
+        "شپږ"
+      ],
+      [
+        "Red",
+        "سور"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه لس کلن یم.»",
+    "order": [
+      "I",
+      "am",
+      "ten",
+      "years",
+      "old."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Two» څه مانا لري؟",
+      "speak": "Two",
+      "options": [
+        "دوه",
+        "درې",
+        "پنځه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنځه» په انګلیسي کوم دی؟",
+      "options": [
+        "Two",
+        "Five",
+        "Three"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Seven» څه مانا لري؟",
+      "speak": "Seven",
+      "options": [
+        "لس",
+        "اووه",
+        "عدد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عدد» په انګلیسي کوم دی؟",
+      "options": [
+        "Seven",
+        "Ten",
+        "Number"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Blue» څه مانا لري؟",
+      "speak": "Blue",
+      "options": [
+        "زرغون",
+        "سپین",
+        "شین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په انګلیسي کوم دی؟",
+      "options": [
+        "White",
+        "Blue",
+        "Green"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My number is six.» یعنې «زما عدد شپږ دی.».",
+      "speak": "My number is six.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سور»",
+      "answer": [
+        "red"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "اعداد ۱ تا ۵",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شمردن به انگلیسی آسان است. از یک تا پنج شروع کنیم.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "One",
+      "meaning": "یک"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Two",
+      "meaning": "دو"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "سه"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "Five",
+      "meaning": "پنج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have two books.",
+          "meaning": "من دو کتاب دارم."
+        },
+        {
+          "text": "Three apples, please.",
+          "meaning": "سه سیب، لطفاً."
+        },
+        {
+          "text": "One, two, three, go!",
+          "meaning": "یک، دو، سه، برو!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«One» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دو",
+      "یک",
+      "سه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دو» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Two",
+        "Three",
+        "Five"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Five",
+      "options": [
+        "یک",
+        "دو",
+        "پنج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have two books.» یعنی «سه سیب، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have two books.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Three apples, please.» یعنی «سه سیب، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Three apples, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "three",
+        "three"
+      ]
+    }
+  ]
+}

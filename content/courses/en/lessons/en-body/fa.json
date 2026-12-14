@@ -1,0 +1,113 @@
+{
+  "title": "اعضای بدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سر، دست، چشم و پا؛ بیا بدنت را به انگلیسی بشناسیم.",
+  "concept": [
+    {
+      "emoji": "🙂",
+      "term": "Head",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "✋",
+      "term": "Hand",
+      "meaning": "دست"
+    },
+    {
+      "emoji": "👁️",
+      "term": "Eye",
+      "meaning": "چشم"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Foot",
+      "meaning": "پا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Wash your hands.",
+          "meaning": "دست‌هایت را بشوی."
+        },
+        {
+          "text": "My head hurts.",
+          "meaning": "سرم درد می‌کند."
+        },
+        {
+          "text": "Barfi has blue eyes.",
+          "meaning": "برفی چشم‌های آبی دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Head» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دست",
+      "سر",
+      "چشم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دست» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Hand",
+        "Eye",
+        "Foot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Foot",
+      "options": [
+        "سر",
+        "دست",
+        "پا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wash your hands.» یعنی «سرم درد می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wash your hands.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My head hurts.» یعنی «سرم درد می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My head hurts.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چشم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "eye",
+        "eye"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "رنګونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نړۍ له رنګونو ډکه ده. برفي سپین دی او سترګې یې شنې!",
+  "concept": [
+    {
+      "emoji": "🔴",
+      "term": "Red",
+      "meaning": "سور"
+    },
+    {
+      "emoji": "🔵",
+      "term": "Blue",
+      "meaning": "شین"
+    },
+    {
+      "emoji": "🟢",
+      "term": "Green",
+      "meaning": "زرغون"
+    },
+    {
+      "emoji": "⚪",
+      "term": "White",
+      "meaning": "سپین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The sky is blue.",
+          "meaning": "اسمان شین دی."
+        },
+        {
+          "text": "Barfi is white.",
+          "meaning": "برفي سپین دی."
+        },
+        {
+          "text": "I like red.",
+          "meaning": "زه سور رنګ خوښوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Red» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سور",
+      "شین",
+      "زرغون"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شین» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Green",
+        "White",
+        "Blue"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "White",
+      "options": [
+        "سور",
+        "سپین",
+        "شین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The sky is blue.» یعنې «برفي سپین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The sky is blue.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi is white.» یعنې «برفي سپین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Barfi is white.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «زرغون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "green",
+        "green"
+      ]
+    }
+  ]
+}

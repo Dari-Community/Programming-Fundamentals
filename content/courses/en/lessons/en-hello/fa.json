@@ -1,0 +1,113 @@
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اولین کلمه‌های انگلیسی را با برفی یاد بگیر. این‌ها را هر روز می‌شنوی!",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Hello",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Good morning",
+      "meaning": "صبح بخیر"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Thank you",
+      "meaning": "تشکر"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Goodbye",
+      "meaning": "خداحافظ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Hello, Ali!",
+          "meaning": "سلام، علی!"
+        },
+        {
+          "text": "Good morning, teacher.",
+          "meaning": "صبح بخیر، معلم صاحب."
+        },
+        {
+          "text": "Thank you very much.",
+          "meaning": "بسیار تشکر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hello» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبح بخیر",
+      "سلام",
+      "تشکر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح بخیر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Good morning",
+        "Thank you",
+        "Goodbye"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Goodbye",
+      "options": [
+        "سلام",
+        "صبح بخیر",
+        "خداحافظ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hello, Ali!» یعنی «صبح بخیر، معلم صاحب.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hello, Ali!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Good morning, teacher.» یعنی «صبح بخیر، معلم صاحب.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Good morning, teacher.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تشکر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "thank you",
+        "thank you"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۵ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Today",
+        "نن"
+      ],
+      [
+        "Tomorrow",
+        "سبا"
+      ],
+      [
+        "Eat",
+        "خوړل"
+      ],
+      [
+        "Time",
+        "وخت"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه کتاب لولم.»",
+    "order": [
+      "I",
+      "read",
+      "a",
+      "book."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomorrow» څه مانا لري؟",
+      "speak": "Tomorrow",
+      "options": [
+        "سبا",
+        "پرون",
+        "جمعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جمعه» په انګلیسي کوم دی؟",
+      "options": [
+        "Tomorrow",
+        "Friday",
+        "Yesterday"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Go» څه مانا لري؟",
+      "speak": "Go",
+      "options": [
+        "لوستل",
+        "تلل",
+        "لیکل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» په انګلیسي کوم دی؟",
+      "options": [
+        "Go",
+        "Read",
+        "Write"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Morning» څه مانا لري؟",
+      "speak": "Morning",
+      "options": [
+        "شپه",
+        "بجې",
+        "سهار"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بجې» په انګلیسي کوم دی؟",
+      "options": [
+        "O'clock",
+        "Morning",
+        "Night"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She writes code.» یعنې «هغه کوډ لیکي.».",
+      "speak": "She writes code.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وخت»",
+      "answer": [
+        "time"
+      ]
+    }
+  ]
+}

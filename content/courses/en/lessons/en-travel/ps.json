@@ -1,0 +1,113 @@
+{
+  "title": "سفر",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په موټر که الوتکه؟ د سفر کلمې زده کړه.",
+  "concept": [
+    {
+      "emoji": "🚗",
+      "term": "Car",
+      "meaning": "موټر"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Airport",
+      "meaning": "هوايي ډګر"
+    },
+    {
+      "emoji": "🎫",
+      "term": "Ticket",
+      "meaning": "ټکټ"
+    },
+    {
+      "emoji": "🧳",
+      "term": "Bag",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Where is the airport?",
+          "meaning": "هوايي ډګر چېرته دی؟"
+        },
+        {
+          "text": "I have a ticket.",
+          "meaning": "زه ټکټ لرم."
+        },
+        {
+          "text": "My bag is heavy.",
+          "meaning": "زما بکس دروند دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Car» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "موټر",
+      "هوايي ډګر",
+      "ټکټ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هوايي ډګر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ticket",
+        "Bag",
+        "Airport"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bag",
+      "options": [
+        "موټر",
+        "بکس",
+        "هوايي ډګر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the airport?» یعنې «زه ټکټ لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Where is the airport?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a ticket.» یعنې «زه ټکټ لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have a ticket.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ټکټ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ticket",
+        "ticket"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۴",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Will",
+        "خواهم (آینده)"
+      ],
+      [
+        "Plan",
+        "برنامه"
+      ],
+      [
+        "Play",
+        "بازی کردن"
+      ],
+      [
+        "Visit",
+        "دیدن کردن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من فوتبال بازی می‌کنم.»",
+    "order": [
+      "I",
+      "play",
+      "football."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Plan» یعنی چه؟",
+      "speak": "Plan",
+      "options": [
+        "برنامه",
+        "هفتهٔ آینده",
+        "به‌زودی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به‌زودی» به انگلیسی کدام است؟",
+      "options": [
+        "Plan",
+        "Soon",
+        "Next week"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Football» یعنی چه؟",
+      "speak": "Football",
+      "options": [
+        "موسیقی",
+        "فوتبال",
+        "نقاشی کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نقاشی کردن» به انگلیسی کدام است؟",
+      "options": [
+        "Football",
+        "Music",
+        "Draw"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Friend» یعنی چه؟",
+      "speak": "Friend",
+      "options": [
+        "میله",
+        "استراحت",
+        "دوست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«استراحت» به انگلیسی کدام است؟",
+      "options": [
+        "Rest",
+        "Friend",
+        "Picnic"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ali can draw.» یعنی «علی می‌تواند نقاشی کند.».",
+      "speak": "Ali can draw.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دیدن کردن»",
+      "answer": [
+        "visit"
+      ]
+    }
+  ]
+}

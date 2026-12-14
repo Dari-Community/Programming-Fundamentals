@@ -1,0 +1,113 @@
+{
+  "title": "عددونه ۶ تر ۱۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "اوس تر لسو شمېرو او خپل عمر وایو.",
+  "concept": [
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شپږ"
+    },
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "اووه"
+    },
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "لس"
+    },
+    {
+      "emoji": "🔢",
+      "term": "Number",
+      "meaning": "عدد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am ten years old.",
+          "meaning": "زه لس کلن یم."
+        },
+        {
+          "text": "Seven days in a week.",
+          "meaning": "په یوه اونۍ کې اووه ورځې."
+        },
+        {
+          "text": "My number is six.",
+          "meaning": "زما عدد شپږ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Six» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اووه",
+      "لس",
+      "شپږ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اووه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ten",
+        "Seven",
+        "Number"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Number",
+      "options": [
+        "عدد",
+        "شپږ",
+        "اووه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am ten years old.» یعنې «په یوه اونۍ کې اووه ورځې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am ten years old.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seven days in a week.» یعنې «په یوه اونۍ کې اووه ورځې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Seven days in a week.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ten",
+        "ten"
+      ]
+    }
+  ]
+}

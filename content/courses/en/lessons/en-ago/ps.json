@@ -1,0 +1,113 @@
+{
+  "title": "مخکې او وروسته",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "تېره اونۍ، دوه ورځې مخکې، مخکې او وروسته.",
+  "concept": [
+    {
+      "emoji": "📆",
+      "term": "Last week",
+      "meaning": "تېره اونۍ"
+    },
+    {
+      "emoji": "⏳",
+      "term": "Ago",
+      "meaning": "مخکې"
+    },
+    {
+      "emoji": "⏪",
+      "term": "Before",
+      "meaning": "مخکې له"
+    },
+    {
+      "emoji": "⏩",
+      "term": "After",
+      "meaning": "وروسته له"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I came two days ago.",
+          "meaning": "دوه ورځې مخکې راغلم."
+        },
+        {
+          "text": "Wash your hands before food.",
+          "meaning": "له ډوډۍ مخکې لاسونه ومینځه."
+        },
+        {
+          "text": "We play after school.",
+          "meaning": "له ښوونځي وروسته لوبې کوو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Last week» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تېره اونۍ",
+      "مخکې",
+      "مخکې له"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مخکې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Before",
+        "After",
+        "Ago"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "After",
+      "options": [
+        "تېره اونۍ",
+        "وروسته له",
+        "مخکې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I came two days ago.» یعنې «له ډوډۍ مخکې لاسونه ومینځه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I came two days ago.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wash your hands before food.» یعنې «له ډوډۍ مخکې لاسونه ومینځه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wash your hands before food.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مخکې له»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "before",
+        "before"
+      ]
+    }
+  ]
+}

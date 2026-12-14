@@ -1,0 +1,113 @@
+{
+  "title": "هوا",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نن هوا څنګه ده؟ ګرمه، سړه، باراني که واوره؟",
+  "concept": [
+    {
+      "emoji": "🔥",
+      "term": "Hot",
+      "meaning": "ګرم"
+    },
+    {
+      "emoji": "🥶",
+      "term": "Cold",
+      "meaning": "سوړ"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "Rain",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "❄️",
+      "term": "Snow",
+      "meaning": "واوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "It is cold today.",
+          "meaning": "نن هوا سړه ده."
+        },
+        {
+          "text": "Barfi loves snow.",
+          "meaning": "برفي واوره خوښوي."
+        },
+        {
+          "text": "It is raining.",
+          "meaning": "باران اوري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hot» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سوړ",
+      "باران",
+      "ګرم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سوړ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Rain",
+        "Cold",
+        "Snow"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Snow",
+      "options": [
+        "واوره",
+        "ګرم",
+        "سوړ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is cold today.» یعنې «برفي واوره خوښوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "It is cold today.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi loves snow.» یعنې «برفي واوره خوښوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Barfi loves snow.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «باران»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "rain",
+        "rain"
+      ]
+    }
+  ]
+}

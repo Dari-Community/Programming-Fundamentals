@@ -1,10 +1,10 @@
-# Security Policy — Programming Fundamentals
+# Security Policy — Barfi
 
-The security of Programming Fundamentals and its users is important to us.
+The security of Barfi and its users is important to us.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Programming Fundamentals, please report it responsibly.
+If you discover a security vulnerability in Barfi, please report it responsibly.
 
 ### Preferred Reporting Method
 
@@ -43,6 +43,6 @@ However, response times, remediation timelines, and security updates are not gua
 
 Please allow the maintainers reasonable time to investigate and address reported vulnerabilities before publicly disclosing them.
 
-We appreciate responsible disclosure and the effort you make to protect Programming Fundamentals and its users.
+We appreciate responsible disclosure and the effort you make to protect Barfi and its users.
 
-Thank you for helping keep Programming Fundamentals secure.
+Thank you for helping keep Barfi secure.

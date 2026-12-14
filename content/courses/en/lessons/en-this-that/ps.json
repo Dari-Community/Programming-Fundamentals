@@ -1,0 +1,113 @@
+{
+  "title": "دا او هغه، هو او نه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په دې څلورو کلمو کولای شې شیانو ته اشاره وکړې او لنډ ځواب ورکړې.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "This",
+      "meaning": "دا"
+    },
+    {
+      "emoji": "👈",
+      "term": "That",
+      "meaning": "هغه"
+    },
+    {
+      "emoji": "✅",
+      "term": "Yes",
+      "meaning": "هو"
+    },
+    {
+      "emoji": "❌",
+      "term": "No",
+      "meaning": "نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "This is a book.",
+          "meaning": "دا یو کتاب دی."
+        },
+        {
+          "text": "That is my bag.",
+          "meaning": "هغه زما بکس دی."
+        },
+        {
+          "text": "Yes, it is.",
+          "meaning": "هو، دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«This» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دا",
+      "هغه",
+      "هو"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Yes",
+        "No",
+        "That"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "No",
+      "options": [
+        "دا",
+        "نه",
+        "هغه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is a book.» یعنې «هغه زما بکس دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This is a book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«That is my bag.» یعنې «هغه زما بکس دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "That is my bag.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yes",
+        "yes"
+      ]
+    }
+  ]
+}

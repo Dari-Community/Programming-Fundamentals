@@ -1,0 +1,113 @@
+{
+  "title": "لاړم، وخوړل، ومې لیدل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د تېر وخت لپاره فعلونه بڼه بدلوي.",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "Went",
+      "meaning": "لاړ"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Ate",
+      "meaning": "وخوړل"
+    },
+    {
+      "emoji": "👀",
+      "term": "Saw",
+      "meaning": "ولیدل"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Wrote",
+      "meaning": "ولیکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I went to Kabul.",
+          "meaning": "زه کابل ته لاړم."
+        },
+        {
+          "text": "We ate rice.",
+          "meaning": "موږ وریجې وخوړې."
+        },
+        {
+          "text": "I saw Barfi!",
+          "meaning": "برفي مې ولید!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Went» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وخوړل",
+      "لاړ",
+      "ولیدل"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«وخوړل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ate",
+        "Saw",
+        "Wrote"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wrote",
+      "options": [
+        "لاړ",
+        "وخوړل",
+        "ولیکل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I went to Kabul.» یعنې «موږ وریجې وخوړې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I went to Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We ate rice.» یعنې «موږ وریجې وخوړې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We ate rice.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ولیدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "saw",
+        "saw"
+      ]
+    }
+  ]
+}

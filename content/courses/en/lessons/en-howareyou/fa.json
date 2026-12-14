@@ -1,0 +1,113 @@
+{
+  "title": "احوال‌پرسی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بعد از سلام، احوال می‌پرسیم. ببین چطور جواب بدهی.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "How are you?",
+      "meaning": "چطور هستی؟"
+    },
+    {
+      "emoji": "😊",
+      "term": "I am fine",
+      "meaning": "من خوبم"
+    },
+    {
+      "emoji": "👍",
+      "term": "Good",
+      "meaning": "خوب"
+    },
+    {
+      "emoji": "😴",
+      "term": "Tired",
+      "meaning": "خسته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How are you, Gulnaz?",
+          "meaning": "چطور هستی، گلناز؟"
+        },
+        {
+          "text": "I am fine, thank you.",
+          "meaning": "خوبم، تشکر."
+        },
+        {
+          "text": "I am tired today.",
+          "meaning": "امروز خسته هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«How are you?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چطور هستی؟",
+      "من خوبم",
+      "خوب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«من خوبم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Good",
+        "Tired",
+        "I am fine"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Tired",
+      "options": [
+        "چطور هستی؟",
+        "خسته",
+        "من خوبم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«How are you, Gulnaz?» یعنی «خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "How are you, Gulnaz?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am fine, thank you.» یعنی «خوبم، تشکر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am fine, thank you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خوب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "good",
+        "good"
+      ]
+    }
+  ]
+}

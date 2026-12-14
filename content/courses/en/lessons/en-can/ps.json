@@ -1,0 +1,113 @@
+{
+  "title": "کولای شم، غواړم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه څه کولای شې او څه غواړې.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "Can",
+      "meaning": "کولای شم"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Cannot",
+      "meaning": "نه شم کولای"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Want",
+      "meaning": "غواړم"
+    },
+    {
+      "emoji": "❗",
+      "term": "Need",
+      "meaning": "اړتیا لرم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I can swim.",
+          "meaning": "زه لامبو وهلای شم."
+        },
+        {
+          "text": "I cannot see.",
+          "meaning": "نه شم لیدلای."
+        },
+        {
+          "text": "I need help.",
+          "meaning": "مرستې ته اړتیا لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Can» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه شم کولای",
+      "غواړم",
+      "کولای شم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه شم کولای» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Want",
+        "Cannot",
+        "Need"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Need",
+      "options": [
+        "اړتیا لرم",
+        "کولای شم",
+        "نه شم کولای"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I can swim.» یعنې «نه شم لیدلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I can swim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I cannot see.» یعنې «نه شم لیدلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I cannot see.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غواړم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "want",
+        "want"
+      ]
+    }
+  ]
+}

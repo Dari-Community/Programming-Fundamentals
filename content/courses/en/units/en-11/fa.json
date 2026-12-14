@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۱",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Cat",
+        "پشک"
+      ],
+      [
+        "Dog",
+        "سگ"
+      ],
+      [
+        "Mountain",
+        "کوه"
+      ],
+      [
+        "Big",
+        "بزرگ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «برفی در کوه‌ها زندگی می‌کند.»",
+    "order": [
+      "Barfi",
+      "lives",
+      "in",
+      "the",
+      "mountains."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Dog» یعنی چه؟",
+      "speak": "Dog",
+      "options": [
+        "سگ",
+        "اسپ",
+        "پرنده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرنده» به انگلیسی کدام است؟",
+      "options": [
+        "Dog",
+        "Bird",
+        "Horse"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«River» یعنی چه؟",
+      "speak": "River",
+      "options": [
+        "درخت",
+        "دریا",
+        "گل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گل» به انگلیسی کدام است؟",
+      "options": [
+        "River",
+        "Tree",
+        "Flower"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Small» یعنی چه؟",
+      "speak": "Small",
+      "options": [
+        "تیز",
+        "قوی",
+        "کوچک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«قوی» به انگلیسی کدام است؟",
+      "options": [
+        "Strong",
+        "Small",
+        "Fast"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This flower is beautiful.» یعنی «این گل زیباست.».",
+      "speak": "This flower is beautiful.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بزرگ»",
+      "answer": [
+        "big"
+      ]
+    }
+  ]
+}

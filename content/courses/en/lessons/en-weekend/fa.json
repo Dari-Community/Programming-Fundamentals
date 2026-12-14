@@ -1,0 +1,113 @@
+{
+  "title": "آخر هفته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آخر هفته با دوستان و خانواده.",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "Visit",
+      "meaning": "دیدن کردن"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "Friend",
+      "meaning": "دوست"
+    },
+    {
+      "emoji": "🧺",
+      "term": "Picnic",
+      "meaning": "میله"
+    },
+    {
+      "emoji": "😌",
+      "term": "Rest",
+      "meaning": "استراحت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We visit my uncle.",
+          "meaning": "به دیدن کاکایم می‌رویم."
+        },
+        {
+          "text": "Let's go on a picnic.",
+          "meaning": "بیا به میله برویم."
+        },
+        {
+          "text": "I rest on Friday.",
+          "meaning": "جمعه استراحت می‌کنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Visit» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دیدن کردن",
+      "دوست",
+      "میله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوست» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Picnic",
+        "Rest",
+        "Friend"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rest",
+      "options": [
+        "دیدن کردن",
+        "استراحت",
+        "دوست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«We visit my uncle.» یعنی «بیا به میله برویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's go on a picnic.» یعنی «بیا به میله برویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Let's go on a picnic.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «میله»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "picnic",
+        "picnic"
+      ]
+    }
+  ]
+}

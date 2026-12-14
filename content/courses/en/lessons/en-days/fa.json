@@ -1,0 +1,113 @@
+{
+  "title": "امروز، فردا، دیروز",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دربارهٔ زمان حرف بزنیم: امروز، فردا و دیروز.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "Today",
+      "meaning": "امروز"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "Tomorrow",
+      "meaning": "فردا"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "Yesterday",
+      "meaning": "دیروز"
+    },
+    {
+      "emoji": "🕌",
+      "term": "Friday",
+      "meaning": "جمعه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Today is Friday.",
+          "meaning": "امروز جمعه است."
+        },
+        {
+          "text": "See you tomorrow.",
+          "meaning": "فردا می‌بینمت."
+        },
+        {
+          "text": "Yesterday was cold.",
+          "meaning": "دیروز سرد بود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Today» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فردا",
+      "امروز",
+      "دیروز"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«فردا» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Tomorrow",
+        "Yesterday",
+        "Friday"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Friday",
+      "options": [
+        "امروز",
+        "فردا",
+        "جمعه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Today is Friday.» یعنی «فردا می‌بینمت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Today is Friday.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you tomorrow.» یعنی «فردا می‌بینمت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "See you tomorrow.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دیروز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yesterday",
+        "yesterday"
+      ]
+    }
+  ]
+}

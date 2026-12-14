@@ -1,0 +1,113 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کوه‌های هندوکش، دریای آمو، درخت‌ها و گل‌ها.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "Mountain",
+      "meaning": "کوه"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "River",
+      "meaning": "دریا"
+    },
+    {
+      "emoji": "🌲",
+      "term": "Tree",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🌷",
+      "term": "Flower",
+      "meaning": "گل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Barfi lives in the mountains.",
+          "meaning": "برفی در کوه‌ها زندگی می‌کند."
+        },
+        {
+          "text": "The river is long.",
+          "meaning": "دریا دراز است."
+        },
+        {
+          "text": "This flower is beautiful.",
+          "meaning": "این گل زیباست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mountain» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دریا",
+      "درخت",
+      "کوه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دریا» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Tree",
+        "River",
+        "Flower"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Flower",
+      "options": [
+        "گل",
+        "کوه",
+        "دریا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi lives in the mountains.» یعنی «دریا دراز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Barfi lives in the mountains.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The river is long.» یعنی «دریا دراز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The river is long.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «درخت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tree",
+        "tree"
+      ]
+    }
+  ]
+}

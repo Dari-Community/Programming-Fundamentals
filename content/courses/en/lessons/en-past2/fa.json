@@ -1,0 +1,113 @@
+{
+  "title": "بود و داشت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "was و were یعنی «بود»؛ had یعنی «داشت».",
+  "concept": [
+    {
+      "emoji": "🧍",
+      "term": "Was",
+      "meaning": "بود (مفرد)"
+    },
+    {
+      "emoji": "👥",
+      "term": "Were",
+      "meaning": "بودند"
+    },
+    {
+      "emoji": "🎒",
+      "term": "Had",
+      "meaning": "داشت"
+    },
+    {
+      "emoji": "✔️",
+      "term": "Did",
+      "meaning": "انجام داد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I was at home.",
+          "meaning": "من خانه بودم."
+        },
+        {
+          "text": "They were happy.",
+          "meaning": "آن‌ها خوشحال بودند."
+        },
+        {
+          "text": "I had a red bag.",
+          "meaning": "یک بکس سرخ داشتم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بودند",
+      "داشت",
+      "بود (مفرد)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بودند» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Had",
+        "Were",
+        "Did"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Did",
+      "options": [
+        "انجام داد",
+        "بود (مفرد)",
+        "بودند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was at home.» یعنی «آن‌ها خوشحال بودند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I was at home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They were happy.» یعنی «آن‌ها خوشحال بودند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "They were happy.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «داشت»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "had",
+        "had"
+      ]
+    }
+  ]
+}

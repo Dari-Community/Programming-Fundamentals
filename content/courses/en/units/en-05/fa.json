@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۵",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Today",
+        "امروز"
+      ],
+      [
+        "Tomorrow",
+        "فردا"
+      ],
+      [
+        "Eat",
+        "خوردن"
+      ],
+      [
+        "Time",
+        "وقت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من کتاب می‌خوانم.»",
+    "order": [
+      "I",
+      "read",
+      "a",
+      "book."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomorrow» یعنی چه؟",
+      "speak": "Tomorrow",
+      "options": [
+        "فردا",
+        "دیروز",
+        "جمعه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جمعه» به انگلیسی کدام است؟",
+      "options": [
+        "Tomorrow",
+        "Friday",
+        "Yesterday"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Go» یعنی چه؟",
+      "speak": "Go",
+      "options": [
+        "خواندن",
+        "رفتن",
+        "نوشتن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به انگلیسی کدام است؟",
+      "options": [
+        "Go",
+        "Read",
+        "Write"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Morning» یعنی چه؟",
+      "speak": "Morning",
+      "options": [
+        "شب",
+        "ساعت (دقیق)",
+        "صبح"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ساعت (دقیق)» به انگلیسی کدام است؟",
+      "options": [
+        "O'clock",
+        "Morning",
+        "Night"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She writes code.» یعنی «او کد می‌نویسد.».",
+      "speak": "She writes code.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «وقت»",
+      "answer": [
+        "time"
+      ]
+    }
+  ]
+}

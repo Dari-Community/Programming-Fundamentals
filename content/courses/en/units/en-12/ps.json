@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "د ۱۲ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "I",
+        "زه"
+      ],
+      [
+        "You",
+        "ته"
+      ],
+      [
+        "Can",
+        "کولای شم"
+      ],
+      [
+        "Please",
+        "مهرباني"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه لامبو وهلای شم.»",
+    "order": [
+      "I",
+      "can",
+      "swim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«You» څه مانا لري؟",
+      "speak": "You",
+      "options": [
+        "ته",
+        "هغه (نارینه)",
+        "هغه (ښځینه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هغه (ښځینه)» په انګلیسي کوم دی؟",
+      "options": [
+        "You",
+        "She",
+        "He"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cannot» څه مانا لري؟",
+      "speak": "Cannot",
+      "options": [
+        "غواړم",
+        "نه شم کولای",
+        "اړتیا لرم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اړتیا لرم» په انګلیسي کوم دی؟",
+      "options": [
+        "Cannot",
+        "Want",
+        "Need"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sorry» څه مانا لري؟",
+      "speak": "Sorry",
+      "options": [
+        "وبښه",
+        "ښه راغلاست",
+        "بښنه غواړم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښه راغلاست» په انګلیسي کوم دی؟",
+      "options": [
+        "Welcome",
+        "Sorry",
+        "Excuse me"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I need help.» یعنې «مرستې ته اړتیا لرم.».",
+      "speak": "I need help.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مهرباني»",
+      "answer": [
+        "please"
+      ]
+    }
+  ]
+}

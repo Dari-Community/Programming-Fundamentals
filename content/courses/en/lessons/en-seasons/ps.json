@@ -1,0 +1,113 @@
+{
+  "title": "فصلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کال څلور فصلونه لري. نوروز د پسرلي لومړۍ ورځ ده!",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "Spring",
+      "meaning": "پسرلی"
+    },
+    {
+      "emoji": "☀️",
+      "term": "Summer",
+      "meaning": "اوړی"
+    },
+    {
+      "emoji": "🍂",
+      "term": "Autumn",
+      "meaning": "منی"
+    },
+    {
+      "emoji": "⛄",
+      "term": "Winter",
+      "meaning": "ژمی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Nowruz is in spring.",
+          "meaning": "نوروز په پسرلي کې دی."
+        },
+        {
+          "text": "Summer is hot.",
+          "meaning": "اوړی ګرم دی."
+        },
+        {
+          "text": "I love winter.",
+          "meaning": "ژمی مې خوښ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Spring» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پسرلی",
+      "اوړی",
+      "منی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اوړی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Autumn",
+        "Winter",
+        "Summer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Winter",
+      "options": [
+        "پسرلی",
+        "ژمی",
+        "اوړی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nowruz is in spring.» یعنې «اوړی ګرم دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Nowruz is in spring.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Summer is hot.» یعنې «اوړی ګرم دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Summer is hot.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «منی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "autumn",
+        "autumn"
+      ]
+    }
+  ]
+}

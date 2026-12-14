@@ -1,0 +1,113 @@
+{
+  "title": "احساسونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خوښ یې؟ وږی یې؟ اوس کولای شې خپل حال په انګلیسي ووایې.",
+  "concept": [
+    {
+      "emoji": "😄",
+      "term": "Happy",
+      "meaning": "خوشحاله"
+    },
+    {
+      "emoji": "😢",
+      "term": "Sad",
+      "meaning": "خفه"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Hungry",
+      "meaning": "وږی"
+    },
+    {
+      "emoji": "🥤",
+      "term": "Thirsty",
+      "meaning": "تږی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am very happy.",
+          "meaning": "زه ډېر خوشحاله یم."
+        },
+        {
+          "text": "Are you hungry?",
+          "meaning": "وږی یې؟"
+        },
+        {
+          "text": "He is sad today.",
+          "meaning": "هغه نن خفه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Happy» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خفه",
+      "وږی",
+      "خوشحاله"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خفه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Hungry",
+        "Sad",
+        "Thirsty"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Thirsty",
+      "options": [
+        "تږی",
+        "خوشحاله",
+        "خفه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am very happy.» یعنې «وږی یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am very happy.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Are you hungry?» یعنې «وږی یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Are you hungry?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وږی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hungry",
+        "hungry"
+      ]
+    }
+  ]
+}

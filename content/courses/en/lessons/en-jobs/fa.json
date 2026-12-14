@@ -1,0 +1,113 @@
+{
+  "title": "شغل‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وقتی بزرگ شوی چه‌کاره می‌شوی؟",
+  "concept": [
+    {
+      "emoji": "👷",
+      "term": "Engineer",
+      "meaning": "انجنیر"
+    },
+    {
+      "emoji": "👨‍🌾",
+      "term": "Farmer",
+      "meaning": "دهقان"
+    },
+    {
+      "emoji": "🚕",
+      "term": "Driver",
+      "meaning": "دریور"
+    },
+    {
+      "emoji": "👩‍🍳",
+      "term": "Cook",
+      "meaning": "آشپز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "My father is a farmer.",
+          "meaning": "پدرم دهقان است."
+        },
+        {
+          "text": "I want to be an engineer.",
+          "meaning": "می‌خواهم انجنیر شوم."
+        },
+        {
+          "text": "The driver is here.",
+          "meaning": "دریور این‌جاست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Engineer» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دهقان",
+      "انجنیر",
+      "دریور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دهقان» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Farmer",
+        "Driver",
+        "Cook"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cook",
+      "options": [
+        "انجنیر",
+        "دهقان",
+        "آشپز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«My father is a farmer.» یعنی «می‌خواهم انجنیر شوم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My father is a farmer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to be an engineer.» یعنی «می‌خواهم انجنیر شوم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I want to be an engineer.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دریور»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "driver",
+        "driver"
+      ]
+    }
+  ]
+}

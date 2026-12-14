@@ -1,0 +1,113 @@
+{
+  "title": "انټرنېټ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وېبپاڼه، پټنوم، ډاونلوډ او لټون.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "Website",
+      "meaning": "وېبپاڼه"
+    },
+    {
+      "emoji": "🔑",
+      "term": "Password",
+      "meaning": "پټنوم"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "Download",
+      "meaning": "ډاونلوډ"
+    },
+    {
+      "emoji": "🔍",
+      "term": "Search",
+      "meaning": "لټون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Do not share your password.",
+          "meaning": "خپل پټنوم چاته مه ورکوه."
+        },
+        {
+          "text": "Search on Google.",
+          "meaning": "په ګوګل کې ولټوه."
+        },
+        {
+          "text": "Download the app.",
+          "meaning": "اپ ډاونلوډ کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Website» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پټنوم",
+      "ډاونلوډ",
+      "وېبپاڼه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پټنوم» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Download",
+        "Password",
+        "Search"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Search",
+      "options": [
+        "لټون",
+        "وېبپاڼه",
+        "پټنوم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do not share your password.» یعنې «په ګوګل کې ولټوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Do not share your password.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Search on Google.» یعنې «په ګوګل کې ولټوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Search on Google.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ډاونلوډ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "download",
+        "download"
+      ]
+    }
+  ]
+}

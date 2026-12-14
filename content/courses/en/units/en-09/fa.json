@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "مرور بخش ۹",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Street",
+        "سرک"
+      ],
+      [
+        "Park",
+        "پارک"
+      ],
+      [
+        "Left",
+        "چپ"
+      ],
+      [
+        "Car",
+        "موتر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «به چپ بپیچ.»",
+    "order": [
+      "Turn",
+      "left."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Park» یعنی چه؟",
+      "speak": "Park",
+      "options": [
+        "پارک",
+        "بانک",
+        "بس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بس» به انگلیسی کدام است؟",
+      "options": [
+        "Park",
+        "Bus",
+        "Bank"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Right» یعنی چه؟",
+      "speak": "Right",
+      "options": [
+        "نزدیک",
+        "راست",
+        "دور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دور» به انگلیسی کدام است؟",
+      "options": [
+        "Right",
+        "Near",
+        "Far"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Airport» یعنی چه؟",
+      "speak": "Airport",
+      "options": [
+        "تکت",
+        "بکس",
+        "میدان هوایی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» به انگلیسی کدام است؟",
+      "options": [
+        "Bag",
+        "Airport",
+        "Ticket"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is it far?» یعنی «دور است؟».",
+      "speak": "Is it far?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «موتر»",
+      "answer": [
+        "car"
+      ]
+    }
+  ]
+}

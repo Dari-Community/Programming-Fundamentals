@@ -1,0 +1,113 @@
+{
+  "title": "په ښار کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "راځه په ښار کې وګرځو.",
+  "concept": [
+    {
+      "emoji": "🛣️",
+      "term": "Street",
+      "meaning": "سړک"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Park",
+      "meaning": "پارک"
+    },
+    {
+      "emoji": "🏦",
+      "term": "Bank",
+      "meaning": "بانک"
+    },
+    {
+      "emoji": "🚌",
+      "term": "Bus",
+      "meaning": "بس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The park is big.",
+          "meaning": "پارک لوی دی."
+        },
+        {
+          "text": "I take the bus.",
+          "meaning": "زه په بس کې ځم."
+        },
+        {
+          "text": "The bank is on this street.",
+          "meaning": "بانک په همدې سړک دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Street» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پارک",
+      "سړک",
+      "بانک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پارک» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Park",
+        "Bank",
+        "Bus"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bus",
+      "options": [
+        "سړک",
+        "پارک",
+        "بس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The park is big.» یعنې «زه په بس کې ځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The park is big.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I take the bus.» یعنې «زه په بس کې ځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I take the bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بانک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bank",
+        "bank"
+      ]
+    }
+  ]
+}

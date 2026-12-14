@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۲",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "I",
+        "من"
+      ],
+      [
+        "You",
+        "تو"
+      ],
+      [
+        "Can",
+        "می‌توانم"
+      ],
+      [
+        "Please",
+        "لطفاً"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من می‌توانم شنا کنم.»",
+    "order": [
+      "I",
+      "can",
+      "swim."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«You» یعنی چه؟",
+      "speak": "You",
+      "options": [
+        "تو",
+        "او (مرد)",
+        "او (زن)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«او (زن)» به انگلیسی کدام است؟",
+      "options": [
+        "You",
+        "She",
+        "He"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cannot» یعنی چه؟",
+      "speak": "Cannot",
+      "options": [
+        "می‌خواهم",
+        "نمی‌توانم",
+        "لازم دارم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لازم دارم» به انگلیسی کدام است؟",
+      "options": [
+        "Cannot",
+        "Want",
+        "Need"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sorry» یعنی چه؟",
+      "speak": "Sorry",
+      "options": [
+        "معذرت (برای پرسیدن)",
+        "خوش آمدید",
+        "ببخشید"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوش آمدید» به انگلیسی کدام است؟",
+      "options": [
+        "Welcome",
+        "Sorry",
+        "Excuse me"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I need help.» یعنی «کمک لازم دارم.».",
+      "speak": "I need help.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «لطفاً»",
+      "answer": [
+        "please"
+      ]
+    }
+  ]
+}

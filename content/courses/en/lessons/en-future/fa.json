@@ -1,0 +1,113 @@
+{
+  "title": "آینده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با will از فردا و برنامه‌هایت حرف بزن.",
+  "concept": [
+    {
+      "emoji": "🔮",
+      "term": "Will",
+      "meaning": "خواهم (آینده)"
+    },
+    {
+      "emoji": "🗒️",
+      "term": "Plan",
+      "meaning": "برنامه"
+    },
+    {
+      "emoji": "📅",
+      "term": "Next week",
+      "meaning": "هفتهٔ آینده"
+    },
+    {
+      "emoji": "⌛",
+      "term": "Soon",
+      "meaning": "به‌زودی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I will call you.",
+          "meaning": "به تو زنگ خواهم زد."
+        },
+        {
+          "text": "See you soon.",
+          "meaning": "به‌زودی می‌بینمت."
+        },
+        {
+          "text": "What is your plan?",
+          "meaning": "برنامه‌ات چیست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Will» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "برنامه",
+      "خواهم (آینده)",
+      "هفتهٔ آینده"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برنامه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Plan",
+        "Next week",
+        "Soon"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Soon",
+      "options": [
+        "خواهم (آینده)",
+        "برنامه",
+        "به‌زودی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I will call you.» یعنی «به‌زودی می‌بینمت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I will call you.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you soon.» یعنی «به‌زودی می‌بینمت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "See you soon.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «هفتهٔ آینده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "next week",
+        "next week"
+      ]
+    }
+  ]
+}

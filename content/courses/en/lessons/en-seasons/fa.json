@@ -1,0 +1,113 @@
+{
+  "title": "فصل‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سال چهار فصل دارد. نوروز اول بهار است!",
+  "concept": [
+    {
+      "emoji": "🌸",
+      "term": "Spring",
+      "meaning": "بهار"
+    },
+    {
+      "emoji": "☀️",
+      "term": "Summer",
+      "meaning": "تابستان"
+    },
+    {
+      "emoji": "🍂",
+      "term": "Autumn",
+      "meaning": "خزان"
+    },
+    {
+      "emoji": "⛄",
+      "term": "Winter",
+      "meaning": "زمستان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Nowruz is in spring.",
+          "meaning": "نوروز در بهار است."
+        },
+        {
+          "text": "Summer is hot.",
+          "meaning": "تابستان گرم است."
+        },
+        {
+          "text": "I love winter.",
+          "meaning": "زمستان را دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Spring» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بهار",
+      "تابستان",
+      "خزان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تابستان» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Autumn",
+        "Winter",
+        "Summer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Winter",
+      "options": [
+        "بهار",
+        "زمستان",
+        "تابستان"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nowruz is in spring.» یعنی «تابستان گرم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nowruz is in spring.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Summer is hot.» یعنی «تابستان گرم است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Summer is hot.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خزان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "autumn",
+        "autumn"
+      ]
+    }
+  ]
+}

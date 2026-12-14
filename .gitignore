@@ -151,3 +151,6 @@ temp/
 
 generated/
 artifacts/
+
+# TypeScript
+*.tsbuildinfo

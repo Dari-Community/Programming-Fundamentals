@@ -1,0 +1,113 @@
+{
+  "title": "ضمیرونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "زه، ته، هغه (نارینه)، هغه (ښځینه)؛ انګلیسي دوه کلمې لري!",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "I",
+      "meaning": "زه"
+    },
+    {
+      "emoji": "🫵",
+      "term": "You",
+      "meaning": "ته"
+    },
+    {
+      "emoji": "👨",
+      "term": "He",
+      "meaning": "هغه (نارینه)"
+    },
+    {
+      "emoji": "👩",
+      "term": "She",
+      "meaning": "هغه (ښځینه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "He is my brother.",
+          "meaning": "هغه زما ورور دی."
+        },
+        {
+          "text": "She is from Kabul.",
+          "meaning": "هغه د کابل ده."
+        },
+        {
+          "text": "You are my friend.",
+          "meaning": "ته زما ملګری یې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ته",
+      "زه",
+      "هغه (نارینه)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ته» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "You",
+        "He",
+        "She"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She",
+      "options": [
+        "زه",
+        "ته",
+        "هغه (ښځینه)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is my brother.» یعنې «هغه د کابل ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "He is my brother.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She is from Kabul.» یعنې «هغه د کابل ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She is from Kabul.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هغه (نارینه)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "he",
+        "he"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۶",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Head",
+        "سر"
+      ],
+      [
+        "Hand",
+        "دست"
+      ],
+      [
+        "Happy",
+        "خوشحال"
+      ],
+      [
+        "Doctor",
+        "داکتر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من خیلی خوشحالم.»",
+    "order": [
+      "I",
+      "am",
+      "very",
+      "happy."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Hand» یعنی چه؟",
+      "speak": "Hand",
+      "options": [
+        "دست",
+        "چشم",
+        "پا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پا» به انگلیسی کدام است؟",
+      "options": [
+        "Hand",
+        "Foot",
+        "Eye"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sad» یعنی چه؟",
+      "speak": "Sad",
+      "options": [
+        "گرسنه",
+        "غمگین",
+        "تشنه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشنه» به انگلیسی کدام است؟",
+      "options": [
+        "Sad",
+        "Hungry",
+        "Thirsty"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sick» یعنی چه؟",
+      "speak": "Sick",
+      "options": [
+        "دوا",
+        "شفاخانه",
+        "مریض"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شفاخانه» به انگلیسی کدام است؟",
+      "options": [
+        "Hospital",
+        "Sick",
+        "Medicine"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is sad today.» یعنی «او امروز غمگین است.».",
+      "speak": "He is sad today.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «داکتر»",
+      "answer": [
+        "doctor"
+      ]
+    }
+  ]
+}

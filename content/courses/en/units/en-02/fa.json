@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور بخش ۲",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "One",
+        "یک"
+      ],
+      [
+        "Two",
+        "دو"
+      ],
+      [
+        "Six",
+        "شش"
+      ],
+      [
+        "Red",
+        "سرخ"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من ده ساله هستم.»",
+    "order": [
+      "I",
+      "am",
+      "ten",
+      "years",
+      "old."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Two» یعنی چه؟",
+      "speak": "Two",
+      "options": [
+        "دو",
+        "سه",
+        "پنج"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پنج» به انگلیسی کدام است؟",
+      "options": [
+        "Two",
+        "Five",
+        "Three"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Seven» یعنی چه؟",
+      "speak": "Seven",
+      "options": [
+        "ده",
+        "هفت",
+        "عدد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«عدد» به انگلیسی کدام است؟",
+      "options": [
+        "Seven",
+        "Ten",
+        "Number"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Blue» یعنی چه؟",
+      "speak": "Blue",
+      "options": [
+        "سبز",
+        "سفید",
+        "آبی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفید» به انگلیسی کدام است؟",
+      "options": [
+        "White",
+        "Blue",
+        "Green"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My number is six.» یعنی «عدد من شش است.».",
+      "speak": "My number is six.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سرخ»",
+      "answer": [
+        "red"
+      ]
+    }
+  ]
+}

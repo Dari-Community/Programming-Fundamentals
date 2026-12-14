@@ -1,0 +1,113 @@
+{
+  "title": "ژوي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "برفي یو ژوی دی. ملګري یې وپېژنه!",
+  "concept": [
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پیشو"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سپی"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Horse",
+      "meaning": "آس"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "مرغه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The cat is sleeping.",
+          "meaning": "پیشو ویده ده."
+        },
+        {
+          "text": "I see a bird.",
+          "meaning": "یوه مرغه وینم."
+        },
+        {
+          "text": "Horses run fast.",
+          "meaning": "آسونه چټک منډې وهي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Cat» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سپی",
+      "پیشو",
+      "آس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سپی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Dog",
+        "Horse",
+        "Bird"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bird",
+      "options": [
+        "پیشو",
+        "سپی",
+        "مرغه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is sleeping.» یعنې «یوه مرغه وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The cat is sleeping.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I see a bird.» یعنې «یوه مرغه وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I see a bird.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «آس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "horse",
+        "horse"
+      ]
+    }
+  ]
+}

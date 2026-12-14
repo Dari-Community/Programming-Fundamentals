@@ -1,0 +1,113 @@
+{
+  "title": "کور",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د کور شاوخوا وګرځو او هر شی په انګلیسي نوم کړو.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "House",
+      "meaning": "کور"
+    },
+    {
+      "emoji": "🚪",
+      "term": "Door",
+      "meaning": "دروازه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "Window",
+      "meaning": "کړکۍ"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "Bed",
+      "meaning": "کټ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Open the door, please.",
+          "meaning": "مهرباني وکړه دروازه پرانیزه."
+        },
+        {
+          "text": "My house is big.",
+          "meaning": "زما کور لوی دی."
+        },
+        {
+          "text": "The window is open.",
+          "meaning": "کړکۍ خلاصه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«House» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دروازه",
+      "کړکۍ",
+      "کور"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Window",
+        "Door",
+        "Bed"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bed",
+      "options": [
+        "کټ",
+        "کور",
+        "دروازه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open the door, please.» یعنې «زما کور لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Open the door, please.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My house is big.» یعنې «زما کور لوی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My house is big.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کړکۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "window",
+        "window"
+      ]
+    }
+  ]
+}

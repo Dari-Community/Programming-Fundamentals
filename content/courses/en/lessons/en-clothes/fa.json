@@ -1,0 +1,113 @@
+{
+  "title": "لباس‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چه پوشیده‌ای؟ لباس‌هایت را به انگلیسی نام ببر.",
+  "concept": [
+    {
+      "emoji": "👕",
+      "term": "Shirt",
+      "meaning": "پیراهن"
+    },
+    {
+      "emoji": "👟",
+      "term": "Shoes",
+      "meaning": "بوت"
+    },
+    {
+      "emoji": "🧢",
+      "term": "Hat",
+      "meaning": "کلاه"
+    },
+    {
+      "emoji": "🧥",
+      "term": "Coat",
+      "meaning": "کرتی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Put on your coat.",
+          "meaning": "کرتی‌ات را بپوش."
+        },
+        {
+          "text": "My shoes are new.",
+          "meaning": "بوت‌هایم نو هستند."
+        },
+        {
+          "text": "I like this hat.",
+          "meaning": "این کلاه را دوست دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Shirt» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بوت",
+      "پیراهن",
+      "کلاه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بوت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Shoes",
+        "Hat",
+        "Coat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Coat",
+      "options": [
+        "پیراهن",
+        "بوت",
+        "کرتی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Put on your coat.» یعنی «بوت‌هایم نو هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Put on your coat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My shoes are new.» یعنی «بوت‌هایم نو هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My shoes are new.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کلاه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hat",
+        "hat"
+      ]
+    }
+  ]
+}

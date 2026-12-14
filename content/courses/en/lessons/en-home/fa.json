@@ -1,0 +1,113 @@
+{
+  "title": "خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دور خانه بچرخیم و هر چیز را به انگلیسی نام ببریم.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "House",
+      "meaning": "خانه"
+    },
+    {
+      "emoji": "🚪",
+      "term": "Door",
+      "meaning": "دروازه"
+    },
+    {
+      "emoji": "🪟",
+      "term": "Window",
+      "meaning": "کلکین"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "Bed",
+      "meaning": "بستر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Open the door, please.",
+          "meaning": "لطفاً دروازه را باز کن."
+        },
+        {
+          "text": "My house is big.",
+          "meaning": "خانهٔ من بزرگ است."
+        },
+        {
+          "text": "The window is open.",
+          "meaning": "کلکین باز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«House» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دروازه",
+      "کلکین",
+      "خانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دروازه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Window",
+        "Door",
+        "Bed"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bed",
+      "options": [
+        "بستر",
+        "خانه",
+        "دروازه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open the door, please.» یعنی «خانهٔ من بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Open the door, please.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My house is big.» یعنی «خانهٔ من بزرگ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My house is big.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کلکین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "window",
+        "window"
+      ]
+    }
+  ]
+}

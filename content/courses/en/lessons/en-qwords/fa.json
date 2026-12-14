@@ -1,0 +1,113 @@
+{
+  "title": "کلمه‌های سؤالی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چه؟ کجا؟ کی؟ چرا؟ با این‌ها هر سؤالی می‌پرسی.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "What",
+      "meaning": "چه"
+    },
+    {
+      "emoji": "📍",
+      "term": "Where",
+      "meaning": "کجا"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Who",
+      "meaning": "کی"
+    },
+    {
+      "emoji": "🤔",
+      "term": "Why",
+      "meaning": "چرا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "What is your name?",
+          "meaning": "نامت چیست؟"
+        },
+        {
+          "text": "Where is the school?",
+          "meaning": "مکتب کجاست؟"
+        },
+        {
+          "text": "Who is your teacher?",
+          "meaning": "معلمت کیست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چه",
+      "کجا",
+      "کی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کجا» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Who",
+        "Why",
+        "Where"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Why",
+      "options": [
+        "چه",
+        "چرا",
+        "کجا"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is your name?» یعنی «مکتب کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What is your name?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the school?» یعنی «مکتب کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Where is the school?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "who",
+        "who"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "در بازار",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در دکان چطور قیمت بپرسی و چیزی بخری؟",
+  "concept": [
+    {
+      "emoji": "💰",
+      "term": "Money",
+      "meaning": "پول"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "How much?",
+      "meaning": "چند؟"
+    },
+    {
+      "emoji": "🛒",
+      "term": "Buy",
+      "meaning": "خریدن"
+    },
+    {
+      "emoji": "🏪",
+      "term": "Shop",
+      "meaning": "دکان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How much is this?",
+          "meaning": "این چند است؟"
+        },
+        {
+          "text": "I want to buy bread.",
+          "meaning": "می‌خواهم نان بخرم."
+        },
+        {
+          "text": "The shop is open.",
+          "meaning": "دکان باز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Money» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پول",
+      "چند؟",
+      "خریدن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چند؟» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Buy",
+        "Shop",
+        "How much?"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Shop",
+      "options": [
+        "پول",
+        "دکان",
+        "چند؟"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«How much is this?» یعنی «می‌خواهم نان بخرم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "How much is this?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to buy bread.» یعنی «می‌خواهم نان بخرم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I want to buy bread.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خریدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "buy",
+        "buy"
+      ]
+    }
+  ]
+}

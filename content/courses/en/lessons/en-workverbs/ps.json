@@ -1,0 +1,113 @@
+{
+  "title": "د کار فعلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کار کول، مرسته کول، جوړول او پیلول.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "Work",
+      "meaning": "کار کول"
+    },
+    {
+      "emoji": "🤲",
+      "term": "Help",
+      "meaning": "مرسته کول"
+    },
+    {
+      "emoji": "🔨",
+      "term": "Make",
+      "meaning": "جوړول"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Start",
+      "meaning": "پیلول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I work every day.",
+          "meaning": "زه هره ورځ کار کوم."
+        },
+        {
+          "text": "Can you help me?",
+          "meaning": "له ما سره مرسته کولای شې؟"
+        },
+        {
+          "text": "We start at eight.",
+          "meaning": "موږ اته بجې پیل کوو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Work» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مرسته کول",
+      "جوړول",
+      "کار کول"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مرسته کول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Make",
+        "Help",
+        "Start"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Start",
+      "options": [
+        "پیلول",
+        "کار کول",
+        "مرسته کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I work every day.» یعنې «له ما سره مرسته کولای شې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I work every day.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you help me?» یعنې «له ما سره مرسته کولای شې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Can you help me?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «جوړول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "make",
+        "make"
+      ]
+    }
+  ]
+}

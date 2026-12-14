@@ -1,0 +1,113 @@
+{
+  "title": "حیوانات",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برفی یک حیوان است. دوستانش را بشناس!",
+  "concept": [
+    {
+      "emoji": "🐱",
+      "term": "Cat",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "🐶",
+      "term": "Dog",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🐴",
+      "term": "Horse",
+      "meaning": "اسپ"
+    },
+    {
+      "emoji": "🐦",
+      "term": "Bird",
+      "meaning": "پرنده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The cat is sleeping.",
+          "meaning": "پشک خواب است."
+        },
+        {
+          "text": "I see a bird.",
+          "meaning": "یک پرنده می‌بینم."
+        },
+        {
+          "text": "Horses run fast.",
+          "meaning": "اسپ‌ها تیز می‌دوند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Cat» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سگ",
+      "پشک",
+      "اسپ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سگ» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Dog",
+        "Horse",
+        "Bird"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bird",
+      "options": [
+        "پشک",
+        "سگ",
+        "پرنده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is sleeping.» یعنی «یک پرنده می‌بینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The cat is sleeping.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I see a bird.» یعنی «یک پرنده می‌بینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I see a bird.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «اسپ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "horse",
+        "horse"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "انترنت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ویبسایت، رمز، دانلود و جستجو.",
+  "concept": [
+    {
+      "emoji": "🌐",
+      "term": "Website",
+      "meaning": "ویبسایت"
+    },
+    {
+      "emoji": "🔑",
+      "term": "Password",
+      "meaning": "رمز"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "Download",
+      "meaning": "دانلود"
+    },
+    {
+      "emoji": "🔍",
+      "term": "Search",
+      "meaning": "جستجو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Do not share your password.",
+          "meaning": "رمزت را به کسی نده."
+        },
+        {
+          "text": "Search on Google.",
+          "meaning": "در گوگل جستجو کن."
+        },
+        {
+          "text": "Download the app.",
+          "meaning": "اپ را دانلود کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Website» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رمز",
+      "دانلود",
+      "ویبسایت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رمز» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Download",
+        "Password",
+        "Search"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Search",
+      "options": [
+        "جستجو",
+        "ویبسایت",
+        "رمز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do not share your password.» یعنی «در گوگل جستجو کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Do not share your password.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Search on Google.» یعنی «در گوگل جستجو کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Search on Google.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دانلود»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "download",
+        "download"
+      ]
+    }
+  ]
+}

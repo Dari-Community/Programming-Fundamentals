@@ -1,0 +1,113 @@
+{
+  "title": "جامې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څه دې اغوستي؟ خپلې جامې په انګلیسي نوم کړه.",
+  "concept": [
+    {
+      "emoji": "👕",
+      "term": "Shirt",
+      "meaning": "کمیس"
+    },
+    {
+      "emoji": "👟",
+      "term": "Shoes",
+      "meaning": "بوټان"
+    },
+    {
+      "emoji": "🧢",
+      "term": "Hat",
+      "meaning": "خولۍ"
+    },
+    {
+      "emoji": "🧥",
+      "term": "Coat",
+      "meaning": "کورتۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Put on your coat.",
+          "meaning": "کورتۍ دې واغونده."
+        },
+        {
+          "text": "My shoes are new.",
+          "meaning": "زما بوټان نوي دي."
+        },
+        {
+          "text": "I like this hat.",
+          "meaning": "دا خولۍ مې خوښه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Shirt» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بوټان",
+      "کمیس",
+      "خولۍ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بوټان» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Shoes",
+        "Hat",
+        "Coat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Coat",
+      "options": [
+        "کمیس",
+        "بوټان",
+        "کورتۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Put on your coat.» یعنې «زما بوټان نوي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Put on your coat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My shoes are new.» یعنې «زما بوټان نوي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My shoes are new.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «خولۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "hat",
+        "hat"
+      ]
+    }
+  ]
+}

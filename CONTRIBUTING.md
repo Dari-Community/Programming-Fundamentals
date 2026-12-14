@@ -1,23 +1,89 @@
-# Contributing to Programming Fundamentals
+# Contributing to Barfi
 
-Thank you for your interest in contributing to Programming Fundamentals!
+Thank you for helping Dari and Pashto speakers learn! You can contribute **lessons**, **translations and reviews**, **code**, or **artwork**. Most help we need is content, and writing a lesson needs no React knowledge, only JSON.
 
-Contributions of all kinds are welcome, including bug fixes, improvements, documentation, feature suggestions, and other meaningful changes.
+## Quick start
 
-## Before Contributing
+```bash
+git clone https://github.com/<you>/barfi.git
+cd barfi
+npm install
+npm run dev            # open the printed URL
+npm test               # content checks + app logic
+```
 
-Before making a contribution:
+Requires Node.js 20 or newer.
 
-- Read the project's README.
-- Check existing Issues and Pull Requests.
-- Make sure your proposed change aligns with the project's purpose.
-- For major changes, open an issue to discuss your idea before implementing it.
+## Writing or editing lessons
+
+All course text lives in `content/`. Every lesson exists in **both** Dari (`fa.json`) and Pashto (`ps.json`); the tests fail if one is missing.
+
+```text
+content/courses/<course>/course.json              units and the order of their lessons
+content/courses/<course>/lessons/<lesson-id>/fa.json
+content/courses/<course>/lessons/<lesson-id>/ps.json
+content/courses/<course>/units/<unit-id>/fa.json  review + exam for the unit
+content/courses/<course>/units/<unit-id>/ps.json
+```
+
+`<course>` is `code` (programming) or `en` (English).
+
+### Add a lesson
+
+1. Copy an existing lesson folder, for example `content/courses/en/lessons/en-hello/`, and rename it (lowercase, hyphens: `en-greetings-2`).
+2. Add the id to the right unit in `course.json`.
+3. Edit both `fa.json` and `ps.json`:
+
+```jsonc
+{
+  "title": "سلام و خداحافظ",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "One or two friendly sentences the unit's guide says at the start.",
+  "concept": [{ "emoji": "👋", "term": "Hello", "meaning": "سلام" }],
+  "sections": [
+    { "title": "…", "text": "…", "exampleTitle": "…", "steps": ["step 1", "step 2"] }
+    // English lessons use "phrases": [{ "text": "Hello, Ali!", "meaning": "سلام، علی!" }]
+  ],
+  "challenge": { "type": "mcq", "prompt": "…?", "options": ["a", "b", "c"], "answer": 1 },
+  "practice": [
+    { "type": "mcq",  "prompt": "…", "options": ["…", "…", "…"], "answer": 0, "success": "Praise", "retry": "A hint" },
+    { "type": "tf",   "prompt": "…", "answer": true },
+    { "type": "fill", "prompt": "…", "answer": ["accepted answer", "another accepted answer"] }
+  ]
+}
+```
+
+- `answer` for `mcq` is the **index** of the right option, starting at 0.
+- `fill` answers ignore case, extra spaces, ZWNJ, and Persian vs. English digits.
+- Add `"speak": "English text"` to a question to have it read aloud (English course).
+- Keep the **same number of practice questions** in `fa.json` and `ps.json`.
+
+4. Run `npm run check:content`. The error message names the file and the field to fix.
+
+### Style for lesson text
+
+- Short sentences, friendly tone, one idea per screen.
+- Afghan examples: places, food, names, and daily life learners recognise.
+- Use Dari vocabulary as spoken in Afghanistan (for example کمپیوتر, مکتب, صنف), not Iranian Persian (رایانه, مدرسه, کلاس).
+- Pashto text should be checked by a native speaker; mark your PR "needs Pashto review" if you are not one.
+- Never copy text from copyrighted books or sites.
+
+### Reviewing translations
+
+Reviews are as valuable as new lessons. Open a lesson's `ps.json` or `fa.json`, fix anything unnatural, and say in the PR what you changed.
+
+## Working on the app
+
+- React 19 + TypeScript + Vite; state in `src/store.ts` (Zustand); interface text in `src/i18n/ui.ts`.
+- Keep it offline-first: no runtime requests to external servers or CDNs.
+- Run `npm run typecheck`, `npm test` and `npm run build` before opening a PR.
+- Bump nothing by hand for caching; the service worker updates itself on each release.
 
 ## How to Contribute
 
 ### 1. Fork the Repository
 
-Create a fork of the Programming Fundamentals repository.
+Create a fork of the Barfi repository.
 
 ### 2. Clone Your Fork
 
@@ -53,7 +119,7 @@ Examples:
 
 ### 6. Submit a Pull Request
 
-Submit a Pull Request to the original Programming Fundamentals repository.
+Submit a Pull Request to the original Barfi repository.
 
 Your Pull Request should:
 
@@ -93,7 +159,7 @@ You can contribute by correcting errors, improving explanations, adding examples
 
 ## License
 
-By submitting a contribution, you acknowledge that your contribution will be distributed under the license applicable to Programming Fundamentals, as defined by the project maintainers.
+By submitting a contribution, you acknowledge that your contribution will be distributed under the license applicable to Barfi, as defined by the project maintainers.
 
 Please review the project's LICENSE file before contributing.
 
@@ -101,4 +167,4 @@ Please review the project's LICENSE file before contributing.
 
 If you have questions about contributing, open an issue or use the project's available discussion channels.
 
-Thank you for contributing to Programming Fundamentals!
+Thank you for contributing to Barfi!

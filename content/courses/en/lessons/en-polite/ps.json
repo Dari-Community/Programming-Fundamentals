@@ -1,0 +1,113 @@
+{
+  "title": "په ادب خبرې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په دې کلمو هر څوک درسره مهربانه کېږي.",
+  "concept": [
+    {
+      "emoji": "🥺",
+      "term": "Please",
+      "meaning": "مهرباني"
+    },
+    {
+      "emoji": "😔",
+      "term": "Sorry",
+      "meaning": "بښنه غواړم"
+    },
+    {
+      "emoji": "🙋‍♂️",
+      "term": "Excuse me",
+      "meaning": "وبښه"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Welcome",
+      "meaning": "ښه راغلاست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Sorry, I am late.",
+          "meaning": "بښنه غواړم، ناوخته شوم."
+        },
+        {
+          "text": "Excuse me, where is the bank?",
+          "meaning": "وبښه، بانک چېرته دی؟"
+        },
+        {
+          "text": "Welcome to our home.",
+          "meaning": "زموږ کور ته ښه راغلاست."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Please» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مهرباني",
+      "بښنه غواړم",
+      "وبښه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بښنه غواړم» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Excuse me",
+        "Welcome",
+        "Sorry"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Welcome",
+      "options": [
+        "مهرباني",
+        "ښه راغلاست",
+        "بښنه غواړم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sorry, I am late.» یعنې «وبښه، بانک چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sorry, I am late.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Excuse me, where is the bank?» یعنې «وبښه، بانک چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Excuse me, where is the bank?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وبښه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "excuse me",
+        "excuse me"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۰",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Engineer",
+        "انجنیر"
+      ],
+      [
+        "Farmer",
+        "دهقان"
+      ],
+      [
+        "Work",
+        "کار کردن"
+      ],
+      [
+        "Meeting",
+        "جلسه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من هر روز کار می‌کنم.»",
+    "order": [
+      "I",
+      "work",
+      "every",
+      "day."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Farmer» یعنی چه؟",
+      "speak": "Farmer",
+      "options": [
+        "دهقان",
+        "دریور",
+        "آشپز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آشپز» به انگلیسی کدام است؟",
+      "options": [
+        "Farmer",
+        "Cook",
+        "Driver"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Help» یعنی چه؟",
+      "speak": "Help",
+      "options": [
+        "ساختن",
+        "کمک کردن",
+        "شروع کردن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شروع کردن» به انگلیسی کدام است؟",
+      "options": [
+        "Help",
+        "Make",
+        "Start"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Email» یعنی چه؟",
+      "speak": "Email",
+      "options": [
+        "تیلفون",
+        "وظیفه",
+        "ایمیل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وظیفه» به انگلیسی کدام است؟",
+      "options": [
+        "Job",
+        "Email",
+        "Phone"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We start at eight.» یعنی «ما ساعت هشت شروع می‌کنیم.».",
+      "speak": "We start at eight.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «جلسه»",
+      "answer": [
+        "meeting"
+      ]
+    }
+  ]
+}

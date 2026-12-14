@@ -1,0 +1,113 @@
+{
+  "title": "در دفتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جلسه، ایمیل، تیلفون؛ زبان کار در دفتر.",
+  "concept": [
+    {
+      "emoji": "👥",
+      "term": "Meeting",
+      "meaning": "جلسه"
+    },
+    {
+      "emoji": "📧",
+      "term": "Email",
+      "meaning": "ایمیل"
+    },
+    {
+      "emoji": "📱",
+      "term": "Phone",
+      "meaning": "تیلفون"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "Job",
+      "meaning": "وظیفه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The meeting is at ten.",
+          "meaning": "جلسه ساعت ده است."
+        },
+        {
+          "text": "Send me an email.",
+          "meaning": "برایم ایمیل بفرست."
+        },
+        {
+          "text": "I have a new job.",
+          "meaning": "من وظیفهٔ نو دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Meeting» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جلسه",
+      "ایمیل",
+      "تیلفون"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ایمیل» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Phone",
+        "Job",
+        "Email"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Job",
+      "options": [
+        "جلسه",
+        "وظیفه",
+        "ایمیل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The meeting is at ten.» یعنی «برایم ایمیل بفرست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The meeting is at ten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Send me an email.» یعنی «برایم ایمیل بفرست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Send me an email.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تیلفون»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "phone",
+        "phone"
+      ]
+    }
+  ]
+}

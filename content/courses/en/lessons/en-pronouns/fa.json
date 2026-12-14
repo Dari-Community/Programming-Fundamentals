@@ -1,0 +1,113 @@
+{
+  "title": "ضمیرها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "من، تو، او (مرد)، او (زن)؛ انگلیسی برای «او» دو کلمه دارد!",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "I",
+      "meaning": "من"
+    },
+    {
+      "emoji": "🫵",
+      "term": "You",
+      "meaning": "تو"
+    },
+    {
+      "emoji": "👨",
+      "term": "He",
+      "meaning": "او (مرد)"
+    },
+    {
+      "emoji": "👩",
+      "term": "She",
+      "meaning": "او (زن)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "He is my brother.",
+          "meaning": "او برادر من است."
+        },
+        {
+          "text": "She is from Kabul.",
+          "meaning": "او از کابل است."
+        },
+        {
+          "text": "You are my friend.",
+          "meaning": "تو دوست من هستی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تو",
+      "من",
+      "او (مرد)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تو» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "You",
+        "He",
+        "She"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She",
+      "options": [
+        "من",
+        "تو",
+        "او (زن)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is my brother.» یعنی «او از کابل است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "He is my brother.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She is from Kabul.» یعنی «او از کابل است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She is from Kabul.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «او (مرد)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "he",
+        "he"
+      ]
+    }
+  ]
+}

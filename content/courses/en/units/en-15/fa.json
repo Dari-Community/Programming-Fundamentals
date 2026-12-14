@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۵",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Screen",
+        "صفحه"
+      ],
+      [
+        "Keyboard",
+        "کیبورد"
+      ],
+      [
+        "Website",
+        "ویبسایت"
+      ],
+      [
+        "Code",
+        "کد"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «رمزت را به کسی نده.»",
+    "order": [
+      "Do",
+      "not",
+      "share",
+      "your",
+      "password."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Keyboard» یعنی چه؟",
+      "speak": "Keyboard",
+      "options": [
+        "کیبورد",
+        "ماوس",
+        "فایل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فایل» به انگلیسی کدام است؟",
+      "options": [
+        "Keyboard",
+        "File",
+        "Mouse"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Password» یعنی چه؟",
+      "speak": "Password",
+      "options": [
+        "دانلود",
+        "رمز",
+        "جستجو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جستجو» به انگلیسی کدام است؟",
+      "options": [
+        "Password",
+        "Download",
+        "Search"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bug» یعنی چه؟",
+      "speak": "Bug",
+      "options": [
+        "اجرا کردن",
+        "ذخیره کردن",
+        "خطای برنامه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ذخیره کردن» به انگلیسی کدام است؟",
+      "options": [
+        "Save",
+        "Bug",
+        "Run"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Download the app.» یعنی «اپ را دانلود کن.».",
+      "speak": "Download the app.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کد»",
+      "answer": [
+        "code"
+      ]
+    }
+  ]
+}

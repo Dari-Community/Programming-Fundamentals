@@ -1,0 +1,113 @@
+{
+  "title": "عددونه ۱ تر ۵",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په انګلیسي شمېرل اسانه دي. له یو تر پنځو پیل کوو.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "One",
+      "meaning": "یو"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Two",
+      "meaning": "دوه"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Three",
+      "meaning": "درې"
+    },
+    {
+      "emoji": "5️⃣",
+      "term": "Five",
+      "meaning": "پنځه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have two books.",
+          "meaning": "زه دوه کتابونه لرم."
+        },
+        {
+          "text": "Three apples, please.",
+          "meaning": "درې مڼې، مهرباني."
+        },
+        {
+          "text": "One, two, three, go!",
+          "meaning": "یو، دوه، درې، ځه!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«One» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "دوه",
+      "یو",
+      "درې"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Two",
+        "Three",
+        "Five"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Five",
+      "options": [
+        "یو",
+        "دوه",
+        "پنځه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have two books.» یعنې «درې مڼې، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have two books.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Three apples, please.» یعنې «درې مڼې، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Three apples, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "three",
+        "three"
+      ]
+    }
+  ]
+}

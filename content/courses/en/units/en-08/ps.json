@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "د ۸ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Book",
+        "کتاب"
+      ],
+      [
+        "Pen",
+        "قلم"
+      ],
+      [
+        "Math",
+        "ریاضي"
+      ],
+      [
+        "What",
+        "څه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ریاضي مې خوښه ده.»",
+    "order": [
+      "I",
+      "like",
+      "math."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Pen» څه مانا لري؟",
+      "speak": "Pen",
+      "options": [
+        "قلم",
+        "ښوونکی",
+        "زده کوونکی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زده کوونکی» په انګلیسي کوم دی؟",
+      "options": [
+        "Pen",
+        "Student",
+        "Teacher"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Computer» څه مانا لري؟",
+      "speak": "Computer",
+      "options": [
+        "کورنی کار",
+        "کمپیوټر",
+        "لوست"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لوست» په انګلیسي کوم دی؟",
+      "options": [
+        "Computer",
+        "Homework",
+        "Lesson"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Where» څه مانا لري؟",
+      "speak": "Where",
+      "options": [
+        "څوک",
+        "ولې",
+        "چېرته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولې» په انګلیسي کوم دی؟",
+      "options": [
+        "Why",
+        "Where",
+        "Who"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This lesson is easy.» یعنې «دا لوست اسانه دی.».",
+      "speak": "This lesson is easy.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څه»",
+      "answer": [
+        "what"
+      ]
+    }
+  ]
+}

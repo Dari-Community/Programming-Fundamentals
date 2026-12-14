@@ -1,0 +1,113 @@
+{
+  "title": "هوا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "امروز هوا چطور است؟ گرم، سرد، بارانی یا برفی؟",
+  "concept": [
+    {
+      "emoji": "🔥",
+      "term": "Hot",
+      "meaning": "گرم"
+    },
+    {
+      "emoji": "🥶",
+      "term": "Cold",
+      "meaning": "سرد"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "Rain",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "❄️",
+      "term": "Snow",
+      "meaning": "برف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "It is cold today.",
+          "meaning": "امروز هوا سرد است."
+        },
+        {
+          "text": "Barfi loves snow.",
+          "meaning": "برفی برف را دوست دارد."
+        },
+        {
+          "text": "It is raining.",
+          "meaning": "باران می‌بارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hot» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سرد",
+      "باران",
+      "گرم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سرد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Rain",
+        "Cold",
+        "Snow"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Snow",
+      "options": [
+        "برف",
+        "گرم",
+        "سرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is cold today.» یعنی «برفی برف را دوست دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "It is cold today.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi loves snow.» یعنی «برفی برف را دوست دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Barfi loves snow.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «باران»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "rain",
+        "rain"
+      ]
+    }
+  ]
+}

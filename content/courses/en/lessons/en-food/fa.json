@@ -1,0 +1,113 @@
+{
+  "title": "غذا و نوشیدنی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سر دسترخوان چه می‌گوییم؟ این کلمه‌ها همیشه به کارت می‌آیند.",
+  "concept": [
+    {
+      "emoji": "🍞",
+      "term": "Bread",
+      "meaning": "نان"
+    },
+    {
+      "emoji": "💧",
+      "term": "Water",
+      "meaning": "آب"
+    },
+    {
+      "emoji": "🍵",
+      "term": "Tea",
+      "meaning": "چای"
+    },
+    {
+      "emoji": "🍚",
+      "term": "Rice",
+      "meaning": "برنج"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I want water, please.",
+          "meaning": "لطفاً آب می‌خواهم."
+        },
+        {
+          "text": "We drink tea.",
+          "meaning": "ما چای می‌نوشیم."
+        },
+        {
+          "text": "The bread is hot.",
+          "meaning": "نان گرم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bread» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آب",
+      "نان",
+      "چای"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آب» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Water",
+        "Tea",
+        "Rice"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rice",
+      "options": [
+        "نان",
+        "آب",
+        "برنج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want water, please.» یعنی «ما چای می‌نوشیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I want water, please.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We drink tea.» یعنی «ما چای می‌نوشیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We drink tea.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چای»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tea",
+        "tea"
+      ]
+    }
+  ]
+}

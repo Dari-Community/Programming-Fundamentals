@@ -1,0 +1,113 @@
+{
+  "title": "په دفتر کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "غونډه، برېښنالیک، ټیلیفون؛ د دفتر د کار ژبه.",
+  "concept": [
+    {
+      "emoji": "👥",
+      "term": "Meeting",
+      "meaning": "غونډه"
+    },
+    {
+      "emoji": "📧",
+      "term": "Email",
+      "meaning": "برېښنالیک"
+    },
+    {
+      "emoji": "📱",
+      "term": "Phone",
+      "meaning": "ټیلیفون"
+    },
+    {
+      "emoji": "🗂️",
+      "term": "Job",
+      "meaning": "دنده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The meeting is at ten.",
+          "meaning": "غونډه لس بجې ده."
+        },
+        {
+          "text": "Send me an email.",
+          "meaning": "ماته برېښنالیک راولېږه."
+        },
+        {
+          "text": "I have a new job.",
+          "meaning": "زه نوې دنده لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Meeting» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "غونډه",
+      "برېښنالیک",
+      "ټیلیفون"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برېښنالیک» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Phone",
+        "Job",
+        "Email"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Job",
+      "options": [
+        "غونډه",
+        "دنده",
+        "برېښنالیک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The meeting is at ten.» یعنې «ماته برېښنالیک راولېږه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The meeting is at ten.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Send me an email.» یعنې «ماته برېښنالیک راولېږه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Send me an email.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ټیلیفون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "phone",
+        "phone"
+      ]
+    }
+  ]
+}

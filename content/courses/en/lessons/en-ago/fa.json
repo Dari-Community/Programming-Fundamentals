@@ -1,0 +1,113 @@
+{
+  "title": "قبل و بعد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "هفتهٔ گذشته، دو روز پیش، قبل و بعد.",
+  "concept": [
+    {
+      "emoji": "📆",
+      "term": "Last week",
+      "meaning": "هفتهٔ گذشته"
+    },
+    {
+      "emoji": "⏳",
+      "term": "Ago",
+      "meaning": "پیش"
+    },
+    {
+      "emoji": "⏪",
+      "term": "Before",
+      "meaning": "قبل از"
+    },
+    {
+      "emoji": "⏩",
+      "term": "After",
+      "meaning": "بعد از"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I came two days ago.",
+          "meaning": "دو روز پیش آمدم."
+        },
+        {
+          "text": "Wash your hands before food.",
+          "meaning": "قبل از غذا دست‌هایت را بشوی."
+        },
+        {
+          "text": "We play after school.",
+          "meaning": "بعد از مکتب بازی می‌کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Last week» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هفتهٔ گذشته",
+      "پیش",
+      "قبل از"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیش» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Before",
+        "After",
+        "Ago"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "After",
+      "options": [
+        "هفتهٔ گذشته",
+        "بعد از",
+        "پیش"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I came two days ago.» یعنی «قبل از غذا دست‌هایت را بشوی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I came two days ago.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wash your hands before food.» یعنی «قبل از غذا دست‌هایت را بشوی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wash your hands before food.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «قبل از»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "before",
+        "before"
+      ]
+    }
+  ]
+}

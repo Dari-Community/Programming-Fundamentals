@@ -1,0 +1,113 @@
+{
+  "title": "بزرگ و کوچک",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با صفت‌ها چیزها را توصیف کن.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "Big",
+      "meaning": "بزرگ"
+    },
+    {
+      "emoji": "🐭",
+      "term": "Small",
+      "meaning": "کوچک"
+    },
+    {
+      "emoji": "⚡",
+      "term": "Fast",
+      "meaning": "تیز"
+    },
+    {
+      "emoji": "💪",
+      "term": "Strong",
+      "meaning": "قوی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The elephant is big.",
+          "meaning": "فیل بزرگ است."
+        },
+        {
+          "text": "Barfi is strong.",
+          "meaning": "برفی قوی است."
+        },
+        {
+          "text": "My cat is small.",
+          "meaning": "پشکم کوچک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Big» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بزرگ",
+      "کوچک",
+      "تیز"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچک» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Fast",
+        "Strong",
+        "Small"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Strong",
+      "options": [
+        "بزرگ",
+        "قوی",
+        "کوچک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The elephant is big.» یعنی «برفی قوی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The elephant is big.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi is strong.» یعنی «برفی قوی است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Barfi is strong.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تیز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fast",
+        "fast"
+      ]
+    }
+  ]
+}

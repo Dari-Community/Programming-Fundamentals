@@ -1,0 +1,113 @@
+{
+  "title": "لوی او کوچنی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په صفتونو شیان وستایه.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "Big",
+      "meaning": "لوی"
+    },
+    {
+      "emoji": "🐭",
+      "term": "Small",
+      "meaning": "کوچنی"
+    },
+    {
+      "emoji": "⚡",
+      "term": "Fast",
+      "meaning": "چټک"
+    },
+    {
+      "emoji": "💪",
+      "term": "Strong",
+      "meaning": "پیاوړی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The elephant is big.",
+          "meaning": "فیل لوی دی."
+        },
+        {
+          "text": "Barfi is strong.",
+          "meaning": "برفي پیاوړی دی."
+        },
+        {
+          "text": "My cat is small.",
+          "meaning": "زما پیشو کوچنۍ ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Big» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لوی",
+      "کوچنی",
+      "چټک"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوچنی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Fast",
+        "Strong",
+        "Small"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Strong",
+      "options": [
+        "لوی",
+        "پیاوړی",
+        "کوچنی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The elephant is big.» یعنې «برفي پیاوړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The elephant is big.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi is strong.» یعنې «برفي پیاوړی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Barfi is strong.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «چټک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fast",
+        "fast"
+      ]
+    }
+  ]
+}

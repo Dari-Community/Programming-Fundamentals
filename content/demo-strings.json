@@ -1,0 +1,16 @@
+{
+  "fa": {
+    "numberType": "عدد (Number)",
+    "stringType": "متن (String)",
+    "booleanType": "درست/نادرست (Boolean)",
+    "typeCorrect": "آفرین! انتخابت درست است.",
+    "typeWrong": "یک بار دیگر امتحان کن."
+  },
+  "ps": {
+    "numberType": "شمېره (Number)",
+    "stringType": "متن (String)",
+    "booleanType": "سم/ناسم (Boolean)",
+    "typeCorrect": "آفرین! ستا ټاکنه سمه ده.",
+    "typeWrong": "یو ځل بیا هڅه وکړه."
+  }
+}

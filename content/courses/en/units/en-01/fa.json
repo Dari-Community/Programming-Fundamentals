@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۱",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Hello",
+        "سلام"
+      ],
+      [
+        "Good morning",
+        "صبح بخیر"
+      ],
+      [
+        "I am",
+        "من هستم"
+      ],
+      [
+        "How are you?",
+        "چطور هستی؟"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «نام من گلناز است.»",
+    "order": [
+      "My",
+      "name",
+      "is",
+      "Gulnaz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Good morning» یعنی چه؟",
+      "speak": "Good morning",
+      "options": [
+        "صبح بخیر",
+        "تشکر",
+        "خداحافظ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خداحافظ» به انگلیسی کدام است؟",
+      "options": [
+        "Good morning",
+        "Goodbye",
+        "Thank you"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«My name is» یعنی چه؟",
+      "speak": "My name is",
+      "options": [
+        "من از … هستم",
+        "نام من … است",
+        "از دیدنت خوشحالم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«از دیدنت خوشحالم» به انگلیسی کدام است؟",
+      "options": [
+        "My name is",
+        "I am from",
+        "Nice to meet you"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«I am fine» یعنی چه؟",
+      "speak": "I am fine",
+      "options": [
+        "خوب",
+        "خسته",
+        "من خوبم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خسته» به انگلیسی کدام است؟",
+      "options": [
+        "Tired",
+        "I am fine",
+        "Good"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nice to meet you, Aryan.» یعنی «از دیدنت خوشحالم، آرین.».",
+      "speak": "Nice to meet you, Aryan.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چطور هستی؟»",
+      "answer": [
+        "how are you?"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "د کوډ کلمې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "دا کلمې دې د پروګرام‌لیکنې په کورس کې هم لیدلې!",
+  "concept": [
+    {
+      "emoji": "👩‍💻",
+      "term": "Code",
+      "meaning": "کوډ"
+    },
+    {
+      "emoji": "🐞",
+      "term": "Bug",
+      "meaning": "د پروګرام تېروتنه"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Run",
+      "meaning": "چلول"
+    },
+    {
+      "emoji": "💾",
+      "term": "Save",
+      "meaning": "خوندي کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I write code.",
+          "meaning": "زه کوډ لیکم."
+        },
+        {
+          "text": "Run the program.",
+          "meaning": "پروګرام وچلوه."
+        },
+        {
+          "text": "I found a bug.",
+          "meaning": "یوه تېروتنه مې پیدا کړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Code» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کوډ",
+      "د پروګرام تېروتنه",
+      "چلول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د پروګرام تېروتنه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Run",
+        "Save",
+        "Bug"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Save",
+      "options": [
+        "کوډ",
+        "خوندي کول",
+        "د پروګرام تېروتنه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I write code.» یعنې «پروګرام وچلوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I write code.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Run the program.» یعنې «پروګرام وچلوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Run the program.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «چلول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "run",
+        "run"
+      ]
+    }
+  ]
+}

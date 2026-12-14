@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۶ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Head",
+        "سر"
+      ],
+      [
+        "Hand",
+        "لاس"
+      ],
+      [
+        "Happy",
+        "خوشحاله"
+      ],
+      [
+        "Doctor",
+        "ډاکټر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه ډېر خوشحاله یم.»",
+    "order": [
+      "I",
+      "am",
+      "very",
+      "happy."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Hand» څه مانا لري؟",
+      "speak": "Hand",
+      "options": [
+        "لاس",
+        "سترګه",
+        "پښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پښه» په انګلیسي کوم دی؟",
+      "options": [
+        "Hand",
+        "Foot",
+        "Eye"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sad» څه مانا لري؟",
+      "speak": "Sad",
+      "options": [
+        "وږی",
+        "خفه",
+        "تږی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تږی» په انګلیسي کوم دی؟",
+      "options": [
+        "Sad",
+        "Hungry",
+        "Thirsty"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Sick» څه مانا لري؟",
+      "speak": "Sick",
+      "options": [
+        "درمل",
+        "روغتون",
+        "ناروغ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«روغتون» په انګلیسي کوم دی؟",
+      "options": [
+        "Hospital",
+        "Sick",
+        "Medicine"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is sad today.» یعنې «هغه نن خفه دی.».",
+      "speak": "He is sad today.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ډاکټر»",
+      "answer": [
+        "doctor"
+      ]
+    }
+  ]
+}

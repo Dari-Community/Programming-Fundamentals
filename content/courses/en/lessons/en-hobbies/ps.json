@@ -1,0 +1,113 @@
+{
+  "title": "شوقونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په وزګار وخت کې څه کوې؟",
+  "concept": [
+    {
+      "emoji": "🎮",
+      "term": "Play",
+      "meaning": "لوبه کول"
+    },
+    {
+      "emoji": "⚽",
+      "term": "Football",
+      "meaning": "فوټبال"
+    },
+    {
+      "emoji": "🎵",
+      "term": "Music",
+      "meaning": "موسیقي"
+    },
+    {
+      "emoji": "🎨",
+      "term": "Draw",
+      "meaning": "انځورول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I play football.",
+          "meaning": "زه فوټبال کوم."
+        },
+        {
+          "text": "She likes music.",
+          "meaning": "هغې ته موسیقي خوښه ده."
+        },
+        {
+          "text": "Ali can draw.",
+          "meaning": "علي انځور کولای شي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Play» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "فوټبال",
+      "موسیقي",
+      "لوبه کول"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«فوټبال» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Music",
+        "Football",
+        "Draw"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Draw",
+      "options": [
+        "انځورول",
+        "لوبه کول",
+        "فوټبال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I play football.» یعنې «هغې ته موسیقي خوښه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I play football.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She likes music.» یعنې «هغې ته موسیقي خوښه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She likes music.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «موسیقي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "music",
+        "music"
+      ]
+    }
+  ]
+}

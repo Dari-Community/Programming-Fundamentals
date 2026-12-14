@@ -1,0 +1,113 @@
+{
+  "title": "فعل‌های کار",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کار کردن، کمک کردن، ساختن و شروع کردن.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "Work",
+      "meaning": "کار کردن"
+    },
+    {
+      "emoji": "🤲",
+      "term": "Help",
+      "meaning": "کمک کردن"
+    },
+    {
+      "emoji": "🔨",
+      "term": "Make",
+      "meaning": "ساختن"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Start",
+      "meaning": "شروع کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I work every day.",
+          "meaning": "من هر روز کار می‌کنم."
+        },
+        {
+          "text": "Can you help me?",
+          "meaning": "می‌توانی کمکم کنی؟"
+        },
+        {
+          "text": "We start at eight.",
+          "meaning": "ما ساعت هشت شروع می‌کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Work» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کمک کردن",
+      "ساختن",
+      "کار کردن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کمک کردن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Make",
+        "Help",
+        "Start"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Start",
+      "options": [
+        "شروع کردن",
+        "کار کردن",
+        "کمک کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I work every day.» یعنی «می‌توانی کمکم کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I work every day.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you help me?» یعنی «می‌توانی کمکم کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Can you help me?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ساختن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "make",
+        "make"
+      ]
+    }
+  ]
+}

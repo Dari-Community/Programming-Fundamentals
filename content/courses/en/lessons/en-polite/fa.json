@@ -1,0 +1,113 @@
+{
+  "title": "مؤدبانه حرف زدن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با این کلمه‌ها همه با تو مهربان‌تر می‌شوند.",
+  "concept": [
+    {
+      "emoji": "🥺",
+      "term": "Please",
+      "meaning": "لطفاً"
+    },
+    {
+      "emoji": "😔",
+      "term": "Sorry",
+      "meaning": "ببخشید"
+    },
+    {
+      "emoji": "🙋‍♂️",
+      "term": "Excuse me",
+      "meaning": "معذرت (برای پرسیدن)"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Welcome",
+      "meaning": "خوش آمدید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Sorry, I am late.",
+          "meaning": "ببخشید، دیر کردم."
+        },
+        {
+          "text": "Excuse me, where is the bank?",
+          "meaning": "معذرت، بانک کجاست؟"
+        },
+        {
+          "text": "Welcome to our home.",
+          "meaning": "به خانهٔ ما خوش آمدید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Please» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "لطفاً",
+      "ببخشید",
+      "معذرت (برای پرسیدن)"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ببخشید» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Excuse me",
+        "Welcome",
+        "Sorry"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Welcome",
+      "options": [
+        "لطفاً",
+        "خوش آمدید",
+        "ببخشید"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Sorry, I am late.» یعنی «معذرت، بانک کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sorry, I am late.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Excuse me, where is the bank?» یعنی «معذرت، بانک کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Excuse me, where is the bank?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «معذرت (برای پرسیدن)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "excuse me",
+        "excuse me"
+      ]
+    }
+  ]
+}

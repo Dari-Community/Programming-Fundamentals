@@ -1,0 +1,72 @@
+import { useState } from "react";
+import { useStore, GOALS } from "../store";
+import { UI } from "../i18n/ui";
+import { Option, Speech, useT, useLang, mascot, mascotImg } from "../components/ui";
+import { characters, img, getCourse, COURSE_IDS } from "../content";
+import type { CourseId } from "../content/schema";
+import { fd } from "../lib/text";
+import { pathItems } from "../lib/path";
+
+type Step = "lang" | "course" | "name" | "level" | "reason" | "goal" | "start" | "done";
+
+// Barfi asks a few friendly questions on the first visit, like Duolingo's onboarding.
+export function Onboarding() {
+  const store = useStore();
+  const t = useT(), lang = useLang();
+  const [o, setO] = useState({ step: store.language ? 1 : 0, course: store.course as CourseId, name: store.profile?.name ?? "", level: null as number | null, reason: null as number | null, goal: 1, start: 0 });
+  const steps: Step[] = ["lang", "course", "name", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
+  const key = steps[o.step];
+  const set = (p: Partial<typeof o>) => setO((x) => ({ ...x, ...p }));
+  const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt={c.name[lang]} title={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
+
+  if (key === "lang") {
+    return (
+      <section className="welcome">
+        <img className="welcome-mascot bob" src={mascotImg("wave")} alt={mascot.name.fa} />
+        <h1>برفی <span>Barfi</span></h1>
+        <p className="welcome-lead">{UI.fa.hello}<br /><span lang="ps">{UI.ps.hello}</span></p>
+        <p className="welcome-sub">{UI.fa.helloSub}</p>
+        <h2>{UI.fa.chooseLang} <span lang="ps">· {UI.ps.chooseLang}</span></h2>
+        <div className="lang-choices">
+          <button className="lang-card" onClick={() => { store.setLanguage("fa"); set({ step: 1 }); }}><span className="lang-big">دری</span><small>Dari</small></button>
+          <button className="lang-card" lang="ps" onClick={() => { store.setLanguage("ps"); set({ step: 1 }); }}><span className="lang-big">پښتو</span><small>Pashto</small></button>
+        </div>
+        <Friends />
+      </section>
+    );
+  }
+
+  const ob = t.onb;
+  const pct = Math.round((o.step / (steps.length - 1)) * 100);
+  let q = "", body: React.ReactNode = null, ready = true, image = mascotImg("wave");
+  if (key === "course") { q = t.courseQ; body = <div className="choices">{COURSE_IDS.map((k) => { const [e, ti, sub] = t.courses[k]; return <Option key={k} selected={o.course === k} emoji={e} title={ti} sub={sub} onClick={() => set({ course: k, level: null })} />; })}</div>; }
+  if (key === "name") { q = ob.nameQ; ready = !!o.name.trim(); body = <input className="answer-input name-input" maxLength={24} autoComplete="given-name" placeholder={ob.namePh} value={o.name} dir="auto" autoFocus onChange={(e) => set({ name: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && o.name.trim()) next(); }} />; }
+  if (key === "level") { const en = o.course === "en"; q = en ? t.levelQEn(o.name) : ob.levelQ(o.name); ready = o.level !== null; body = <div className="choices">{(en ? t.levelsEn : ob.levels).map(([e, ti, sub], i) => <Option key={i} selected={o.level === i} emoji={e} title={ti} sub={sub} onClick={() => set({ level: i })} />)}</div>; }
+  if (key === "reason") { q = ob.reasonQ; ready = o.reason !== null; body = <div className="choices">{ob.reasons.map(([e, ti], i) => <Option key={i} selected={o.reason === i} emoji={e} title={ti} onClick={() => set({ reason: i })} />)}</div>; }
+  if (key === "goal") { q = ob.goalQ; body = <div className="choices">{GOALS.map((g, i) => <button key={i} className={`choice opt goal-opt ${o.goal === i ? "selected" : ""}`} onClick={() => set({ goal: i })}><strong>{ob.minutes(fd(g.min))}</strong><small>{ob.goals[i]}</small></button>)}</div>; }
+  if (key === "start") { q = ob.startQ; body = <div className="choices">{ob.starts.map(([e, ti, sub], i) => <Option key={i} selected={o.start === i} emoji={e} title={ti} sub={sub} onClick={() => set({ start: i })} />)}</div>; }
+  if (key === "done") { image = mascotImg("celebrate"); q = `${ob.doneTitle(o.name)} ${ob.reasonReply[o.reason ?? 3]}`; body = <><p className="onb-sub">{ob.doneSub(fd(GOALS[o.goal].min))}</p><Friends /></>; }
+
+  function next() {
+    if (key !== "done") return set({ step: o.step + 1 });
+    const skip = o.start === 1 && o.level === 2 && o.course === "code"
+      ? pathItems(getCourse("code", lang)).filter((it) => it.unit === 0).map((it) => it.id) : [];
+    store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal }, o.course, skip);
+  }
+  function back() {
+    if (o.step === 0) return;
+    if (o.step === 1) store.setLanguage(null);
+    set({ step: o.step - 1 });
+  }
+
+  return (
+    <div className="session onb">
+      <header className="session-top"><button className="icon-btn back" aria-label={ob.back} onClick={back}>→</button><div className="progress"><span style={{ width: `${pct}%` }} /></div></header>
+      <div className="session-body">
+        <Speech image={image} className={`big ${key === "done" ? "done" : ""}`}><strong className="q">{q}</strong></Speech>
+        {body}
+      </div>
+      <footer className="session-foot"><button className="btn primary wide" disabled={!ready} onClick={next}>{key === "done" ? t.startCourse : t.continue}</button></footer>
+    </div>
+  );
+}

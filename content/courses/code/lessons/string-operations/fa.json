@@ -1,0 +1,87 @@
+{
+  "title": "پیوند و طول متن",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "می‌توانیم دو متن را به هم بچسبانیم (پیوند یا Concatenation) و بپرسیم یک متن چند حرف دارد (طول یا Length).",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "پیوند",
+      "meaning": "دو متن را به هم وصل کن"
+    },
+    {
+      "emoji": "📏",
+      "term": "طول",
+      "meaning": "تعداد حرف‌ها را بشمار"
+    },
+    {
+      "emoji": "🔍",
+      "term": "جست‌وجو",
+      "meaning": "ببین کلمه‌ای در متن هست یا نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مثال: ساختن خوش‌آمد",
+      "text": "اگر name = \"Zohra\" باشد، \"Hello \" + name می‌شود \"Hello Zohra\". فاصله هم یک حرف حساب می‌شود.",
+      "exampleTitle": "پیوند دو متن",
+      "steps": [
+        "first = \"Hello \"",
+        "name = \"Zohra\"",
+        "first + name ← \"Hello Zohra\""
+      ]
+    },
+    {
+      "title": "طول متن",
+      "text": "طول \"Kabul\" پنج است، چون پنج حرف دارد. طول متن خالی \"\" صفر است.",
+      "exampleTitle": "شمردن حرف‌ها",
+      "steps": [
+        "length(\"Kabul\") ← 5",
+        "length(\"Hi\") ← 2",
+        "length(\"\") ← 0"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "نتیجهٔ \"Bad\" + \"akhshan\" چیست؟",
+    "success": "درست است! پیوند دو متن را بدون فاصلهٔ اضافه کنار هم می‌گذارد.",
+    "retry": "پیوند فقط دو متن را می‌چسباند و خودش فاصله اضافه نمی‌کند.",
+    "options": [
+      "\"Bad akhshan\"",
+      "\"Badakhshan\"",
+      "خطا"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "طول \"Herat\" چند است؟",
+      "success": "آفرین! پنج حرف.",
+      "retry": "حرف‌ها را بشمار.",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "فاصله (space) هم در طول متن شمرده می‌شود.",
+      "success": "درست است!",
+      "retry": "فاصله هم یک حرف است.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "\"Ma\" + \"zar\" چه می‌شود؟",
+      "success": "آفرین!",
+      "retry": "دو تکه را بدون فاصله بچسبان.",
+      "answer": [
+        "mazar",
+        "\"mazar\""
+      ]
+    }
+  ]
+}

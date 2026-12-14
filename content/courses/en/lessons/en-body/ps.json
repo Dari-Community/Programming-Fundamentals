@@ -1,0 +1,113 @@
+{
+  "title": "د بدن غړي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سر، لاس، سترګه او پښه؛ راځه خپل بدن په انګلیسي وپېژنو.",
+  "concept": [
+    {
+      "emoji": "🙂",
+      "term": "Head",
+      "meaning": "سر"
+    },
+    {
+      "emoji": "✋",
+      "term": "Hand",
+      "meaning": "لاس"
+    },
+    {
+      "emoji": "👁️",
+      "term": "Eye",
+      "meaning": "سترګه"
+    },
+    {
+      "emoji": "🦶",
+      "term": "Foot",
+      "meaning": "پښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Wash your hands.",
+          "meaning": "لاسونه دې ومینځه."
+        },
+        {
+          "text": "My head hurts.",
+          "meaning": "سر مې خوږېږي."
+        },
+        {
+          "text": "Barfi has blue eyes.",
+          "meaning": "برفي شنې سترګې لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Head» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لاس",
+      "سر",
+      "سترګه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لاس» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Hand",
+        "Eye",
+        "Foot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Foot",
+      "options": [
+        "سر",
+        "لاس",
+        "پښه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Wash your hands.» یعنې «سر مې خوږېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wash your hands.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My head hurts.» یعنې «سر مې خوږېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My head hurts.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سترګه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "eye",
+        "eye"
+      ]
+    }
+  ]
+}

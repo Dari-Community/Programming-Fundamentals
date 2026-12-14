@@ -1,0 +1,113 @@
+{
+  "title": "مېوې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "افغانستان خوندورې مېوې لري. نومونه یې په انګلیسي زده کړه.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "Apple",
+      "meaning": "مڼه"
+    },
+    {
+      "emoji": "🍇",
+      "term": "Grapes",
+      "meaning": "انګور"
+    },
+    {
+      "emoji": "🍉",
+      "term": "Watermelon",
+      "meaning": "هندوانه"
+    },
+    {
+      "emoji": "🍌",
+      "term": "Banana",
+      "meaning": "کېله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Grapes are sweet.",
+          "meaning": "انګور خواږه دي."
+        },
+        {
+          "text": "I eat an apple.",
+          "meaning": "زه یوه مڼه خورم."
+        },
+        {
+          "text": "Two bananas, please.",
+          "meaning": "دوه کېلې، مهرباني."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Apple» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "انګور",
+      "هندوانه",
+      "مڼه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«انګور» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Watermelon",
+        "Grapes",
+        "Banana"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Banana",
+      "options": [
+        "کېله",
+        "مڼه",
+        "انګور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Grapes are sweet.» یعنې «زه یوه مڼه خورم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Grapes are sweet.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I eat an apple.» یعنې «زه یوه مڼه خورم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I eat an apple.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هندوانه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "watermelon",
+        "watermelon"
+      ]
+    }
+  ]
+}

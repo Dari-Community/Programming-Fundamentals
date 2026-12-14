@@ -1,0 +1,113 @@
+{
+  "title": "مضمونونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ریاضي، کمپیوټر او کورنی کار؛ د ښوونځي مضمونونه.",
+  "concept": [
+    {
+      "emoji": "➗",
+      "term": "Math",
+      "meaning": "ریاضي"
+    },
+    {
+      "emoji": "💻",
+      "term": "Computer",
+      "meaning": "کمپیوټر"
+    },
+    {
+      "emoji": "📝",
+      "term": "Homework",
+      "meaning": "کورنی کار"
+    },
+    {
+      "emoji": "📚",
+      "term": "Lesson",
+      "meaning": "لوست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I like math.",
+          "meaning": "ریاضي مې خوښه ده."
+        },
+        {
+          "text": "Do your homework.",
+          "meaning": "خپل کورنی کار وکړه."
+        },
+        {
+          "text": "This lesson is easy.",
+          "meaning": "دا لوست اسانه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Math» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کمپیوټر",
+      "کورنی کار",
+      "ریاضي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کمپیوټر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Homework",
+        "Computer",
+        "Lesson"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Lesson",
+      "options": [
+        "لوست",
+        "ریاضي",
+        "کمپیوټر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like math.» یعنې «خپل کورنی کار وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I like math.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do your homework.» یعنې «خپل کورنی کار وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Do your homework.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کورنی کار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "homework",
+        "homework"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "رفتم، خوردم، دیدم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای گذشته، فعل‌ها شکلشان را عوض می‌کنند.",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "Went",
+      "meaning": "رفت"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Ate",
+      "meaning": "خورد"
+    },
+    {
+      "emoji": "👀",
+      "term": "Saw",
+      "meaning": "دید"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Wrote",
+      "meaning": "نوشت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I went to Kabul.",
+          "meaning": "من به کابل رفتم."
+        },
+        {
+          "text": "We ate rice.",
+          "meaning": "ما برنج خوردیم."
+        },
+        {
+          "text": "I saw Barfi!",
+          "meaning": "برفی را دیدم!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Went» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خورد",
+      "رفت",
+      "دید"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خورد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ate",
+        "Saw",
+        "Wrote"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wrote",
+      "options": [
+        "رفت",
+        "خورد",
+        "نوشت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I went to Kabul.» یعنی «ما برنج خوردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I went to Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We ate rice.» یعنی «ما برنج خوردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We ate rice.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دید»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "saw",
+        "saw"
+      ]
+    }
+  ]
+}

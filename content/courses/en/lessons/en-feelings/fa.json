@@ -1,0 +1,113 @@
+{
+  "title": "احساس‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "خوشحالی؟ گرسنگی؟ حالا می‌توانی حالت را به انگلیسی بگویی.",
+  "concept": [
+    {
+      "emoji": "😄",
+      "term": "Happy",
+      "meaning": "خوشحال"
+    },
+    {
+      "emoji": "😢",
+      "term": "Sad",
+      "meaning": "غمگین"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Hungry",
+      "meaning": "گرسنه"
+    },
+    {
+      "emoji": "🥤",
+      "term": "Thirsty",
+      "meaning": "تشنه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am very happy.",
+          "meaning": "من خیلی خوشحالم."
+        },
+        {
+          "text": "Are you hungry?",
+          "meaning": "گرسنه هستی؟"
+        },
+        {
+          "text": "He is sad today.",
+          "meaning": "او امروز غمگین است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Happy» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "غمگین",
+      "گرسنه",
+      "خوشحال"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غمگین» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Hungry",
+        "Sad",
+        "Thirsty"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Thirsty",
+      "options": [
+        "تشنه",
+        "خوشحال",
+        "غمگین"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am very happy.» یعنی «گرسنه هستی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am very happy.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Are you hungry?» یعنی «گرسنه هستی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Are you hungry?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گرسنه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "hungry",
+        "hungry"
+      ]
+    }
+  ]
+}

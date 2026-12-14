@@ -1,0 +1,113 @@
+{
+  "title": "ساعت و وقت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ساعت چند است؟ یاد بگیر وقت را بپرسی و بگویی.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "Time",
+      "meaning": "وقت"
+    },
+    {
+      "emoji": "🌞",
+      "term": "Morning",
+      "meaning": "صبح"
+    },
+    {
+      "emoji": "🌙",
+      "term": "Night",
+      "meaning": "شب"
+    },
+    {
+      "emoji": "🕐",
+      "term": "O'clock",
+      "meaning": "ساعت (دقیق)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "What time is it?",
+          "meaning": "ساعت چند است؟"
+        },
+        {
+          "text": "It is seven o'clock.",
+          "meaning": "ساعت هفت است."
+        },
+        {
+          "text": "Good night, Barfi!",
+          "meaning": "شب بخیر، برفی!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Time» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "وقت",
+      "صبح",
+      "شب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صبح» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Night",
+        "O'clock",
+        "Morning"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "O'clock",
+      "options": [
+        "وقت",
+        "ساعت (دقیق)",
+        "صبح"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«What time is it?» یعنی «ساعت هفت است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What time is it?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is seven o'clock.» یعنی «ساعت هفت است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "It is seven o'clock.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "night",
+        "night"
+      ]
+    }
+  ]
+}

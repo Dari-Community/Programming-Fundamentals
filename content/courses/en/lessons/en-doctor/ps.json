@@ -1,0 +1,113 @@
+{
+  "title": "ډاکټر ته",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "که ناروغ شوې، دا کلمې درسره مرسته کوي.",
+  "concept": [
+    {
+      "emoji": "🩺",
+      "term": "Doctor",
+      "meaning": "ډاکټر"
+    },
+    {
+      "emoji": "🤒",
+      "term": "Sick",
+      "meaning": "ناروغ"
+    },
+    {
+      "emoji": "💊",
+      "term": "Medicine",
+      "meaning": "درمل"
+    },
+    {
+      "emoji": "🏥",
+      "term": "Hospital",
+      "meaning": "روغتون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am sick.",
+          "meaning": "زه ناروغ یم."
+        },
+        {
+          "text": "Take this medicine.",
+          "meaning": "دا درمل وخوره."
+        },
+        {
+          "text": "The doctor is kind.",
+          "meaning": "ډاکټر مهربان دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Doctor» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ډاکټر",
+      "ناروغ",
+      "درمل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ناروغ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Medicine",
+        "Hospital",
+        "Sick"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hospital",
+      "options": [
+        "ډاکټر",
+        "روغتون",
+        "ناروغ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am sick.» یعنې «دا درمل وخوره.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am sick.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Take this medicine.» یعنې «دا درمل وخوره.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Take this medicine.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درمل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "medicine",
+        "medicine"
+      ]
+    }
+  ]
+}

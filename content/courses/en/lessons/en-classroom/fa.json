@@ -1,0 +1,113 @@
+{
+  "title": "در صنف",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در صنف چه چیزهایی می‌بینی؟",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "👨‍🏫",
+      "term": "Teacher",
+      "meaning": "معلم"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "Student",
+      "meaning": "شاگرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Open your book.",
+          "meaning": "کتابت را باز کن."
+        },
+        {
+          "text": "I need a pen.",
+          "meaning": "یک قلم لازم دارم."
+        },
+        {
+          "text": "She is a good student.",
+          "meaning": "او شاگرد خوبی است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "قلم",
+      "کتاب",
+      "معلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قلم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Pen",
+        "Teacher",
+        "Student"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Student",
+      "options": [
+        "کتاب",
+        "قلم",
+        "شاگرد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open your book.» یعنی «یک قلم لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Open your book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I need a pen.» یعنی «یک قلم لازم دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I need a pen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «معلم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "teacher",
+        "teacher"
+      ]
+    }
+  ]
+}

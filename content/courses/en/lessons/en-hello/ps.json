@@ -1,0 +1,113 @@
+{
+  "title": "سلام او په مخه دې ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لومړۍ انګلیسي کلمې له برفي سره زده کړه. دا هره ورځ اورې!",
+  "concept": [
+    {
+      "emoji": "👋",
+      "term": "Hello",
+      "meaning": "سلام"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Good morning",
+      "meaning": "سهار مو پخیر"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Thank you",
+      "meaning": "مننه"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Goodbye",
+      "meaning": "په مخه دې ښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Hello, Ali!",
+          "meaning": "سلام، علي!"
+        },
+        {
+          "text": "Good morning, teacher.",
+          "meaning": "سهار مو پخیر، ښوونکیه."
+        },
+        {
+          "text": "Thank you very much.",
+          "meaning": "ډېره مننه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hello» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سهار مو پخیر",
+      "سلام",
+      "مننه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سهار مو پخیر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Good morning",
+        "Thank you",
+        "Goodbye"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Goodbye",
+      "options": [
+        "سلام",
+        "سهار مو پخیر",
+        "په مخه دې ښه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hello, Ali!» یعنې «سهار مو پخیر، ښوونکیه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hello, Ali!",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Good morning, teacher.» یعنې «سهار مو پخیر، ښوونکیه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Good morning, teacher.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مننه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "thank you",
+        "thank you"
+      ]
+    }
+  ]
+}

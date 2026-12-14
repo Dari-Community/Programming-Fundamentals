@@ -1,0 +1,113 @@
+{
+  "title": "د اونۍ پای",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د اونۍ پای له ملګرو او کورنۍ سره.",
+  "concept": [
+    {
+      "emoji": "🏡",
+      "term": "Visit",
+      "meaning": "لیدنه کول"
+    },
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "Friend",
+      "meaning": "ملګری"
+    },
+    {
+      "emoji": "🧺",
+      "term": "Picnic",
+      "meaning": "مېله"
+    },
+    {
+      "emoji": "😌",
+      "term": "Rest",
+      "meaning": "دمه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We visit my uncle.",
+          "meaning": "موږ خپل تره ګورو."
+        },
+        {
+          "text": "Let's go on a picnic.",
+          "meaning": "راځه مېلې ته لاړ شو."
+        },
+        {
+          "text": "I rest on Friday.",
+          "meaning": "جمعه دمه کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Visit» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لیدنه کول",
+      "ملګری",
+      "مېله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ملګری» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Picnic",
+        "Rest",
+        "Friend"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rest",
+      "options": [
+        "لیدنه کول",
+        "دمه",
+        "ملګری"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«We visit my uncle.» یعنې «راځه مېلې ته لاړ شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's go on a picnic.» یعنې «راځه مېلې ته لاړ شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Let's go on a picnic.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مېله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "picnic",
+        "picnic"
+      ]
+    }
+  ]
+}

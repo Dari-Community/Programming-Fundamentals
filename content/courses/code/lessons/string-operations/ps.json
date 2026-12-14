@@ -1,0 +1,87 @@
+{
+  "title": "د متن نښلول او اوږدوالی",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کولای شو دوه متنه سره ونښلوو (Concatenation) او وپوښتو چې یو متن څو توري لري (Length).",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "نښلول",
+      "meaning": "دوه متنه سره یو ځای کړه"
+    },
+    {
+      "emoji": "📏",
+      "term": "اوږدوالی",
+      "meaning": "توري وشمېره"
+    },
+    {
+      "emoji": "🔍",
+      "term": "لټون",
+      "meaning": "وګوره چې کلمه په متن کې شته که نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "بېلګه: ښه راغلاست",
+      "text": "که name = \"Zohra\" وي، \"Hello \" + name کېږي \"Hello Zohra\". تشه هم یو توری ګڼل کېږي.",
+      "exampleTitle": "د دوو متنونو نښلول",
+      "steps": [
+        "first = \"Hello \"",
+        "name = \"Zohra\"",
+        "first + name ← \"Hello Zohra\""
+      ]
+    },
+    {
+      "title": "د متن اوږدوالی",
+      "text": "د \"Kabul\" اوږدوالی پنځه دی، ځکه پنځه توري لري. د تش متن \"\" اوږدوالی صفر دی.",
+      "exampleTitle": "د تورو شمېرل",
+      "steps": [
+        "length(\"Kabul\") ← 5",
+        "length(\"Hi\") ← 2",
+        "length(\"\") ← 0"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د \"Bad\" + \"akhshan\" پایله څه ده؟",
+    "success": "سم دی! نښلول دوه متنه پرته له اضافي تشې سره یو ځای کوي.",
+    "retry": "نښلول پخپله تشه نه زیاتوي.",
+    "options": [
+      "\"Bad akhshan\"",
+      "\"Badakhshan\"",
+      "تېروتنه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "د \"Herat\" اوږدوالی څو دی؟",
+      "success": "آفرین! پنځه توري.",
+      "retry": "توري وشمېره.",
+      "options": [
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "تشه (space) هم د متن په اوږدوالي کې شمېرل کېږي.",
+      "success": "سم دی!",
+      "retry": "تشه هم یو توری دی.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "\"Ma\" + \"zar\" څه کېږي؟",
+      "success": "آفرین!",
+      "retry": "دواړه ټوټې پرته له تشې ونښلوه.",
+      "answer": [
+        "mazar",
+        "\"mazar\""
+      ]
+    }
+  ]
+}

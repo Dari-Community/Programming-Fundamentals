@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۳",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Mother",
+        "مادر"
+      ],
+      [
+        "Father",
+        "پدر"
+      ],
+      [
+        "House",
+        "خانه"
+      ],
+      [
+        "This",
+        "این"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «لطفاً دروازه را باز کن.»",
+    "order": [
+      "Open",
+      "the",
+      "door,",
+      "please."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Father» یعنی چه؟",
+      "speak": "Father",
+      "options": [
+        "پدر",
+        "برادر",
+        "خواهر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خواهر» به انگلیسی کدام است؟",
+      "options": [
+        "Father",
+        "Sister",
+        "Brother"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Door» یعنی چه؟",
+      "speak": "Door",
+      "options": [
+        "کلکین",
+        "دروازه",
+        "بستر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بستر» به انگلیسی کدام است؟",
+      "options": [
+        "Door",
+        "Window",
+        "Bed"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» یعنی چه؟",
+      "speak": "That",
+      "options": [
+        "بله",
+        "نه",
+        "آن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» به انگلیسی کدام است؟",
+      "options": [
+        "No",
+        "That",
+        "Yes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The window is open.» یعنی «کلکین باز است.».",
+      "speak": "The window is open.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «این»",
+      "answer": [
+        "this"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "په ټولګي کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ټولګي کې څه وینې؟",
+  "concept": [
+    {
+      "emoji": "📕",
+      "term": "Book",
+      "meaning": "کتاب"
+    },
+    {
+      "emoji": "🖊️",
+      "term": "Pen",
+      "meaning": "قلم"
+    },
+    {
+      "emoji": "👨‍🏫",
+      "term": "Teacher",
+      "meaning": "ښوونکی"
+    },
+    {
+      "emoji": "🧑‍🎓",
+      "term": "Student",
+      "meaning": "زده کوونکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Open your book.",
+          "meaning": "خپل کتاب پرانیزه."
+        },
+        {
+          "text": "I need a pen.",
+          "meaning": "یو قلم ته اړتیا لرم."
+        },
+        {
+          "text": "She is a good student.",
+          "meaning": "هغه ښه زده کوونکې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Book» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "قلم",
+      "کتاب",
+      "ښوونکی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«قلم» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Pen",
+        "Teacher",
+        "Student"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Student",
+      "options": [
+        "کتاب",
+        "قلم",
+        "زده کوونکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open your book.» یعنې «یو قلم ته اړتیا لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Open your book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I need a pen.» یعنې «یو قلم ته اړتیا لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I need a pen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ښوونکی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "teacher",
+        "teacher"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "پوښتنیزې کلمې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څه؟ چېرته؟ څوک؟ ولې؟ په دې هره پوښتنه کولای شې.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "What",
+      "meaning": "څه"
+    },
+    {
+      "emoji": "📍",
+      "term": "Where",
+      "meaning": "چېرته"
+    },
+    {
+      "emoji": "🧑",
+      "term": "Who",
+      "meaning": "څوک"
+    },
+    {
+      "emoji": "🤔",
+      "term": "Why",
+      "meaning": "ولې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "What is your name?",
+          "meaning": "نوم دې څه دی؟"
+        },
+        {
+          "text": "Where is the school?",
+          "meaning": "ښوونځی چېرته دی؟"
+        },
+        {
+          "text": "Who is your teacher?",
+          "meaning": "ستا ښوونکی څوک دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څه",
+      "چېرته",
+      "څوک"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چېرته» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Who",
+        "Why",
+        "Where"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Why",
+      "options": [
+        "څه",
+        "ولې",
+        "چېرته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is your name?» یعنې «ښوونځی چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What is your name?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the school?» یعنې «ښوونځی چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Where is the school?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څوک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "who",
+        "who"
+      ]
+    }
+  ]
+}

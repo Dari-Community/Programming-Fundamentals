@@ -1,0 +1,113 @@
+{
+  "title": "اعداد ۶ تا ۱۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "حالا تا ده بشماریم و سن خودت را بگوییم.",
+  "concept": [
+    {
+      "emoji": "6️⃣",
+      "term": "Six",
+      "meaning": "شش"
+    },
+    {
+      "emoji": "7️⃣",
+      "term": "Seven",
+      "meaning": "هفت"
+    },
+    {
+      "emoji": "🔟",
+      "term": "Ten",
+      "meaning": "ده"
+    },
+    {
+      "emoji": "🔢",
+      "term": "Number",
+      "meaning": "عدد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am ten years old.",
+          "meaning": "من ده ساله هستم."
+        },
+        {
+          "text": "Seven days in a week.",
+          "meaning": "هفت روز در یک هفته."
+        },
+        {
+          "text": "My number is six.",
+          "meaning": "عدد من شش است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Six» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هفت",
+      "ده",
+      "شش"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هفت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ten",
+        "Seven",
+        "Number"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Number",
+      "options": [
+        "عدد",
+        "شش",
+        "هفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am ten years old.» یعنی «هفت روز در یک هفته.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am ten years old.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Seven days in a week.» یعنی «هفت روز در یک هفته.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Seven days in a week.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ten",
+        "ten"
+      ]
+    }
+  ]
+}

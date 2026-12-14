@@ -1,0 +1,107 @@
+{
+  "review": {
+    "title": "د ۹ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Street",
+        "سړک"
+      ],
+      [
+        "Park",
+        "پارک"
+      ],
+      [
+        "Left",
+        "کیڼ"
+      ],
+      [
+        "Car",
+        "موټر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «کیڼ لور ته تاو شه.»",
+    "order": [
+      "Turn",
+      "left."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Park» څه مانا لري؟",
+      "speak": "Park",
+      "options": [
+        "پارک",
+        "بانک",
+        "بس"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بس» په انګلیسي کوم دی؟",
+      "options": [
+        "Park",
+        "Bus",
+        "Bank"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Right» څه مانا لري؟",
+      "speak": "Right",
+      "options": [
+        "نږدې",
+        "ښي",
+        "لرې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لرې» په انګلیسي کوم دی؟",
+      "options": [
+        "Right",
+        "Near",
+        "Far"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Airport» څه مانا لري؟",
+      "speak": "Airport",
+      "options": [
+        "ټکټ",
+        "بکس",
+        "هوايي ډګر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» په انګلیسي کوم دی؟",
+      "options": [
+        "Bag",
+        "Airport",
+        "Ticket"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is it far?» یعنې «لرې دی؟».",
+      "speak": "Is it far?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «موټر»",
+      "answer": [
+        "car"
+      ]
+    }
+  ]
+}

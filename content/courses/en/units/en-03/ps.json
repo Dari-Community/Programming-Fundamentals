@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۳ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Mother",
+        "مور"
+      ],
+      [
+        "Father",
+        "پلار"
+      ],
+      [
+        "House",
+        "کور"
+      ],
+      [
+        "This",
+        "دا"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړه دروازه پرانیزه.»",
+    "order": [
+      "Open",
+      "the",
+      "door,",
+      "please."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Father» څه مانا لري؟",
+      "speak": "Father",
+      "options": [
+        "پلار",
+        "ورور",
+        "خور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خور» په انګلیسي کوم دی؟",
+      "options": [
+        "Father",
+        "Sister",
+        "Brother"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Door» څه مانا لري؟",
+      "speak": "Door",
+      "options": [
+        "کړکۍ",
+        "دروازه",
+        "کټ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کټ» په انګلیسي کوم دی؟",
+      "options": [
+        "Door",
+        "Window",
+        "Bed"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» څه مانا لري؟",
+      "speak": "That",
+      "options": [
+        "هو",
+        "نه",
+        "هغه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» په انګلیسي کوم دی؟",
+      "options": [
+        "No",
+        "That",
+        "Yes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The window is open.» یعنې «کړکۍ خلاصه ده.».",
+      "speak": "The window is open.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «دا»",
+      "answer": [
+        "this"
+      ]
+    }
+  ]
+}

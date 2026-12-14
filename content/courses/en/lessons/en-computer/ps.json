@@ -1,0 +1,113 @@
+{
+  "title": "د کمپیوټر برخې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له کوډ لیکلو مخکې خپل کمپیوټر په انګلیسي وپېژنه.",
+  "concept": [
+    {
+      "emoji": "🖥️",
+      "term": "Screen",
+      "meaning": "پرده"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "Keyboard",
+      "meaning": "کیبورډ"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "Mouse",
+      "meaning": "موږک"
+    },
+    {
+      "emoji": "📄",
+      "term": "File",
+      "meaning": "فایل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Open the file.",
+          "meaning": "فایل پرانیزه."
+        },
+        {
+          "text": "The screen is dark.",
+          "meaning": "پرده تیاره ده."
+        },
+        {
+          "text": "Click the mouse.",
+          "meaning": "پر موږک کلیک وکړه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Screen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کیبورډ",
+      "پرده",
+      "موږک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیبورډ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Keyboard",
+        "Mouse",
+        "File"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "File",
+      "options": [
+        "پرده",
+        "کیبورډ",
+        "فایل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open the file.» یعنې «پرده تیاره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Open the file.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The screen is dark.» یعنې «پرده تیاره ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The screen is dark.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «موږک»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "mouse",
+        "mouse"
+      ]
+    }
+  ]
+}

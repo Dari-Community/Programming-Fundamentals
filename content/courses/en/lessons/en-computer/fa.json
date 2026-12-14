@@ -1,0 +1,113 @@
+{
+  "title": "اجزای کمپیوتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پیش از کدنویسی، کمپیوترت را به انگلیسی بشناس.",
+  "concept": [
+    {
+      "emoji": "🖥️",
+      "term": "Screen",
+      "meaning": "صفحه"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "Keyboard",
+      "meaning": "کیبورد"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "Mouse",
+      "meaning": "ماوس"
+    },
+    {
+      "emoji": "📄",
+      "term": "File",
+      "meaning": "فایل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Open the file.",
+          "meaning": "فایل را باز کن."
+        },
+        {
+          "text": "The screen is dark.",
+          "meaning": "صفحه تاریک است."
+        },
+        {
+          "text": "Click the mouse.",
+          "meaning": "ماوس را کلیک کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Screen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کیبورد",
+      "صفحه",
+      "ماوس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کیبورد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Keyboard",
+        "Mouse",
+        "File"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "File",
+      "options": [
+        "صفحه",
+        "کیبورد",
+        "فایل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Open the file.» یعنی «صفحه تاریک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Open the file.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The screen is dark.» یعنی «صفحه تاریک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The screen is dark.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ماوس»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "mouse",
+        "mouse"
+      ]
+    }
+  ]
+}

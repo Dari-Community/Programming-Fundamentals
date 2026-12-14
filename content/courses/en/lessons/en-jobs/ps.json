@@ -1,0 +1,113 @@
+{
+  "title": "دندې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کله چې لوی شې، څه به شې؟",
+  "concept": [
+    {
+      "emoji": "👷",
+      "term": "Engineer",
+      "meaning": "انجنیر"
+    },
+    {
+      "emoji": "👨‍🌾",
+      "term": "Farmer",
+      "meaning": "بزګر"
+    },
+    {
+      "emoji": "🚕",
+      "term": "Driver",
+      "meaning": "ډرېور"
+    },
+    {
+      "emoji": "👩‍🍳",
+      "term": "Cook",
+      "meaning": "پخلی کوونکی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "My father is a farmer.",
+          "meaning": "زما پلار بزګر دی."
+        },
+        {
+          "text": "I want to be an engineer.",
+          "meaning": "غواړم انجنیر شم."
+        },
+        {
+          "text": "The driver is here.",
+          "meaning": "ډرېور دلته دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Engineer» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "بزګر",
+      "انجنیر",
+      "ډرېور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بزګر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Farmer",
+        "Driver",
+        "Cook"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cook",
+      "options": [
+        "انجنیر",
+        "بزګر",
+        "پخلی کوونکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«My father is a farmer.» یعنې «غواړم انجنیر شم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My father is a farmer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to be an engineer.» یعنې «غواړم انجنیر شم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I want to be an engineer.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ډرېور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "driver",
+        "driver"
+      ]
+    }
+  ]
+}

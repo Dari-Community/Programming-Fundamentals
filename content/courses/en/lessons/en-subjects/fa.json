@@ -1,0 +1,113 @@
+{
+  "title": "مضمون‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ریاضی، کمپیوتر و کارخانگی؛ مضمون‌های مکتب.",
+  "concept": [
+    {
+      "emoji": "➗",
+      "term": "Math",
+      "meaning": "ریاضی"
+    },
+    {
+      "emoji": "💻",
+      "term": "Computer",
+      "meaning": "کمپیوتر"
+    },
+    {
+      "emoji": "📝",
+      "term": "Homework",
+      "meaning": "کارخانگی"
+    },
+    {
+      "emoji": "📚",
+      "term": "Lesson",
+      "meaning": "درس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like math.",
+          "meaning": "ریاضی را دوست دارم."
+        },
+        {
+          "text": "Do your homework.",
+          "meaning": "کارخانگی‌ات را انجام بده."
+        },
+        {
+          "text": "This lesson is easy.",
+          "meaning": "این درس آسان است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Math» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کمپیوتر",
+      "کارخانگی",
+      "ریاضی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کمپیوتر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Homework",
+        "Computer",
+        "Lesson"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Lesson",
+      "options": [
+        "درس",
+        "ریاضی",
+        "کمپیوتر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like math.» یعنی «کارخانگی‌ات را انجام بده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I like math.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do your homework.» یعنی «کارخانگی‌ات را انجام بده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Do your homework.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کارخانگی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "homework",
+        "homework"
+      ]
+    }
+  ]
+}

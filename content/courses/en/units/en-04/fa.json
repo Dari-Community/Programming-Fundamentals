@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "مرور بخش ۴",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Bread",
+        "نان"
+      ],
+      [
+        "Water",
+        "آب"
+      ],
+      [
+        "Apple",
+        "سیب"
+      ],
+      [
+        "Money",
+        "پول"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «انگور شیرین است.»",
+    "order": [
+      "Grapes",
+      "are",
+      "sweet."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Water» یعنی چه؟",
+      "speak": "Water",
+      "options": [
+        "آب",
+        "چای",
+        "برنج"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برنج» به انگلیسی کدام است؟",
+      "options": [
+        "Water",
+        "Rice",
+        "Tea"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Grapes» یعنی چه؟",
+      "speak": "Grapes",
+      "options": [
+        "تربوز",
+        "انگور",
+        "کیله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کیله» به انگلیسی کدام است؟",
+      "options": [
+        "Grapes",
+        "Watermelon",
+        "Banana"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How much?» یعنی چه؟",
+      "speak": "How much?",
+      "options": [
+        "خریدن",
+        "دکان",
+        "چند؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دکان» به انگلیسی کدام است؟",
+      "options": [
+        "Shop",
+        "How much?",
+        "Buy"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two bananas, please.» یعنی «دو کیله، لطفاً.».",
+      "speak": "Two bananas, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پول»",
+      "answer": [
+        "money"
+      ]
+    }
+  ]
+}

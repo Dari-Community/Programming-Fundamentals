@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "مرور بخش ۸",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Book",
+        "کتاب"
+      ],
+      [
+        "Pen",
+        "قلم"
+      ],
+      [
+        "Math",
+        "ریاضی"
+      ],
+      [
+        "What",
+        "چه"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ریاضی را دوست دارم.»",
+    "order": [
+      "I",
+      "like",
+      "math."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Pen» یعنی چه؟",
+      "speak": "Pen",
+      "options": [
+        "قلم",
+        "معلم",
+        "شاگرد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شاگرد» به انگلیسی کدام است؟",
+      "options": [
+        "Pen",
+        "Student",
+        "Teacher"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Computer» یعنی چه؟",
+      "speak": "Computer",
+      "options": [
+        "کارخانگی",
+        "کمپیوتر",
+        "درس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درس» به انگلیسی کدام است؟",
+      "options": [
+        "Computer",
+        "Homework",
+        "Lesson"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Where» یعنی چه؟",
+      "speak": "Where",
+      "options": [
+        "کی",
+        "چرا",
+        "کجا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چرا» به انگلیسی کدام است؟",
+      "options": [
+        "Why",
+        "Where",
+        "Who"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This lesson is easy.» یعنی «این درس آسان است.».",
+      "speak": "This lesson is easy.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چه»",
+      "answer": [
+        "what"
+      ]
+    }
+  ]
+}

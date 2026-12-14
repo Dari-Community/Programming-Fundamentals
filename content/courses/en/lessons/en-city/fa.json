@@ -1,0 +1,113 @@
+{
+  "title": "در شهر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بیا در شهر قدم بزنیم.",
+  "concept": [
+    {
+      "emoji": "🛣️",
+      "term": "Street",
+      "meaning": "سرک"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Park",
+      "meaning": "پارک"
+    },
+    {
+      "emoji": "🏦",
+      "term": "Bank",
+      "meaning": "بانک"
+    },
+    {
+      "emoji": "🚌",
+      "term": "Bus",
+      "meaning": "بس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The park is big.",
+          "meaning": "پارک بزرگ است."
+        },
+        {
+          "text": "I take the bus.",
+          "meaning": "من با بس می‌روم."
+        },
+        {
+          "text": "The bank is on this street.",
+          "meaning": "بانک در همین سرک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Street» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پارک",
+      "سرک",
+      "بانک"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پارک» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Park",
+        "Bank",
+        "Bus"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bus",
+      "options": [
+        "سرک",
+        "پارک",
+        "بس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The park is big.» یعنی «من با بس می‌روم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The park is big.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I take the bus.» یعنی «من با بس می‌روم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I take the bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بانک»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bank",
+        "bank"
+      ]
+    }
+  ]
+}

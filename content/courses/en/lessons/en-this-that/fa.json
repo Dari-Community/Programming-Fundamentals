@@ -1,0 +1,113 @@
+{
+  "title": "این و آن، بله و نه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با این چهار کلمه می‌توانی به چیزها اشاره کنی و جواب کوتاه بدهی.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "This",
+      "meaning": "این"
+    },
+    {
+      "emoji": "👈",
+      "term": "That",
+      "meaning": "آن"
+    },
+    {
+      "emoji": "✅",
+      "term": "Yes",
+      "meaning": "بله"
+    },
+    {
+      "emoji": "❌",
+      "term": "No",
+      "meaning": "نه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is a book.",
+          "meaning": "این یک کتاب است."
+        },
+        {
+          "text": "That is my bag.",
+          "meaning": "آن کیف من است."
+        },
+        {
+          "text": "Yes, it is.",
+          "meaning": "بله، است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«This» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "این",
+      "آن",
+      "بله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Yes",
+        "No",
+        "That"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "No",
+      "options": [
+        "این",
+        "نه",
+        "آن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is a book.» یعنی «آن کیف من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This is a book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«That is my bag.» یعنی «آن کیف من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "That is my bag.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بله»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "yes",
+        "yes"
+      ]
+    }
+  ]
+}

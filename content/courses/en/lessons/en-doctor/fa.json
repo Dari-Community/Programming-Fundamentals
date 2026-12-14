@@ -1,0 +1,113 @@
+{
+  "title": "نزد داکتر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اگر مریض شدی، این کلمه‌ها کمکت می‌کنند.",
+  "concept": [
+    {
+      "emoji": "🩺",
+      "term": "Doctor",
+      "meaning": "داکتر"
+    },
+    {
+      "emoji": "🤒",
+      "term": "Sick",
+      "meaning": "مریض"
+    },
+    {
+      "emoji": "💊",
+      "term": "Medicine",
+      "meaning": "دوا"
+    },
+    {
+      "emoji": "🏥",
+      "term": "Hospital",
+      "meaning": "شفاخانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am sick.",
+          "meaning": "من مریض هستم."
+        },
+        {
+          "text": "Take this medicine.",
+          "meaning": "این دوا را بخور."
+        },
+        {
+          "text": "The doctor is kind.",
+          "meaning": "داکتر مهربان است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Doctor» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داکتر",
+      "مریض",
+      "دوا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مریض» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Medicine",
+        "Hospital",
+        "Sick"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hospital",
+      "options": [
+        "داکتر",
+        "شفاخانه",
+        "مریض"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am sick.» یعنی «این دوا را بخور.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am sick.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Take this medicine.» یعنی «این دوا را بخور.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Take this medicine.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دوا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "medicine",
+        "medicine"
+      ]
+    }
+  ]
+}

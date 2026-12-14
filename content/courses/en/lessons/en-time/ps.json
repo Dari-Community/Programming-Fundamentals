@@ -1,0 +1,113 @@
+{
+  "title": "وخت او ساعت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "څو بجې دي؟ زده کړه چې وخت وپوښتې او ووایې.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "Time",
+      "meaning": "وخت"
+    },
+    {
+      "emoji": "🌞",
+      "term": "Morning",
+      "meaning": "سهار"
+    },
+    {
+      "emoji": "🌙",
+      "term": "Night",
+      "meaning": "شپه"
+    },
+    {
+      "emoji": "🕐",
+      "term": "O'clock",
+      "meaning": "بجې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "What time is it?",
+          "meaning": "څو بجې دي؟"
+        },
+        {
+          "text": "It is seven o'clock.",
+          "meaning": "اووه بجې دي."
+        },
+        {
+          "text": "Good night, Barfi!",
+          "meaning": "شپه دې پخیر، برفي!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Time» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "وخت",
+      "سهار",
+      "شپه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سهار» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Night",
+        "O'clock",
+        "Morning"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "O'clock",
+      "options": [
+        "وخت",
+        "بجې",
+        "سهار"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«What time is it?» یعنې «اووه بجې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What time is it?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is seven o'clock.» یعنې «اووه بجې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "It is seven o'clock.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شپه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "night",
+        "night"
+      ]
+    }
+  ]
+}

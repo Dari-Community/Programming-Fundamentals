@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۷ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Shirt",
+        "کمیس"
+      ],
+      [
+        "Shoes",
+        "بوټان"
+      ],
+      [
+        "Hot",
+        "ګرم"
+      ],
+      [
+        "Spring",
+        "پسرلی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نن هوا سړه ده.»",
+    "order": [
+      "It",
+      "is",
+      "cold",
+      "today."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Shoes» څه مانا لري؟",
+      "speak": "Shoes",
+      "options": [
+        "بوټان",
+        "خولۍ",
+        "کورتۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کورتۍ» په انګلیسي کوم دی؟",
+      "options": [
+        "Shoes",
+        "Coat",
+        "Hat"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cold» څه مانا لري؟",
+      "speak": "Cold",
+      "options": [
+        "باران",
+        "سوړ",
+        "واوره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«واوره» په انګلیسي کوم دی؟",
+      "options": [
+        "Cold",
+        "Rain",
+        "Snow"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Summer» څه مانا لري؟",
+      "speak": "Summer",
+      "options": [
+        "منی",
+        "ژمی",
+        "اوړی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژمی» په انګلیسي کوم دی؟",
+      "options": [
+        "Winter",
+        "Summer",
+        "Autumn"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is raining.» یعنې «باران اوري.».",
+      "speak": "It is raining.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پسرلی»",
+      "answer": [
+        "spring"
+      ]
+    }
+  ]
+}

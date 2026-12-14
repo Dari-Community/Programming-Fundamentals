@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "د ۴ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Bread",
+        "ډوډۍ"
+      ],
+      [
+        "Water",
+        "اوبه"
+      ],
+      [
+        "Apple",
+        "مڼه"
+      ],
+      [
+        "Money",
+        "پیسې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «انګور خواږه دي.»",
+    "order": [
+      "Grapes",
+      "are",
+      "sweet."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Water» څه مانا لري؟",
+      "speak": "Water",
+      "options": [
+        "اوبه",
+        "چای",
+        "وریجې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وریجې» په انګلیسي کوم دی؟",
+      "options": [
+        "Water",
+        "Rice",
+        "Tea"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Grapes» څه مانا لري؟",
+      "speak": "Grapes",
+      "options": [
+        "هندوانه",
+        "انګور",
+        "کېله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کېله» په انګلیسي کوم دی؟",
+      "options": [
+        "Grapes",
+        "Watermelon",
+        "Banana"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How much?» څه مانا لري؟",
+      "speak": "How much?",
+      "options": [
+        "اخیستل",
+        "دوکان",
+        "څومره؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوکان» په انګلیسي کوم دی؟",
+      "options": [
+        "Shop",
+        "How much?",
+        "Buy"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two bananas, please.» یعنې «دوه کېلې، مهرباني.».",
+      "speak": "Two bananas, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پیسې»",
+      "answer": [
+        "money"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "title": "راتلونکی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په will د سبا او خپلو پلانونو خبرې وکړه.",
+  "concept": [
+    {
+      "emoji": "🔮",
+      "term": "Will",
+      "meaning": "به (راتلونکی)"
+    },
+    {
+      "emoji": "🗒️",
+      "term": "Plan",
+      "meaning": "پلان"
+    },
+    {
+      "emoji": "📅",
+      "term": "Next week",
+      "meaning": "راتلونکې اونۍ"
+    },
+    {
+      "emoji": "⌛",
+      "term": "Soon",
+      "meaning": "ژر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I will call you.",
+          "meaning": "زه به تاته زنګ ووهم."
+        },
+        {
+          "text": "See you soon.",
+          "meaning": "ژر به دې وینم."
+        },
+        {
+          "text": "What is your plan?",
+          "meaning": "ستا پلان څه دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Will» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلان",
+      "به (راتلونکی)",
+      "راتلونکې اونۍ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلان» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Plan",
+        "Next week",
+        "Soon"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Soon",
+      "options": [
+        "به (راتلونکی)",
+        "پلان",
+        "ژر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I will call you.» یعنې «ژر به دې وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I will call you.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you soon.» یعنې «ژر به دې وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "See you soon.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «راتلونکې اونۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "next week",
+        "next week"
+      ]
+    }
+  ]
+}

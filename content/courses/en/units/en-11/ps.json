@@ -1,0 +1,110 @@
+{
+  "review": {
+    "title": "د ۱۱ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Cat",
+        "پیشو"
+      ],
+      [
+        "Dog",
+        "سپی"
+      ],
+      [
+        "Mountain",
+        "غر"
+      ],
+      [
+        "Big",
+        "لوی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «برفي په غرونو کې اوسېږي.»",
+    "order": [
+      "Barfi",
+      "lives",
+      "in",
+      "the",
+      "mountains."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Dog» څه مانا لري؟",
+      "speak": "Dog",
+      "options": [
+        "سپی",
+        "آس",
+        "مرغه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرغه» په انګلیسي کوم دی؟",
+      "options": [
+        "Dog",
+        "Bird",
+        "Horse"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«River» څه مانا لري؟",
+      "speak": "River",
+      "options": [
+        "ونه",
+        "سیند",
+        "ګل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګل» په انګلیسي کوم دی؟",
+      "options": [
+        "River",
+        "Tree",
+        "Flower"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Small» څه مانا لري؟",
+      "speak": "Small",
+      "options": [
+        "چټک",
+        "پیاوړی",
+        "کوچنی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیاوړی» په انګلیسي کوم دی؟",
+      "options": [
+        "Strong",
+        "Small",
+        "Fast"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This flower is beautiful.» یعنې «دا ګل ښکلی دی.».",
+      "speak": "This flower is beautiful.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لوی»",
+      "answer": [
+        "big"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۱۳",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Went",
+        "رفت"
+      ],
+      [
+        "Ate",
+        "خورد"
+      ],
+      [
+        "Was",
+        "بود (مفرد)"
+      ],
+      [
+        "Last week",
+        "هفتهٔ گذشته"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من خانه بودم.»",
+    "order": [
+      "I",
+      "was",
+      "at",
+      "home."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Ate» یعنی چه؟",
+      "speak": "Ate",
+      "options": [
+        "خورد",
+        "دید",
+        "نوشت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشت» به انگلیسی کدام است؟",
+      "options": [
+        "Ate",
+        "Wrote",
+        "Saw"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Were» یعنی چه؟",
+      "speak": "Were",
+      "options": [
+        "داشت",
+        "بودند",
+        "انجام داد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انجام داد» به انگلیسی کدام است؟",
+      "options": [
+        "Were",
+        "Had",
+        "Did"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Ago» یعنی چه؟",
+      "speak": "Ago",
+      "options": [
+        "قبل از",
+        "بعد از",
+        "پیش"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بعد از» به انگلیسی کدام است؟",
+      "options": [
+        "After",
+        "Ago",
+        "Before"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I had a red bag.» یعنی «یک بکس سرخ داشتم.».",
+      "speak": "I had a red bag.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «هفتهٔ گذشته»",
+      "answer": [
+        "last week"
+      ]
+    }
+  ]
+}

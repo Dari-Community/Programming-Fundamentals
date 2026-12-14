@@ -1,0 +1,113 @@
+{
+  "title": "کورنۍ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "راځه خپله کورنۍ په انګلیسي ور وپېژنو.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مور"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پلار"
+    },
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "ورور"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "This is my mother.",
+          "meaning": "دا زما مور ده."
+        },
+        {
+          "text": "I have one brother.",
+          "meaning": "زه یو ورور لرم."
+        },
+        {
+          "text": "My sister is a teacher.",
+          "meaning": "خور مې ښوونکې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mother» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلار",
+      "مور",
+      "ورور"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پلار» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Father",
+        "Brother",
+        "Sister"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sister",
+      "options": [
+        "مور",
+        "پلار",
+        "خور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is my mother.» یعنې «زه یو ورور لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This is my mother.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have one brother.» یعنې «زه یو ورور لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have one brother.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ورور»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "brother",
+        "brother"
+      ]
+    }
+  ]
+}

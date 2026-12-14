@@ -1,0 +1,113 @@
+{
+  "title": "می‌توانم، می‌خواهم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو چه کاری می‌توانی و چه چیزی می‌خواهی.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "Can",
+      "meaning": "می‌توانم"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Cannot",
+      "meaning": "نمی‌توانم"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Want",
+      "meaning": "می‌خواهم"
+    },
+    {
+      "emoji": "❗",
+      "term": "Need",
+      "meaning": "لازم دارم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I can swim.",
+          "meaning": "من می‌توانم شنا کنم."
+        },
+        {
+          "text": "I cannot see.",
+          "meaning": "نمی‌توانم ببینم."
+        },
+        {
+          "text": "I need help.",
+          "meaning": "کمک لازم دارم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Can» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نمی‌توانم",
+      "می‌خواهم",
+      "می‌توانم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نمی‌توانم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Want",
+        "Cannot",
+        "Need"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Need",
+      "options": [
+        "لازم دارم",
+        "می‌توانم",
+        "نمی‌توانم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I can swim.» یعنی «نمی‌توانم ببینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I can swim.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I cannot see.» یعنی «نمی‌توانم ببینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I cannot see.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «می‌خواهم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "want",
+        "want"
+      ]
+    }
+  ]
+}

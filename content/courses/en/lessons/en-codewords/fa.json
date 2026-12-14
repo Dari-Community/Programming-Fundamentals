@@ -1,0 +1,113 @@
+{
+  "title": "کلمه‌های کد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "این کلمه‌ها را در دورهٔ برنامه‌نویسی هم دیده‌ای!",
+  "concept": [
+    {
+      "emoji": "👩‍💻",
+      "term": "Code",
+      "meaning": "کد"
+    },
+    {
+      "emoji": "🐞",
+      "term": "Bug",
+      "meaning": "خطای برنامه"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Run",
+      "meaning": "اجرا کردن"
+    },
+    {
+      "emoji": "💾",
+      "term": "Save",
+      "meaning": "ذخیره کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I write code.",
+          "meaning": "من کد می‌نویسم."
+        },
+        {
+          "text": "Run the program.",
+          "meaning": "برنامه را اجرا کن."
+        },
+        {
+          "text": "I found a bug.",
+          "meaning": "یک خطا پیدا کردم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Code» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کد",
+      "خطای برنامه",
+      "اجرا کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خطای برنامه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Run",
+        "Save",
+        "Bug"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Save",
+      "options": [
+        "کد",
+        "ذخیره کردن",
+        "خطای برنامه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I write code.» یعنی «برنامه را اجرا کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I write code.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Run the program.» یعنی «برنامه را اجرا کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Run the program.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «اجرا کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "run",
+        "run"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "review": {
+    "title": "د ۱۴ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Will",
+        "به (راتلونکی)"
+      ],
+      [
+        "Plan",
+        "پلان"
+      ],
+      [
+        "Play",
+        "لوبه کول"
+      ],
+      [
+        "Visit",
+        "لیدنه کول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه فوټبال کوم.»",
+    "order": [
+      "I",
+      "play",
+      "football."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Plan» څه مانا لري؟",
+      "speak": "Plan",
+      "options": [
+        "پلان",
+        "راتلونکې اونۍ",
+        "ژر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژر» په انګلیسي کوم دی؟",
+      "options": [
+        "Plan",
+        "Soon",
+        "Next week"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Football» څه مانا لري؟",
+      "speak": "Football",
+      "options": [
+        "موسیقي",
+        "فوټبال",
+        "انځورول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«انځورول» په انګلیسي کوم دی؟",
+      "options": [
+        "Football",
+        "Music",
+        "Draw"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Friend» څه مانا لري؟",
+      "speak": "Friend",
+      "options": [
+        "مېله",
+        "دمه",
+        "ملګری"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دمه» په انګلیسي کوم دی؟",
+      "options": [
+        "Rest",
+        "Friend",
+        "Picnic"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Ali can draw.» یعنې «علي انځور کولای شي.».",
+      "speak": "Ali can draw.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لیدنه کول»",
+      "answer": [
+        "visit"
+      ]
+    }
+  ]
+}

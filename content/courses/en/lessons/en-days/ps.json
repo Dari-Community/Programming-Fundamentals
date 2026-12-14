@@ -1,0 +1,113 @@
+{
+  "title": "نن، سبا، پرون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د وخت په اړه خبرې وکړو: نن، سبا او پرون.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "Today",
+      "meaning": "نن"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "Tomorrow",
+      "meaning": "سبا"
+    },
+    {
+      "emoji": "⏮️",
+      "term": "Yesterday",
+      "meaning": "پرون"
+    },
+    {
+      "emoji": "🕌",
+      "term": "Friday",
+      "meaning": "جمعه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Today is Friday.",
+          "meaning": "نن جمعه ده."
+        },
+        {
+          "text": "See you tomorrow.",
+          "meaning": "سبا دې وینم."
+        },
+        {
+          "text": "Yesterday was cold.",
+          "meaning": "پرون سړه وه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Today» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سبا",
+      "نن",
+      "پرون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سبا» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Tomorrow",
+        "Yesterday",
+        "Friday"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Friday",
+      "options": [
+        "نن",
+        "سبا",
+        "جمعه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Today is Friday.» یعنې «سبا دې وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Today is Friday.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you tomorrow.» یعنې «سبا دې وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "See you tomorrow.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پرون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "yesterday",
+        "yesterday"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۱ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Hello",
+        "سلام"
+      ],
+      [
+        "Good morning",
+        "سهار مو پخیر"
+      ],
+      [
+        "I am",
+        "زه یم"
+      ],
+      [
+        "How are you?",
+        "څنګه یې؟"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما نوم ګلناز دی.»",
+    "order": [
+      "My",
+      "name",
+      "is",
+      "Gulnaz."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Good morning» څه مانا لري؟",
+      "speak": "Good morning",
+      "options": [
+        "سهار مو پخیر",
+        "مننه",
+        "په مخه دې ښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په مخه دې ښه» په انګلیسي کوم دی؟",
+      "options": [
+        "Good morning",
+        "Goodbye",
+        "Thank you"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«My name is» څه مانا لري؟",
+      "speak": "My name is",
+      "options": [
+        "زه د … یم",
+        "زما نوم … دی",
+        "ستا په لیدو خوښ شوم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ستا په لیدو خوښ شوم» په انګلیسي کوم دی؟",
+      "options": [
+        "My name is",
+        "I am from",
+        "Nice to meet you"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«I am fine» څه مانا لري؟",
+      "speak": "I am fine",
+      "options": [
+        "ښه",
+        "ستړی",
+        "زه ښه یم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ستړی» په انګلیسي کوم دی؟",
+      "options": [
+        "Tired",
+        "I am fine",
+        "Good"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Nice to meet you, Aryan.» یعنې «ستا په لیدو خوښ شوم، آرین.».",
+      "speak": "Nice to meet you, Aryan.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څنګه یې؟»",
+      "answer": [
+        "how are you?"
+      ]
+    }
+  ]
+}

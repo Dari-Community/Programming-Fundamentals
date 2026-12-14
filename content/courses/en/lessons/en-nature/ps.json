@@ -1,0 +1,113 @@
+{
+  "title": "طبیعت",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هندوکش غرونه، د آمو سیند، ونې او ګلان.",
+  "concept": [
+    {
+      "emoji": "⛰️",
+      "term": "Mountain",
+      "meaning": "غر"
+    },
+    {
+      "emoji": "🏞️",
+      "term": "River",
+      "meaning": "سیند"
+    },
+    {
+      "emoji": "🌲",
+      "term": "Tree",
+      "meaning": "ونه"
+    },
+    {
+      "emoji": "🌷",
+      "term": "Flower",
+      "meaning": "ګل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Barfi lives in the mountains.",
+          "meaning": "برفي په غرونو کې اوسېږي."
+        },
+        {
+          "text": "The river is long.",
+          "meaning": "سیند اوږد دی."
+        },
+        {
+          "text": "This flower is beautiful.",
+          "meaning": "دا ګل ښکلی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mountain» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سیند",
+      "ونه",
+      "غر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سیند» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Tree",
+        "River",
+        "Flower"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Flower",
+      "options": [
+        "ګل",
+        "غر",
+        "سیند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Barfi lives in the mountains.» یعنې «سیند اوږد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Barfi lives in the mountains.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The river is long.» یعنې «سیند اوږد دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The river is long.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tree",
+        "tree"
+      ]
+    }
+  ]
+}

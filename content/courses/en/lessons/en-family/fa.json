@@ -1,0 +1,113 @@
+{
+  "title": "خانواده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بیا خانواده‌ات را به انگلیسی معرفی کنیم.",
+  "concept": [
+    {
+      "emoji": "👩",
+      "term": "Mother",
+      "meaning": "مادر"
+    },
+    {
+      "emoji": "👨",
+      "term": "Father",
+      "meaning": "پدر"
+    },
+    {
+      "emoji": "👦",
+      "term": "Brother",
+      "meaning": "برادر"
+    },
+    {
+      "emoji": "👧",
+      "term": "Sister",
+      "meaning": "خواهر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my mother.",
+          "meaning": "این مادر من است."
+        },
+        {
+          "text": "I have one brother.",
+          "meaning": "من یک برادر دارم."
+        },
+        {
+          "text": "My sister is a teacher.",
+          "meaning": "خواهرم معلم است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mother» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پدر",
+      "مادر",
+      "برادر"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پدر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Father",
+        "Brother",
+        "Sister"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sister",
+      "options": [
+        "مادر",
+        "پدر",
+        "خواهر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is my mother.» یعنی «من یک برادر دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This is my mother.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have one brother.» یعنی «من یک برادر دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have one brother.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «برادر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "brother",
+        "brother"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "مرور بخش ۷",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Shirt",
+        "پیراهن"
+      ],
+      [
+        "Shoes",
+        "بوت"
+      ],
+      [
+        "Hot",
+        "گرم"
+      ],
+      [
+        "Spring",
+        "بهار"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «امروز هوا سرد است.»",
+    "order": [
+      "It",
+      "is",
+      "cold",
+      "today."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Shoes» یعنی چه؟",
+      "speak": "Shoes",
+      "options": [
+        "بوت",
+        "کلاه",
+        "کرتی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کرتی» به انگلیسی کدام است؟",
+      "options": [
+        "Shoes",
+        "Coat",
+        "Hat"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cold» یعنی چه؟",
+      "speak": "Cold",
+      "options": [
+        "باران",
+        "سرد",
+        "برف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برف» به انگلیسی کدام است؟",
+      "options": [
+        "Cold",
+        "Rain",
+        "Snow"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Summer» یعنی چه؟",
+      "speak": "Summer",
+      "options": [
+        "خزان",
+        "زمستان",
+        "تابستان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زمستان» به انگلیسی کدام است؟",
+      "options": [
+        "Winter",
+        "Summer",
+        "Autumn"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is raining.» یعنی «باران می‌بارد.».",
+      "speak": "It is raining.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بهار»",
+      "answer": [
+        "spring"
+      ]
+    }
+  ]
+}

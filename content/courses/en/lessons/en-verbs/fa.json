@@ -1,0 +1,113 @@
+{
+  "title": "کارهای روزانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل یعنی کار. با چهار فعل ساده جمله بساز.",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "Eat",
+      "meaning": "خوردن"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Go",
+      "meaning": "رفتن"
+    },
+    {
+      "emoji": "📖",
+      "term": "Read",
+      "meaning": "خواندن"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Write",
+      "meaning": "نوشتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I read a book.",
+          "meaning": "من کتاب می‌خوانم."
+        },
+        {
+          "text": "We go to school.",
+          "meaning": "ما به مکتب می‌رویم."
+        },
+        {
+          "text": "She writes code.",
+          "meaning": "او کد می‌نویسد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eat» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رفتن",
+      "خواندن",
+      "خوردن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رفتن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Read",
+        "Go",
+        "Write"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Write",
+      "options": [
+        "نوشتن",
+        "خوردن",
+        "رفتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I read a book.» یعنی «ما به مکتب می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I read a book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We go to school.» یعنی «ما به مکتب می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We go to school.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خواندن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "read",
+        "read"
+      ]
+    }
+  ]
+}

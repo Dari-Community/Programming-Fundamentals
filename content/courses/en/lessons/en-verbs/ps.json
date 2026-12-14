@@ -1,0 +1,113 @@
+{
+  "title": "ورځني کارونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "فعل یعنې کار. په څلورو ساده فعلونو جمله جوړه کړه.",
+  "concept": [
+    {
+      "emoji": "🍽️",
+      "term": "Eat",
+      "meaning": "خوړل"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Go",
+      "meaning": "تلل"
+    },
+    {
+      "emoji": "📖",
+      "term": "Read",
+      "meaning": "لوستل"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Write",
+      "meaning": "لیکل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I read a book.",
+          "meaning": "زه کتاب لولم."
+        },
+        {
+          "text": "We go to school.",
+          "meaning": "موږ ښوونځي ته ځو."
+        },
+        {
+          "text": "She writes code.",
+          "meaning": "هغه کوډ لیکي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eat» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تلل",
+      "لوستل",
+      "خوړل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تلل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Read",
+        "Go",
+        "Write"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Write",
+      "options": [
+        "لیکل",
+        "خوړل",
+        "تلل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I read a book.» یعنې «موږ ښوونځي ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I read a book.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We go to school.» یعنې «موږ ښوونځي ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We go to school.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لوستل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "read",
+        "read"
+      ]
+    }
+  ]
+}

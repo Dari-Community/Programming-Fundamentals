@@ -1,0 +1,113 @@
+{
+  "title": "خودت را معرفی کن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با سه جملهٔ کوتاه می‌توانی خودت را به هر کسی معرفی کنی.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "I am",
+      "meaning": "من هستم"
+    },
+    {
+      "emoji": "📛",
+      "term": "My name is",
+      "meaning": "نام من … است"
+    },
+    {
+      "emoji": "🌍",
+      "term": "I am from",
+      "meaning": "من از … هستم"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Nice to meet you",
+      "meaning": "از دیدنت خوشحالم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "My name is Gulnaz.",
+          "meaning": "نام من گلناز است."
+        },
+        {
+          "text": "I am from Herat.",
+          "meaning": "من از هرات هستم."
+        },
+        {
+          "text": "Nice to meet you, Aryan.",
+          "meaning": "از دیدنت خوشحالم، آرین."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I am» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نام من … است",
+      "من از … هستم",
+      "من هستم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نام من … است» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "I am from",
+        "My name is",
+        "Nice to meet you"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Nice to meet you",
+      "options": [
+        "از دیدنت خوشحالم",
+        "من هستم",
+        "نام من … است"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My name is Gulnaz.» یعنی «من از هرات هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My name is Gulnaz.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Herat.» یعنی «من از هرات هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am from Herat.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «من از … هستم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "i am from",
+        "i am from"
+      ]
+    }
+  ]
+}

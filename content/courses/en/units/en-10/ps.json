@@ -1,0 +1,109 @@
+{
+  "review": {
+    "title": "د ۱۰ برخې بیاکتنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Engineer",
+        "انجنیر"
+      ],
+      [
+        "Farmer",
+        "بزګر"
+      ],
+      [
+        "Work",
+        "کار کول"
+      ],
+      [
+        "Meeting",
+        "غونډه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه هره ورځ کار کوم.»",
+    "order": [
+      "I",
+      "work",
+      "every",
+      "day."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Farmer» څه مانا لري؟",
+      "speak": "Farmer",
+      "options": [
+        "بزګر",
+        "ډرېور",
+        "پخلی کوونکی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پخلی کوونکی» په انګلیسي کوم دی؟",
+      "options": [
+        "Farmer",
+        "Cook",
+        "Driver"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Help» څه مانا لري؟",
+      "speak": "Help",
+      "options": [
+        "جوړول",
+        "مرسته کول",
+        "پیلول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیلول» په انګلیسي کوم دی؟",
+      "options": [
+        "Help",
+        "Make",
+        "Start"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Email» څه مانا لري؟",
+      "speak": "Email",
+      "options": [
+        "ټیلیفون",
+        "دنده",
+        "برېښنالیک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دنده» په انګلیسي کوم دی؟",
+      "options": [
+        "Job",
+        "Email",
+        "Phone"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We start at eight.» یعنې «موږ اته بجې پیل کوو.».",
+      "speak": "We start at eight.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غونډه»",
+      "answer": [
+        "meeting"
+      ]
+    }
+  ]
+}
