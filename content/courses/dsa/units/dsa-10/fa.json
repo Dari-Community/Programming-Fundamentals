@@ -1,0 +1,72 @@
+{
+  "review": {
+    "title": "مرور الگوهای هش",
+    "intro": "هر مفهوم را به معنایش وصل کن و قدم‌های Two Sum با hash map را مرتب کن.",
+    "pairs": [
+      [
+        "Set",
+        "فقط عنصرهای یکتا"
+      ],
+      [
+        "شمارنده",
+        "کلید ← تعداد"
+      ],
+      [
+        "Anagram",
+        "همان حروف با ترتیب دیگر"
+      ],
+      [
+        "Two Sum",
+        "دو عدد که جمعشان target است"
+      ]
+    ],
+    "orderTitle": "قدم‌های Two Sum با hash map را مرتب کن",
+    "order": [
+      "برای هر عدد x، مقدار target - x را حساب کن",
+      "ببین آیا آن عدد در hash map هست",
+      "اگر نبود، x را در hash map بگذار"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "set([5, 5, 6]) چند عنصر دارد؟",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "Two Sum با hash map به حافظهٔ اضافهٔ O(n) نیاز دارد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "در کلمهٔ banana حرف a چند بار آمده؟",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "race و care anagram یکدیگر نیستند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "Two Sum با دو حلقهٔ تو در تو چه Big O دارد؟",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 0
+    }
+  ]
+}

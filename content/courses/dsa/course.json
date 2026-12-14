@@ -84,6 +84,198 @@
         "dsa-graph",
         "dsa-bfs"
       ]
+    },
+    {
+      "id": "dsa-06",
+      "title": {
+        "fa": "پیچیدگی به‌طور عمیق",
+        "ps": "پېچلتیا په ژوره توګه"
+      },
+      "description": {
+        "fa": "پیچیدگی حافظه، بهترین و بدترین حالت، و لگاریتم.",
+        "ps": "د حافظې پېچلتیا، تر ټولو ښه او بد حالت، او لوګاریتم."
+      },
+      "lessons": [
+        "dsa-space",
+        "dsa-cases",
+        "dsa-log"
+      ]
+    },
+    {
+      "id": "dsa-07",
+      "title": {
+        "fa": "ترفندهای آرایه و رشته",
+        "ps": "د اره او سټرنګ تخنیکونه"
+      },
+      "description": {
+        "fa": "دو اشاره‌گر، پنجرهٔ لغزان و مجموع پیشوندی.",
+        "ps": "دوه اشاره‌ګر، ښوییدونکې کړکۍ او مخکینۍ ټولګه."
+      },
+      "lessons": [
+        "dsa-two-pointers",
+        "dsa-sliding-window",
+        "dsa-prefix-sum"
+      ]
+    },
+    {
+      "id": "dsa-08",
+      "title": {
+        "fa": "روش‌های دیگر مرتب‌سازی",
+        "ps": "د ترتیبولو نورې لارې"
+      },
+      "description": {
+        "fa": "Selection و Insertion Sort، Quick Sort، مرتب‌سازی پایدار و Counting Sort.",
+        "ps": "Selection او Insertion Sort، Quick Sort، ثابت ترتیبول او Counting Sort."
+      },
+      "lessons": [
+        "dsa-selection-insertion",
+        "dsa-quick",
+        "dsa-counting-stable"
+      ]
+    },
+    {
+      "id": "dsa-09",
+      "title": {
+        "fa": "لیست‌ها و پشته‌های پیشرفته",
+        "ps": "پرمختللي لیستونه او Stack"
+      },
+      "description": {
+        "fa": "لیست دوطرفه، Deque، اشاره‌گر تند و کند، و الگوهای پشته.",
+        "ps": "دوه اړخیز لیست، Deque، چټک او ورو اشاره‌ګر، او د Stack نمونې."
+      },
+      "lessons": [
+        "dsa-doubly-deque",
+        "dsa-fast-slow",
+        "dsa-stack-patterns"
+      ]
+    },
+    {
+      "id": "dsa-10",
+      "title": {
+        "fa": "الگوهای هش",
+        "ps": "د هش نمونې"
+      },
+      "description": {
+        "fa": "Set، شمردن تکرار، anagram و Two Sum.",
+        "ps": "Set، د تکرار شمېرل، anagram او Two Sum."
+      },
+      "lessons": [
+        "dsa-set",
+        "dsa-frequency",
+        "dsa-two-sum"
+      ]
+    },
+    {
+      "id": "dsa-11",
+      "title": {
+        "fa": "درخت‌های پیشرفته",
+        "ps": "پرمختللې ونې"
+      },
+      "description": {
+        "fa": "پیمایش درخت، Heap و Trie.",
+        "ps": "د ونې کتنه (Traversal)، Heap او Trie."
+      },
+      "lessons": [
+        "dsa-traversal",
+        "dsa-heap",
+        "dsa-trie"
+      ]
+    },
+    {
+      "id": "dsa-12",
+      "title": {
+        "fa": "الگوریتم‌های گراف",
+        "ps": "د ګراف الګوریتمونه"
+      },
+      "description": {
+        "fa": "نگه‌داشتن گراف، کوتاه‌ترین راه با Dijkstra و ترتیب توپولوژیک.",
+        "ps": "د ګراف ساتل، له Dijkstra سره لنډه لار او توپولوژیک ترتیب."
+      },
+      "lessons": [
+        "dsa-graph-repr",
+        "dsa-dijkstra",
+        "dsa-topo"
+      ]
+    },
+    {
+      "id": "dsa-13",
+      "title": {
+        "fa": "وصل کردن گراف‌ها",
+        "ps": "د ګرافونو نښلول"
+      },
+      "description": {
+        "fa": "Union-Find، درخت پوشای کمینه با Kruskal و پیدا کردن حلقه.",
+        "ps": "Union-Find، له Kruskal سره لږترلږه پوښونکې ونه او د کړۍ موندل."
+      },
+      "lessons": [
+        "dsa-union-find",
+        "dsa-mst",
+        "dsa-cycle"
+      ]
+    },
+    {
+      "id": "dsa-14",
+      "title": {
+        "fa": "عقب‌گرد (Backtracking)",
+        "ps": "شاتګ (Backtracking)"
+      },
+      "description": {
+        "fa": "امتحان کن و پس بگیر، زیرمجموعه‌ها و جایگشت‌ها، و N-Queens.",
+        "ps": "ازمویل او بېرته اخیستل، فرعي ټولګې او ترتیبونه، او N-Queens."
+      },
+      "lessons": [
+        "dsa-backtracking",
+        "dsa-subsets-perms",
+        "dsa-n-queens"
+      ]
+    },
+    {
+      "id": "dsa-15",
+      "title": {
+        "fa": "الگوریتم‌های حریصانه (Greedy)",
+        "ps": "حریص الګوریتمونه (Greedy)"
+      },
+      "description": {
+        "fa": "بهترین انتخاب در هر قدم، زمان‌بندی فعالیت‌ها و جاهایی که Greedy اشتباه می‌کند.",
+        "ps": "په هر ګام کې غوره انتخاب، د فعالیتونو مهالوېش او هغه ځایونه چې Greedy پکې تېروځي."
+      },
+      "lessons": [
+        "dsa-greedy",
+        "dsa-intervals",
+        "dsa-greedy-fails"
+      ]
+    },
+    {
+      "id": "dsa-16",
+      "title": {
+        "fa": "برنامه‌نویسی پویا (DP)",
+        "ps": "ډینامیک پروګرام‌لیکنه (DP)"
+      },
+      "description": {
+        "fa": "Memoization، جدول از پایین به بالا، کوله‌پشتی و LCS.",
+        "ps": "Memoization، له لاندې نه پورته جدول، Knapsack او LCS."
+      },
+      "lessons": [
+        "dsa-memo",
+        "dsa-tabulation",
+        "dsa-knapsack-lcs"
+      ]
+    },
+    {
+      "id": "dsa-17",
+      "title": {
+        "fa": "حل مسئله برای مصاحبه",
+        "ps": "د مرکې لپاره د ستونزو حل"
+      },
+      "description": {
+        "fa": "بیت‌ها، انتخاب ساختار داده درست و قدم‌های حل مسئله.",
+        "ps": "بیټونه، د سم ډېټا جوړښت انتخاب او د ستونزې د حل ګامونه."
+      },
+      "lessons": [
+        "dsa-bits",
+        "dsa-choose-structure",
+        "dsa-interview-steps"
+      ]
     }
   ]
 }

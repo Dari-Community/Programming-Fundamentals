@@ -1,0 +1,83 @@
+{
+  "title": "د ونې کتنه (Traversal)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Traversal یعنې د ونې د ټولو غوټو کتل په یو ټاکلي ترتیب. څلور مشهور ترتیبونه لرو: preorder، inorder، postorder او level order.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "Preorder",
+      "meaning": "لومړی ریښه، بیا کیڼ، بیا ښی"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Inorder",
+      "meaning": "لومړی کیڼ، بیا ریښه، بیا ښی"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Postorder",
+      "meaning": "لومړی کیڼ، بیا ښی، په پای کې ریښه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "درې ژور ترتیبونه",
+      "text": "زموږ ونه: ریښه 5، کیڼ ماشوم 3 (له 1 او 4 ماشومانو سره) او ښی ماشوم 8. د دریو ترتیبونو توپیر یوازې دا دی چې ریښه کله کتل کېږي.",
+      "exampleTitle": "ونه 5",
+      "steps": [
+        "Preorder: 5, 3, 1, 4, 8",
+        "Inorder: 1, 3, 4, 5, 8",
+        "Postorder: 1, 4, 3, 8, 5"
+      ]
+    },
+    {
+      "title": "Level order او د BST راز",
+      "text": "Level order ونه پوړ په پوړ له Queue سره ګوري، لکه د ښوونځي په انګړ کې د زده‌کوونکو شمېرل لیکه په لیکه. یو طلايي ټکی: د هر BST inorder تل ترتیب شوی وي.",
+      "exampleTitle": "همغه ونه 5",
+      "steps": [
+        "Level order: 5, 3, 8, 1, 4 (له Queue سره)",
+        "دا ونه یو BST دی.",
+        "نو Inorder یې ترتیب شوی دی: 1, 3, 4, 5, 8"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "هغه ونه چې ریښه یې 2، کیڼ ماشوم 1 او ښی ماشوم 3 دی: Postorder یې څه دی؟",
+    "options": [
+      "1, 2, 3",
+      "2, 1, 3",
+      "1, 3, 2"
+    ],
+    "answer": 2,
+    "success": "آفرین! Postorder: کیڼ (1)، ښی (3)، په پای کې ریښه (2).",
+    "retry": "په Postorder کې ریښه په پای کې راځي."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "د یو BST Inorder کوم ترتیب لري؟",
+      "options": [
+        "له کوچني تر لوی ترتیب",
+        "ګډوډ",
+        "له لوی تر کوچني ترتیب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "Level order ونه پوړ په پوړ له Queue سره ګوري.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په کوم Traversal کې ریښه لومړی کتل کېږي؟ (په انګلیسي)",
+      "answer": [
+        "preorder",
+        "Preorder",
+        "pre-order",
+        "Pre-order"
+      ]
+    }
+  ]
+}

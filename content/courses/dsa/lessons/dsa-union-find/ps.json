@@ -1,0 +1,81 @@
+{
+  "title": "جلا ټولګې (Union-Find)",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Union-Find ډلې ساتي او دوه چټک کارونه کوي: د هر غړي د ډلې موندل، او د دوو ډلو یو کول.",
+  "concept": [
+    {
+      "emoji": "🔍",
+      "term": "find",
+      "meaning": "د یو غړي د ډلې مشر (ریښه) پیدا کوي"
+    },
+    {
+      "emoji": "🤝",
+      "term": "union",
+      "meaning": "دوه ډلې سره یوه کوي"
+    },
+    {
+      "emoji": "🛤️",
+      "term": "د لارې لنډول",
+      "meaning": "په find کې هر غړی نېغ له ډلې مشر سره تړل کېږي چې بل ځل چټک شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "بېلګه: د ښوونځي د کرکټ ټیمونه",
+      "text": "هر زده‌کوونکی لومړی خپل ټیم دی. کله چې دوه ټیمونه یو شي، د یوه مشر د بل مشر لاندې ځي. د دې پوهېدو لپاره چې دوه زده‌کوونکي په یوه ټیم کې دي، د دواړو مشر پیدا کوو.",
+      "exampleTitle": "union او find",
+      "steps": [
+        "union(Ahmad, Karim) ← یو ټیم",
+        "union(Karim, Wali) ← درې واړه یو ټیم",
+        "find(Wali) == find(Ahmad) ← هو، یو ټیم دي"
+      ]
+    },
+    {
+      "title": "د لارې لنډول",
+      "text": "که د Wali → Karim → Ahmad ځنځیر اوږد وي، find ورو کېږي. د لارې په لنډولو، له لومړي find وروسته Wali نېغ Ahmad ته اشاره کوي. له union by rank سره، هر کار نږدې O(1) کېږي.",
+      "exampleTitle": "کوچنی کوډ",
+      "steps": [
+        "def find(x):",
+        "    if parent[x] != x: parent[x] = find(parent[x])",
+        "    return parent[x]"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له union(1,2) او union(3,4) وروسته، آیا 1 او 4 په یوه ډله کې دي؟",
+    "options": [
+      "هو",
+      "نه"
+    ],
+    "answer": 1,
+    "success": "سم دی! 1 او 2 یوه ډله ده او 3 او 4 بله؛ دا دواړه لا یو شوي نه دي.",
+    "retry": "د 1 او 4 مشر جلا جلا پیدا کړه."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم کار دوه ډلې یوه کوي؟",
+      "options": [
+        "find",
+        "union",
+        "sort"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "د لارې لنډول راتلونکي find چټکوي.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "هغه کار چې د یو غړي د ډلې مشر بېرته ورکوي څه نومېږي؟",
+      "answer": [
+        "find",
+        "Find",
+        "FIND"
+      ]
+    }
+  ]
+}

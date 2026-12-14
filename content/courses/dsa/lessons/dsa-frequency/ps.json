@@ -1,0 +1,82 @@
+{
+  "title": "له Hash Map سره د تکرار شمېرل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "له hash map سره شمېرو چې هر شی څو ځله راغلی: کیلي پخپله هغه شی دی او ارزښت یې شمېر. په همدې پوهېږو چې دوه کلمې anagram دي که نه.",
+  "concept": [
+    {
+      "emoji": "🧮",
+      "term": "شمېرونکی",
+      "meaning": "hash map چې کیلي یې شی او ارزښت یې شمېر دی"
+    },
+    {
+      "emoji": "🔤",
+      "term": "Anagram",
+      "meaning": "دوه کلمې له همغو تورو، خو په بل ترتیب"
+    },
+    {
+      "emoji": "⚡",
+      "term": "O(n)",
+      "meaning": "هر عنصر یوازې یو ځل کتل کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "بېلګه: د تورو شمېرل",
+      "text": "د ټولګي ښوونکی پوښتي چې د banana په کلمه کې هر توری څو ځله راغلی. توري یو یو لولو او د هر یوه شمېر یو زیاتوو.",
+      "exampleTitle": "د banana شمېرل",
+      "steps": [
+        "count = {}",
+        "for ch in word: count[ch] = count.get(ch, 0) + 1",
+        "پایله: {'b': 1, 'a': 3, 'n': 2}"
+      ]
+    },
+    {
+      "title": "د Anagram کتل",
+      "text": "listen او silent دواړه همغه توري په همغه شمېر لري، نو anagram دي. د دواړو شمېر جوړوو او پرتله کوو یې: O(n). بله لاره د تورو ترتیبول دي چې O(n log n) دي.",
+      "exampleTitle": "listen او silent",
+      "steps": [
+        "د listen شمېر: l1 i1 s1 t1 e1 n1",
+        "د silent شمېر: s1 i1 l1 e1 n1 t1",
+        "دواړه شمېرونه برابر دي، نو anagram دي."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د kandahar په کلمه کې توری a څو ځله راغلی؟",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "success": "آفرین! k-a-n-d-a-h-a-r: درې ځله a.",
+    "retry": "توري یو یو وشمېره."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کومه جوړه anagram ده؟",
+      "options": [
+        "cat / cut",
+        "apple / apply",
+        "listen / silent"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "له hash map سره د یوې کلمې د ټولو تورو د تکرار شمېرل O(n) دي.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "هغې کلمې ته چې د بلې کلمې له همغو تورو جوړه شوې وي څه وايي؟ (په انګلیسي)",
+      "answer": [
+        "anagram",
+        "Anagram",
+        "اناګرام"
+      ]
+    }
+  ]
+}

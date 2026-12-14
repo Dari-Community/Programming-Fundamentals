@@ -1,0 +1,82 @@
+{
+  "title": "شمردن تکرار با Hash Map",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با hash map می‌شماریم هر چیز چند بار آمده: کلید خود چیز است و مقدار تعدادش. با همین می‌فهمیم دو کلمه anagram هستند یا نه.",
+  "concept": [
+    {
+      "emoji": "🧮",
+      "term": "شمارنده",
+      "meaning": "hash map که کلیدش چیز و مقدارش تعداد است"
+    },
+    {
+      "emoji": "🔤",
+      "term": "Anagram",
+      "meaning": "دو کلمه با همان حروف، اما با ترتیب دیگر"
+    },
+    {
+      "emoji": "⚡",
+      "term": "O(n)",
+      "meaning": "هر عنصر فقط یک بار دیده می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "مثال: شمردن حروف",
+      "text": "معلم صنف می‌پرسد در کلمهٔ banana هر حرف چند بار آمده. حرف‌ها را یکی‌یکی می‌خوانیم و شمارش هر کدام را یکی زیاد می‌کنیم.",
+      "exampleTitle": "شمردن banana",
+      "steps": [
+        "count = {}",
+        "for ch in word: count[ch] = count.get(ch, 0) + 1",
+        "نتیجه: {'b': 1, 'a': 3, 'n': 2}"
+      ]
+    },
+    {
+      "title": "بررسی Anagram",
+      "text": "listen و silent هر دو همان حروف را با همان تعداد دارند، پس anagram هستند. شمارش هر دو را می‌سازیم و مقایسه می‌کنیم: O(n). راه دیگر مرتب کردن حروف است که O(n log n) است.",
+      "exampleTitle": "listen و silent",
+      "steps": [
+        "شمارش listen: l1 i1 s1 t1 e1 n1",
+        "شمارش silent: s1 i1 l1 e1 n1 t1",
+        "دو شمارش برابرند، پس anagram هستند."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در کلمهٔ kandahar حرف a چند بار آمده؟",
+    "options": [
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "success": "آفرین! k-a-n-d-a-h-a-r: سه بار a.",
+    "retry": "حرف‌ها را یکی‌یکی بشمار."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام جفت anagram است؟",
+      "options": [
+        "cat / cut",
+        "apple / apply",
+        "listen / silent"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "شمردن تکرار همهٔ حروف یک کلمه با hash map، O(n) است.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به کلمه‌ای که با همان حروف کلمهٔ دیگر ساخته شده چه می‌گویند؟ (به انگلیسی)",
+      "answer": [
+        "anagram",
+        "Anagram",
+        "اناگرام"
+      ]
+    }
+  ]
+}

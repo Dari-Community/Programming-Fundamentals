@@ -1,0 +1,72 @@
+{
+  "review": {
+    "title": "مرور روش‌های دیگر مرتب‌سازی",
+    "intro": "مفهوم‌ها را وصل کن و قدم‌های Quick Sort را مرتب کن.",
+    "pairs": [
+      [
+        "Selection Sort",
+        "هر دور کوچک‌ترین را جلو می‌آورد"
+      ],
+      [
+        "Insertion Sort",
+        "برای لیست تقریباً مرتب خوب است"
+      ],
+      [
+        "Pivot",
+        "عنصر مقایسه در Quick Sort"
+      ],
+      [
+        "Stable",
+        "مساوی‌ها ترتیب اول خود را نگه می‌دارند"
+      ]
+    ],
+    "orderTitle": "قدم‌های Quick Sort را مرتب کن",
+    "order": [
+      "یک pivot انتخاب کن",
+      "partition: کوچک‌ترها یک طرف، بزرگ‌ترها طرف دیگر",
+      "هر طرف را با همین روش مرتب کن"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بدترین حالت Quick Sort چیست؟",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "Insertion Sort برای لیست تقریباً مرتب سریع است.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "Counting Sort چه Big O دارد؟",
+      "options": [
+        "O(n + k)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "در مرتب‌سازی پایدار، ترتیب عنصرهای مساوی ممکن است عوض شود.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "Selection Sort در دور اول روی [4, 1, 3] کدام عدد را به جلو می‌آورد؟",
+      "options": [
+        "4",
+        "3",
+        "1"
+      ],
+      "answer": 2
+    }
+  ]
+}

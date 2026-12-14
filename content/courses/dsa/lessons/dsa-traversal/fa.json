@@ -1,0 +1,83 @@
+{
+  "title": "پیمایش درخت",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "پیمایش یعنی دیدن همهٔ گره‌های درخت به یک ترتیب مشخص. چهار ترتیب مشهور داریم: preorder، inorder، postorder و level order.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "Preorder",
+      "meaning": "اول ریشه، بعد چپ، بعد راست"
+    },
+    {
+      "emoji": "2️⃣",
+      "term": "Inorder",
+      "meaning": "اول چپ، بعد ریشه، بعد راست"
+    },
+    {
+      "emoji": "3️⃣",
+      "term": "Postorder",
+      "meaning": "اول چپ، بعد راست، در آخر ریشه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سه ترتیب عمقی",
+      "text": "درخت ما: ریشه 5، فرزند چپ 3 (با فرزندهای 1 و 4) و فرزند راست 8. فرق سه ترتیب فقط در این است که ریشه کِی دیده می‌شود.",
+      "exampleTitle": "درخت 5",
+      "steps": [
+        "Preorder: 5, 3, 1, 4, 8",
+        "Inorder: 1, 3, 4, 5, 8",
+        "Postorder: 1, 4, 3, 8, 5"
+      ]
+    },
+    {
+      "title": "Level order و راز BST",
+      "text": "Level order درخت را لایه‌به‌لایه با صف می‌بیند، مثل شمردن شاگردها ردیف به ردیف در صحن مکتب. یک نکتهٔ طلایی: inorder هر BST همیشه مرتب است.",
+      "exampleTitle": "همان درخت 5",
+      "steps": [
+        "Level order: 5, 3, 8, 1, 4 (با صف)",
+        "این درخت یک BST است.",
+        "پس Inorder آن مرتب است: 1, 3, 4, 5, 8"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "درخت با ریشهٔ 2، فرزند چپ 1 و فرزند راست 3: Postorder آن چیست؟",
+    "options": [
+      "1, 2, 3",
+      "2, 1, 3",
+      "1, 3, 2"
+    ],
+    "answer": 2,
+    "success": "آفرین! Postorder: چپ (1)، راست (3)، در آخر ریشه (2).",
+    "retry": "در Postorder ریشه آخر می‌آید."
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "Inorder یک BST چه ترتیبی دارد؟",
+      "options": [
+        "مرتب صعودی",
+        "تصادفی",
+        "مرتب نزولی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "Level order درخت را لایه‌به‌لایه با صف پیمایش می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "در کدام پیمایش ریشه اول دیده می‌شود؟ (به انگلیسی)",
+      "answer": [
+        "preorder",
+        "Preorder",
+        "pre-order",
+        "Pre-order"
+      ]
+    }
+  ]
+}

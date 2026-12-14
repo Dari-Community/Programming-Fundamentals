@@ -1,0 +1,72 @@
+{
+  "review": {
+    "title": "د هش نمونو بیاکتنه",
+    "intro": "هر مفهوم له خپلې معنا سره ونښلوه او له hash map سره د Two Sum ګامونه ترتیب کړه.",
+    "pairs": [
+      [
+        "Set",
+        "یوازې یوځلي عنصرونه"
+      ],
+      [
+        "شمېرونکی",
+        "کیلي ← شمېر"
+      ],
+      [
+        "Anagram",
+        "همغه توري په بل ترتیب"
+      ],
+      [
+        "Two Sum",
+        "دوه شمېرې چې ټولګه یې target وي"
+      ]
+    ],
+    "orderTitle": "له hash map سره د Two Sum ګامونه ترتیب کړه",
+    "order": [
+      "د هرې شمېرې x لپاره target - x حساب کړه",
+      "وګوره چې هغه شمېره په hash map کې شته",
+      "که نه وه، x په hash map کې کېږده"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "set([5, 5, 6]) څو عنصره لري؟",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "Two Sum له hash map سره O(n) اضافي حافظې ته اړتیا لري.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د banana په کلمه کې توری a څو ځله راغلی؟",
+      "options": [
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "race او care یو د بل anagram نه دي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د دوو دننه په دننه حلقو سره Two Sum کوم Big O لري؟",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(1)"
+      ],
+      "answer": 0
+    }
+  ]
+}

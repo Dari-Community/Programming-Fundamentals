@@ -1,0 +1,72 @@
+{
+  "review": {
+    "title": "د ترتیبولو د نورو لارو بیاکتنه",
+    "intro": "مفاهیم ونښلوه او د Quick Sort ګامونه ترتیب کړه.",
+    "pairs": [
+      [
+        "Selection Sort",
+        "په هر پړاو کې تر ټولو کوچنی مخ ته راوړي"
+      ],
+      [
+        "Insertion Sort",
+        "د نږدې منظم لیست لپاره ښه دی"
+      ],
+      [
+        "Pivot",
+        "په Quick Sort کې د پرتلې عنصر"
+      ],
+      [
+        "Stable",
+        "برابر عنصرونه خپل لومړنی ترتیب ساتي"
+      ]
+    ],
+    "orderTitle": "د Quick Sort ګامونه ترتیب کړه",
+    "order": [
+      "یو pivot وټاکه",
+      "partition: کوچني یوې خوا ته، لوی بلې خوا ته",
+      "هره خوا په همدې لاره منظمه کړه"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "د Quick Sort تر ټولو بد حالت څه دی؟",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(n)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "Insertion Sort د نږدې منظم لیست لپاره چټک دی.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "Counting Sort کوم Big O لري؟",
+      "options": [
+        "O(n + k)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "په ثابت ترتیبول کې کېدای شي د برابرو عنصرونو ترتیب بدل شي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "Selection Sort په لومړي پړاو کې پر [4, 1, 3] کومه شمېره مخ ته راوړي؟",
+      "options": [
+        "4",
+        "3",
+        "1"
+      ],
+      "answer": 2
+    }
+  ]
+}
