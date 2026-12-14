@@ -200,7 +200,7 @@
   const exercises = () => (isEn() ? window.ENGLISH_EXERCISES : window.EXERCISES);
   const done = (id) => state.completed.includes(id);
   const name = (obj) => obj[state.language || "fa"];
-  const guideFor = (unitId) => window.CHARACTERS.find((c) => c.units.includes(unitId)) || window.CHARACTERS[0];
+  const guideFor = (unitId) => window.CHARACTERS.find((c) => c.units.includes(unitId)) || window.CHARACTERS[Math.max(0, course().chapters.findIndex((ch) => ch.id === unitId)) % window.CHARACTERS.length];
   const reviewGuide = () => ({ image: window.MASCOT.images.think, name: window.MASCOT.name, home: { fa: "پامیر", ps: "پامیر" } });
   // English words are read aloud with the browser's own speech voice.
   function say(text) {
@@ -448,7 +448,7 @@
   function renderFriends() {
     const m = window.MASCOT;
     const unitName = (c) => {
-      const nums = course().chapters.map((ch, i) => (c.units.includes(ch.id) ? fd(i + 1) : null)).filter(Boolean);
+      const nums = course().chapters.map((ch, i) => (guideFor(ch.id) === c ? fd(i + 1) : null)).filter(Boolean);
       return `${t().courses[state.course || "code"][1]} · ${t().guides} ${t().unit} ${nums.join("، ")}`;
     };
     return `<h1 class="page-title">${esc(t().friendsTitle)}</h1><p class="page-sub">${esc(t().friendsSub)}</p>
