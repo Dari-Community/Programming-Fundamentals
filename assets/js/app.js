@@ -7,8 +7,9 @@
   const MAX_HEARTS = 5;
   const XP = { lesson: 20, review: 30, exam: 50, replay: 5 };
   const PASS_PERCENT = 70;
-  const UNIT_COLORS = ["#58cc02", "#1cb0f6", "#ce82ff", "#ff9600", "#ff4b4b"];
-  const UNIT_SHADES = ["#46a302", "#1899d6", "#a568cc", "#e08600", "#ea2b2b"];
+  const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
+  const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
+  const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }];
 
   const UI = {
     fa: {
@@ -57,6 +58,23 @@
       intro: "درس امروز",
       footer: "یک پروژهٔ دری کامیونتی · پیشرفتت در همین مرورگر ذخیره می‌شود.",
       heartsLabel: "قلب", startCourse: "بزن بریم!",
+      onb: {
+        back: "بازگشت",
+        nameQ: "اول بگو، اسمت چیست؟", namePh: "اسمت را بنویس…",
+        levelQ: (n) => `خوشحالم که این‌جایی، ${n}! چقدر برنامه‌نویسی بلدی؟`,
+        levels: [["🌱", "تازه شروع می‌کنم", "هیچ‌وقت کد ننوشته‌ام"], ["🌿", "کمی می‌دانم", "چند ویدیو دیده‌ام یا کمی امتحان کرده‌ام"], ["🌳", "کمی کد نوشته‌ام", "متغیر و شرط را می‌شناسم"]],
+        reasonQ: "چرا می‌خواهی برنامه‌نویسی یاد بگیری؟",
+        reasons: [["💼", "برای کار و درآمد"], ["🎓", "برای مکتب یا دانشگاه"], ["📱", "می‌خواهم اپ یا وب‌سایت بسازم"], ["✨", "از روی کنجکاوی"]],
+        goalQ: "هر روز چند دقیقه با من تمرین می‌کنی؟",
+        goals: ["آرام", "معمولی", "جدی", "خیلی جدی"], minutes: (m) => `${m} دقیقه در روز`,
+        startQ: "از کجا شروع کنیم؟",
+        starts: [["🐾", "از اول", "از بخش ۱، قدم‌به‌قدم"], ["🚀", "از بخش ۲", "بخش ۱ را تمام‌شده حساب کن"]],
+        reasonReply: ["برنامه‌نویسی می‌تواند درِ کارهای تازه را برایت باز کند.", "این درس‌ها کمکت می‌کنند در کلاس جلوتر باشی.", "هر اپی که دوستش داری با همین مفاهیم ساخته شده.", "کنجکاوی بهترین معلم است!"],
+        doneTitle: (n) => `عالی، ${n}!`,
+        doneSub: (m) => `هر روز ${m} دقیقه. من، برفی، و دوستانم همراهت هستیم.`,
+      },
+      hiName: (n) => `سلام ${n}!`, dailyGoal: "هدف امروز", goalDone: "هدف امروز کامل شد!",
+      yourName: "نام", yourReason: "هدف", changeGoal: "هدف روزانه",
     },
     ps: {
       langName: "پښتو",
@@ -104,6 +122,23 @@
       intro: "د نن درس",
       footer: "د دري کمیونټي یوه پروژه · پرمختګ دې په همدې براوزر کې ساتل کېږي.",
       heartsLabel: "زړه", startCourse: "راځه پیل یې کړو!",
+      onb: {
+        back: "شاته",
+        nameQ: "لومړی ووایه، نوم دې څه دی؟", namePh: "خپل نوم ولیکه…",
+        levelQ: (n) => `خوشحاله یم چې دلته یې، ${n}! څومره پروګرام‌لیکنه زده یې؟`,
+        levels: [["🌱", "نوی پیل کوم", "هېڅکله مې کوډ نه دی لیکلی"], ["🌿", "لږ پوهېږم", "څو ویډیوګانې مې لیدلي یا مې لږ ازمویلي"], ["🌳", "لږ کوډ مې لیکلی", "متغیر او شرط پېژنم"]],
+        reasonQ: "ولې غواړې پروګرام‌لیکنه زده کړې؟",
+        reasons: [["💼", "د کار او عاید لپاره"], ["🎓", "د ښوونځي یا پوهنتون لپاره"], ["📱", "غواړم اپ یا وېب‌پاڼه جوړه کړم"], ["✨", "له لېوالتیا"]],
+        goalQ: "هره ورځ څو دقیقې له ما سره تمرین کوې؟",
+        goals: ["ارام", "عادي", "جدي", "ډېر جدي"], minutes: (m) => `په ورځ کې ${m} دقیقې`,
+        startQ: "له کومه پیل وکړو؟",
+        starts: [["🐾", "له پیله", "له لومړۍ برخې، ګام په ګام"], ["🚀", "له دویمې برخې", "لومړۍ برخه بشپړه وګڼه"]],
+        reasonReply: ["پروګرام‌لیکنه کولای شي نوي کارونه درته پرانیزي.", "دا درسونه درسره مرسته کوي چې په ټولګي کې مخکې اوسې.", "هر اپ چې خوښ دې دی له همدې مفاهیمو جوړ شوی.", "لېوالتیا تر ټولو ښه ښوونکی دی!"],
+        doneTitle: (n) => `ډېر ښه، ${n}!`,
+        doneSub: (m) => `هره ورځ ${m} دقیقې. زه، برفي، او زما ملګري درسره یو.`,
+      },
+      hiName: (n) => `سلام ${n}!`, dailyGoal: "د نن موخه", goalDone: "د نن موخه بشپړه شوه!",
+      yourName: "نوم", yourReason: "موخه", changeGoal: "ورځنۍ موخه",
     },
   };
 
@@ -139,16 +174,16 @@
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (saved) return { completed: [], xp: 0, streak: { count: 0, last: "" }, ...saved };
+      if (saved) return { completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, ...saved };
       const legacy = JSON.parse(localStorage.getItem(LEGACY_STORE) || "null");
       const legacyLang = localStorage.getItem("pf-language");
       if (legacy || legacyLang) {
-        return { language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0), streak: { count: 0, last: "" } };
+        return { language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0), streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 } };
       }
     } catch { /* fall through */ }
-    return { language: null, completed: [], xp: 0, streak: { count: 0, last: "" } };
+    return { language: null, completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 } };
   }
-  const save = () => localStorage.setItem(STORE, JSON.stringify({ language: state.language, completed: state.completed, xp: state.xp, streak: state.streak }));
+  const save = () => localStorage.setItem(STORE, JSON.stringify({ language: state.language, completed: state.completed, xp: state.xp, streak: state.streak, profile: state.profile, today: state.today }));
   const t = () => UI[state.language || "fa"];
   const course = () => window.COURSE_CONTENT[state.language || "fa"];
   const exercises = () => window.EXERCISES;
@@ -157,6 +192,13 @@
   const guideFor = (unitId) => window.CHARACTERS.find((c) => c.unit === unitId);
   const reviewGuide = () => window.CHARACTERS.find((c) => c.unit === "review");
 
+  const goal = () => GOALS[state.profile?.goal ?? 1];
+  const xpToday = () => (state.today?.date === today() ? state.today.xp : 0);
+  function addToday(xp) { if (state.today?.date !== today()) state.today = { date: today(), xp: 0 }; state.today.xp += xp; }
+  function goalRing(size = 44) {
+    const pct = Math.min(1, xpToday() / goal().xp), r = size / 2 - 4, c = 2 * Math.PI * r;
+    return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--line)" stroke-width="6" fill="none"/><circle cx="${size / 2}" cy="${size / 2}" r="${r}" stroke="var(--gold)" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 ${size / 2} ${size / 2})"/></svg>`;
+  }
   function streakNow() {
     const s = state.streak;
     if (!s.last) return 0;
@@ -195,7 +237,7 @@
   let tab = "learn";
   function render() {
     document.documentElement.lang = state.language === "ps" ? "ps" : "fa";
-    if (!state.language) return renderWelcome();
+    if (!state.language || !state.profile) return renderWelcome();
     app.innerHTML = `
       <div class="shell">
         <nav class="sidenav" aria-label="${esc(t().learn)}">
@@ -209,6 +251,7 @@
         <aside class="rail">
           ${topStats()}
           ${railCard()}
+          <div class="card goal-card">${goalRing(56)}<div><small>${esc(t().dailyGoal)}</small><strong>${fd(xpToday())} / ${fd(goal().xp)} XP</strong><span>${esc(t().onb.minutes(fd(goal().min)))}</span></div></div>
           <p class="rail-foot">${esc(t().footer)}</p>
         </aside>
         <nav class="bottomnav" aria-label="${esc(t().learn)}">${navButtons()}</nav>
@@ -227,6 +270,7 @@
     return `<div class="stats ${extra}">
       <button class="stat lang" data-tab="profile" title="${esc(t().language)}">${esc(t().langName)}</button>
       <span class="stat fire ${streakNow() ? "on" : ""}" title="${esc(t().streak)}">${icon("fire")}${fd(streakNow())}</span>
+      <span class="stat goal" title="${esc(t().dailyGoal)}">${goalRing(30)}${fd(xpToday())}/${fd(goal().xp)}</span>
       <span class="stat gem" title="${esc(t().xp)}">${icon("gem")}${fd(state.xp)}</span>
     </div>`;
   }
@@ -249,16 +293,23 @@
     app.querySelectorAll("[data-start]").forEach((el) => el.addEventListener("click", () => startItem(el.dataset.start)));
     app.querySelectorAll(".node").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); openPopover(el); }));
     app.querySelectorAll("[data-lang]").forEach((el) => el.addEventListener("click", () => { state.language = el.dataset.lang; save(); render(); }));
+    app.querySelectorAll("[data-goal]").forEach((el) => el.addEventListener("click", () => { state.profile.goal = Number(el.dataset.goal); save(); render(); }));
     app.querySelector("#resetProgress")?.addEventListener("click", () => {
       if (!confirm(t().resetConfirm)) return;
-      state.completed = []; state.xp = 0; state.streak = { count: 0, last: "" }; save(); render();
+      state.completed = []; state.xp = 0; state.streak = { count: 0, last: "" }; state.profile = null; state.today = { date: "", xp: 0 }; state.language = null; tab = "learn"; save(); render();
     });
     document.addEventListener("click", closePopover, { once: true });
   }
 
   // ---------- welcome ----------
+  // Barfi asks a few friendly questions on the first visit, like Duolingo's onboarding.
+  let onb = null;
   function renderWelcome() {
-    app.innerHTML = `
+    if (!onb) onb = { step: state.language ? 1 : 0, name: state.profile?.name || "", level: null, reason: null, goal: 1, start: 0 };
+    const steps = ["lang", "name", "level", "reason", "goal", ...(onb.level === 2 ? ["start"] : []), "done"];
+    const key = steps[onb.step];
+    if (key === "lang") {
+      app.innerHTML = `
       <section class="welcome">
         <img class="welcome-mascot bob" src="${window.MASCOT.images.wave}" alt="${esc(window.MASCOT.name.fa)}">
         <h1>برفی <span>Barfi</span></h1>
@@ -271,7 +322,42 @@
         </div>
         <div class="welcome-friends">${window.CHARACTERS.map((c) => `<img src="${c.image}" alt="${esc(c.name.fa)}" title="${esc(c.name.fa)} · ${esc(c.home.fa)}">`).join("")}</div>
       </section>`;
-    app.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { state.language = b.dataset.pick; save(); render(); }));
+      app.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => { state.language = b.dataset.pick; document.documentElement.lang = state.language; onb.step = 1; renderWelcome(); }));
+      return;
+    }
+    const o = t().onb;
+    const pct = Math.round((onb.step / (steps.length - 1)) * 100);
+    const option = (i, sel, emoji, title, sub = "") => `<button class="choice opt ${sel === i ? "selected" : ""}" data-opt="${i}"><span class="opt-emoji">${emoji}</span><span><strong>${esc(title)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
+    let q = "", body = "", ready = true, img = window.MASCOT.images.wave;
+    if (key === "name") { q = o.nameQ; body = `<input class="answer-input name-input" id="nameInput" maxlength="24" autocomplete="given-name" placeholder="${esc(o.namePh)}" value="${esc(onb.name)}" dir="auto">`; ready = !!onb.name.trim(); }
+    if (key === "level") { q = o.levelQ(onb.name); body = `<div class="choices">${o.levels.map((l, i) => option(i, onb.level, ...l)).join("")}</div>`; ready = onb.level !== null; }
+    if (key === "reason") { q = o.reasonQ; body = `<div class="choices">${o.reasons.map((r, i) => option(i, onb.reason, ...r)).join("")}</div>`; ready = onb.reason !== null; }
+    if (key === "goal") { q = o.goalQ; body = `<div class="choices">${GOALS.map((g, i) => `<button class="choice opt goal-opt ${onb.goal === i ? "selected" : ""}" data-opt="${i}"><strong>${esc(o.minutes(fd(g.min)))}</strong><small>${esc(o.goals[i])}</small></button>`).join("")}</div>`; }
+    if (key === "start") { q = o.startQ; body = `<div class="choices">${o.starts.map((st, i) => option(i, onb.start, ...st)).join("")}</div>`; }
+    if (key === "done") { img = window.MASCOT.images.celebrate; q = `${o.doneTitle(onb.name)} ${o.reasonReply[onb.reason ?? 3]}`; body = `<p class="onb-sub">${esc(o.doneSub(fd(GOALS[onb.goal].min)))}</p><div class="welcome-friends">${window.CHARACTERS.map((c) => `<img src="${c.image}" alt="${esc(name(c.name))}" title="${esc(name(c.name))} · ${esc(name(c.home))}">`).join("")}</div>`; }
+    app.innerHTML = `<div class="session onb">
+      <header class="session-top"><button class="icon-btn back" id="onbBack" aria-label="${esc(o.back)}">${onb.step > 0 ? "→" : ""}</button><div class="progress"><span style="width:${pct}%"></span></div></header>
+      <div class="session-body">
+        <div class="speech big ${key === "done" ? "done" : ""}"><img src="${img}" alt="${esc(name(window.MASCOT.name))}"><div class="bubble"><strong class="q">${esc(q)}</strong></div></div>
+        ${body}
+      </div>
+      <footer class="session-foot"><button class="btn primary wide" id="onbNext" ${ready ? "" : "disabled"}>${esc(key === "done" ? t().startCourse : t().continue)}</button></footer>
+    </div>`;
+    const next = document.getElementById("onbNext");
+    const input = document.getElementById("nameInput");
+    if (input) { input.focus(); input.addEventListener("input", () => { onb.name = input.value; next.disabled = !input.value.trim(); }); input.addEventListener("keydown", (e) => { if (e.key === "Enter" && input.value.trim()) next.click(); }); }
+    app.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => {
+      const v = Number(b.dataset.opt);
+      if (key === "level") onb.level = v; if (key === "reason") onb.reason = v; if (key === "goal") onb.goal = v; if (key === "start") onb.start = v;
+      app.querySelectorAll("[data-opt]").forEach((x) => x.classList.toggle("selected", x === b)); next.disabled = false;
+    }));
+    document.getElementById("onbBack").addEventListener("click", () => { if (onb.step > 0) { onb.step--; if (onb.step === 0) state.language = null; renderWelcome(); } });
+    next.addEventListener("click", () => {
+      if (key !== "done") { onb.name = onb.name.trim(); onb.step++; return renderWelcome(); }
+      state.profile = { name: onb.name, level: onb.level, reason: onb.reason, goal: onb.goal };
+      if (onb.level === 2 && onb.start === 1) pathItems().filter((it) => it.unit === 0).forEach((it) => { if (!done(it.id)) state.completed.push(it.id); });
+      onb = null; save(); render();
+    });
   }
 
   // ---------- path ----------
@@ -279,7 +365,8 @@
   function renderPath() {
     const items = pathItems();
     const current = currentItemId();
-    return course().chapters.map((ch, u) => {
+    const greet = `<div class="greet"><img src="${window.MASCOT.images.wave}" alt=""><div class="bubble"><strong>${esc(t().hiName(state.profile.name))}</strong>${esc(xpToday() >= goal().xp ? t().goalDone : `${t().dailyGoal}: ${fd(xpToday())} / ${fd(goal().xp)} XP`)}</div></div>`;
+    return greet + course().chapters.map((ch, u) => {
       const g = guideFor(ch.id);
       const unitItems = items.filter((it) => it.unit === u);
       const color = UNIT_COLORS[u % UNIT_COLORS.length], shade = UNIT_SHADES[u % UNIT_SHADES.length];
@@ -356,6 +443,9 @@
     return `<h1 class="page-title">${esc(t().profile)}</h1>
       <h2 class="section-title">${esc(t().stats)}</h2>
       <div class="stat-grid">${box("fire", streakNow(), t().streak, "fire")}${box("gem", state.xp, t().xp, "gem")}${box("star", lessonsDone, t().lessons, "star")}${box("trophy", unitsDone, t().units, "trophy")}</div>
+      <div class="card profile-head"><img src="${window.MASCOT.images.wave}" alt=""><div><strong>${esc(state.profile.name)}</strong><span>${esc(t().onb.reasons[state.profile.reason ?? 3][0] + " " + t().onb.reasons[state.profile.reason ?? 3][1])}</span></div></div>
+      <h2 class="section-title">${esc(t().changeGoal)}</h2>
+      <div class="goal-chips">${GOALS.map((g, i) => `<button class="chip-btn ${i === (state.profile.goal ?? 1) ? "active" : ""}" data-goal="${i}"><strong>${esc(t().onb.goals[i])}</strong><small>${esc(t().onb.minutes(fd(g.min)))}</small></button>`).join("")}</div>
       <h2 class="section-title">${esc(t().language)}</h2>
       <div class="lang-choices small">
         <button class="lang-card ${state.language === "fa" ? "active" : ""}" data-lang="fa"><span class="lang-big">دری</span></button>
@@ -641,6 +731,7 @@
       // Passing a review also opens the rest of its unit, as in the old version.
       if (it.kind === "review" && session.mistakes <= 2) course().chapters.find((c) => c.id === it.chapter).lessons.forEach((id) => { if (!done(id)) state.completed.push(id); });
       state.xp += earned;
+      const before = xpToday(); addToday(earned); session.goalHit = before < goal().xp && xpToday() >= goal().xp;
       bumpStreak();
       save();
     }
@@ -651,6 +742,7 @@
       <img class="end-mascot ${passed ? "bounce" : ""}" src="${passed ? window.MASCOT.images.celebrate : window.MASCOT.images.think}" alt="">
       <h1>${esc(title)}</h1>
       ${it.kind === "exam" ? `<p>${esc(t().score(fd(session.correctCount), fd(session.answered)))}</p>` : ""}
+      ${session.goalHit ? `<p class="goal-hit">${goalRing(28)} ${esc(t().goalDone)}</p>` : ""}
       <div class="end-stats">
         <div class="end-stat gold"><span>${esc(t().totalXp)}</span><strong>${icon("gem")}${fd(earned)}</strong></div>
         <div class="end-stat green"><span>${esc(t().accuracy)}</span><strong>${fd(accuracy)}٪</strong></div>

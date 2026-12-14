@@ -7,7 +7,7 @@
 .interactive-demo input:focus,.interactive-demo select:focus{outline:2px solid #d9ceff;border-color:#9b83ef}
 .demo-output{margin-top:12px;padding:12px;background:#251e3b;color:#dcd4f5;border-radius:9px;font:12px 'DM Sans',sans-serif;direction:ltr;text-align:left}
 .demo-output strong{color:#a995ff}
-.demo-value{display:inline-block;padding:8px 14px;border-radius:8px;background:#e9f9dc;color:#7657df;font-weight:800;margin:0 0 12px}
+.demo-value{display:inline-block;padding:8px 14px;border-radius:8px;background:#dde9f8;color:#7657df;font-weight:800;margin:0 0 12px}
 .demo-buttons{display:flex;flex-wrap:wrap;gap:8px}
 .demo-buttons button{border:1px solid #e9e3f5;background:#fff;color:#746b86;border-radius:8px;padding:8px 11px;font-size:10px}
 .demo-buttons button.selected{border-color:#9279e9;background:#f2eeff;color:#694bd0}
@@ -18,21 +18,21 @@
 .calculator-row input{width:75px}
 .calculator-row select{width:58px}
 .calculator-row>span{color:#9b93a9}
-.calculator-row strong{font:800 16px 'DM Sans';color:#7657df;background:#e9f9dc;padding:8px 12px;border-radius:8px}
+.calculator-row strong{font:800 16px 'DM Sans';color:#7657df;background:#dde9f8;padding:8px 12px;border-radius:8px}
 .sequence-demo{display:flex;flex-wrap:wrap;gap:8px}
-.sequence-demo span{padding:8px 11px;background:#e9f9dc;border:1px solid #e6defb;color:#6e54c8;border-radius:8px;font-size:10px}
+.sequence-demo span{padding:8px 11px;background:#dde9f8;border:1px solid #e6defb;color:#6e54c8;border-radius:8px;font-size:10px}
 .interactive-demo{padding:13px}
 .calculator-row input{width:65px}
 /* Interactive chapter diagrams */
 .chapter-diagram{margin:22px 0;padding:18px;border:1px solid #e8e2f3;border-radius:16px;background:linear-gradient(145deg,#fbfaff,#fff);box-shadow:0 10px 28px #3020520a}
 .diagram-heading{display:flex;align-items:flex-start;gap:10px;margin-bottom:16px}
-.diagram-heading>span{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:10px;background:#eee9ff;color:#58cc02}
-.diagram-heading strong{font-size:13px;color:#3c3c3c}
+.diagram-heading>span{display:grid;place-items:center;flex:0 0 31px;height:31px;border-radius:10px;background:#eee9ff;color:#3b78c2}
+.diagram-heading strong{font-size:13px;color:#3b4252}
 .diagram-heading p{margin:4px 0 0;color:#8c849d;font-size:10px;line-height:1.8}
 .diagram-flow{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
 .diagram-flow>span{color:#a99dc7}
 .diagram-node{display:grid;gap:5px;justify-items:center;min-width:95px;padding:11px 8px;border:1px solid #e9e3f4;border-radius:11px;background:#fff;color:#6f6880;font:inherit;cursor:pointer}
-.diagram-node b{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#f1edff;color:#58cc02;font:700 10px 'DM Sans'}
+.diagram-node b{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#f1edff;color:#3b78c2;font:700 10px 'DM Sans'}
 .diagram-node strong{font-size:10px}
 .diagram-node.active{border-color:#8e75e8;background:#f3efff;box-shadow:0 0 0 3px #8e75e81a}
 .diagram-feedback{min-height:36px;margin:13px 0 0;padding:10px 12px;border-radius:9px;background:#f4f1fc;color:#66558f;font-size:10px;line-height:1.8}
@@ -46,7 +46,7 @@
 .diagram-value{background:#f4f0ff;border-color:#dcd2fa}
 .diagram-arrow{font-size:20px;color:#9278df}
 .diagram-label{display:block;margin:14px 0 6px;color:#807790;font-size:10px}
-.diagram-input{width:100%;max-width:220px;border:1px solid #e5def1;border-radius:8px;background:white;padding:9px 11px;color:#3c3c3c;font:inherit;font-size:11px}
+.diagram-input{width:100%;max-width:220px;border:1px solid #e5def1;border-radius:8px;background:white;padding:9px 11px;color:#3b4252;font:inherit;font-size:11px}
 .diagram-code{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#241e38;color:#e5def8;direction:ltr;text-align:left;font:12px 'DM Sans',monospace}
 .diagram-code strong{color:#b6a3ff}
 .diagram-condition{margin-top:14px;padding:14px;border:1px solid #e8e2f3;border-radius:12px;background:#fff}
