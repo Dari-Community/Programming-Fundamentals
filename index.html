@@ -2,130 +2,26 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171329">
-  <meta name="description" content="آموزش مفاهیم بنیادی برنامه‌نویسی به زبان دری و پشتو، از صفر و به‌صورت تعاملی.">
-  <title>Programming Fundamentals — مبانی برنامه‌نویسی</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#58cc02">
+  <meta name="description" content="برفی: مفاهیم پایهٔ برنامه‌نویسی را به دری یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر.">
+  <title>برفی · Barfi — یادگیری برنامه‌نویسی به دری و پښتو</title>
+  <link rel="icon" href="assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/interactive.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="Programming Fundamentals">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>Programming</strong><small>FUNDAMENTALS</small></span>
-      </a>
-
-      <div class="sidebar-label" data-i18n="workspace">فضای یادگیری</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span data-i18n="overview">نمای کلی</span></button>
-        <button class="nav-item" data-view="lesson"><span class="nav-icon">◇</span><span data-i18n="learningPath">مسیر یادگیری</span></button>
-      </nav>
-
-      <div class="sidebar-label chapter-label" data-i18n="yourCourse">دوره تو</div>
-<div id="sidebarChapters" class="sidebar-chapters"></div>
-
-      <div class="sidebar-bottom">
-        <div class="offline-card">
-          <span class="offline-icon">✦</span>
-          <div><strong data-i18n="learnAtYourPace">با سرعت خودت یاد بگیر</strong><small data-i18n="progressSaved">پیشرفتت در همین مرورگر ذخیره می‌شود.</small></div>
-        </div>
-        <div class="sidebar-footer"><span class="status-dot"></span><span>Dari Community</span></div>
-      </div>
-    </aside>
-
-    <main class="main-area">
-      <header class="topbar">
-        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
-        <div class="breadcrumb"><span data-i18n="courseName">مبانی برنامه‌نویسی</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent" data-i18n="overview">نمای کلی</strong></div>
-        <div class="topbar-actions">
-          
-          <div class="language-select-wrap custom-language-select" id="languagePicker">
-            <span class="language-symbol" aria-hidden="true">文</span>
-            <button class="language-trigger" id="languageTrigger" type="button"
-              aria-haspopup="listbox" aria-expanded="false" aria-controls="languageOptions">
-              <span id="languageCurrent">دری</span><span class="language-chevron" aria-hidden="true">⌄</span>
-            </button>
-            <div class="language-options" id="languageOptions" role="listbox" aria-label="انتخاب زبان" hidden>
-              <button type="button" role="option" data-language="fa" aria-selected="true">دری</button>
-              <button type="button" role="option" data-language="ps" aria-selected="false">پښتو</button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <section class="view active" id="homeView">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="welcomeEyebrow">قدم اول، از همین‌جا</span></div>
-            <h1 data-i18n="welcomeTitle">به دنیای برنامه‌نویسی<br><span>خوش آمدی.</span></h1>
-            <p class="welcome-description" data-i18n="welcomeDescription">قرار نیست همه‌چیز را یک‌روزه یاد بگیری. فقط کافی‌ست با یک قدم کوچک شروع کنی.</p>
-            <button class="primary-button" id="startLearning"><span data-i18n="startLearning">شروع یادگیری</span><span class="button-arrow">←</span></button>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-            <div class="hero-glow"></div>
-            <div class="code-card">
-              <div class="code-card-top"><i></i><i></i><i></i><span>your-first-step</span></div>
-              <div class="code-lines"><b>01</b><span class="code-purple">think</span><span>(</span><span class="code-pink">"big"</span><span>)</span><br><b>02</b><span class="code-muted">//</span><span data-i18n="codeComment">هر مسیر از یک قدم شروع می‌شود</span><br><b>03</b><span class="code-green">begin</span><span>_</span><span class="code-purple">learning</span><span>()</span></div>
-              <div class="code-card-footer"><span class="tiny-pulse"></span><span>READY TO BEGIN</span></div>
-            </div>
-            <div class="floating-chip chip-one">✳ <span data-i18n="curiosity">کنجکاوی</span></div>
-            <div class="floating-chip chip-two" id="chapterCountChip" aria-live="polite">۰۱ / ۰۵</div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <article class="stat-card">
-            <div class="stat-icon purple-icon">◈</div><div><span data-i18n="courseProgress">پیشرفت دوره</span><strong id="progressPercent">۰٪</strong></div>
-            <div class="mini-progress"><span id="progressBar"></span></div>
-          </article>
-          <article class="stat-card">
-            <div class="stat-icon mint-icon">✦</div><div><span data-i18n="earnedPoints">امتیازهای تو</span><strong id="xpValue">۰ XP</strong></div>
-            <small class="stat-note" data-i18n="pointsNote">با هر درس و چالش امتیاز بگیر.</small>
-          </article>
-          <article class="stat-card">
-            <div class="stat-icon peach-icon">◷</div><div><span data-i18n="learningTime">زمان یادگیری</span><strong data-i18n="fewMinutes">چند دقیقه</strong></div>
-            <small class="stat-note" data-i18n="timeNote">بدون عجله، با تمرکز خودت.</small>
-          </article>
-        </div>
-
-        <div class="section-heading">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="yourJourney">مسیر تو</span></div><h2 data-i18n="learningPathTitle">از این‌جا شروع می‌کنیم</h2></div>
-          <span class="chapter-count" data-i18n="oneChapter">۰۱ فصل</span>
-        </div>
-
-        <div id="chapterCards" class="chapter-cards"></div>
-
-        <div class="bottom-note"><span>✦</span><p data-i18n="encouragement">یادگیری مسابقه نیست؛ هر قدم کوچک، یک پیشرفت واقعی است.</p></div>
-      </section>
-
-      <section class="view lesson-view" id="lessonView">
-        <div class="lesson-header">
-          <div><div class="eyebrow"><span class="eyebrow-line"></span><span id="lessonChapterNumber">فصل ۰۱</span></div><h1 id="lessonChapterTitle">آشنایی با برنامه‌نویسی</h1><p id="lessonChapterDescription">مسیر یادگیری تو</p></div>
-          <div class="lesson-header-badge"><span>✦</span><span data-i18n="startHere">از این‌جا شروع کن</span></div>
-        </div>
-        <div class="lesson-layout">
-          <aside class="lesson-outline">
-            <div class="outline-heading"><strong data-i18n="chapterContent">محتوای فصل</strong><span id="outlineChapterNumber">01</span></div>
-            <div id="lessonOutlineList"></div>
-            <div class="outline-foot"><span class="status-dot"></span><span data-i18n="yourProgress">پیشرفت تو ذخیره می‌شود</span></div>
-          </aside>
-          <article class="lesson-content" id="lessonContent"></article>
-        </div>
-      </section>
-
-      <footer class="page-footer"><span>© Dari Community</span><span data-i18n="footerTagline">یادگیری باید برای همه در دسترس باشد.</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
+  <div id="app" aria-live="polite"></div>
+  <noscript>برای استفاده از برفی، JavaScript را فعال کن.</noscript>
   <script src="assets/js/translations.js"></script>
   <script src="assets/js/course-data.js"></script>
+  <script src="assets/js/exercises.js"></script>
+  <script src="assets/js/characters.js"></script>
+  <script src="assets/js/interactive.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
