@@ -73,6 +73,11 @@
         doneTitle: (n) => `عالی، ${n}!`,
         doneSub: (m) => `هر روز ${m} دقیقه. من، برفی، و دوستانم همراهت هستیم.`,
       },
+      listen: "بشنو", courseQ: "اول بگو، چه چیزی می‌خواهی یاد بگیری؟",
+      courses: { code: ["💻", "برنامه‌نویسی", "مفهوم‌های پایهٔ همهٔ زبان‌های برنامه‌نویسی"], en: ["🔤", "زبان انگلیسی", "کلمه‌ها و جمله‌های روزمره، با تلفظ"] },
+      levelQEn: (n) => `خوشحالم که این‌جایی، ${n}! چقدر انگلیسی بلدی؟`,
+      levelsEn: [["🌱", "تازه شروع می‌کنم", "هیچ انگلیسی بلد نیستم"], ["🌿", "چند کلمه می‌دانم", "سلام و تشکر را بلدم"], ["🌳", "کمی بلدم", "می‌توانم خودم را معرفی کنم"]],
+      myCourses: "دوره‌ها",
       hiName: (n) => `سلام ${n}!`, dailyGoal: "هدف امروز", goalDone: "هدف امروز کامل شد!",
       yourName: "نام", yourReason: "هدف", changeGoal: "هدف روزانه",
     },
@@ -137,6 +142,11 @@
         doneTitle: (n) => `ډېر ښه، ${n}!`,
         doneSub: (m) => `هره ورځ ${m} دقیقې. زه، برفي، او زما ملګري درسره یو.`,
       },
+      listen: "واوره", courseQ: "لومړی ووایه، څه غواړې زده کړې؟",
+      courses: { code: ["💻", "پروګرام‌لیکنه", "د ټولو پروګرامي ژبو بنسټیز مفاهیم"], en: ["🔤", "انګلیسي ژبه", "ورځنۍ کلمې او جملې، له تلفظ سره"] },
+      levelQEn: (n) => `خوشحاله یم چې دلته یې، ${n}! څومره انګلیسي زده یې؟`,
+      levelsEn: [["🌱", "نوی پیل کوم", "هېڅ انګلیسي نه پوهېږم"], ["🌿", "څو کلمې پېژنم", "سلام او مننه زده لرم"], ["🌳", "لږ زده یم", "کولای شم ځان وروپېژنم"]],
+      myCourses: "کورسونه",
       hiName: (n) => `سلام ${n}!`, dailyGoal: "د نن موخه", goalDone: "د نن موخه بشپړه شوه!",
       yourName: "نوم", yourReason: "موخه", changeGoal: "ورځنۍ موخه",
     },
@@ -174,23 +184,34 @@
   function load() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (saved) return { completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, ...saved };
+      if (saved) return { completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, course: "code", ...saved };
       const legacy = JSON.parse(localStorage.getItem(LEGACY_STORE) || "null");
       const legacyLang = localStorage.getItem("pf-language");
       if (legacy || legacyLang) {
-        return { language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0), streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 } };
+        return { language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0), streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, course: "code" };
       }
     } catch { /* fall through */ }
-    return { language: null, completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 } };
+    return { language: null, completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, course: "code" };
   }
-  const save = () => localStorage.setItem(STORE, JSON.stringify({ language: state.language, completed: state.completed, xp: state.xp, streak: state.streak, profile: state.profile, today: state.today }));
+  const save = () => localStorage.setItem(STORE, JSON.stringify({ language: state.language, completed: state.completed, xp: state.xp, streak: state.streak, profile: state.profile, today: state.today, course: state.course }));
   const t = () => UI[state.language || "fa"];
-  const course = () => window.COURSE_CONTENT[state.language || "fa"];
-  const exercises = () => window.EXERCISES;
+  const isEn = () => state.course === "en";
+  const course = () => (isEn() ? window.ENGLISH_COURSE : window.COURSE_CONTENT)[state.language || "fa"];
+  const exercises = () => (isEn() ? window.ENGLISH_EXERCISES : window.EXERCISES);
   const done = (id) => state.completed.includes(id);
   const name = (obj) => obj[state.language || "fa"];
-  const guideFor = (unitId) => window.CHARACTERS.find((c) => c.unit === unitId);
-  const reviewGuide = () => window.CHARACTERS.find((c) => c.unit === "review");
+  const guideFor = (unitId) => window.CHARACTERS.find((c) => c.units.includes(unitId)) || window.CHARACTERS[0];
+  const reviewGuide = () => ({ image: window.MASCOT.images.think, name: window.MASCOT.name, home: { fa: "پامیر", ps: "پامیر" } });
+  // English words are read aloud with the browser's own speech voice.
+  function say(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find((x) => /^en(-|_)/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  const sayBtn = (text, big = false) => `<button type="button" class="say ${big ? "big" : ""}" data-say="${esc(text)}" aria-label="${esc(t().listen)}">🔊</button>`;
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); say(b.dataset.say); } }, true);
 
   const goal = () => GOALS[state.profile?.goal ?? 1];
   const xpToday = () => (state.today?.date === today() ? state.today.xp : 0);
@@ -293,10 +314,11 @@
     app.querySelectorAll("[data-start]").forEach((el) => el.addEventListener("click", () => startItem(el.dataset.start)));
     app.querySelectorAll(".node").forEach((el) => el.addEventListener("click", (e) => { e.stopPropagation(); openPopover(el); }));
     app.querySelectorAll("[data-lang]").forEach((el) => el.addEventListener("click", () => { state.language = el.dataset.lang; save(); render(); }));
+    app.querySelectorAll("[data-course]").forEach((el) => el.addEventListener("click", () => { state.course = el.dataset.course; save(); render(); window.scrollTo({ top: 0 }); }));
     app.querySelectorAll("[data-goal]").forEach((el) => el.addEventListener("click", () => { state.profile.goal = Number(el.dataset.goal); save(); render(); }));
     app.querySelector("#resetProgress")?.addEventListener("click", () => {
       if (!confirm(t().resetConfirm)) return;
-      state.completed = []; state.xp = 0; state.streak = { count: 0, last: "" }; state.profile = null; state.today = { date: "", xp: 0 }; state.language = null; tab = "learn"; save(); render();
+      state.completed = []; state.xp = 0; state.streak = { count: 0, last: "" }; state.profile = null; state.today = { date: "", xp: 0 }; state.language = null; state.course = "code"; tab = "learn"; save(); render();
     });
     document.addEventListener("click", closePopover, { once: true });
   }
@@ -305,8 +327,8 @@
   // Barfi asks a few friendly questions on the first visit, like Duolingo's onboarding.
   let onb = null;
   function renderWelcome() {
-    if (!onb) onb = { step: state.language ? 1 : 0, name: state.profile?.name || "", level: null, reason: null, goal: 1, start: 0 };
-    const steps = ["lang", "name", "level", "reason", "goal", ...(onb.level === 2 ? ["start"] : []), "done"];
+    if (!onb) onb = { course: state.course || "code", step: state.language ? 1 : 0, name: state.profile?.name || "", level: null, reason: null, goal: 1, start: 0 };
+    const steps = ["lang", "course", "name", "level", "reason", "goal", ...(onb.level === 2 ? ["start"] : []), "done"];
     const key = steps[onb.step];
     if (key === "lang") {
       app.innerHTML = `
@@ -329,8 +351,9 @@
     const pct = Math.round((onb.step / (steps.length - 1)) * 100);
     const option = (i, sel, emoji, title, sub = "") => `<button class="choice opt ${sel === i ? "selected" : ""}" data-opt="${i}"><span class="opt-emoji">${emoji}</span><span><strong>${esc(title)}</strong>${sub ? `<small>${esc(sub)}</small>` : ""}</span></button>`;
     let q = "", body = "", ready = true, img = window.MASCOT.images.wave;
+    if (key === "course") { q = o.courseQ ?? t().courseQ; body = `<div class="choices">${["code", "en"].map((k, i) => option(i, onb.course === k ? i : -1, ...t().courses[k])).join("")}</div>`; }
     if (key === "name") { q = o.nameQ; body = `<input class="answer-input name-input" id="nameInput" maxlength="24" autocomplete="given-name" placeholder="${esc(o.namePh)}" value="${esc(onb.name)}" dir="auto">`; ready = !!onb.name.trim(); }
-    if (key === "level") { q = o.levelQ(onb.name); body = `<div class="choices">${o.levels.map((l, i) => option(i, onb.level, ...l)).join("")}</div>`; ready = onb.level !== null; }
+    if (key === "level") { q = onb.course === "en" ? t().levelQEn(onb.name) : o.levelQ(onb.name); body = `<div class="choices">${(onb.course === "en" ? t().levelsEn : o.levels).map((l, i) => option(i, onb.level, ...l)).join("")}</div>`; ready = onb.level !== null; }
     if (key === "reason") { q = o.reasonQ; body = `<div class="choices">${o.reasons.map((r, i) => option(i, onb.reason, ...r)).join("")}</div>`; ready = onb.reason !== null; }
     if (key === "goal") { q = o.goalQ; body = `<div class="choices">${GOALS.map((g, i) => `<button class="choice opt goal-opt ${onb.goal === i ? "selected" : ""}" data-opt="${i}"><strong>${esc(o.minutes(fd(g.min)))}</strong><small>${esc(o.goals[i])}</small></button>`).join("")}</div>`; }
     if (key === "start") { q = o.startQ; body = `<div class="choices">${o.starts.map((st, i) => option(i, onb.start, ...st)).join("")}</div>`; }
@@ -348,13 +371,13 @@
     if (input) { input.focus(); input.addEventListener("input", () => { onb.name = input.value; next.disabled = !input.value.trim(); }); input.addEventListener("keydown", (e) => { if (e.key === "Enter" && input.value.trim()) next.click(); }); }
     app.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => {
       const v = Number(b.dataset.opt);
-      if (key === "level") onb.level = v; if (key === "reason") onb.reason = v; if (key === "goal") onb.goal = v; if (key === "start") onb.start = v;
+      if (key === "course") { onb.course = v ? "en" : "code"; state.course = onb.course; } if (key === "level") onb.level = v; if (key === "reason") onb.reason = v; if (key === "goal") onb.goal = v; if (key === "start") onb.start = v;
       app.querySelectorAll("[data-opt]").forEach((x) => x.classList.toggle("selected", x === b)); next.disabled = false;
     }));
     document.getElementById("onbBack").addEventListener("click", () => { if (onb.step > 0) { onb.step--; if (onb.step === 0) state.language = null; renderWelcome(); } });
     next.addEventListener("click", () => {
       if (key !== "done") { onb.name = onb.name.trim(); onb.step++; return renderWelcome(); }
-      state.profile = { name: onb.name, level: onb.level, reason: onb.reason, goal: onb.goal };
+      state.course = onb.course; state.profile = { name: onb.name, level: onb.level, reason: onb.reason, goal: onb.goal };
       if (onb.level === 2 && onb.start === 1) pathItems().filter((it) => it.unit === 0).forEach((it) => { if (!done(it.id)) state.completed.push(it.id); });
       onb = null; save(); render();
     });
@@ -366,7 +389,8 @@
     const items = pathItems();
     const current = currentItemId();
     const greet = `<div class="greet"><img src="${window.MASCOT.images.wave}" alt=""><div class="bubble"><strong>${esc(t().hiName(state.profile.name))}</strong>${esc(xpToday() >= goal().xp ? t().goalDone : `${t().dailyGoal}: ${fd(xpToday())} / ${fd(goal().xp)} XP`)}</div></div>`;
-    return greet + course().chapters.map((ch, u) => {
+    const switcher = `<div class="course-switch" role="tablist">${["code", "en"].map((k) => `<button role="tab" class="${state.course === k ? "active" : ""}" data-course="${k}"><span>${t().courses[k][0]}</span>${esc(t().courses[k][1])}</button>`).join("")}</div>`;
+    return switcher + greet + course().chapters.map((ch, u) => {
       const g = guideFor(ch.id);
       const unitItems = items.filter((it) => it.unit === u);
       const color = UNIT_COLORS[u % UNIT_COLORS.length], shade = UNIT_SHADES[u % UNIT_SHADES.length];
@@ -424,9 +448,8 @@
   function renderFriends() {
     const m = window.MASCOT;
     const unitName = (c) => {
-      if (c.unit === "review") return t().reviews;
-      const i = course().chapters.findIndex((ch) => ch.id === c.unit);
-      return `${t().guides} ${t().unit} ${fd(i + 1)}: ${course().chapters[i].title}`;
+      const nums = course().chapters.map((ch, i) => (c.units.includes(ch.id) ? fd(i + 1) : null)).filter(Boolean);
+      return `${t().courses[state.course || "code"][1]} · ${t().guides} ${t().unit} ${nums.join("، ")}`;
     };
     return `<h1 class="page-title">${esc(t().friendsTitle)}</h1><p class="page-sub">${esc(t().friendsSub)}</p>
       <article class="card friend mascot-card"><img src="${m.images.wave}" alt=""><div><h3>${esc(name(m.name))}</h3><p>${esc(name(m.bio))}</p></div></article>
@@ -458,8 +481,8 @@
   let session = null;
 
   function normalizeQuestion(q, fromExam = false) {
-    if (fromExam) return { type: q.type, prompt: q.q, options: q.o, answer: q.a };
-    return { type: q.type, prompt: q.question, intro: q.intro, options: q.options, answer: q.type === "mcq" && q.correct !== undefined ? q.correct : q.answer, success: q.success, retry: q.retry };
+    if (fromExam) return { type: q.type, prompt: q.q, options: q.o, answer: q.a, speak: q.speak };
+    return { type: q.type, prompt: q.question, intro: q.intro, options: q.options, answer: q.type === "mcq" && q.correct !== undefined ? q.correct : q.answer, success: q.success, retry: q.retry, speak: q.speak };
   }
 
   function buildLesson(it) {
@@ -468,7 +491,7 @@
     steps.push({ kind: "intro", lesson });
     if (lesson.concept?.length) steps.push({ kind: "concept", lesson });
     (lesson.sections || []).forEach((s) => steps.push({ kind: "section", section: s }));
-    if (it.index === 0) steps.push({ kind: "diagram", chapter: it.chapter });
+    if (it.index === 0 && !isEn()) steps.push({ kind: "diagram", chapter: it.chapter });
     if (lesson.demo) steps.push({ kind: "demo", demo: lesson.demo });
     if (lesson.challenge) steps.push({ kind: "question", q: normalizeQuestion({ ...lesson.challenge, type: "mcq" }) });
     (exercises().practice[state.language]?.[it.id] || []).forEach((q) => steps.push({ kind: "question", q: normalizeQuestion(q) }));
@@ -530,12 +553,12 @@
         ${speech(`<strong>${esc(name(g.name))}</strong>${esc(step.lesson.lead)}`, g.image)}`, cont);
     } else if (step.kind === "concept") {
       sessionShell(`<p class="kicker">${esc(t().newWords)}</p><h1 class="step-title">${esc(step.lesson.title)}</h1>
-        <div class="concepts">${step.lesson.concept.map(([emoji, title, desc]) => `<div class="concept"><span class="emoji">${esc(emoji)}</span><strong>${esc(title)}</strong><p>${esc(desc)}</p></div>`).join("")}</div>`, cont);
+        <div class="concepts">${step.lesson.concept.map(([emoji, title, desc]) => `<div class="concept"><span class="emoji">${esc(emoji)}</span><strong ${isEn() ? 'dir="ltr"' : ""}>${esc(title)}${isEn() ? sayBtn(title) : ""}</strong><p>${esc(desc)}</p></div>`).join("")}</div>`, cont);
     } else if (step.kind === "section") {
       const s = step.section;
       sessionShell(`<h1 class="step-title">${esc(s.title)}</h1>
         ${speech(esc(s.text), g.image)}
-        ${s.steps?.length ? `<div class="example"><span class="label">${esc(t().example)}: ${esc(s.exampleTitle || "")}</span><ol>${s.steps.map((x) => `<li dir="auto">${esc(x)}</li>`).join("")}</ol></div>` : ""}`, cont);
+        ${s.steps?.length ? `<div class="example"><span class="label">${esc(t().example)}: ${esc(s.exampleTitle || "")}</span><ol>${s.steps.map((x) => isEn() ? `<li class="en-line"><span dir="ltr">${sayBtn(x.split(" — ")[0])}${esc(x.split(" — ")[0])}</span><small>${esc(x.split(" — ")[1] || "")}</small></li>` : `<li dir="auto">${esc(x)}</li>`).join("")}</ol></div>` : ""}`, cont);
     } else if (step.kind === "diagram" || step.kind === "demo") {
       const html = step.kind === "diagram" ? window.Interactive.diagram(step.chapter, state.language) : window.Interactive.demo(step.demo, state.language);
       if (!html) { session.pos++; session.total--; return renderStep(); }
@@ -566,8 +589,9 @@
       control = `<input class="answer-input" id="answer" type="text" autocomplete="off" placeholder="${esc(t().typeAnswer)}" dir="auto">`;
     }
     sessionShell(`<p class="kicker">${esc(heading)}</p>
-      ${speech(`${q.intro ? `<small>${esc(q.intro)}</small>` : ""}<strong class="q">${esc(q.prompt)}</strong>`, step.exam ? window.MASCOT.images.wave : session.guide.image)}
+      ${speech(`${q.intro ? `<small>${esc(q.intro)}</small>` : ""}${q.speak ? sayBtn(q.speak, true) : ""}<strong class="q">${esc(q.prompt)}</strong>`, step.exam ? window.MASCOT.images.wave : session.guide.image)}
       ${control}`, `<button class="btn primary wide" id="check" disabled>${esc(t().check)}</button>`);
+    if (q.speak) setTimeout(() => say(q.speak), 250);
     let value = null;
     const check = document.getElementById("check");
     app.querySelectorAll(".choice").forEach((b) => b.addEventListener("click", () => {
@@ -679,8 +703,8 @@
     let chosen = [];
     sessionShell(`<p class="kicker">${esc(t().orderTitle)}</p><h1 class="step-title">${esc(step.data.orderTitle)}</h1>
       ${speech(esc(t().orderHint), session.guide.image)}
-      <div class="answer-line" id="line"></div>
-      <div class="bank" id="bank"></div>`, `<button class="btn primary wide" id="check" disabled>${esc(t().check)}</button>`);
+      <div class="answer-line" id="line" ${isEn() ? 'dir="ltr"' : ""}></div>
+      <div class="bank" id="bank" ${isEn() ? 'dir="ltr"' : ""}></div>`, `<button class="btn primary wide" id="check" disabled>${esc(t().check)}</button>`);
     const draw = () => {
       document.getElementById("line").innerHTML = chosen.map((x, k) => `<button class="chip" data-k="${k}"><b>${fd(k + 1)}</b>${esc(x.text)}</button>`).join("");
       document.getElementById("bank").innerHTML = bank.map((x) => `<button class="chip ${chosen.includes(x) ? "used" : ""}" data-i="${x.i}" ${chosen.includes(x) ? "disabled" : ""}>${esc(x.text)}</button>`).join("");

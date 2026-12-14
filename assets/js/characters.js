@@ -1,4 +1,4 @@
-// Barfi (the snow leopard, Afghanistan's national animal) and the friends who guide each unit.
+// Barfi (the snow leopard, Afghanistan's national animal) and three friends who take turns guiding the units.
 window.MASCOT = {
   name: { fa: "برفی", ps: "برفي" },
   bio: {
@@ -15,7 +15,7 @@ window.MASCOT = {
 window.CHARACTERS = [
   {
     id: "ali",
-    unit: "chapter-01",
+    units: ["chapter-01", "chapter-04", "chapter-07", "en-03"],
     image: "assets/img/char-ali.webp",
     name: { fa: "علی", ps: "علي" },
     home: { fa: "بامیان", ps: "بامیان" },
@@ -26,7 +26,7 @@ window.CHARACTERS = [
   },
   {
     id: "gulnaz",
-    unit: "chapter-02",
+    units: ["chapter-02", "chapter-05", "chapter-08", "en-01", "en-04"],
     image: "assets/img/char-gulnaz.webp",
     name: { fa: "گلناز", ps: "ګلناز" },
     home: { fa: "مزار شریف", ps: "مزار شریف" },
@@ -37,79 +37,13 @@ window.CHARACTERS = [
   },
   {
     id: "aryan",
-    unit: "chapter-03",
+    units: ["chapter-03", "chapter-06", "en-02", "en-05"],
     image: "assets/img/char-aryan.webp",
     name: { fa: "آرین", ps: "آرین" },
     home: { fa: "قندهار", ps: "کندهار" },
     bio: {
       fa: "آرین از قندهار است. هر چیزی را با منطق می‌سنجد و عاشق معماست.",
       ps: "آرین د کندهار دی. هر شی په منطق تلي او له معماګانو سره مینه لري.",
-    },
-  },
-  {
-    id: "mursal",
-    unit: "chapter-04",
-    image: "assets/img/char-mursal.webp",
-    name: { fa: "مرسل", ps: "مرسل" },
-    home: { fa: "بدخشان", ps: "بدخشان" },
-    bio: {
-      fa: "مرسل از بدخشان است. دفترچه‌اش همیشه همراهش است و کارهای تکراری را به تابع تبدیل می‌کند.",
-      ps: "مرسل د بدخشان ده. کتابچه یې تل ورسره وي او تکراري کارونه په فنکشن بدلوي.",
-    },
-  },
-  {
-    id: "shahgul",
-    unit: "chapter-05",
-    image: "assets/img/char-shahgul.webp",
-    name: { fa: "شاه‌گل", ps: "شاه‌ګل" },
-    home: { fa: "نیمروز", ps: "نیمروز" },
-    bio: {
-      fa: "شاه‌گل از نیمروز است. فهرست‌ها را منظم نگه می‌دارد و هیچ چیزی را فراموش نمی‌کند.",
-      ps: "شاه‌ګل د نیمروز ده. لېستونه منظم ساتي او هېڅ شی نه هېروي.",
-    },
-  },
-  {
-    id: "zohra",
-    unit: "chapter-06",
-    image: "assets/img/char-zohra.webp",
-    name: { fa: "زهره", ps: "زهره" },
-    home: { fa: "هرات", ps: "هرات" },
-    bio: {
-      fa: "زهره از هرات است. کاشی‌های آبی مسجد جامع را دوست دارد و عاشق کلمه‌ها و قصه‌هاست.",
-      ps: "زهره د هرات ده. د جامع جومات شنې کاشۍ یې خوښېږي او له کلمو او کیسو سره مینه لري.",
-    },
-  },
-  {
-    id: "murad",
-    unit: "chapter-07",
-    image: "assets/img/char-murad.webp",
-    name: { fa: "مراد", ps: "مراد" },
-    home: { fa: "جوزجان", ps: "جوزجان" },
-    bio: {
-      fa: "مراد از جوزجان است. مثل بافنده‌های قالین، با حوصله هر گره را بررسی می‌کند تا اشتباهی نماند.",
-      ps: "مراد د جوزجان دی. د غالۍ اوبدونکو په څېر، په حوصله هره غوټه ګوري چې تېروتنه پاتې نه شي.",
-    },
-  },
-  {
-    id: "sami",
-    unit: "chapter-08",
-    image: "assets/img/char-sami.webp",
-    name: { fa: "سمیع", ps: "سمیع" },
-    home: { fa: "پکتیا", ps: "پکتیا" },
-    bio: {
-      fa: "سمیع از پکتیا است. همیشه مدادی در دست دارد و پیش از هر کاری نقشه‌اش را می‌کشد.",
-      ps: "سمیع د پکتیا دی. تل یې په لاس کې پنسل وي او له هر کار مخکې یې نقشه کاږي.",
-    },
-  },
-  {
-    id: "nurullah",
-    unit: "review",
-    image: "assets/img/char-nurullah.webp",
-    name: { fa: "نورالله", ps: "نورالله" },
-    home: { fa: "نورستان", ps: "نورستان" },
-    bio: {
-      fa: "نورالله از نورستان است. مرور هر بخش را با تو انجام می‌دهد تا هیچ مفهومی از یادت نرود.",
-      ps: "نورالله د نورستان دی. د هرې برخې بیاکتنه له تا سره کوي چې هېڅ مفهوم دې هېر نه شي.",
     },
   },
 ];

@@ -324,3 +324,15 @@ img { max-width: 100%; }
 .chip-btn { border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: #fff; padding: .6rem; display: grid; gap: .1rem; }
 .chip-btn small { color: var(--muted); font-weight: 600; }
 .chip-btn.active { border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); }
+
+/* ---------- course switch & listening ---------- */
+.course-switch { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: .3rem; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; margin-bottom: 1rem; }
+.course-switch button { border: 0; background: transparent; border-radius: 12px; padding: .6rem .5rem; font: inherit; font-weight: 800; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
+.course-switch button.active { background: #fff; color: var(--green-d); box-shadow: 0 2px 0 var(--line-d); }
+.say { border: 2px solid var(--line); border-bottom-width: 3px; background: #fff; border-radius: 10px; font-size: .9rem; line-height: 1; padding: .25rem .35rem; margin-inline: .35rem; cursor: pointer; vertical-align: middle; }
+.say:active { transform: translateY(2px); border-bottom-width: 1px; }
+.say.big { display: block; font-size: 1.6rem; padding: .5rem .7rem; margin: 0 0 .5rem; background: var(--blue); border-color: var(--blue-d); color: #fff; border-radius: 14px; }
+.concept strong[dir="ltr"] { display: inline-flex; align-items: center; gap: .2rem; }
+.en-line { list-style: none; margin-inline-start: -1.2rem; padding: .45rem 0; border-bottom: 1px dashed var(--line); }
+.en-line span { display: block; font-weight: 800; text-align: left; }
+.en-line small { display: block; color: var(--muted); font-weight: 600; margin-top: .15rem; }
