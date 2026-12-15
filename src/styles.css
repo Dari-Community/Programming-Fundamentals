@@ -412,3 +412,9 @@ img { max-width: 100%; }
 .freeze-ic { font-size: 1.8rem; }
 .freeze-card strong { display: block; }
 .freeze-card small { display: block; color: var(--muted); line-height: 1.7; font-weight: 600; }
+
+/* v0.4: backup and account */
+.backup-card p { margin: 0 0 .75rem; color: var(--muted); line-height: 1.8; font-size: .92rem; }
+.backup-note { margin: .75rem 0 0 !important; font-weight: 800; }
+.backup-note.ok { color: var(--green-d) !important; }
+.backup-note.bad { color: var(--red-d) !important; }

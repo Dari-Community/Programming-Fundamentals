@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf } from "../store";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf, syncedOf } from "../store";
 import { Icon, GoalRing, Loading, useT, useCourse, useOutline, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
@@ -301,8 +301,54 @@ function Profile() {
         <button className={`chip-btn ${!s.sound ? "active" : ""}`} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
       </div>
 
+      <Backup />
+
       <InstallButton />
       <button className="btn danger-outline" onClick={() => { if (confirm(t.resetConfirm)) s.reset(); }}>{t.reset}</button>
+    </>
+  );
+}
+
+// Export progress as a JSON file, or bring one back and merge it with what is here.
+function Backup() {
+  const t = useT();
+  const file = useRef<HTMLInputElement>(null);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const exportFile = async () => {
+    const { makeBackup } = await import("../lib/progress");
+    const blob = new Blob([JSON.stringify(makeBackup(syncedOf(useStore.getState())), null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `barfi-progress-${today()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const importFile = async (f: File | undefined) => {
+    if (!f) return;
+    try {
+      const { parseBackup, mergeProgress } = await import("../lib/progress");
+      const incoming = parseBackup(await f.text());
+      const s = useStore.getState();
+      s.applyProgress({ ...mergeProgress(syncedOf(s), incoming), updatedAt: Date.now() });
+      setNote({ ok: true, text: t.importDone });
+    } catch {
+      setNote({ ok: false, text: t.importFailed });
+    } finally {
+      if (file.current) file.current.value = "";
+    }
+  };
+  return (
+    <>
+      <h2 className="section-title">{t.backup}</h2>
+      <div className="card backup-card">
+        <p>{t.backupHint}</p>
+        <div className="goal-chips two">
+          <button className="chip-btn" onClick={exportFile}><strong><span aria-hidden="true">⬇️ </span>{t.exportProgress}</strong></button>
+          <button className="chip-btn" onClick={() => file.current?.click()}><strong><span aria-hidden="true">⬆️ </span>{t.importProgress}</strong></button>
+        </div>
+        <input ref={file} type="file" accept="application/json,.json" hidden aria-label={t.importProgress} onChange={(e) => importFile(e.target.files?.[0])} />
+        {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
+      </div>
     </>
   );
 }
