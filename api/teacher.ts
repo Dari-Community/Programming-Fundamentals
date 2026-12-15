@@ -70,6 +70,7 @@ export default async function handler(req: Req, res: Res) {
   if (last.text.length > MAX_MESSAGE) return res.status(413).json({ error: "too-long" });
   let total = 0;
   const trimmed = messages.reverse().filter((m) => (total += m.text.length) <= MAX_TOTAL).reverse();
+  while (trimmed.length && trimmed[0].role === "model") trimmed.shift(); // Gemini wants the conversation to start with the learner
 
   const c = b.context ?? {};
   const ctx = {

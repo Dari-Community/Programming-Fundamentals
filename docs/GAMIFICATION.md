@@ -60,3 +60,69 @@ problems as separate exercise types. They need new, carefully checked programmin
 Dari and Pashto; the lesson `steps` lists are not always ordered procedures, so deriving
 "arrange the blocks" from them would teach wrong orders. Existing MCQs already ask several of these
 questions.
+
+## 4. What was improved and what was added
+
+### Improved (existing features extended, not duplicated)
+- **Hearts**: per-course config (`lib/config.ts` `HEARTS_BY_COURSE`), animated loss/regain, a combo of 5 in a row
+  wins a heart back, heart refills bought in the shop continue a lesson from the out-of-hearts screen, the
+  screen explains why hearts were lost and how to win them back. Practice-hub sessions never cost hearts.
+- **XP**: `lib/rewards.ts` adds perfect, combo and unit bonuses to the existing flat XP; replay and practice caps;
+  XP history per day (`history`) feeds weekly XP, the weekly chart and the streak calendar.
+- **Streak**: animated flame, up to two shields (one refills every 7 days as before, one from the shop), shields
+  cover one missed day each, days saved by a shield are recorded, milestones 3/7/14/30/50/100/365 celebrate and
+  pay gems, optional daily reminder (Notifications API, while Barfi is open or installed; there is no push server).
+- **Learning path**: connectors, special (review) and legendary (exam) nodes, unlock animation, unit progress,
+  auto-scroll kept; works for English, programming and DSA.
+- **Exercise engine**: `src/exercises/*` reusable components; MCQ also answers with number keys, true/false with 1/2.
+- **Lesson completion**: tiered celebration replaces the old end screen.
+- **Mistakes review**: kept; the same question ids now also feed the spaced-repetition deck (`srs`).
+- **Achievements**: the 6 old badges are part of an 18-achievement system with stored unlocks and gem rewards;
+  progress saved before this work unlocks what it already earned (gems only, silently).
+- **Avatar builder**: accessory tab for owned shop accessories; profile frames.
+- **Sound**: combo, milestone, combo break, XP tick, achievement, level up, streak, heart, claim; no audio before the
+  first touch or key press.
+- **Account**: Continue with Google next to email/password; weekly XP and the public profile are saved with the
+  existing debounced cloud save.
+
+### Added
+- Combo system (`lib/combo.ts`, `components/Combo.tsx`), levels (`lib/levels.ts`) and a level-up screen.
+- Canvas particles (`lib/fx.ts`), count-up numbers and animated bars (`components/motion.tsx`), haptics (`lib/haptics.ts`).
+- Daily quests and weekly challenges (`lib/quests.ts`, `components/QuestList.tsx`, `screens/Quests.tsx`).
+- Practice hub (`lib/practice.ts`, `screens/Practice.tsx`) with spaced repetition (`lib/srs.ts`).
+- Gems and the shop (`lib/shop.ts`, `screens/Shop.tsx`): streak shield, heart refill, 3 accent themes, 4 avatar accessories, 2 frames.
+- Leagues (`lib/league.ts`, `lib/leaderboard.ts`, `screens/Leaderboard.tsx`, `supabase/migrations/0002_gamification.sql`).
+- Profile stats (`screens/Profile.tsx`, `components/StreakCalendar.tsx`): level, totals, highest combo, words, weekly chart, calendar, gallery.
+- AI teacher (`api/teacher.ts`, `lib/teacher.ts`, `screens/Teacher.tsx`).
+- Dark mode (system / light / dark) and five-tab navigation.
+
+## 5. Numbers you can tune
+
+| What | Where |
+|---|---|
+| Combo milestones, bonus XP, session cap, heart-back combo | `src/lib/combo.ts` |
+| Perfect / unit / practice XP, practice sessions per day | `src/lib/rewards.ts` |
+| Base XP, hearts per course | `src/lib/config.ts` |
+| Level curve | `src/lib/levels.ts` |
+| Quest pools and rewards | `src/lib/quests.ts` |
+| Achievements and gem rewards | `src/lib/achievements.ts` |
+| Shop items and prices | `src/lib/shop.ts` |
+| Streak milestones and gems | `src/lib/streak.ts` |
+| League zones, promotion minimum, XP clamps | `src/lib/league.ts` (and the trigger in `0002_gamification.sql`) |
+
+## 6. Leagues: how they work
+
+Each signed-in learner has one `weekly_xp` row per week (`week_start` = local Monday). The XP sent is the real XP
+earned this week on the device (from `history`), clamped to 1500 more than the last value sent and to 10000; the
+database trigger clamps again (≤1500 per write, never decreasing, week within a few days of now, league of an
+existing row cannot change). The first write of a week picks the league from how last week ended (top 20%
+promoted with at least 50 XP, bottom 20% or zero XP demoted). Rankings show only learners in the same league
+and week. Known limit: this is client-reported XP; acceptable for an open-source learning app, and clamped.
+
+## 7. Not done, and why
+
+- Separate programming exercise types (predict output, find the error, complete the code, arrange code blocks,
+  identify the algorithm, coding problems): they need new reviewed content in Dari and Pashto (see §3).
+- Push notifications when Barfi is closed: needs a push server and VAPID keys; the reminder works while Barfi is
+  open or installed and running.
+- Server-authoritative XP: leagues trust the client within clamps (see §6).

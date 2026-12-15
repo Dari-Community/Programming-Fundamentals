@@ -82,7 +82,8 @@ barfi/
 │       ├── dsa/                 دورهٔ ساختار داده و الگوریتم
 │       └── en/                  دورهٔ زبان انگلیسی (همان ساختار)
 ├── public/img/                  تصویرها و آیکن‌ها
-├── supabase/migrations/         جدول progress و RLS برای ذخیرهٔ ابری
+├── supabase/migrations/         جدول‌های progress، profiles و weekly_xp با RLS
+├── api/teacher.ts               تابع Vercel برای استاد برفی (Gemini)
 └── src/
     ├── content/                 بارگذاری محتوا و Schema (Zod) و تست محتوا
     ├── screens/                 آشنایی، مسیر و جلسهٔ درس
@@ -104,12 +105,12 @@ barfi/
 
 پیشرفت همیشه اول در همین مرورگر (`localStorage`) ذخیره می‌شود و برفی بدون حساب و بدون انترنت کامل کار می‌کند. پیشرفت نسخهٔ ۰.۱ خودکار منتقل می‌شود. در پروفایل می‌توانی از پیشرفتت یک فایل JSON بگیری و در دستگاه دیگری بیاوری؛ فایل آورده‌شده با پیشرفت فعلی یکجا می‌شود.
 
-ساختن حساب (ایمیل و رمز) اختیاری است. اگر یادگیرنده وارد شود، پیشرفتش در Supabase هم ذخیره می‌شود تا در همهٔ دستگاه‌هایش همراهش باشد. هر کس فقط ردیف خودش را می‌بیند و تغییر می‌دهد (Row Level Security).
+ساختن حساب (ایمیل و رمز، یا «ادامه با Google») اختیاری است. اگر یادگیرنده وارد شود، پیشرفتش در Supabase هم ذخیره می‌شود تا در همهٔ دستگاه‌هایش همراهش باشد. هر کس فقط ردیف خودش را می‌بیند و تغییر می‌دهد (Row Level Security).
 
 ## ذخیرهٔ ابری با Supabase (برای نگه‌دارندگان)
 
 1. یک پروژه در [Supabase](https://supabase.com) بساز.
-2. محتوای `supabase/migrations/0001_progress.sql` را در SQL Editor پروژه اجرا کن. این فایل جدول `progress` را با RLS و دسترسی‌های لازم می‌سازد.
+2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم).
 3. در Authentication → URL Configuration، نشانی سایت (`Site URL`) و نشانی‌های برگشت (`Redirect URLs`) را بگذار؛ مثلاً `https://dari-community.github.io/barfi/` و نشانی Vercel. پیوند تأیید ایمیل و تغییر رمز به `window.location.origin + BASE_URL` برمی‌گردد.
 4. دو متغیر را تنظیم کن:
 
@@ -121,6 +122,22 @@ barfi/
 - **ساخت نهایی (GitHub Pages و Vercel):** مقدارهای پروژهٔ برفی در `.env.production` هستند و نیازی به تنظیم دیگری نیست. این کلید عمومی است و امنیت داده با RLS است.
 - **پروژهٔ دیگر یا fork:** مقدارها را در Vercel (Settings → Environment Variables) یا به‌عنوان GitHub Actions secrets با همین نام‌ها بگذار؛ workflow آن‌ها را به مرحلهٔ ساخت می‌دهد و بر `.env.production` مقدم‌اند.
 - **اجرای محلی:** `.env.example` را به `.env.local` کپی کن و پر کن. اگر این دو متغیر نباشند، بخش حساب نشان داده نمی‌شود و برفی مثل قبل فقط محلی کار می‌کند.
+5. **ورود با Google:** در Authentication → Providers، Google را روشن کن (Client ID و Secret از Google Cloud). در کد برفی چیزی لازم نیست؛ برگشت به `window.location.origin + BASE_URL` است و باید در Redirect URLs باشد.
+
+## استاد برفی (هوش مصنوعی)
+
+استاد برفی یک تابع Vercel در `api/teacher.ts` است که از Google Gemini می‌پرسد. کلید فقط روی سرور است:
+
+| متغیر (Vercel → Settings → Environment Variables) | مقدار |
+|---|---|
+| `GEMINI_API_KEY` | کلید Gemini API (هرگز با پیشوند `VITE_` نگذار) |
+| `GEMINI_MODEL` | اختیاری؛ پیش‌فرض `gemini-2.5-flash` |
+
+بدون کلید، یا روی GitHub Pages که تابع ندارد، صفحهٔ استاد صادقانه می‌گوید که در دسترس نیست. اگر تابع جای دیگری است، `VITE_TEACHER_URL` را در ساخت بگذار.
+
+## بازی‌وارسازی
+
+کمبو، امتیاز و سطح، ماموریت‌ها، الماس و فروشگاه، نشان‌ها، تمرین با تکرار فاصله‌دار، لیگ‌های هفتگی و جشن‌ها در [docs/GAMIFICATION.md](docs/GAMIFICATION.md) شرح داده شده‌اند (قاعده‌ها، جلوگیری از سوءاستفاده، و منبع هر نوع تمرین).
 
 ## مجوز
 
