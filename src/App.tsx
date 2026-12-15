@@ -6,6 +6,8 @@ import type { Run } from "./screens/Session";
 import { PasswordRecovery, AccountSheet } from "./components/Account";
 import { cloudEnabled, useCloud } from "./lib/supabase";
 import { startReminders } from "./lib/reminders";
+import { TEACHER_ENABLED } from "./lib/config";
+import { useStreakBadge } from "./components/StreakWidget";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -37,10 +39,15 @@ export default function App() {
   const hasProfile = useStore((s) => !!s.profile);
   const signedIn = useCloud((c) => !!c.user);
   const authChecked = useCloud((c) => c.checked);
-  const [view, setView] = useState<View>("learn");
+  // A home-screen shortcut opens the app on a tab (?view=profile).
+  const [view, setView] = useState<View>(() => {
+    const v = new URLSearchParams(location.search).get("view");
+    return v === "profile" || v === "practice" || v === "league" ? v : "learn";
+  });
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
   useTheme();
+  useStreakBadge();
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => {
@@ -58,7 +65,7 @@ export default function App() {
   if (active) return <Suspense fallback={<Loading />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); if (active.type === "path") setView("learn"); }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
-    onAskTeacher={(draft) => { setActive(null); setTeacherDraft(draft); setView("teacher"); }} /></Suspense>;
+    onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); setView("teacher"); } : undefined} /></Suspense>;
   return <><Shell view={view} setView={setView} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
     teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><PasswordRecovery /></>;
 }

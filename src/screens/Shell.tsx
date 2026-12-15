@@ -6,13 +6,16 @@ import { freezeCovering } from "../lib/streak";
 import { levelOf } from "../lib/levels";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
-import { COURSE_IDS, groupOf, type Course } from "../content";
+import { groupOf, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
 import { InstallButton } from "../components/Install";
 import { AnimatedBar, CountUp, Flame } from "../components/motion";
 import { QuestList } from "../components/QuestList";
 import { burst } from "../lib/fx";
 import type { PracticeMode } from "../lib/practice";
+import { TEACHER_ENABLED } from "../lib/config";
+import { CoursePick } from "../components/CourseSheet";
+import { StreakWidget } from "../components/StreakWidget";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -22,11 +25,11 @@ const Shop = lazy(() => import("./Shop"));
 const Quests = lazy(() => import("./Quests"));
 
 export type Tab = "learn" | "practice" | "league" | "teacher" | "profile";
-export type View = Tab | "shop" | "quests" | "friends";
+export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" ? "profile" : v === "quests" ? "learn" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" ? "profile" : v === "quests" ? "learn" : v);
 const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
 const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
 const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
@@ -54,15 +57,16 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
   const nav = TABS.map(({ id, icon }) => (
     <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
       {id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}<span>{label(id)}</span>
+      {id === "teacher" && !TEACHER_ENABLED && <em className="nav-tag">{t.premiumBadge}</em>}
     </button>
   ));
-  const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} />
+  const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} onStreak={() => go("profile")} />
     : view === "practice" ? <Practice onPractice={onPractice} onStart={onStart} />
     : view === "league" ? <Leaderboard />
-    : view === "teacher" ? <Teacher draft={teacherDraft} clearDraft={clearDraft} />
+    : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile friends={view === "friends"} onFriends={() => go("friends")} onShop={() => go("shop")} onBack={() => go("profile")} />;
+    : <Profile page={view === "friends" || view === "badges" || view === "settings" ? view : "main"} go={go} />;
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>
@@ -95,7 +99,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
   const streak = streakNow(s), lvl = levelOf(s.xp);
   return (
     <div className={`stats ${className}`}>
-      <button className="stat lang" onClick={() => go("profile")} title={t.language}>{t.langName}</button>
+      <CoursePick />
       <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
         <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
       </button>
@@ -144,24 +148,23 @@ function RailCardFor({ course, onStart }: { course: Course; onStart(id: string):
   );
 }
 
-function CourseSwitch() {
-  const t = useT(), s = useStore();
+function PremiumSoon() {
+  const t = useT();
   return (
-    <div className="course-switch" role="tablist">
-      {COURSE_IDS.map((k) => (
-        <button key={k} role="tab" aria-selected={s.course === k} className={s.course === k ? "active" : ""} onClick={() => { s.setCourse(k); window.scrollTo({ top: 0 }); }}>
-          <span aria-hidden="true">{t.courses[k][0]}</span>{t.courses[k][1]}
-        </button>
-      ))}
+    <div className="premium-soon">
+      <div className="ps-art"><img src={mascotImg("think")} alt="" /><span className="ps-tag">✨ {t.premiumBadge}</span></div>
+      <h1>{t.premiumTitle}</h1>
+      <p>{t.premiumBody}</p>
+      <span className="ps-soon">⏳ {t.premiumSoon}</span>
     </div>
   );
 }
 
 // The course's lessons load on demand; show Barfi thinking until they arrive.
-function Learn({ onStart, onQuests }: { onStart(id: string): void; onQuests(): void }) {
+function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQuests(): void; onStreak(): void }) {
   const { course, failed, retry } = useCourse();
-  if (!course) return <><CourseSwitch /><Loading failed={failed} onRetry={retry} /></>;
-  return <PathView course={course} onStart={onStart} onQuests={onQuests} />;
+  if (!course) return <Loading failed={failed} onRetry={retry} />;
+  return <PathView course={course} onStart={onStart} onQuests={onQuests} onStreak={onStreak} />;
 }
 
 function QuestPeek({ onQuests }: { onQuests(): void }) {
@@ -177,7 +180,7 @@ function QuestPeek({ onQuests }: { onQuests(): void }) {
 
 const LAST_CURRENT = "barfi-last-current";
 
-function PathView({ course, onStart, onQuests }: { course: Course; onStart(id: string): void; onQuests(): void }) {
+function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onStart(id: string): void; onQuests(): void; onStreak(): void }) {
   const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect } | null>(null);
@@ -205,9 +208,9 @@ function PathView({ course, onStart, onQuests }: { course: Course; onStart(id: s
   const g = goalOf(s);
   return (
     <>
-      <CourseSwitch />
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
         {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
+      <div className="mobile-widget"><StreakWidget onOpen={onStreak} /></div>
       <QuestPeek onQuests={onQuests} />
       {course.groups.map((group, g) => {
         const first = course.units[group.units[0]];

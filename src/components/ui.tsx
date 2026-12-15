@@ -66,12 +66,26 @@ export function useOutline() {
   return getOutline(id, lang);
 }
 
+// Every load shows one of Barfi's friends with one of several animations, picked fresh each time.
+const LOADING_STYLES = ["bounce", "orbit", "walk", "dots"] as const;
+const loadingCast = () => [
+  characters.mascot.images.think, characters.mascot.images.wave, characters.mascot.images.celebrate,
+  ...characters.guides.map((g) => g.image),
+];
+const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
+
 export function Loading({ failed = false, onRetry }: { failed?: boolean; onRetry?(): void }) {
   const t = useT();
+  const [look] = useState(() => ({ style: pick(LOADING_STYLES), image: pick(loadingCast()), line: pick(t.loadingLines) }));
   return (
-    <div className="loading" role="status" aria-live="polite">
-      <img src={img(characters.mascot.images.think)} alt="" />
-      <p>{failed ? t.loadFailed : t.loading}</p>
+    <div className={`loading is-${failed ? "failed" : look.style}`} role="status" aria-live="polite">
+      <div className="loading-stage">
+        {look.style === "orbit" && <span className="loading-orbit" aria-hidden="true"><i /><i /><i /></span>}
+        <img src={img(failed ? characters.mascot.images.think : look.image)} alt="" />
+        {look.style === "walk" && <span className="loading-track" aria-hidden="true"><i /></span>}
+      </div>
+      {look.style === "dots" && !failed && <span className="loading-dots" aria-hidden="true"><i /><i /><i /></span>}
+      <p>{failed ? t.loadFailed : look.line}</p>
       {failed && onRetry && <button className="btn primary small" onClick={onRetry}>{t.tryAgain}</button>}
     </div>
   );

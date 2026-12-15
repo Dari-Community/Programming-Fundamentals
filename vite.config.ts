@@ -23,6 +23,11 @@ export default defineConfig({
         display: "standalone",
         background_color: "#f7f9fc",
         theme_color: "#3b78c2",
+        // Long-press the app icon: jump straight to the lesson path or the streak.
+        shortcuts: [
+          { name: "ادامهٔ درس", short_name: "درس", url: `${base}?view=learn`, icons: [{ src: "img/icon-192.png", sizes: "192x192", type: "image/png" }] },
+          { name: "زنجیرهٔ من 🔥", short_name: "زنجیره", url: `${base}?view=profile`, icons: [{ src: "img/icon-192.png", sizes: "192x192", type: "image/png" }] },
+        ],
         icons: [
           { src: "img/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
           { src: "img/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },

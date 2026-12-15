@@ -6,3 +6,6 @@ export const MAX_HEARTS = 5;
 /** Hearts per session for each course; change here to make a course gentler or stricter. */
 export const HEARTS_BY_COURSE: Record<CourseId, number> = { code: 5, en: 5 };
 export const heartsFor = (course: CourseId) => HEARTS_BY_COURSE[course] ?? MAX_HEARTS;
+
+/** Barfi's AI teacher is a premium feature that is not out yet. Its code stays; flip this to bring it back. */
+export const TEACHER_ENABLED = false;

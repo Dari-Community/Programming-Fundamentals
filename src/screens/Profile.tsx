@@ -1,5 +1,5 @@
-// Profile: character, level, stats, learning calendar, weekly chart, achievements gallery, settings, account, backup.
-// Also hosts the "Barfi's friends" page (the four guides). Loaded on demand.
+// Profile: character, level, stats, calendar, course progress, and links to the badges, friends and settings pages.
+// Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
 import { useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName } from "../components/ui";
@@ -18,16 +18,24 @@ import { AnimatedBar, CountUp } from "../components/motion";
 import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
 import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
 
-export default function Profile({ friends, onFriends, onShop, onBack }: { friends: boolean; onFriends(): void; onShop(): void; onBack(): void }) {
-  return friends ? <Friends onBack={onBack} /> : <ProfileMain onFriends={onFriends} onShop={onShop} />;
+type Page = "main" | "friends" | "badges" | "settings";
+type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop") => void;
+
+export default function Profile({ page, go }: { page: Page; go: Go }) {
+  const back = () => go("profile");
+  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} />;
 }
 
-function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void }) {
+function BackLink({ onBack }: { onBack(): void }) {
+  const t = useT();
+  return <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>;
+}
+
+function ProfileMain({ go }: { go: Go }) {
   const t = useT(), s = useStore(), lang = useLang();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(avatarOf(s));
   const [nameEdit, setNameEdit] = useState<string | null>(null);
-  const [remNote, setRemNote] = useState<string | null>(null);
   const lvl = levelOf(s.xp);
   const courses = courseStats(s.completed, lang);
   const stats = achievementStats(s);
@@ -47,14 +55,8 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
     </>
   );
 
-  const toggleReminders = async (on: boolean) => {
-    setRemNote(null);
-    if (!on) return s.setReminders(false);
-    const r = await enableReminders();
-    if (r === "granted") { s.setReminders(true); startReminders(); }
-    else setRemNote(r === "unsupported" ? t.remindersUnsupported : t.remindersDenied);
-  };
   const unlocked = new Set(s.achievements ?? []);
+  const earned = ACHIEVEMENTS.filter((a) => unlocked.has(a.id));
 
   return (
     <>
@@ -74,7 +76,7 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
           <small className="hero-sub">{t.xpToNext(fd(lvl.into), fd(lvl.need))}</small>
           <div className="hero-actions">
             <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}>🎨 {t.editCharacter}</button>
-            <button className="btn white small" onClick={onShop}>💎 {t.shop} ({fd(gemsOf(s))})</button>
+            <button className="btn white small" onClick={() => go("shop")}>💎 {t.shop} ({fd(gemsOf(s))})</button>
           </div>
         </div>
       </div>
@@ -85,14 +87,8 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
         {box("bolt", s.xp, t.totalXpLabel, "gem")}
         {box("star", stats.lessons, t.lessons, "star")}
         {box("trophy", stats.examsPassed, t.units, "trophy")}
-        {box("⚡", s.bestCombo ?? 0, t.highestCombo, "combo")}
-        {box("🔤", s.wordsLearned ?? 0, t.vocabLearned, "words")}
-        {box("💻", stats.codeLessons, t.programmingProgress, "code")}
-        {box("gem", gemsOf(s), t.gems, "gems")}
       </div>
 
-      <h2 className="section-title">{t.weeklyActivity}</h2>
-      <WeekChart />
       <h2 className="section-title">{t.calendar}</h2>
       <StreakCalendar />
 
@@ -107,7 +103,32 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
         ))}
       </div>
 
-      <h2 className="section-title">{t.achievements} <small className="muted">{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></h2>
+      <button className="card link-card badges-link" onClick={() => go("badges")}>
+        <span className="bl-icons" aria-hidden="true">{[...earned, ...ACHIEVEMENTS.filter((x) => !unlocked.has(x.id))].slice(0, 4).map((a) => <span key={a.id} className={unlocked.has(a.id) ? "on" : ""}>{a.icon}</span>)}</span>
+        <span className="lc-main"><strong>{t.achievements}</strong><small>{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+      </button>
+
+      <button className="card friends-link" onClick={() => go("friends")}>
+        <span className="fl-faces">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt="" loading="lazy" />)}</span>
+        <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
+      </button>
+
+      <button className="card link-card settings-link" onClick={() => go("settings")}>
+        <span className="lc-ic" aria-hidden="true">⚙️</span>
+        <span className="lc-main"><strong>{t.settings}</strong><small>{t.settingsSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+      </button>
+    </>
+  );
+}
+
+function Badges({ onBack }: { onBack(): void }) {
+  const t = useT(), s = useStore();
+  const stats = achievementStats(s);
+  const unlocked = new Set(s.achievements ?? []);
+  return (
+    <>
+      <BackLink onBack={onBack} />
+      <h1 className="page-title">{t.badgesTitle} <small className="muted">{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></h1>
       <div className="badges">
         {ACHIEVEMENTS.map((a, i) => {
           const [name, how] = t.achievementTexts[a.id as keyof typeof t.achievementTexts];
@@ -120,13 +141,26 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
           );
         })}
       </div>
+      <h2 className="section-title">{t.weeklyActivity}</h2>
+      <WeekChart />
+    </>
+  );
+}
 
-      <button className="card friends-link" onClick={onFriends}>
-        <span className="fl-faces">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt="" loading="lazy" />)}</span>
-        <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
-      </button>
-
-      <h2 className="section-title">{t.settings}</h2>
+function Settings({ onBack }: { onBack(): void }) {
+  const t = useT(), s = useStore();
+  const [remNote, setRemNote] = useState<string | null>(null);
+  const toggleReminders = async (on: boolean) => {
+    setRemNote(null);
+    if (!on) return s.setReminders(false);
+    const r = await enableReminders();
+    if (r === "granted") { s.setReminders(true); startReminders(); }
+    else setRemNote(r === "unsupported" ? t.remindersUnsupported : t.remindersDenied);
+  };
+  return (
+    <>
+      <BackLink onBack={onBack} />
+      <h1 className="page-title">{t.settings}</h1>
       <h3 className="sub-title">{t.changeGoal}</h3>
       <div className="goal-chips">{GOALS.map((g, i) => (
         <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
@@ -186,7 +220,7 @@ function Friends({ onBack }: { onBack(): void }) {
   const t = useT(), lang = useLang(), course = useOutline();
   return (
     <>
-      <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>
+      <BackLink onBack={onBack} />
       <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
       <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
       <div className="friends-grid">
