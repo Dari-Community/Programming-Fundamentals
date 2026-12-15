@@ -1,0 +1,112 @@
+{
+  "title": "دارم و دارد",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با have و has بگو چه کسی چه دارد.",
+  "concept": [
+    {
+      "emoji": "🤲",
+      "term": "Have",
+      "meaning": "داشتن"
+    },
+    {
+      "emoji": "☝️",
+      "term": "Has",
+      "meaning": "دارد"
+    },
+    {
+      "emoji": "👨",
+      "term": "Uncle",
+      "meaning": "کاکا"
+    },
+    {
+      "emoji": "👩",
+      "term": "Aunt",
+      "meaning": "خاله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have a sister.",
+          "meaning": "من یک خواهر دارم."
+        },
+        {
+          "text": "He has a new bag.",
+          "meaning": "او یک بکس نو دارد."
+        },
+        {
+          "text": "My uncle has a car.",
+          "meaning": "کاکایم موتر دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Have» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داشتن",
+      "دارد",
+      "کاکا"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دارد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Has",
+        "Uncle",
+        "Aunt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Aunt",
+      "options": [
+        "داشتن",
+        "خاله",
+        "دارد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a sister.» یعنی «او یک بکس نو دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have a sister.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My uncle has a car.» یعنی «کاکایم موتر دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My uncle has a car.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کاکا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "uncle"
+      ]
+    }
+  ]
+}

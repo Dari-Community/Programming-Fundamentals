@@ -1,0 +1,112 @@
+{
+  "title": "اوږد او لنډ، خلاص او بند",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "متضادې کلمې یوځای زده کړه.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "Long",
+      "meaning": "اوږد"
+    },
+    {
+      "emoji": "✂️",
+      "term": "Short",
+      "meaning": "لنډ"
+    },
+    {
+      "emoji": "🔓",
+      "term": "Open",
+      "meaning": "خلاص"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Closed",
+      "meaning": "بند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Her hair is long.",
+          "meaning": "د هغې ویښتان اوږده دي."
+        },
+        {
+          "text": "The shop is closed.",
+          "meaning": "دوکان بند دی."
+        },
+        {
+          "text": "This road is short.",
+          "meaning": "دا لار لنډه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Long» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اوږد",
+      "لنډ",
+      "خلاص"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لنډ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Short",
+        "Open",
+        "Closed"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Closed",
+      "options": [
+        "اوږد",
+        "بند",
+        "لنډ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her hair is long.» یعنې «دوکان بند دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Her hair is long.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This road is short.» یعنې «دا لار لنډه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This road is short.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «خلاص»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "open"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "می‌خواهم و بفرمایید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "مؤدبانه چیزی بخواه، بده و بگیر.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "I would like",
+      "meaning": "می‌خواهم (مؤدبانه)"
+    },
+    {
+      "emoji": "🎁",
+      "term": "Give",
+      "meaning": "دادن"
+    },
+    {
+      "emoji": "✋",
+      "term": "Take",
+      "meaning": "گرفتن"
+    },
+    {
+      "emoji": "🤲",
+      "term": "Here you are",
+      "meaning": "بفرمایید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I would like some water.",
+          "meaning": "کمی آب می‌خواهم."
+        },
+        {
+          "text": "Give me the pen, please.",
+          "meaning": "لطفاً قلم را به من بده."
+        },
+        {
+          "text": "Here you are.",
+          "meaning": "بفرمایید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I would like» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دادن",
+      "گرفتن",
+      "می‌خواهم (مؤدبانه)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دادن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Take",
+        "Give",
+        "Here you are"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Here you are",
+      "options": [
+        "بفرمایید",
+        "می‌خواهم (مؤدبانه)",
+        "دادن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I would like some water.» یعنی «لطفاً قلم را به من بده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I would like some water.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Here you are.» یعنی «بفرمایید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Here you are.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گرفتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "take"
+      ]
+    }
+  ]
+}

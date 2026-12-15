@@ -1,0 +1,112 @@
+{
+  "title": "کې، پر، لاندې، څنګ ته",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې هر شی چېرته دی.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "In",
+      "meaning": "کې، دننه"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "On",
+      "meaning": "پر"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "Under",
+      "meaning": "لاندې"
+    },
+    {
+      "emoji": "↔️",
+      "term": "Next to",
+      "meaning": "څنګ ته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The book is on the table.",
+          "meaning": "کتاب پر مېز دی."
+        },
+        {
+          "text": "The dog is under the bed.",
+          "meaning": "سپی د کټ لاندې دی."
+        },
+        {
+          "text": "The bank is next to the park.",
+          "meaning": "بانک د پارک څنګ ته دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«In» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کې، دننه",
+      "پر",
+      "لاندې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "On",
+        "Under",
+        "Next to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Next to",
+      "options": [
+        "څنګ ته",
+        "کې، دننه",
+        "پر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The book is on the table.» یعنې «سپی د کټ لاندې دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The book is on the table.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The bank is next to the park.» یعنې «بانک د پارک څنګ ته دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The bank is next to the park.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لاندې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "under"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "د ښار ځایونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کتابتون، رستورانت، بازار او درملتون.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "Library",
+      "meaning": "کتابتون"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Restaurant",
+      "meaning": "رستورانت"
+    },
+    {
+      "emoji": "🛒",
+      "term": "Market",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💊",
+      "term": "Pharmacy",
+      "meaning": "درملتون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The library is quiet.",
+          "meaning": "کتابتون ارام دی."
+        },
+        {
+          "text": "Let's eat at a restaurant.",
+          "meaning": "راځه په رستورانت کې ډوډۍ وخورو."
+        },
+        {
+          "text": "Where is the pharmacy?",
+          "meaning": "درملتون چېرته دی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Library» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "رستورانت",
+      "کتابتون",
+      "بازار"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رستورانت» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Market",
+        "Pharmacy",
+        "Restaurant"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Pharmacy",
+      "options": [
+        "درملتون",
+        "کتابتون",
+        "رستورانت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The library is quiet.» یعنې «راځه په رستورانت کې ډوډۍ وخورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The library is quiet.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the pharmacy?» یعنې «درملتون چېرته دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Where is the pharmacy?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بازار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "market"
+      ]
+    }
+  ]
+}

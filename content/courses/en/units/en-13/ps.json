@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "د ۱۳ برخې بیاکتنه",
+    "title": "بیاکتنه: تېر وخت",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
         "Went",
         "لاړ"
-      ],
-      [
-        "Ate",
-        "وخوړل"
       ],
       [
         "Was",
@@ -18,14 +14,19 @@
       [
         "Last week",
         "تېره اونۍ"
+      ],
+      [
+        "Ate",
+        "وخوړل"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه کور کې وم.»",
+    "orderTitle": "دا جمله جوړه کړه: «دوه ورځې مخکې راغلم.»",
     "order": [
       "I",
-      "was",
-      "at",
-      "home."
+      "came",
+      "two",
+      "days",
+      "ago."
     ]
   },
   "exam": [
@@ -44,7 +45,7 @@
       "type": "mcq",
       "prompt": "«ولیکل» په انګلیسي کوم دی؟",
       "options": [
-        "Ate",
+        "Went",
         "Wrote",
         "Saw"
       ],
@@ -56,53 +57,59 @@
       "speak": "Were",
       "options": [
         "درلود",
-        "وو",
-        "وکړل"
+        "وکړل",
+        "وو"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«وکړل» په انګلیسي کوم دی؟",
       "options": [
-        "Were",
-        "Had",
-        "Did"
+        "Was",
+        "Did",
+        "Had"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«Ago» څه مانا لري؟",
       "speak": "Ago",
       "options": [
+        "مخکې",
         "مخکې له",
-        "وروسته له",
-        "مخکې"
+        "وروسته له"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«وروسته له» په انګلیسي کوم دی؟",
       "options": [
+        "Last week",
         "After",
-        "Ago",
         "Before"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I had a red bag.» یعنې «ما یو سور بکس درلود.».",
-      "speak": "I had a red bag.",
+      "prompt": "«Wash your hands before food.» یعنې «له ډوډۍ مخکې لاسونه ومینځه.».",
+      "speak": "Wash your hands before food.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I went to Kabul.» یعنې «برفي مې ولید!».",
+      "speak": "I went to Kabul.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «تېره اونۍ»",
+      "prompt": "په انګلیسي یې ولیکه: «و (مفرد)»",
       "answer": [
-        "last week"
+        "was"
       ]
     }
   ]

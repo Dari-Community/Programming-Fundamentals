@@ -1,0 +1,112 @@
+{
+  "title": "له Do او Does سره پوښتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته: Do you...؟ Does he...؟ او لنډ ځواب ورکړه.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Do you",
+      "meaning": "ایا ته... کوې"
+    },
+    {
+      "emoji": "❔",
+      "term": "Does she",
+      "meaning": "ایا هغه... کوي"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Usually",
+      "meaning": "معمولاً"
+    },
+    {
+      "emoji": "🌗",
+      "term": "Sometimes",
+      "meaning": "کله کله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Do you like apples?",
+          "meaning": "ایا ته مڼې خوښوې؟"
+        },
+        {
+          "text": "Yes, I do.",
+          "meaning": "هو، خوښوم یې."
+        },
+        {
+          "text": "Does she work here?",
+          "meaning": "ایا هغه دلته کار کوي؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Do you» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ایا هغه... کوي",
+      "ایا ته... کوې",
+      "معمولاً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ایا هغه... کوي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Usually",
+        "Does she",
+        "Sometimes"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sometimes",
+      "options": [
+        "ایا ته... کوې",
+        "کله کله",
+        "ایا هغه... کوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do you like apples?» یعنې «هو، خوښوم یې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Do you like apples?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Does she work here?» یعنې «ایا هغه دلته کار کوي؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Does she work here?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «معمولاً»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "usually"
+      ]
+    }
+  ]
+}

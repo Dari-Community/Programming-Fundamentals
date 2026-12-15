@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۳ برخې بیاکتنه",
+    "title": "بیاکتنه: کورنۍ او کور",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,24 +8,31 @@
         "مور"
       ],
       [
-        "Father",
-        "پلار"
+        "Have",
+        "لرل"
       ],
       [
         "House",
         "کور"
       ],
       [
-        "This",
-        "دا"
+        "Kitchen",
+        "پخلنځی"
+      ],
+      [
+        "There is",
+        "شته (یو)"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړه دروازه پرانیزه.»",
+    "orderTitle": "دا جمله جوړه کړه: «په کوټه کې یوه څوکۍ شته.»",
     "order": [
-      "Open",
+      "There",
+      "is",
+      "a",
+      "chair",
+      "in",
       "the",
-      "door,",
-      "please."
+      "room."
     ]
   },
   "exam": [
@@ -44,7 +51,7 @@
       "type": "mcq",
       "prompt": "«خور» په انګلیسي کوم دی؟",
       "options": [
-        "Father",
+        "Mother",
         "Sister",
         "Brother"
       ],
@@ -52,20 +59,31 @@
     },
     {
       "type": "mcq",
+      "prompt": "«Has» څه مانا لري؟",
+      "speak": "Has",
+      "options": [
+        "لري",
+        "تره",
+        "ترور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Door» څه مانا لري؟",
       "speak": "Door",
       "options": [
         "کړکۍ",
-        "دروازه",
-        "کټ"
+        "کټ",
+        "دروازه"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«کټ» په انګلیسي کوم دی؟",
       "options": [
-        "Door",
+        "House",
         "Window",
         "Bed"
       ],
@@ -73,36 +91,53 @@
     },
     {
       "type": "mcq",
-      "prompt": "«That» څه مانا لري؟",
-      "speak": "That",
+      "prompt": "«Bathroom» څه مانا لري؟",
+      "speak": "Bathroom",
       "options": [
-        "هو",
-        "نه",
-        "هغه"
+        "د خوب کوټه",
+        "باغچه",
+        "تشناب"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«نه» په انګلیسي کوم دی؟",
+      "prompt": "«There are» څه مانا لري؟",
+      "speak": "There are",
       "options": [
-        "No",
-        "That",
-        "Yes"
+        "څوکۍ",
+        "شته (څو)",
+        "مېز"
       ],
-      "answer": 0
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مېز» په انګلیسي کوم دی؟",
+      "options": [
+        "There is",
+        "Chair",
+        "Table"
+      ],
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«The window is open.» یعنې «کړکۍ خلاصه ده.».",
-      "speak": "The window is open.",
+      "prompt": "«There are three books.» یعنې «درې کتابونه شته.».",
+      "speak": "There are three books.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«This is my mother.» یعنې «خور مې ښوونکې ده.».",
+      "speak": "This is my mother.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «دا»",
+      "prompt": "په انګلیسي یې ولیکه: «کور»",
       "answer": [
-        "this"
+        "house"
       ]
     }
   ]

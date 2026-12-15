@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۴",
+    "title": "مرور: غذا و بازار",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,23 +8,32 @@
         "نان"
       ],
       [
-        "Water",
-        "آب"
+        "Milk",
+        "شیر"
       ],
       [
         "Apple",
         "سیب"
       ],
       [
+        "Potato",
+        "کچالو"
+      ],
+      [
+        "Breakfast",
+        "صبحانه"
+      ],
+      [
         "Money",
         "پول"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «انگور شیرین است.»",
+    "orderTitle": "این جمله را بساز: «این چند است؟»",
     "order": [
-      "Grapes",
-      "are",
-      "sweet."
+      "How",
+      "much",
+      "is",
+      "this?"
     ]
   },
   "exam": [
@@ -33,19 +42,30 @@
       "prompt": "«Water» یعنی چه؟",
       "speak": "Water",
       "options": [
-        "آب",
         "چای",
-        "برنج"
+        "برنج",
+        "آب"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«برنج» به انگلیسی کدام است؟",
       "options": [
-        "Water",
-        "Rice",
-        "Tea"
+        "Bread",
+        "Tea",
+        "Rice"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Juice» یعنی چه؟",
+      "speak": "Juice",
+      "options": [
+        "قهوه",
+        "آب میوه",
+        "بوره"
       ],
       "answer": 1
     },
@@ -55,53 +75,81 @@
       "speak": "Grapes",
       "options": [
         "تربوز",
-        "انگور",
-        "کیله"
+        "کیله",
+        "انگور"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«کیله» به انگلیسی کدام است؟",
       "options": [
-        "Grapes",
-        "Watermelon",
-        "Banana"
+        "Apple",
+        "Banana",
+        "Watermelon"
       ],
-      "answer": 2
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Tomato» یعنی چه؟",
+      "speak": "Tomato",
+      "options": [
+        "بادنجان رومی",
+        "پیاز",
+        "زردک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Lunch» یعنی چه؟",
+      "speak": "Lunch",
+      "options": [
+        "نان چاشت",
+        "نان شب",
+        "خوشمزه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشمزه» به انگلیسی کدام است؟",
+      "options": [
+        "Breakfast",
+        "Delicious",
+        "Dinner"
+      ],
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«How much?» یعنی چه؟",
       "speak": "How much?",
       "options": [
+        "چند؟",
         "خریدن",
-        "دکان",
-        "چند؟"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«دکان» به انگلیسی کدام است؟",
-      "options": [
-        "Shop",
-        "How much?",
-        "Buy"
+        "دکان"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Two bananas, please.» یعنی «دو کیله، لطفاً.».",
-      "speak": "Two bananas, please.",
+      "prompt": "«I want to buy bread.» یعنی «می‌خواهم نان بخرم.».",
+      "speak": "I want to buy bread.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I want water, please.» یعنی «نان گرم است.».",
+      "speak": "I want water, please.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «پول»",
+      "prompt": "به انگلیسی بنویس: «کچالو»",
       "answer": [
-        "money"
+        "potato"
       ]
     }
   ]

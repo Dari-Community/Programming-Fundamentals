@@ -1,0 +1,112 @@
+{
+  "title": "د سفر وسایل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "اورګاډی، الوتکه، بایسکل او پلی تګ.",
+  "concept": [
+    {
+      "emoji": "🚆",
+      "term": "Train",
+      "meaning": "اورګاډی"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Plane",
+      "meaning": "الوتکه"
+    },
+    {
+      "emoji": "🚲",
+      "term": "Bicycle",
+      "meaning": "بایسکل"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Walk",
+      "meaning": "پلی تلل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I go to school by bicycle.",
+          "meaning": "زه په بایسکل ښوونځي ته ځم."
+        },
+        {
+          "text": "The plane is fast.",
+          "meaning": "الوتکه چټکه ده."
+        },
+        {
+          "text": "We walk to the park.",
+          "meaning": "موږ پلي پارک ته ځو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Train» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "اورګاډی",
+      "الوتکه",
+      "بایسکل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«الوتکه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Plane",
+        "Bicycle",
+        "Walk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Walk",
+      "options": [
+        "پلی تلل",
+        "اورګاډی",
+        "الوتکه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I go to school by bicycle.» یعنې «الوتکه چټکه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I go to school by bicycle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We walk to the park.» یعنې «موږ پلي پارک ته ځو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We walk to the park.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بایسکل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bicycle"
+      ]
+    }
+  ]
+}

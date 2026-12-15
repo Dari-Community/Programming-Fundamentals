@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۱۵ برخې بیاکتنه",
+    "title": "بیاکتنه: کمپیوټر او ټیلیفون",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,25 +8,23 @@
         "پرده"
       ],
       [
-        "Keyboard",
-        "کیبورډ"
-      ],
-      [
         "Website",
         "وېبپاڼه"
+      ],
+      [
+        "Call",
+        "زنګ وهل"
       ],
       [
         "Code",
         "کوډ"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «خپل پټنوم چاته مه ورکوه.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه کوډ لیکم.»",
     "order": [
-      "Do",
-      "not",
-      "share",
-      "your",
-      "password."
+      "I",
+      "write",
+      "code."
     ]
   },
   "exam": [
@@ -45,7 +43,7 @@
       "type": "mcq",
       "prompt": "«فایل» په انګلیسي کوم دی؟",
       "options": [
-        "Keyboard",
+        "Screen",
         "File",
         "Mouse"
       ],
@@ -56,19 +54,30 @@
       "prompt": "«Password» څه مانا لري؟",
       "speak": "Password",
       "options": [
-        "ډاونلوډ",
         "پټنوم",
+        "ډاونلوډ",
         "لټون"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«لټون» په انګلیسي کوم دی؟",
+      "prompt": "«Message» څه مانا لري؟",
+      "speak": "Message",
       "options": [
-        "Password",
-        "Download",
-        "Search"
+        "عکس",
+        "ویډیو",
+        "پیغام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویډیو» په انګلیسي کوم دی؟",
+      "options": [
+        "Call",
+        "Photo",
+        "Video"
       ],
       "answer": 2
     },
@@ -77,33 +86,29 @@
       "prompt": "«Bug» څه مانا لري؟",
       "speak": "Bug",
       "options": [
+        "د پروګرام تېروتنه",
         "چلول",
-        "خوندي کول",
-        "د پروګرام تېروتنه"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«خوندي کول» په انګلیسي کوم دی؟",
-      "options": [
-        "Save",
-        "Bug",
-        "Run"
+        "خوندي کول"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Download the app.» یعنې «اپ ډاونلوډ کړه.».",
-      "speak": "Download the app.",
+      "prompt": "«Run the program.» یعنې «پروګرام وچلوه.».",
+      "speak": "Run the program.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Open the file.» یعنې «پر موږک کلیک وکړه.».",
+      "speak": "Open the file.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «کوډ»",
+      "prompt": "په انګلیسي یې ولیکه: «زنګ وهل»",
       "answer": [
-        "code"
+        "call"
       ]
     }
   ]

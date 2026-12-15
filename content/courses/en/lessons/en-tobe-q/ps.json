@@ -1,0 +1,112 @@
+{
+  "title": "له is او are سره پوښتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "وپوښته: ایا ته...؟ او له not سره منفي جمله جوړه کړه.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Are you",
+      "meaning": "ایا ته یې"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Not",
+      "meaning": "نه، نه دی"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "They",
+      "meaning": "هغوی"
+    },
+    {
+      "emoji": "✅",
+      "term": "Right",
+      "meaning": "سم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Are you a teacher?",
+          "meaning": "ایا ته ښوونکی یې؟"
+        },
+        {
+          "text": "He is not at home.",
+          "meaning": "هغه په کور کې نه دی."
+        },
+        {
+          "text": "They are not tired.",
+          "meaning": "هغوی ستړي نه دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Are you» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه، نه دی",
+      "ایا ته یې",
+      "هغوی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه، نه دی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "They",
+        "Right",
+        "Not"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Right",
+      "options": [
+        "سم",
+        "ایا ته یې",
+        "نه، نه دی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Are you a teacher?» یعنې «هغه په کور کې نه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Are you a teacher?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They are not tired.» یعنې «هغوی ستړي نه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "They are not tired.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هغوی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "they"
+      ]
+    }
+  ]
+}

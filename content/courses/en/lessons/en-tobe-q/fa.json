@@ -1,0 +1,112 @@
+{
+  "title": "سؤال با is و are",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس: آیا تو...؟ و با not منفی بساز.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Are you",
+      "meaning": "آیا تو هستی"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Not",
+      "meaning": "نه، نیست"
+    },
+    {
+      "emoji": "👨‍👩‍👧",
+      "term": "They",
+      "meaning": "آن‌ها"
+    },
+    {
+      "emoji": "✅",
+      "term": "Right",
+      "meaning": "درست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Are you a teacher?",
+          "meaning": "آیا تو معلم هستی؟"
+        },
+        {
+          "text": "He is not at home.",
+          "meaning": "او در خانه نیست."
+        },
+        {
+          "text": "They are not tired.",
+          "meaning": "آن‌ها خسته نیستند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Are you» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نه، نیست",
+      "آیا تو هستی",
+      "آن‌ها"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه، نیست» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "They",
+        "Right",
+        "Not"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Right",
+      "options": [
+        "درست",
+        "آیا تو هستی",
+        "نه، نیست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Are you a teacher?» یعنی «او در خانه نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Are you a teacher?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They are not tired.» یعنی «آن‌ها خسته نیستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "They are not tired.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آن‌ها»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "they"
+      ]
+    }
+  ]
+}

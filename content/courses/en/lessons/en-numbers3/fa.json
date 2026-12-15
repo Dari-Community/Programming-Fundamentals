@@ -1,0 +1,112 @@
+{
+  "title": "اعداد ۱۱ تا ۲۰",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "از یازده تا بیست بشمار.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "Eleven",
+      "meaning": "یازده"
+    },
+    {
+      "emoji": "🔢",
+      "term": "Twelve",
+      "meaning": "دوازده"
+    },
+    {
+      "emoji": "⭐",
+      "term": "Fifteen",
+      "meaning": "پانزده"
+    },
+    {
+      "emoji": "🎯",
+      "term": "Twenty",
+      "meaning": "بیست"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have twelve pens.",
+          "meaning": "من دوازده قلم دارم."
+        },
+        {
+          "text": "There are twenty students.",
+          "meaning": "بیست شاگرد هست."
+        },
+        {
+          "text": "My sister is fifteen.",
+          "meaning": "خواهرم پانزده ساله است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eleven» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یازده",
+      "دوازده",
+      "پانزده"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوازده» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Fifteen",
+        "Twenty",
+        "Twelve"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Twenty",
+      "options": [
+        "یازده",
+        "دوازده",
+        "بیست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have twelve pens.» یعنی «بیست شاگرد هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have twelve pens.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My sister is fifteen.» یعنی «خواهرم پانزده ساله است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My sister is fifteen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پانزده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "fifteen"
+      ]
+    }
+  ]
+}

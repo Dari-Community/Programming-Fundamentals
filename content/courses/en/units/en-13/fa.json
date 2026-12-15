@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "مرور بخش ۱۳",
+    "title": "مرور: گذشته",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
         "Went",
         "رفت"
-      ],
-      [
-        "Ate",
-        "خورد"
       ],
       [
         "Was",
@@ -18,14 +14,19 @@
       [
         "Last week",
         "هفتهٔ گذشته"
+      ],
+      [
+        "Ate",
+        "خورد"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من خانه بودم.»",
+    "orderTitle": "این جمله را بساز: «دو روز پیش آمدم.»",
     "order": [
       "I",
-      "was",
-      "at",
-      "home."
+      "came",
+      "two",
+      "days",
+      "ago."
     ]
   },
   "exam": [
@@ -44,7 +45,7 @@
       "type": "mcq",
       "prompt": "«نوشت» به انگلیسی کدام است؟",
       "options": [
-        "Ate",
+        "Went",
         "Wrote",
         "Saw"
       ],
@@ -56,53 +57,59 @@
       "speak": "Were",
       "options": [
         "داشت",
-        "بودند",
-        "انجام داد"
+        "انجام داد",
+        "بودند"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«انجام داد» به انگلیسی کدام است؟",
       "options": [
-        "Were",
-        "Had",
-        "Did"
+        "Was",
+        "Did",
+        "Had"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«Ago» یعنی چه؟",
       "speak": "Ago",
       "options": [
+        "پیش",
         "قبل از",
-        "بعد از",
-        "پیش"
+        "بعد از"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«بعد از» به انگلیسی کدام است؟",
       "options": [
+        "Last week",
         "After",
-        "Ago",
         "Before"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«I had a red bag.» یعنی «یک بکس سرخ داشتم.».",
-      "speak": "I had a red bag.",
+      "prompt": "«Wash your hands before food.» یعنی «قبل از غذا دست‌هایت را بشوی.».",
+      "speak": "Wash your hands before food.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I went to Kabul.» یعنی «برفی را دیدم!».",
+      "speak": "I went to Kabul.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «هفتهٔ گذشته»",
+      "prompt": "به انگلیسی بنویس: «بود (مفرد)»",
       "answer": [
-        "last week"
+        "was"
       ]
     }
   ]

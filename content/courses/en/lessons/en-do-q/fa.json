@@ -1,0 +1,112 @@
+{
+  "title": "سؤال با Do و Does",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بپرس: Do you...؟ Does he...؟ و جواب کوتاه بده.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Do you",
+      "meaning": "آیا تو... می‌کنی"
+    },
+    {
+      "emoji": "❔",
+      "term": "Does she",
+      "meaning": "آیا او... می‌کند"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Usually",
+      "meaning": "معمولاً"
+    },
+    {
+      "emoji": "🌗",
+      "term": "Sometimes",
+      "meaning": "گاهی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Do you like apples?",
+          "meaning": "آیا سیب را دوست داری؟"
+        },
+        {
+          "text": "Yes, I do.",
+          "meaning": "بله، دوست دارم."
+        },
+        {
+          "text": "Does she work here?",
+          "meaning": "آیا او این‌جا کار می‌کند؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Do you» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آیا او... می‌کند",
+      "آیا تو... می‌کنی",
+      "معمولاً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آیا او... می‌کند» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Usually",
+        "Does she",
+        "Sometimes"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sometimes",
+      "options": [
+        "آیا تو... می‌کنی",
+        "گاهی",
+        "آیا او... می‌کند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Do you like apples?» یعنی «بله، دوست دارم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Do you like apples?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Does she work here?» یعنی «آیا او این‌جا کار می‌کند؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Does she work here?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «معمولاً»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "usually"
+      ]
+    }
+  ]
+}

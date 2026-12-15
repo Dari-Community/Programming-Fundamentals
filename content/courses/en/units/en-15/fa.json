@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۱۵",
+    "title": "مرور: کمپیوتر و تلفن",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,25 +8,23 @@
         "صفحه"
       ],
       [
-        "Keyboard",
-        "کیبورد"
-      ],
-      [
         "Website",
         "ویبسایت"
+      ],
+      [
+        "Call",
+        "زنگ زدن"
       ],
       [
         "Code",
         "کد"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «رمزت را به کسی نده.»",
+    "orderTitle": "این جمله را بساز: «من کد می‌نویسم.»",
     "order": [
-      "Do",
-      "not",
-      "share",
-      "your",
-      "password."
+      "I",
+      "write",
+      "code."
     ]
   },
   "exam": [
@@ -45,7 +43,7 @@
       "type": "mcq",
       "prompt": "«فایل» به انگلیسی کدام است؟",
       "options": [
-        "Keyboard",
+        "Screen",
         "File",
         "Mouse"
       ],
@@ -56,19 +54,30 @@
       "prompt": "«Password» یعنی چه؟",
       "speak": "Password",
       "options": [
-        "دانلود",
         "رمز",
+        "دانلود",
         "جستجو"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«جستجو» به انگلیسی کدام است؟",
+      "prompt": "«Message» یعنی چه؟",
+      "speak": "Message",
       "options": [
-        "Password",
-        "Download",
-        "Search"
+        "عکس",
+        "ویدیو",
+        "پیام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویدیو» به انگلیسی کدام است؟",
+      "options": [
+        "Call",
+        "Photo",
+        "Video"
       ],
       "answer": 2
     },
@@ -77,33 +86,29 @@
       "prompt": "«Bug» یعنی چه؟",
       "speak": "Bug",
       "options": [
+        "خطای برنامه",
         "اجرا کردن",
-        "ذخیره کردن",
-        "خطای برنامه"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«ذخیره کردن» به انگلیسی کدام است؟",
-      "options": [
-        "Save",
-        "Bug",
-        "Run"
+        "ذخیره کردن"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Download the app.» یعنی «اپ را دانلود کن.».",
-      "speak": "Download the app.",
+      "prompt": "«Run the program.» یعنی «برنامه را اجرا کن.».",
+      "speak": "Run the program.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Open the file.» یعنی «ماوس را کلیک کن.».",
+      "speak": "Open the file.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «کد»",
+      "prompt": "به انگلیسی بنویس: «زنگ زدن»",
       "answer": [
-        "code"
+        "call"
       ]
     }
   ]

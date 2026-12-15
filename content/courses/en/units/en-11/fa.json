@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۱۱",
+    "title": "مرور: حیوانات و طبیعت",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,8 +8,8 @@
         "پشک"
       ],
       [
-        "Dog",
-        "سگ"
+        "Sheep",
+        "گوسفند"
       ],
       [
         "Mountain",
@@ -18,15 +18,18 @@
       [
         "Big",
         "بزرگ"
+      ],
+      [
+        "Long",
+        "دراز"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «برفی در کوه‌ها زندگی می‌کند.»",
+    "orderTitle": "این جمله را بساز: «مویش دراز است.»",
     "order": [
-      "Barfi",
-      "lives",
-      "in",
-      "the",
-      "mountains."
+      "Her",
+      "hair",
+      "is",
+      "long."
     ]
   },
   "exam": [
@@ -45,11 +48,22 @@
       "type": "mcq",
       "prompt": "«پرنده» به انگلیسی کدام است؟",
       "options": [
-        "Dog",
         "Bird",
+        "Cat",
         "Horse"
       ],
-      "answer": 1
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cow» یعنی چه؟",
+      "speak": "Cow",
+      "options": [
+        "گاو",
+        "مرغ",
+        "بز"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -57,16 +71,16 @@
       "speak": "River",
       "options": [
         "درخت",
-        "دریا",
-        "گل"
+        "گل",
+        "دریا"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«گل» به انگلیسی کدام است؟",
       "options": [
-        "River",
+        "Mountain",
         "Tree",
         "Flower"
       ],
@@ -78,32 +92,49 @@
       "speak": "Small",
       "options": [
         "تیز",
-        "قوی",
-        "کوچک"
+        "کوچک",
+        "قوی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Short» یعنی چه؟",
+      "speak": "Short",
+      "options": [
+        "باز",
+        "کوتاه",
+        "بسته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بسته» به انگلیسی کدام است؟",
+      "options": [
+        "Long",
+        "Open",
+        "Closed"
       ],
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«قوی» به انگلیسی کدام است؟",
-      "options": [
-        "Strong",
-        "Small",
-        "Fast"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«This flower is beautiful.» یعنی «این گل زیباست.».",
-      "speak": "This flower is beautiful.",
+      "prompt": "«The shop is closed.» یعنی «دکان بسته است.».",
+      "speak": "The shop is closed.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«The cat is sleeping.» یعنی «اسپ‌ها تیز می‌دوند.».",
+      "speak": "The cat is sleeping.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «بزرگ»",
+      "prompt": "به انگلیسی بنویس: «کوه»",
       "answer": [
-        "big"
+        "mountain"
       ]
     }
   ]

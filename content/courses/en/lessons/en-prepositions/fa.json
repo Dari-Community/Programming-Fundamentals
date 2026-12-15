@@ -1,0 +1,112 @@
+{
+  "title": "در، روی، زیر، کنار",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو هر چیز کجاست.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "In",
+      "meaning": "در، داخل"
+    },
+    {
+      "emoji": "⬆️",
+      "term": "On",
+      "meaning": "روی"
+    },
+    {
+      "emoji": "⬇️",
+      "term": "Under",
+      "meaning": "زیر"
+    },
+    {
+      "emoji": "↔️",
+      "term": "Next to",
+      "meaning": "کنار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The book is on the table.",
+          "meaning": "کتاب روی میز است."
+        },
+        {
+          "text": "The dog is under the bed.",
+          "meaning": "سگ زیر بستر است."
+        },
+        {
+          "text": "The bank is next to the park.",
+          "meaning": "بانک کنار پارک است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«In» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در، داخل",
+      "روی",
+      "زیر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«روی» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "On",
+        "Under",
+        "Next to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Next to",
+      "options": [
+        "کنار",
+        "در، داخل",
+        "روی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The book is on the table.» یعنی «سگ زیر بستر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The book is on the table.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The bank is next to the park.» یعنی «بانک کنار پارک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The bank is next to the park.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «زیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "under"
+      ]
+    }
+  ]
+}

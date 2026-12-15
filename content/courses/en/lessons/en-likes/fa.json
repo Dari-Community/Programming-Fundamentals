@@ -1,0 +1,112 @@
+{
+  "title": "دوست دارم، دوست ندارم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو چه چیزی را دوست داری و کدام را از همه بیشتر.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "Love",
+      "meaning": "خیلی دوست داشتن"
+    },
+    {
+      "emoji": "💔",
+      "term": "Hate",
+      "meaning": "نفرت داشتن"
+    },
+    {
+      "emoji": "🏆",
+      "term": "Favorite",
+      "meaning": "محبوب‌ترین"
+    },
+    {
+      "emoji": "👍",
+      "term": "Enjoy",
+      "meaning": "لذت بردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I love my family.",
+          "meaning": "من خانواده‌ام را خیلی دوست دارم."
+        },
+        {
+          "text": "Blue is my favorite color.",
+          "meaning": "آبی رنگ محبوب من است."
+        },
+        {
+          "text": "I enjoy reading books.",
+          "meaning": "من از خواندن کتاب لذت می‌برم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Love» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نفرت داشتن",
+      "خیلی دوست داشتن",
+      "محبوب‌ترین"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نفرت داشتن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Favorite",
+        "Enjoy",
+        "Hate"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Enjoy",
+      "options": [
+        "خیلی دوست داشتن",
+        "نفرت داشتن",
+        "لذت بردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I love my family.» یعنی «آبی رنگ محبوب من است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I love my family.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I enjoy reading books.» یعنی «من از خواندن کتاب لذت می‌برم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I enjoy reading books.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «محبوب‌ترین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "favorite"
+      ]
+    }
+  ]
+}

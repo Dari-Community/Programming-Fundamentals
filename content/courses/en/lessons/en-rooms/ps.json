@@ -1,0 +1,112 @@
+{
+  "title": "د کور کوټې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پخلنځی، تشناب، د خوب کوټه او باغچه.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "Kitchen",
+      "meaning": "پخلنځی"
+    },
+    {
+      "emoji": "🛁",
+      "term": "Bathroom",
+      "meaning": "تشناب"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "Bedroom",
+      "meaning": "د خوب کوټه"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Garden",
+      "meaning": "باغچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Mother is in the kitchen.",
+          "meaning": "مور په پخلنځي کې ده."
+        },
+        {
+          "text": "My bedroom is small.",
+          "meaning": "زما د خوب کوټه کوچنۍ ده."
+        },
+        {
+          "text": "We have a garden.",
+          "meaning": "موږ یوه باغچه لرو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Kitchen» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پخلنځی",
+      "تشناب",
+      "د خوب کوټه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Bathroom",
+        "Bedroom",
+        "Garden"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Garden",
+      "options": [
+        "باغچه",
+        "پخلنځی",
+        "تشناب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mother is in the kitchen.» یعنې «زما د خوب کوټه کوچنۍ ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Mother is in the kitchen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We have a garden.» یعنې «موږ یوه باغچه لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We have a garden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د خوب کوټه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "bedroom"
+      ]
+    }
+  ]
+}

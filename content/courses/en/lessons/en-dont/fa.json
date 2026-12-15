@@ -1,0 +1,112 @@
+{
+  "title": "نمی‌کنم، همیشه، هیچ‌وقت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با don't و doesn't منفی بساز و بگو چقدر کاری را می‌کنی.",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "Don't",
+      "meaning": "نمی‌کنم"
+    },
+    {
+      "emoji": "⛔",
+      "term": "Doesn't",
+      "meaning": "نمی‌کند"
+    },
+    {
+      "emoji": "♾️",
+      "term": "Always",
+      "meaning": "همیشه"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "Never",
+      "meaning": "هیچ‌وقت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I don't like coffee.",
+          "meaning": "من قهوه را دوست ندارم."
+        },
+        {
+          "text": "She doesn't eat meat.",
+          "meaning": "او گوشت نمی‌خورد."
+        },
+        {
+          "text": "I always drink tea.",
+          "meaning": "من همیشه چای می‌نوشم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Don't» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نمی‌کنم",
+      "نمی‌کند",
+      "همیشه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نمی‌کند» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Doesn't",
+        "Always",
+        "Never"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Never",
+      "options": [
+        "هیچ‌وقت",
+        "نمی‌کنم",
+        "نمی‌کند"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't like coffee.» یعنی «او گوشت نمی‌خورد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I don't like coffee.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I always drink tea.» یعنی «من همیشه چای می‌نوشم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I always drink tea.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «همیشه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "always"
+      ]
+    }
+  ]
+}

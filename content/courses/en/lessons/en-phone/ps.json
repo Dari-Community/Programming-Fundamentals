@@ -1,0 +1,112 @@
+{
+  "title": "ټیلیفون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "زنګ وهل، پیغام، عکس او ویډیو.",
+  "concept": [
+    {
+      "emoji": "📞",
+      "term": "Call",
+      "meaning": "زنګ وهل"
+    },
+    {
+      "emoji": "✉️",
+      "term": "Message",
+      "meaning": "پیغام"
+    },
+    {
+      "emoji": "📷",
+      "term": "Photo",
+      "meaning": "عکس"
+    },
+    {
+      "emoji": "🎬",
+      "term": "Video",
+      "meaning": "ویډیو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Call me tonight.",
+          "meaning": "نن شپه ماته زنګ ووهه."
+        },
+        {
+          "text": "I sent you a message.",
+          "meaning": "تاته مې یو پیغام ولېږه."
+        },
+        {
+          "text": "Look at this photo.",
+          "meaning": "دې عکس ته وګوره."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Call» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پیغام",
+      "زنګ وهل",
+      "عکس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیغام» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Photo",
+        "Message",
+        "Video"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Video",
+      "options": [
+        "زنګ وهل",
+        "پیغام",
+        "ویډیو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Call me tonight.» یعنې «تاته مې یو پیغام ولېږه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Call me tonight.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Look at this photo.» یعنې «دې عکس ته وګوره.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Look at this photo.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «عکس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "photo"
+      ]
+    }
+  ]
+}

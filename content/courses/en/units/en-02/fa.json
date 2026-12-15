@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۲",
+    "title": "مرور: اعداد و رنگ‌ها",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,25 +8,28 @@
         "یک"
       ],
       [
-        "Two",
-        "دو"
-      ],
-      [
         "Six",
         "شش"
+      ],
+      [
+        "Eleven",
+        "یازده"
+      ],
+      [
+        "How old",
+        "چند ساله"
       ],
       [
         "Red",
         "سرخ"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من ده ساله هستم.»",
+    "orderTitle": "این جمله را بساز: «آسمان آبی است.»",
     "order": [
-      "I",
-      "am",
-      "ten",
-      "years",
-      "old."
+      "The",
+      "sky",
+      "is",
+      "blue."
     ]
   },
   "exam": [
@@ -35,17 +38,17 @@
       "prompt": "«Two» یعنی چه؟",
       "speak": "Two",
       "options": [
-        "دو",
         "سه",
+        "دو",
         "پنج"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«پنج» به انگلیسی کدام است؟",
       "options": [
-        "Two",
+        "One",
         "Five",
         "Three"
       ],
@@ -56,21 +59,43 @@
       "prompt": "«Seven» یعنی چه؟",
       "speak": "Seven",
       "options": [
-        "ده",
         "هفت",
+        "ده",
         "عدد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Twelve» یعنی چه؟",
+      "speak": "Twelve",
+      "options": [
+        "دوازده",
+        "پانزده",
+        "بیست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیست» به انگلیسی کدام است؟",
+      "options": [
+        "Eleven",
+        "Twenty",
+        "Fifteen"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«عدد» به انگلیسی کدام است؟",
+      "prompt": "«Years old» یعنی چه؟",
+      "speak": "Years old",
       "options": [
-        "Seven",
-        "Ten",
-        "Number"
+        "ساله",
+        "جوان",
+        "پیر"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -78,32 +103,38 @@
       "speak": "Blue",
       "options": [
         "سبز",
-        "سفید",
-        "آبی"
+        "آبی",
+        "سفید"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«سفید» به انگلیسی کدام است؟",
       "options": [
         "White",
-        "Blue",
+        "Red",
         "Green"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«My number is six.» یعنی «عدد من شش است.».",
-      "speak": "My number is six.",
+      "prompt": "«Barfi is white.» یعنی «برفی سفید است.».",
+      "speak": "Barfi is white.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I have two books.» یعنی «یک، دو، سه، برو!».",
+      "speak": "I have two books.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «سرخ»",
+      "prompt": "به انگلیسی بنویس: «یازده»",
       "answer": [
-        "red"
+        "eleven"
       ]
     }
   ]

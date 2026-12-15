@@ -1,0 +1,112 @@
+{
+  "title": "ماه و سال",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ماه‌ها، سال و روز تولد.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "Month",
+      "meaning": "ماه"
+    },
+    {
+      "emoji": "❄️",
+      "term": "January",
+      "meaning": "جنوری"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Birthday",
+      "meaning": "روز تولد"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "Year",
+      "meaning": "سال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "My birthday is in May.",
+          "meaning": "تولدم در ماه می است."
+        },
+        {
+          "text": "A year has twelve months.",
+          "meaning": "یک سال دوازده ماه دارد."
+        },
+        {
+          "text": "January is cold.",
+          "meaning": "جنوری سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Month» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "جنوری",
+      "ماه",
+      "روز تولد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جنوری» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "January",
+        "Birthday",
+        "Year"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Year",
+      "options": [
+        "سال",
+        "ماه",
+        "جنوری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My birthday is in May.» یعنی «یک سال دوازده ماه دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My birthday is in May.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«January is cold.» یعنی «جنوری سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "January is cold.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «روز تولد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "birthday"
+      ]
+    }
+  ]
+}

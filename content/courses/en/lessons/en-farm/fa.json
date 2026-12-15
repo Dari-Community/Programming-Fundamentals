@@ -1,0 +1,112 @@
+{
+  "title": "حیوانات مزرعه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "گوسفند، گاو، مرغ و بز.",
+  "concept": [
+    {
+      "emoji": "🐑",
+      "term": "Sheep",
+      "meaning": "گوسفند"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "گاو"
+    },
+    {
+      "emoji": "🐔",
+      "term": "Chicken",
+      "meaning": "مرغ"
+    },
+    {
+      "emoji": "🐐",
+      "term": "Goat",
+      "meaning": "بز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The cow gives milk.",
+          "meaning": "گاو شیر می‌دهد."
+        },
+        {
+          "text": "We have ten sheep.",
+          "meaning": "ما ده گوسفند داریم."
+        },
+        {
+          "text": "The chicken is in the garden.",
+          "meaning": "مرغ در باغچه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sheep» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گاو",
+      "گوسفند",
+      "مرغ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گاو» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Cow",
+        "Chicken",
+        "Goat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Goat",
+      "options": [
+        "بز",
+        "گوسفند",
+        "گاو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cow gives milk.» یعنی «ما ده گوسفند داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The cow gives milk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The chicken is in the garden.» یعنی «مرغ در باغچه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The chicken is in the garden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مرغ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "chicken"
+      ]
+    }
+  ]
+}

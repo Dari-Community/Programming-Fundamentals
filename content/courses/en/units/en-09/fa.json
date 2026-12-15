@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۹",
+    "title": "مرور: شهر و راه",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,22 +8,32 @@
         "سرک"
       ],
       [
-        "Park",
-        "پارک"
+        "Library",
+        "کتابخانه"
+      ],
+      [
+        "In",
+        "در، داخل"
       ],
       [
         "Left",
         "چپ"
       ],
       [
+        "Train",
+        "ریل"
+      ],
+      [
         "Car",
         "موتر"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «به چپ بپیچ.»",
+    "orderTitle": "این جمله را بساز: «میدان هوایی کجاست؟»",
     "order": [
-      "Turn",
-      "left."
+      "Where",
+      "is",
+      "the",
+      "airport?"
     ]
   },
   "exam": [
@@ -42,7 +52,7 @@
       "type": "mcq",
       "prompt": "«بس» به انگلیسی کدام است؟",
       "options": [
-        "Park",
+        "Street",
         "Bus",
         "Bank"
       ],
@@ -50,57 +60,96 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Right» یعنی چه؟",
-      "speak": "Right",
+      "prompt": "«Restaurant» یعنی چه؟",
+      "speak": "Restaurant",
       "options": [
-        "نزدیک",
-        "راست",
-        "دور"
+        "بازار",
+        "رستورانت",
+        "دواخانه"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«دور» به انگلیسی کدام است؟",
+      "prompt": "«On» یعنی چه؟",
+      "speak": "On",
       "options": [
-        "Right",
-        "Near",
-        "Far"
+        "زیر",
+        "کنار",
+        "روی"
       ],
       "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کنار» به انگلیسی کدام است؟",
+      "options": [
+        "In",
+        "Under",
+        "Next to"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Right» یعنی چه؟",
+      "speak": "Right",
+      "options": [
+        "راست",
+        "نزدیک",
+        "دور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plane» یعنی چه؟",
+      "speak": "Plane",
+      "options": [
+        "بایسکل",
+        "طیاره",
+        "پیاده رفتن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیاده رفتن» به انگلیسی کدام است؟",
+      "options": [
+        "Walk",
+        "Train",
+        "Bicycle"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Airport» یعنی چه؟",
       "speak": "Airport",
       "options": [
+        "میدان هوایی",
         "تکت",
-        "بکس",
-        "میدان هوایی"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«بکس» به انگلیسی کدام است؟",
-      "options": [
-        "Bag",
-        "Airport",
-        "Ticket"
+        "بکس"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Is it far?» یعنی «دور است؟».",
-      "speak": "Is it far?",
+      "prompt": "«I have a ticket.» یعنی «من تکت دارم.».",
+      "speak": "I have a ticket.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«The park is big.» یعنی «بانک در همین سرک است.».",
+      "speak": "The park is big.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «موتر»",
+      "prompt": "به انگلیسی بنویس: «چپ»",
       "answer": [
-        "car"
+        "left"
       ]
     }
   ]

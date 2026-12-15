@@ -1,0 +1,112 @@
+{
+  "title": "چه پوشیده‌ای؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "لباس‌های بیشتر و فعل پوشیدن.",
+  "concept": [
+    {
+      "emoji": "👗",
+      "term": "Dress",
+      "meaning": "پیراهن زنانه"
+    },
+    {
+      "emoji": "🧣",
+      "term": "Scarf",
+      "meaning": "شال"
+    },
+    {
+      "emoji": "🧦",
+      "term": "Socks",
+      "meaning": "جوراب"
+    },
+    {
+      "emoji": "👕",
+      "term": "Wear",
+      "meaning": "پوشیدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I wear a scarf in winter.",
+          "meaning": "من در زمستان شال می‌پوشم."
+        },
+        {
+          "text": "Her dress is green.",
+          "meaning": "پیراهنش سبز است."
+        },
+        {
+          "text": "My socks are warm.",
+          "meaning": "جوراب‌هایم گرم هستند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dress» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شال",
+      "جوراب",
+      "پیراهن زنانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شال» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Socks",
+        "Scarf",
+        "Wear"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Wear",
+      "options": [
+        "پوشیدن",
+        "پیراهن زنانه",
+        "شال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I wear a scarf in winter.» یعنی «پیراهنش سبز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I wear a scarf in winter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My socks are warm.» یعنی «جوراب‌هایم گرم هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My socks are warm.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «جوراب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "socks"
+      ]
+    }
+  ]
+}

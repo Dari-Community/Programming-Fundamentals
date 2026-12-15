@@ -1,74 +1,75 @@
 {
   "review": {
-    "title": "مرور بخش ۱۲",
+    "title": "مرور: توانستن و خواستن",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
-      [
-        "I",
-        "من"
-      ],
-      [
-        "You",
-        "تو"
-      ],
       [
         "Can",
         "می‌توانم"
       ],
       [
+        "I would like",
+        "می‌خواهم (مؤدبانه)"
+      ],
+      [
         "Please",
         "لطفاً"
+      ],
+      [
+        "Cannot",
+        "نمی‌توانم"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من می‌توانم شنا کنم.»",
+    "orderTitle": "این جمله را بساز: «ببخشید، دیر کردم.»",
     "order": [
+      "Sorry,",
       "I",
-      "can",
-      "swim."
+      "am",
+      "late."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«You» یعنی چه؟",
-      "speak": "You",
+      "prompt": "«Cannot» یعنی چه؟",
+      "speak": "Cannot",
       "options": [
-        "تو",
-        "او (مرد)",
-        "او (زن)"
+        "نمی‌توانم",
+        "می‌خواهم",
+        "لازم دارم"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«او (زن)» به انگلیسی کدام است؟",
-      "options": [
-        "You",
-        "She",
-        "He"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Cannot» یعنی چه؟",
-      "speak": "Cannot",
-      "options": [
-        "می‌خواهم",
-        "نمی‌توانم",
-        "لازم دارم"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
       "prompt": "«لازم دارم» به انگلیسی کدام است؟",
       "options": [
-        "Cannot",
-        "Want",
-        "Need"
+        "Can",
+        "Need",
+        "Want"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Give» یعنی چه؟",
+      "speak": "Give",
+      "options": [
+        "گرفتن",
+        "بفرمایید",
+        "دادن"
       ],
       "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بفرمایید» به انگلیسی کدام است؟",
+      "options": [
+        "Here you are",
+        "I would like",
+        "Take"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -76,32 +77,38 @@
       "speak": "Sorry",
       "options": [
         "معذرت (برای پرسیدن)",
-        "خوش آمدید",
-        "ببخشید"
+        "ببخشید",
+        "خوش آمدید"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«خوش آمدید» به انگلیسی کدام است؟",
       "options": [
         "Welcome",
-        "Sorry",
+        "Please",
         "Excuse me"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«I need help.» یعنی «کمک لازم دارم.».",
-      "speak": "I need help.",
+      "prompt": "«Excuse me, where is the bank?» یعنی «معذرت، بانک کجاست؟».",
+      "speak": "Excuse me, where is the bank?",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I can swim.» یعنی «کمک لازم دارم.».",
+      "speak": "I can swim.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «لطفاً»",
+      "prompt": "به انگلیسی بنویس: «می‌خواهم (مؤدبانه)»",
       "answer": [
-        "please"
+        "i would like"
       ]
     }
   ]

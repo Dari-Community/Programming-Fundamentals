@@ -1,0 +1,112 @@
+{
+  "title": "څه دې اغوستي دي؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نورې جامې او د اغوستلو فعل.",
+  "concept": [
+    {
+      "emoji": "👗",
+      "term": "Dress",
+      "meaning": "کمیس"
+    },
+    {
+      "emoji": "🧣",
+      "term": "Scarf",
+      "meaning": "شال"
+    },
+    {
+      "emoji": "🧦",
+      "term": "Socks",
+      "meaning": "جورابې"
+    },
+    {
+      "emoji": "👕",
+      "term": "Wear",
+      "meaning": "اغوستل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I wear a scarf in winter.",
+          "meaning": "زه په ژمي کې شال اچوم."
+        },
+        {
+          "text": "Her dress is green.",
+          "meaning": "د هغې کمیس شین دی."
+        },
+        {
+          "text": "My socks are warm.",
+          "meaning": "زما جورابې تودې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dress» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شال",
+      "جورابې",
+      "کمیس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شال» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Socks",
+        "Scarf",
+        "Wear"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Wear",
+      "options": [
+        "اغوستل",
+        "کمیس",
+        "شال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I wear a scarf in winter.» یعنې «د هغې کمیس شین دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I wear a scarf in winter.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My socks are warm.» یعنې «زما جورابې تودې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My socks are warm.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «جورابې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "socks"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۹ برخې بیاکتنه",
+    "title": "بیاکتنه: ښار او لار",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,22 +8,32 @@
         "سړک"
       ],
       [
-        "Park",
-        "پارک"
+        "Library",
+        "کتابتون"
+      ],
+      [
+        "In",
+        "کې، دننه"
       ],
       [
         "Left",
         "کیڼ"
       ],
       [
+        "Train",
+        "اورګاډی"
+      ],
+      [
         "Car",
         "موټر"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «کیڼ لور ته تاو شه.»",
+    "orderTitle": "دا جمله جوړه کړه: «هوايي ډګر چېرته دی؟»",
     "order": [
-      "Turn",
-      "left."
+      "Where",
+      "is",
+      "the",
+      "airport?"
     ]
   },
   "exam": [
@@ -42,7 +52,7 @@
       "type": "mcq",
       "prompt": "«بس» په انګلیسي کوم دی؟",
       "options": [
-        "Park",
+        "Street",
         "Bus",
         "Bank"
       ],
@@ -50,57 +60,96 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Right» څه مانا لري؟",
-      "speak": "Right",
+      "prompt": "«Restaurant» څه مانا لري؟",
+      "speak": "Restaurant",
       "options": [
-        "نږدې",
-        "ښي",
-        "لرې"
+        "بازار",
+        "رستورانت",
+        "درملتون"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«لرې» په انګلیسي کوم دی؟",
+      "prompt": "«On» څه مانا لري؟",
+      "speak": "On",
       "options": [
-        "Right",
-        "Near",
-        "Far"
+        "لاندې",
+        "څنګ ته",
+        "پر"
       ],
       "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«څنګ ته» په انګلیسي کوم دی؟",
+      "options": [
+        "In",
+        "Under",
+        "Next to"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Right» څه مانا لري؟",
+      "speak": "Right",
+      "options": [
+        "ښي",
+        "نږدې",
+        "لرې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plane» څه مانا لري؟",
+      "speak": "Plane",
+      "options": [
+        "بایسکل",
+        "الوتکه",
+        "پلی تلل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پلی تلل» په انګلیسي کوم دی؟",
+      "options": [
+        "Walk",
+        "Train",
+        "Bicycle"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Airport» څه مانا لري؟",
       "speak": "Airport",
       "options": [
+        "هوايي ډګر",
         "ټکټ",
-        "بکس",
-        "هوايي ډګر"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«بکس» په انګلیسي کوم دی؟",
-      "options": [
-        "Bag",
-        "Airport",
-        "Ticket"
+        "بکس"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Is it far?» یعنې «لرې دی؟».",
-      "speak": "Is it far?",
+      "prompt": "«I have a ticket.» یعنې «زه ټکټ لرم.».",
+      "speak": "I have a ticket.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«The park is big.» یعنې «بانک په همدې سړک دی.».",
+      "speak": "The park is big.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «موټر»",
+      "prompt": "په انګلیسي یې ولیکه: «کیڼ»",
       "answer": [
-        "car"
+        "left"
       ]
     }
   ]

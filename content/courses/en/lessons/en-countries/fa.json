@@ -1,0 +1,112 @@
+{
+  "title": "از کجا هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کشورت، شهرت و زبانت را به انگلیسی بگو.",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afghanistan",
+      "meaning": "افغانستان"
+    },
+    {
+      "emoji": "🌍",
+      "term": "Country",
+      "meaning": "کشور"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "City",
+      "meaning": "شهر"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Language",
+      "meaning": "زبان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am from Afghanistan.",
+          "meaning": "من از افغانستان هستم."
+        },
+        {
+          "text": "Where are you from?",
+          "meaning": "تو از کجا هستی؟"
+        },
+        {
+          "text": "I speak two languages.",
+          "meaning": "من دو زبان گپ می‌زنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afghanistan» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "افغانستان",
+      "کشور",
+      "شهر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کشور» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "City",
+        "Country",
+        "Language"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Language",
+      "options": [
+        "افغانستان",
+        "کشور",
+        "زبان"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Afghanistan.» یعنی «تو از کجا هستی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am from Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I speak two languages.» یعنی «من دو زبان گپ می‌زنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I speak two languages.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شهر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "city"
+      ]
+    }
+  ]
+}

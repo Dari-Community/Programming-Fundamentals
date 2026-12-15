@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۵",
+    "title": "مرور: روز و وقت",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,24 +8,25 @@
         "امروز"
       ],
       [
-        "Tomorrow",
-        "فردا"
-      ],
-      [
-        "Eat",
-        "خوردن"
+        "Month",
+        "ماه"
       ],
       [
         "Time",
         "وقت"
+      ],
+      [
+        "Get up",
+        "بیدار شدن"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من کتاب می‌خوانم.»",
+    "orderTitle": "این جمله را بساز: «من ساعت شش بیدار می‌شوم.»",
     "order": [
       "I",
-      "read",
-      "a",
-      "book."
+      "get",
+      "up",
+      "at",
+      "six."
     ]
   },
   "exam": [
@@ -34,40 +35,30 @@
       "prompt": "«Tomorrow» یعنی چه؟",
       "speak": "Tomorrow",
       "options": [
-        "فردا",
         "دیروز",
-        "جمعه"
+        "جمعه",
+        "فردا"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«جمعه» به انگلیسی کدام است؟",
       "options": [
-        "Tomorrow",
-        "Friday",
-        "Yesterday"
+        "Today",
+        "Yesterday",
+        "Friday"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«Go» یعنی چه؟",
-      "speak": "Go",
+      "prompt": "«January» یعنی چه؟",
+      "speak": "January",
       "options": [
-        "خواندن",
-        "رفتن",
-        "نوشتن"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«نوشتن» به انگلیسی کدام است؟",
-      "options": [
-        "Go",
-        "Read",
-        "Write"
+        "روز تولد",
+        "سال",
+        "جنوری"
       ],
       "answer": 2
     },
@@ -76,27 +67,44 @@
       "prompt": "«Morning» یعنی چه؟",
       "speak": "Morning",
       "options": [
+        "صبح",
         "شب",
-        "ساعت (دقیق)",
-        "صبح"
+        "ساعت (دقیق)"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«ساعت (دقیق)» به انگلیسی کدام است؟",
       "options": [
         "O'clock",
-        "Morning",
+        "Time",
         "Night"
       ],
       "answer": 0
     },
     {
+      "type": "mcq",
+      "prompt": "«Wash» یعنی چه؟",
+      "speak": "Wash",
+      "options": [
+        "خوابیدن",
+        "شستن",
+        "هر روز"
+      ],
+      "answer": 1
+    },
+    {
       "type": "tf",
-      "prompt": "«She writes code.» یعنی «او کد می‌نویسد.».",
-      "speak": "She writes code.",
+      "prompt": "«I wash my face.» یعنی «من رویم را می‌شویم.».",
+      "speak": "I wash my face.",
       "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Today is Friday.» یعنی «دیروز سرد بود.».",
+      "speak": "Today is Friday.",
+      "answer": false
     },
     {
       "type": "fill",

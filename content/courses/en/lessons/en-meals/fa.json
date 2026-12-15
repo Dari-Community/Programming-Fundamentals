@@ -1,0 +1,112 @@
+{
+  "title": "صبحانه، چاشت، شام",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نان‌های روز و یک کلمه برای غذای خوشمزه.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "Breakfast",
+      "meaning": "صبحانه"
+    },
+    {
+      "emoji": "🍛",
+      "term": "Lunch",
+      "meaning": "نان چاشت"
+    },
+    {
+      "emoji": "🍲",
+      "term": "Dinner",
+      "meaning": "نان شب"
+    },
+    {
+      "emoji": "😋",
+      "term": "Delicious",
+      "meaning": "خوشمزه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We eat breakfast at seven.",
+          "meaning": "ما ساعت هفت صبحانه می‌خوریم."
+        },
+        {
+          "text": "Lunch is ready.",
+          "meaning": "نان چاشت آماده است."
+        },
+        {
+          "text": "This rice is delicious.",
+          "meaning": "این برنج خوشمزه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Breakfast» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صبحانه",
+      "نان چاشت",
+      "نان شب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نان چاشت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Dinner",
+        "Lunch",
+        "Delicious"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Delicious",
+      "options": [
+        "صبحانه",
+        "نان چاشت",
+        "خوشمزه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«We eat breakfast at seven.» یعنی «نان چاشت آماده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We eat breakfast at seven.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This rice is delicious.» یعنی «این برنج خوشمزه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This rice is delicious.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «نان شب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "dinner"
+      ]
+    }
+  ]
+}

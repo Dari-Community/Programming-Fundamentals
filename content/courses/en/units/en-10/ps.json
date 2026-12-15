@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "د ۱۰ برخې بیاکتنه",
+    "title": "بیاکتنه: کار او دنده",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
         "Engineer",
         "انجنیر"
-      ],
-      [
-        "Farmer",
-        "بزګر"
       ],
       [
         "Work",
@@ -18,14 +14,19 @@
       [
         "Meeting",
         "غونډه"
+      ],
+      [
+        "Farmer",
+        "بزګر"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه هره ورځ کار کوم.»",
+    "orderTitle": "دا جمله جوړه کړه: «غونډه لس بجې ده.»",
     "order": [
-      "I",
-      "work",
-      "every",
-      "day."
+      "The",
+      "meeting",
+      "is",
+      "at",
+      "ten."
     ]
   },
   "exam": [
@@ -44,11 +45,11 @@
       "type": "mcq",
       "prompt": "«پخلی کوونکی» په انګلیسي کوم دی؟",
       "options": [
-        "Farmer",
-        "Cook",
-        "Driver"
+        "Engineer",
+        "Driver",
+        "Cook"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -65,44 +66,50 @@
       "type": "mcq",
       "prompt": "«پیلول» په انګلیسي کوم دی؟",
       "options": [
-        "Help",
-        "Make",
-        "Start"
+        "Start",
+        "Work",
+        "Make"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Email» څه مانا لري؟",
       "speak": "Email",
       "options": [
+        "برېښنالیک",
         "ټیلیفون",
-        "دنده",
-        "برېښنالیک"
+        "دنده"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«دنده» په انګلیسي کوم دی؟",
       "options": [
         "Job",
-        "Email",
+        "Meeting",
         "Phone"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«We start at eight.» یعنې «موږ اته بجې پیل کوو.».",
-      "speak": "We start at eight.",
+      "prompt": "«Send me an email.» یعنې «ماته برېښنالیک راولېږه.».",
+      "speak": "Send me an email.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«My father is a farmer.» یعنې «ډرېور دلته دی.».",
+      "speak": "My father is a farmer.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «غونډه»",
+      "prompt": "په انګلیسي یې ولیکه: «کار کول»",
       "answer": [
-        "meeting"
+        "work"
       ]
     }
   ]

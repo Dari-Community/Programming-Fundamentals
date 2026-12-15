@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۸ برخې بیاکتنه",
+    "title": "بیاکتنه: ښوونځی",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,8 +8,12 @@
         "کتاب"
       ],
       [
-        "Pen",
-        "قلم"
+        "Boy",
+        "هلک"
+      ],
+      [
+        "This",
+        "دا"
       ],
       [
         "Math",
@@ -20,11 +24,12 @@
         "څه"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «ریاضي مې خوښه ده.»",
+    "orderTitle": "دا جمله جوړه کړه: «نوم دې څه دی؟»",
     "order": [
-      "I",
-      "like",
-      "math."
+      "What",
+      "is",
+      "your",
+      "name?"
     ]
   },
   "exam": [
@@ -33,21 +38,53 @@
       "prompt": "«Pen» څه مانا لري؟",
       "speak": "Pen",
       "options": [
-        "قلم",
         "ښوونکی",
+        "قلم",
         "زده کوونکی"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«زده کوونکی» په انګلیسي کوم دی؟",
       "options": [
-        "Pen",
-        "Student",
-        "Teacher"
+        "Book",
+        "Teacher",
+        "Student"
       ],
-      "answer": 1
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Girl» څه مانا لري؟",
+      "speak": "Girl",
+      "options": [
+        "ماشومان",
+        "خلک",
+        "نجلۍ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» څه مانا لري؟",
+      "speak": "That",
+      "options": [
+        "هغه",
+        "هو",
+        "نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» په انګلیسي کوم دی؟",
+      "options": [
+        "This",
+        "Yes",
+        "No"
+      ],
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -55,18 +92,8 @@
       "speak": "Computer",
       "options": [
         "کورنی کار",
-        "کمپیوټر",
-        "لوست"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«لوست» په انګلیسي کوم دی؟",
-      "options": [
-        "Computer",
-        "Homework",
-        "Lesson"
+        "لوست",
+        "کمپیوټر"
       ],
       "answer": 2
     },
@@ -75,33 +102,39 @@
       "prompt": "«Where» څه مانا لري؟",
       "speak": "Where",
       "options": [
+        "چېرته",
         "څوک",
-        "ولې",
-        "چېرته"
+        "ولې"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«ولې» په انګلیسي کوم دی؟",
       "options": [
-        "Why",
-        "Where",
-        "Who"
+        "What",
+        "Who",
+        "Why"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«This lesson is easy.» یعنې «دا لوست اسانه دی.».",
-      "speak": "This lesson is easy.",
+      "prompt": "«Where is the school?» یعنې «ښوونځی چېرته دی؟».",
+      "speak": "Where is the school?",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Open your book.» یعنې «هغه ښه زده کوونکې ده.».",
+      "speak": "Open your book.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «څه»",
+      "prompt": "په انګلیسي یې ولیکه: «دا»",
       "answer": [
-        "what"
+        "this"
       ]
     }
   ]

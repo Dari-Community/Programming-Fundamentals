@@ -1,74 +1,75 @@
 {
   "review": {
-    "title": "د ۱۲ برخې بیاکتنه",
+    "title": "بیاکتنه: کولای شم او غواړم",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
-      [
-        "I",
-        "زه"
-      ],
-      [
-        "You",
-        "ته"
-      ],
       [
         "Can",
         "کولای شم"
       ],
       [
+        "I would like",
+        "غواړم (په ادب)"
+      ],
+      [
         "Please",
         "مهرباني"
+      ],
+      [
+        "Cannot",
+        "نه شم کولای"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه لامبو وهلای شم.»",
+    "orderTitle": "دا جمله جوړه کړه: «بښنه غواړم، ناوخته شوم.»",
     "order": [
+      "Sorry,",
       "I",
-      "can",
-      "swim."
+      "am",
+      "late."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«You» څه مانا لري؟",
-      "speak": "You",
+      "prompt": "«Cannot» څه مانا لري؟",
+      "speak": "Cannot",
       "options": [
-        "ته",
-        "هغه (نارینه)",
-        "هغه (ښځینه)"
+        "نه شم کولای",
+        "غواړم",
+        "اړتیا لرم"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«هغه (ښځینه)» په انګلیسي کوم دی؟",
-      "options": [
-        "You",
-        "She",
-        "He"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Cannot» څه مانا لري؟",
-      "speak": "Cannot",
-      "options": [
-        "غواړم",
-        "نه شم کولای",
-        "اړتیا لرم"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
       "prompt": "«اړتیا لرم» په انګلیسي کوم دی؟",
       "options": [
-        "Cannot",
-        "Want",
-        "Need"
+        "Can",
+        "Need",
+        "Want"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Give» څه مانا لري؟",
+      "speak": "Give",
+      "options": [
+        "اخیستل",
+        "دا واخله",
+        "ورکول"
       ],
       "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دا واخله» په انګلیسي کوم دی؟",
+      "options": [
+        "Here you are",
+        "I would like",
+        "Take"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -76,32 +77,38 @@
       "speak": "Sorry",
       "options": [
         "وبښه",
-        "ښه راغلاست",
-        "بښنه غواړم"
+        "بښنه غواړم",
+        "ښه راغلاست"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«ښه راغلاست» په انګلیسي کوم دی؟",
       "options": [
         "Welcome",
-        "Sorry",
+        "Please",
         "Excuse me"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«I need help.» یعنې «مرستې ته اړتیا لرم.».",
-      "speak": "I need help.",
+      "prompt": "«Excuse me, where is the bank?» یعنې «وبښه، بانک چېرته دی؟».",
+      "speak": "Excuse me, where is the bank?",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I can swim.» یعنې «مرستې ته اړتیا لرم.».",
+      "speak": "I can swim.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «مهرباني»",
+      "prompt": "په انګلیسي یې ولیکه: «غواړم (په ادب)»",
       "answer": [
-        "please"
+        "i would like"
       ]
     }
   ]
