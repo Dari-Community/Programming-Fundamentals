@@ -1,0 +1,78 @@
+// Weekly leagues on Supabase: the learner's public profile and their real weekly XP. Loaded on demand.
+// Tables and policies: supabase/migrations/0002_gamification.sql. Only real signed-in learners appear; nothing is simulated.
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { getSupabase, useCloud } from "./supabase";
+import { useStore, weekXp } from "../store";
+import { levelOf } from "./levels";
+import { addDays, today, weekStart } from "./text";
+import { clampWeeklyXp, isLeague, nextLeague, rankRows, type League } from "./league";
+import type { AvatarConfig } from "../components/Avatar";
+
+export interface LeagueRow { user_id: string; xp: number; rank: number; name: string; avatar: AvatarConfig | null; level: number; me: boolean }
+export type LeagueResult =
+  | { status: "ok"; league: League; week: string; rows: LeagueRow[]; myRank: number }
+  | { status: "nocloud" | "signedout" | "notready" | "error" };
+
+const SENT_KEY = (week: string) => `barfi-weekly-sent:${week}`;
+const lastSent = (week: string) => Number(localStorage.getItem(SENT_KEY(week))) || 0;
+const missingTable = (e: { code?: string; message?: string } | null) => !!e && (e.code === "42P01" || e.code === "PGRST205" || /does not exist|schema cache/i.test(e.message ?? ""));
+
+/** The league for a new week, from how the learner finished last week. */
+async function leagueForNewWeek(sb: SupabaseClient, userId: string, week: string): Promise<League> {
+  const prev = addDays(week, -7);
+  const { data: mine } = await sb.from("weekly_xp").select("league, xp").eq("user_id", userId).eq("week_start", prev).maybeSingle();
+  if (!mine || !isLeague(mine.league)) return "bronze";
+  const { data: table } = await sb.from("weekly_xp").select("user_id, xp").eq("week_start", prev).eq("league", mine.league).limit(500);
+  const ranked = rankRows((table ?? []) as { user_id: string; xp: number }[]);
+  const me = ranked.find((r) => r.user_id === userId);
+  return nextLeague(mine.league, me?.rank ?? ranked.length, Math.max(1, ranked.length), mine.xp ?? 0);
+}
+
+/** Save the public profile and this week's XP (clamped). Called after cloud save and when the league opens. */
+export async function pushGameData(): Promise<{ ok: boolean; league?: League; notReady?: boolean }> {
+  const sb = await getSupabase();
+  const user = useCloud.getState().user;
+  if (!sb || !user) return { ok: false };
+  const s = useStore.getState();
+  const week = weekStart(today());
+  const xp = clampWeeklyXp(weekXp(s), lastSent(week));
+  const profile = {
+    id: user.id, display_name: (s.profile?.name ?? "").trim().slice(0, 40) || "Barfi learner",
+    avatar: s.profile?.avatar ?? null, level: levelOf(s.xp).level, total_xp: Math.min(10_000_000, Math.max(0, Math.floor(s.xp))), updated_at: new Date().toISOString(),
+  };
+  const p = await sb.from("profiles").upsert(profile);
+  if (p.error) return { ok: false, notReady: missingTable(p.error) };
+  const { data: row, error } = await sb.from("weekly_xp").select("league, xp").eq("user_id", user.id).eq("week_start", week).maybeSingle();
+  if (error) return { ok: false, notReady: missingTable(error) };
+  const league: League = row && isLeague(row.league) ? row.league : await leagueForNewWeek(sb, user.id, week);
+  const value = Math.max(xp, row?.xp ?? 0);
+  const w = await sb.from("weekly_xp").upsert({ user_id: user.id, week_start: week, xp: value, league, updated_at: new Date().toISOString() }, { onConflict: "user_id,week_start" });
+  if (w.error) return { ok: false, notReady: missingTable(w.error) };
+  localStorage.setItem(SENT_KEY(week), String(value));
+  return { ok: true, league };
+}
+
+export async function loadLeague(): Promise<LeagueResult> {
+  const sb = await getSupabase();
+  if (!sb) return { status: "nocloud" };
+  const user = useCloud.getState().user;
+  if (!user) return { status: "signedout" };
+  try {
+    const pushed = await pushGameData();
+    if (!pushed.ok) return { status: pushed.notReady ? "notready" : "error" };
+    const week = weekStart(today()), league = pushed.league!;
+    const { data, error } = await sb.from("weekly_xp").select("user_id, xp").eq("week_start", week).eq("league", league).order("xp", { ascending: false }).limit(100);
+    if (error) return { status: missingTable(error) ? "notready" : "error" };
+    const ranked = rankRows((data ?? []) as { user_id: string; xp: number }[]);
+    const ids = ranked.map((r) => r.user_id);
+    const { data: profiles } = ids.length ? await sb.from("profiles").select("id, display_name, avatar, level").in("id", ids) : { data: [] };
+    const byId = new Map((profiles ?? []).map((p: { id: string; display_name: string; avatar: AvatarConfig | null; level: number }) => [p.id, p]));
+    const rows: LeagueRow[] = ranked.map((r) => {
+      const p = byId.get(r.user_id);
+      return { user_id: r.user_id, xp: r.xp, rank: r.rank, name: p?.display_name ?? "—", avatar: p?.avatar ?? null, level: p?.level ?? 1, me: r.user_id === user.id };
+    });
+    return { status: "ok", league, week, rows, myRank: rows.find((r) => r.me)?.rank ?? rows.length };
+  } catch {
+    return { status: "error" };
+  }
+}

@@ -1,6 +1,7 @@
 // Cloud save: merge local and cloud progress on sign-in, then save every change (debounced) while online.
 import type { AuthError } from "@supabase/supabase-js";
-import { useStore, syncedOf, SYNCED_KEYS } from "../store";
+import { useStore, syncedOf, SYNCED_KEYS, weekXp } from "../store";
+import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
 
@@ -73,6 +74,20 @@ async function push() {
   const { error } = await sb.from("progress").upsert({ user_id: id, data: syncedOf(useStore.getState()), updated_at: new Date().toISOString() });
   if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus("error"); return schedule(RETRY_DELAY); }
   if (!dirty) setStatus("saved");
+  void pushLeague();
+}
+
+// Public profile and weekly XP for leagues: sent with the progress save, only when something they show changed.
+let leagueSig = "";
+async function pushLeague() {
+  const s = useStore.getState();
+  const sig = JSON.stringify([weekXp(s), s.xp, s.profile?.name, s.profile?.avatar]);
+  if (sig === leagueSig) return;
+  try {
+    const r = await pushGameData();
+    if (r.ok) leagueSig = sig;
+    else if (r.notReady) leagueSig = sig; // tables not created yet: do not retry on every save
+  } catch { /* leagues are optional; progress is already saved */ }
 }
 
 export type AuthProblem = "invalid" | "unconfirmed" | "weak" | "exists" | "rate" | "network" | "other";
@@ -110,6 +125,14 @@ export async function signUp(email: string, password: string): Promise<Result<{ 
     // An existing, confirmed address comes back with no identities (Supabase hides that the account exists).
     if (data.user && data.user.identities?.length === 0) return { ok: false, problem: "exists" };
     return { ok: true, confirm: !data.session };
+  } catch (e) { return fail(e as Error); }
+}
+
+/** Sign in (or sign up) with Google. The browser leaves for Google and comes back to the app, already signed in. */
+export async function signInWithGoogle(): Promise<Result> {
+  try {
+    const { error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
+    return error ? fail(error) : { ok: true };
   } catch (e) { return fail(e as Error); }
 }
 
