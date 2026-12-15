@@ -1,0 +1,88 @@
+{
+  "title": "خطا و فایل: try و with",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "برنامهٔ خوب وقتی خطا رخ می‌دهد نمی‌شکند. با try خطا را بگیر و با with فایل را امن باز کن.",
+  "concept": [
+    {
+      "emoji": "🛟",
+      "term": "try / except",
+      "meaning": "اجرای کد و گرفتن خطا اگر رخ داد"
+    },
+    {
+      "emoji": "📂",
+      "term": "open()",
+      "meaning": "یک فایل را برای خواندن یا نوشتن باز می‌کند"
+    },
+    {
+      "emoji": "🔒",
+      "term": "with",
+      "meaning": "فایل را بعد از کار خودکار می‌بندد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "گرفتن خطا",
+      "text": "اگر کاربر به جای عدد «abc» بنویسد، int خطای ValueError می‌دهد. با except آن را می‌گیریم و پیام مناسب نشان می‌دهیم.",
+      "exampleTitle": "کد",
+      "steps": [
+        "try:",
+        "    n = int(input(\"Number? \"))",
+        "except ValueError:",
+        "    print(\"Please type a number\")"
+      ]
+    },
+    {
+      "title": "خواندن فایل",
+      "text": "with فایل را باز می‌کند و وقتی بلوک تمام شد خودش می‌بندد، حتی اگر خطا رخ بدهد.",
+      "exampleTitle": "خط به خط",
+      "steps": [
+        "with open(\"names.txt\") as f:",
+        "    for line in f:",
+        "        print(line.strip())"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "وقتی int(\"abc\") اجرا شود چه خطایی رخ می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "NameError",
+      "IndexError",
+      "ValueError"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "with فایل را بعد از تمام شدن بلوک خودکار می‌بندد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام بخش کدی را اجرا می‌کند که فقط هنگام خطا لازم است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "try",
+        "else",
+        "except"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع یک فایل را باز می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "open",
+        "open()"
+      ]
+    }
+  ]
+}

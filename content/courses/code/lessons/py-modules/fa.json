@@ -1,0 +1,88 @@
+{
+  "title": "ماژول‌ها: import",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "Python هزاران ابزار آماده دارد. با import آن‌ها را به برنامه‌ات بیاور.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "ماژول",
+      "meaning": "یک فایل Python با تابع‌های آماده"
+    },
+    {
+      "emoji": "🎲",
+      "term": "random",
+      "meaning": "ماژولی برای عدد و انتخاب تصادفی"
+    },
+    {
+      "emoji": "📐",
+      "term": "math",
+      "meaning": "ماژولی برای حساب‌های ریاضی مثل جذر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "وارد کردن",
+      "text": "import کل ماژول را می‌آورد؛ from ... import فقط یک تابع را.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import math",
+        "math.sqrt(16)        # 4.0",
+        "from random import choice",
+        "choice([\"rock\", \"paper\", \"scissors\"])"
+      ]
+    },
+    {
+      "title": "کتابخانهٔ استاندارد",
+      "text": "بیشتر کارهای رایج قبلاً در کتابخانهٔ استاندارد Python نوشته شده‌اند. قبل از نوشتن از صفر، جست‌وجو کن.",
+      "exampleTitle": "چند ماژول مفید",
+      "steps": [
+        "datetime: تاریخ و ساعت",
+        "random: انتخاب تصادفی",
+        "math: ریاضی",
+        "csv: خواندن فایل CSV"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "math.sqrt(25) چه برمی‌گرداند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "625",
+      "12.5",
+      "5.0"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "from random import choice فقط تابع choice را وارد می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای کار با تاریخ و ساعت کدام ماژول مناسب است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "math",
+        "random",
+        "datetime"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه یک ماژول را به برنامه می‌آورد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "import"
+      ]
+    }
+  ]
+}

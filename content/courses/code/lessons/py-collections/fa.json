@@ -1,0 +1,88 @@
+{
+  "title": "list و dict",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "list چند مقدار را به ترتیب نگه می‌دارد و dict مقدارها را با کلید.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "list",
+      "meaning": "فهرست مرتب از مقدارها داخل []"
+    },
+    {
+      "emoji": "➕",
+      "term": "append()",
+      "meaning": "یک مقدار به آخر فهرست اضافه می‌کند"
+    },
+    {
+      "emoji": "🔑",
+      "term": "dict",
+      "meaning": "جفت‌های کلید و مقدار داخل {}"
+    }
+  ],
+  "sections": [
+    {
+      "title": "فهرست",
+      "text": "اندیس از صفر شروع می‌شود و len تعداد خانه‌ها را می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "fruits = [\"apple\", \"grape\"]",
+        "fruits.append(\"pomegranate\")",
+        "fruits[0]      # apple",
+        "len(fruits)    # 3"
+      ]
+    },
+    {
+      "title": "واژه‌نامه",
+      "text": "در dict هر مقدار یک کلید دارد. با کلید سریع به مقدار می‌رسی، مثل پیدا کردن معنی یک کلمه در قاموس.",
+      "exampleTitle": "نمره‌ها",
+      "steps": [
+        "scores = {\"Zahra\": 95, \"Omid\": 88}",
+        "scores[\"Zahra\"]    # 95",
+        "scores[\"Laila\"] = 91"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر nums = [4, 7, 9] باشد، nums[1] چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "4",
+      "9",
+      "7"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "append یک مقدار را به اول فهرست اضافه می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای نگه داشتن قیمت هر جنس با نامش کدام بهتر است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "dict",
+        "list",
+        "int"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع تعداد خانه‌های یک فهرست را می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "len",
+        "len()"
+      ]
+    }
+  ]
+}

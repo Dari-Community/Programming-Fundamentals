@@ -1,0 +1,90 @@
+{
+  "title": "if، for و while در Python",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "همان شرط و حلقه‌ای که یاد گرفتی، این بار با شکل Python.",
+  "concept": [
+    {
+      "emoji": "🔀",
+      "term": "elif",
+      "meaning": "شرط بعدی وقتی شرط قبلی درست نبود"
+    },
+    {
+      "emoji": "🔁",
+      "term": "range()",
+      "meaning": "دنباله‌ای از عددها برای حلقهٔ for"
+    },
+    {
+      "emoji": "⏳",
+      "term": "while",
+      "meaning": "حلقه‌ای که تا وقتی شرط درست است تکرار می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "تصمیم با if",
+      "text": "Python شرط‌ها را به ترتیب امتحان می‌کند و اولین شرط درست را اجرا می‌کند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "if score >= 90:",
+        "    print(\"A\")",
+        "elif score >= 70:",
+        "    print(\"B\")",
+        "else:",
+        "    print(\"C\")"
+      ]
+    },
+    {
+      "title": "تکرار با for",
+      "text": "range(5) عددهای ۰ تا ۴ را می‌دهد؛ عدد آخر حساب نمی‌شود.",
+      "exampleTitle": "شمردن",
+      "steps": [
+        "for i in range(5):",
+        "    print(i)",
+        "# 0 1 2 3 4"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "range(3) کدام عددها را می‌دهد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "elif فقط وقتی امتحان می‌شود که شرط if قبلی نادرست باشد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام حلقه تا وقتی شرط درست است ادامه می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "for",
+        "while",
+        "elif"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام کلمه یعنی «وگرنه» و آخرین حالت if را می‌گیرد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "else",
+        "else:"
+      ]
+    }
+  ]
+}

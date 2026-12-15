@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: په Python کې ډېټا او فنکشن",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "list",
+        "د ارزښتونو منظم لړلیک په [] کې"
+      ],
+      [
+        "def",
+        "هغه کلیمه چې د فنکشن تعریف پیلوي"
+      ],
+      [
+        "try / except",
+        "د کوډ اجرا او د تېروتنې نیول که پېښه شوه"
+      ],
+      [
+        "append()",
+        "د لړلیک پای ته یو ارزښت ورزیاتوي"
+      ],
+      [
+        "return",
+        "د فنکشن ځواب هغه ځای ته ورګرځوي چې ترې غږ شوی"
+      ],
+      [
+        "open()",
+        "یو فایل د لوستلو یا لیکلو لپاره پرانیزي"
+      ]
+    ],
+    "orderTitle": "د «د تېروتنې نیول» ګامونه په ترتیب کېږده.",
+    "order": [
+      "try:",
+      "    n = int(input(\"Number? \"))",
+      "except ValueError:",
+      "    print(\"Please type a number\")"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "که nums = [4, 7, 9] وي، nums[1] څه دی؟",
+      "options": [
+        "4",
+        "9",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "append یو ارزښت د لړلیک پیل ته ورزیاتوي.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هر شي د بیې له نوم سره د ساتلو لپاره کوم یو ښه دی؟",
+      "options": [
+        "dict",
+        "list",
+        "int"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه کلیمه په Python کې د فنکشن تعریف پیلوي؟",
+      "options": [
+        "def",
+        "function",
+        "func"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "هغه فنکشن چې return نه لري None ورکوي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "که def double(x): return x * 2 وي، double(5) څه دی؟",
+      "options": [
+        "7",
+        "25",
+        "10"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کله چې int(\"abc\") اجرا شي کومه تېروتنه پېښېږي؟",
+      "options": [
+        "NameError",
+        "IndexError",
+        "ValueError"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "with فایل د بلاک له پای وروسته پخپله تړي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه برخه هغه کوډ اجرا کوي چې یوازې د تېروتنې پر وخت اړین دی؟",
+      "options": [
+        "try",
+        "else",
+        "except"
+      ],
+      "answer": 2
+    }
+  ]
+}

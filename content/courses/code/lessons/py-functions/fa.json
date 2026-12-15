@@ -1,0 +1,85 @@
+{
+  "title": "تابع با def",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با def یک کار را یک بار می‌نویسی و هر جا لازم شد صدایش می‌زنی.",
+  "concept": [
+    {
+      "emoji": "🧩",
+      "term": "def",
+      "meaning": "کلمه‌ای که تعریف تابع را شروع می‌کند"
+    },
+    {
+      "emoji": "↩️",
+      "term": "return",
+      "meaning": "جواب تابع را به جایی که صدا زده شده برمی‌گرداند"
+    },
+    {
+      "emoji": "⚙️",
+      "term": "مقدار پیش‌فرض",
+      "meaning": "مقداری که پارامتر می‌گیرد اگر چیزی داده نشود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نوشتن و صدا زدن",
+      "text": "تابع پارامتر می‌گیرد، کار می‌کند و با return جواب می‌دهد. بدون return تابع None برمی‌گرداند.",
+      "exampleTitle": "کد",
+      "steps": [
+        "def area(w, h):",
+        "    return w * h",
+        "print(area(3, 4))   # 12"
+      ]
+    },
+    {
+      "title": "مقدار پیش‌فرض",
+      "text": "اگر پارامتر مقدار پیش‌فرض داشته باشد، می‌شود آن را نفرستاد.",
+      "exampleTitle": "سلام کردن",
+      "steps": [
+        "def greet(name=\"friend\"):",
+        "    return f\"Salam, {name}!\"",
+        "greet()          # Salam, friend!",
+        "greet(\"Aziz\")    # Salam, Aziz!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام کلمه تعریف تابع را در Python شروع می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "def",
+      "function",
+      "func"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "تابعی که return ندارد مقدار None برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر def double(x): return x * 2 باشد، double(5) چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "7",
+        "25",
+        "10"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "پارامتری که مقدار پیش‌فرض دارد، همیشه باید فرستاده شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

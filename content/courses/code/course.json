@@ -48,6 +48,26 @@
       ]
     },
     {
+      "id": "python",
+      "level": {
+        "fa": "متوسط",
+        "ps": "منځنی"
+      },
+      "title": {
+        "fa": "Python در عمل",
+        "ps": "Python په عمل کې"
+      },
+      "description": {
+        "fa": "با Python برنامهٔ واقعی بنویس: ورودی، list و dict، تابع، فایل، ماژول و کلاس.",
+        "ps": "په Python ریښتیني پروګرام ولیکه: ننوت، list او dict، فنکشن، فایل، ماډیول او کلاس."
+      },
+      "units": [
+        "py-01",
+        "py-02",
+        "py-03"
+      ]
+    },
+    {
       "id": "dsa-1",
       "level": {
         "fa": "متوسط",
@@ -243,6 +263,54 @@
         "decomposition",
         "pseudocode",
         "flowcharts"
+      ]
+    },
+    {
+      "id": "py-01",
+      "title": {
+        "fa": "شروع با Python",
+        "ps": "له Python سره پیل"
+      },
+      "description": {
+        "fa": "اولین برنامه، ورودی و f-string، و if و حلقه.",
+        "ps": "لومړی پروګرام، ننوت او f-string، او if او حلقه."
+      },
+      "lessons": [
+        "py-first",
+        "py-input",
+        "py-flow"
+      ]
+    },
+    {
+      "id": "py-02",
+      "title": {
+        "fa": "داده و تابع در Python",
+        "ps": "په Python کې ډېټا او فنکشن"
+      },
+      "description": {
+        "fa": "list و dict، تابع، و خطا و فایل.",
+        "ps": "list او dict، فنکشن، او تېروتنه او فایل."
+      },
+      "lessons": [
+        "py-collections",
+        "py-functions",
+        "py-errors"
+      ]
+    },
+    {
+      "id": "py-03",
+      "title": {
+        "fa": "ماژول، کلاس و پروژه",
+        "ps": "ماډیول، کلاس او پروژه"
+      },
+      "description": {
+        "fa": "import، کلاس و شیء، و یک بازی کوچک.",
+        "ps": "import، کلاس او شی، او یوه کوچنۍ لوبه."
+      },
+      "lessons": [
+        "py-modules",
+        "py-classes",
+        "py-project"
       ]
     },
     {

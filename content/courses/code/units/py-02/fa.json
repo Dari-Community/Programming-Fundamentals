@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: داده و تابع در Python",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "list",
+        "فهرست مرتب از مقدارها داخل []"
+      ],
+      [
+        "def",
+        "کلمه‌ای که تعریف تابع را شروع می‌کند"
+      ],
+      [
+        "try / except",
+        "اجرای کد و گرفتن خطا اگر رخ داد"
+      ],
+      [
+        "append()",
+        "یک مقدار به آخر فهرست اضافه می‌کند"
+      ],
+      [
+        "return",
+        "جواب تابع را به جایی که صدا زده شده برمی‌گرداند"
+      ],
+      [
+        "open()",
+        "یک فایل را برای خواندن یا نوشتن باز می‌کند"
+      ]
+    ],
+    "orderTitle": "قدم‌های «گرفتن خطا» را به ترتیب بچین.",
+    "order": [
+      "try:",
+      "    n = int(input(\"Number? \"))",
+      "except ValueError:",
+      "    print(\"Please type a number\")"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "اگر nums = [4, 7, 9] باشد، nums[1] چیست؟",
+      "options": [
+        "4",
+        "9",
+        "7"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "append یک مقدار را به اول فهرست اضافه می‌کند.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای نگه داشتن قیمت هر جنس با نامش کدام بهتر است؟",
+      "options": [
+        "dict",
+        "list",
+        "int"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام کلمه تعریف تابع را در Python شروع می‌کند؟",
+      "options": [
+        "def",
+        "function",
+        "func"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "تابعی که return ندارد مقدار None برمی‌گرداند.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر def double(x): return x * 2 باشد، double(5) چیست؟",
+      "options": [
+        "7",
+        "25",
+        "10"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "وقتی int(\"abc\") اجرا شود چه خطایی رخ می‌دهد؟",
+      "options": [
+        "NameError",
+        "IndexError",
+        "ValueError"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "with فایل را بعد از تمام شدن بلوک خودکار می‌بندد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام بخش کدی را اجرا می‌کند که فقط هنگام خطا لازم است؟",
+      "options": [
+        "try",
+        "else",
+        "except"
+      ],
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "title": "کلاس او شی",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کلاس د جوړولو نقشه ده او شی هغه څه دی چې له مخې یې جوړېږي؛ لکه د کور نقشه او رښتیني کورونه.",
+  "concept": [
+    {
+      "emoji": "🏗️",
+      "term": "class",
+      "meaning": "هغه نقشه چې د یو ډول شي ډېټا او چلند ټاکي"
+    },
+    {
+      "emoji": "🚀",
+      "term": "__init__",
+      "meaning": "هغه فنکشن چې د شي د جوړېدو پر وخت اجرا کېږي"
+    },
+    {
+      "emoji": "🪞",
+      "term": "self",
+      "meaning": "همغه شي ته اشاره چې پر هغه کار کوو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د کلاس تعریف",
+      "text": "هر زده‌کوونکی نوم او نمره لري. د Student کلاس دا یو ځل ټاکي او هر څومره زده‌کوونکي چې وغواړې جوړوې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "class Student:",
+        "    def __init__(self, name, score):",
+        "        self.name = name",
+        "        self.score = score"
+      ]
+    },
+    {
+      "title": "مېتود",
+      "text": "هغه فنکشن چې د کلاس دننه وي مېتود نومېږي او په ټکي غږول کېږي.",
+      "exampleTitle": "جوړول او کارول",
+      "steps": [
+        "    def passed(self):",
+        "        return self.score >= 50",
+        "s = Student(\"Mina\", 72)",
+        "s.passed()    # True"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم فنکشن د نوي شي د جوړېدو پر وخت اجرا کېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "__start__",
+      "__init__",
+      "main"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "له یوه کلاس نه څو شیان جوړېدای شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه فنکشن چې د کلاس دننه تعریف شوی څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "ماډیول",
+        "مېتود",
+        "حلقه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "self بل کلاس ته اشاره کوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

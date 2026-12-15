@@ -1,0 +1,88 @@
+{
+  "title": "ماډیولونه: import",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "Python زرګونه چمتو وسیلې لري. په import یې خپل پروګرام ته راوړه.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "ماډیول",
+      "meaning": "د Python یو فایل له چمتو فنکشنونو سره"
+    },
+    {
+      "emoji": "🎲",
+      "term": "random",
+      "meaning": "د تصادفي شمېرې او ټاکنې لپاره ماډیول"
+    },
+    {
+      "emoji": "📐",
+      "term": "math",
+      "meaning": "د ریاضي حسابونو لکه جذر لپاره ماډیول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "راوړل",
+      "text": "import ټول ماډیول راوړي؛ from ... import یوازې یو فنکشن.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import math",
+        "math.sqrt(16)        # 4.0",
+        "from random import choice",
+        "choice([\"rock\", \"paper\", \"scissors\"])"
+      ]
+    },
+    {
+      "title": "معیاري کتابتون",
+      "text": "ډېری عام کارونه مخکې د Python په معیاري کتابتون کې لیکل شوي. له صفره له لیکلو مخکې، لټون وکړه.",
+      "exampleTitle": "څو ګټور ماډیولونه",
+      "steps": [
+        "datetime: نېټه او وخت",
+        "random: تصادفي ټاکنه",
+        "math: ریاضي",
+        "csv: د CSV فایل لوستل"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "math.sqrt(25) څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "625",
+      "12.5",
+      "5.0"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "from random import choice یوازې د choice فنکشن راوړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "له نېټې او وخت سره د کار لپاره کوم ماډیول مناسب دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "math",
+        "random",
+        "datetime"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه یو ماډیول پروګرام ته راوړي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "import"
+      ]
+    }
+  ]
+}

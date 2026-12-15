@@ -1,0 +1,84 @@
+{
+  "title": "ورودی و f-string",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با input از کاربر سؤال بپرس، با int عدد بساز و با f-string جواب را زیبا نشان بده.",
+  "concept": [
+    {
+      "emoji": "⌨️",
+      "term": "input()",
+      "meaning": "متنی را که کاربر تایپ می‌کند می‌گیرد"
+    },
+    {
+      "emoji": "🔢",
+      "term": "int()",
+      "meaning": "متن عددی را به عدد صحیح تبدیل می‌کند"
+    },
+    {
+      "emoji": "🧵",
+      "term": "f-string",
+      "meaning": "متنی با f در اول که متغیرها را داخل {} می‌گذارد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سؤال از کاربر",
+      "text": "input همیشه متن برمی‌گرداند، حتی اگر کاربر عدد بنویسد. برای حساب کردن باید با int تبدیلش کنی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "name = input(\"Name? \")",
+        "age = int(input(\"Age? \"))",
+        "print(f\"{name} will be {age + 1} next year\")"
+      ]
+    },
+    {
+      "title": "خطای رایج",
+      "text": "اگر \"5\" + 1 بنویسی خطا می‌گیری، چون متن و عدد را نمی‌شود جمع کرد. اول تبدیل کن.",
+      "exampleTitle": "درست کردن",
+      "steps": [
+        "\"5\" + 1        # error",
+        "int(\"5\") + 1   # 6",
+        "str(5) + \"1\"   # \"51\""
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "input() همیشه چه نوع داده‌ای برمی‌گرداند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "عدد صحیح (int)",
+      "متن (str)",
+      "فهرست (list)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "int(\"7\") عدد ۷ را برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر name = \"Ali\" باشد، f\"Hi {name}\" چه می‌شود؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "Hi {name}",
+        "Hi Ali",
+        "Hi name"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "\"5\" + 1 در Python عدد ۶ را می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

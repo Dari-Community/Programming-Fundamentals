@@ -1,0 +1,88 @@
+{
+  "title": "تېروتنه او فایل: try او with",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ښه پروګرام د تېروتنې پر وخت نه ماتېږي. په try تېروتنه ونیسه او په with فایل په خوندي ډول پرانیزه.",
+  "concept": [
+    {
+      "emoji": "🛟",
+      "term": "try / except",
+      "meaning": "د کوډ اجرا او د تېروتنې نیول که پېښه شوه"
+    },
+    {
+      "emoji": "📂",
+      "term": "open()",
+      "meaning": "یو فایل د لوستلو یا لیکلو لپاره پرانیزي"
+    },
+    {
+      "emoji": "🔒",
+      "term": "with",
+      "meaning": "فایل له کار وروسته پخپله تړي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د تېروتنې نیول",
+      "text": "که کاروونکی د شمېرې پر ځای «abc» ولیکي، int د ValueError تېروتنه ورکوي. په except یې نیسو او مناسب پیغام ښیو.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "try:",
+        "    n = int(input(\"Number? \"))",
+        "except ValueError:",
+        "    print(\"Please type a number\")"
+      ]
+    },
+    {
+      "title": "د فایل لوستل",
+      "text": "with فایل پرانیزي او کله چې بلاک پای ته ورسېد پخپله یې تړي، که څه هم تېروتنه پېښه شي.",
+      "exampleTitle": "کرښه په کرښه",
+      "steps": [
+        "with open(\"names.txt\") as f:",
+        "    for line in f:",
+        "        print(line.strip())"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کله چې int(\"abc\") اجرا شي کومه تېروتنه پېښېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "NameError",
+      "IndexError",
+      "ValueError"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "with فایل د بلاک له پای وروسته پخپله تړي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه برخه هغه کوډ اجرا کوي چې یوازې د تېروتنې پر وخت اړین دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "try",
+        "else",
+        "except"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن یو فایل پرانیزي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "open",
+        "open()"
+      ]
+    }
+  ]
+}

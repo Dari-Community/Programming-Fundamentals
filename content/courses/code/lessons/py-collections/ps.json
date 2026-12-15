@@ -1,0 +1,88 @@
+{
+  "title": "list او dict",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "list څو ارزښتونه په ترتیب ساتي او dict ارزښتونه له کیلي سره.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "list",
+      "meaning": "د ارزښتونو منظم لړلیک په [] کې"
+    },
+    {
+      "emoji": "➕",
+      "term": "append()",
+      "meaning": "د لړلیک پای ته یو ارزښت ورزیاتوي"
+    },
+    {
+      "emoji": "🔑",
+      "term": "dict",
+      "meaning": "د کیلي او ارزښت جوړې په {} کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لړلیک",
+      "text": "شاخص له صفر پیلېږي او len د خونو شمېر ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "fruits = [\"apple\", \"grape\"]",
+        "fruits.append(\"pomegranate\")",
+        "fruits[0]      # apple",
+        "len(fruits)    # 3"
+      ]
+    },
+    {
+      "title": "قاموس",
+      "text": "په dict کې هر ارزښت یوه کیلي لري. په کیلي ژر ارزښت ته رسې، لکه په قاموس کې د یوې کلیمې د مانا موندل.",
+      "exampleTitle": "نمرې",
+      "steps": [
+        "scores = {\"Zahra\": 95, \"Omid\": 88}",
+        "scores[\"Zahra\"]    # 95",
+        "scores[\"Laila\"] = 91"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که nums = [4, 7, 9] وي، nums[1] څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "4",
+      "9",
+      "7"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "append یو ارزښت د لړلیک پیل ته ورزیاتوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د هر شي د بیې له نوم سره د ساتلو لپاره کوم یو ښه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "dict",
+        "list",
+        "int"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن د یوه لړلیک د خونو شمېر ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "len",
+        "len()"
+      ]
+    }
+  ]
+}
