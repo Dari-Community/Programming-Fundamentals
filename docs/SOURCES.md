@@ -17,7 +17,10 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 - MDN Web Docs, *Learn web development*: <https://developer.mozilla.org/en-US/docs/Learn>
 - Python Software Foundation, *The Python Tutorial*: <https://docs.python.org/3/tutorial/>
 - Harvard CS50, *Introduction to Computer Science*: <https://cs50.harvard.edu/x/>
-- freeCodeCamp curriculum: <https://www.freecodecamp.org/learn>
+- freeCodeCamp curriculum: <https://www.freecodecamp.org/learn> (Responsive Web Design and JavaScript Algorithms and
+  Data Structures decide the order of the web section: HTML, CSS, JavaScript, then JavaScript in the page).
+- MDN Web Docs, *HTML basics*, *CSS basics*, *The box model*, *Flexbox*, *Media queries*, *JavaScript first steps*,
+  *Introduction to events* and *Manipulating documents (DOM)*: <https://developer.mozilla.org/en-US/docs/Learn_web_development/Core>
 
 ## Data science
 - Kaggle Learn (Python, Pandas, Intro to Machine Learning, Data Visualization): <https://www.kaggle.com/learn>
@@ -37,7 +40,7 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 ## How lessons are built
 - English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
   `scripts/en_a1_data.py` and `scripts/en_more_data.py`).
-- Programming: `scripts/build_code.py` with `scripts/code_more_data.py`; hand-written chapters keep their own files.
+- Programming: `scripts/build_code.py` with `scripts/code_more_data.py` and `scripts/code_web_data.py` (web section); hand-written chapters keep their own files.
 - Data science: `scripts/build_ds.py` with `scripts/ds_data_1.py` (data basics, statistics), `scripts/ds_data_2.py`
   (NumPy, pandas, plots, machine learning basics) and `scripts/ds_data_3.py` (charts, more probability, more pandas,
   model evaluation: one more chapter in every section); shared helpers in `scripts/lesson_kit.py`.

@@ -1,0 +1,86 @@
+{
+  "title": "پېښې: کلیک او ټایپ",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله چې کاروونکی کلیک یا ټایپ وکړي، براوزر یوه پېښه جوړوي. په addEventListener ورته ځواب ورکوې.",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "addEventListener()",
+      "meaning": "پر یوه عنصر یوې پېښې ته غوږ نیول"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "click",
+      "meaning": "هغه پېښه چې د عنصر په کېکاږلو کېږي"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "input",
+      "meaning": "هغه پېښه چې د ننوت د خونې د متن په هر بدلون کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د شمېرونکې تڼۍ",
+      "text": "هر ځل چې تڼۍ کېکاږل شي، فنکشن اجرا کېږي او شمېره یو پورته ځي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "const btn = document.querySelector(\"#add\");",
+        "let count = 0;",
+        "btn.addEventListener(\"click\", () => {",
+        "  count += 1;",
+        "  btn.textContent = count;",
+        "});"
+      ]
+    },
+    {
+      "title": "د کاروونکي د متن لوستل",
+      "text": "د ننوت د خونې ارزښت په value کې دی. د input پېښې په مرسته د کاروونکي له ټایپ سره سم ځواب ورکولای شې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "const box = document.querySelector(\"input\");",
+        "box.addEventListener(\"input\", () => {",
+        "  console.log(box.value);",
+        "});"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د تڼۍ پر هر کلیک د کوډ د اجرا لپاره کومې پېښې ته غوږ نیسو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "\"click\"",
+      "\"input\"",
+      "\"load\""
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د ننوت په خونه کې ټایپ شوی متن د value په ځانګړنه کې دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن یو عنصر یوې پېښې ته غوږ نیولو ته چمتو کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "addEventListener",
+        "addEventListener()"
+      ]
+    },
+    {
+      "type": "tf",
+      "prompt": "د addEventListener دننه فنکشن د لیکلو په شېبه کې اجرا کېږي، نه په کلیک.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

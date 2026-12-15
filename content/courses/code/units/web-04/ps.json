@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: JavaScript په پاڼه کې",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "DOM",
+        "د پاڼې ونه‌یي ماډل چې JavaScript ورسره کار کوي"
+      ],
+      [
+        "addEventListener()",
+        "پر یوه عنصر یوې پېښې ته غوږ نیول"
+      ],
+      [
+        "جوړښت",
+        "د HTML برخه: input، تڼۍ او ul"
+      ],
+      [
+        "querySelector()",
+        "د هغه لومړي عنصر موندل چې له یوه CSS ټاکونکي سره سمون لري"
+      ],
+      [
+        "click",
+        "هغه پېښه چې د عنصر په کېکاږلو کېږي"
+      ],
+      [
+        "بڼه",
+        "د CSS برخه: واټن، رنګ او ترتیب"
+      ]
+    ],
+    "orderTitle": "د «د جوړولو ګامونه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "HTML: input، تڼۍ او تش لړلیک جوړ کړه.",
+      "CSS: واټن او رنګ ورکړه.",
+      "JavaScript: د تڼۍ کلیک ته غوږ ونیسه.",
+      "په کلیک د input له متن سره نوی li جوړ کړه.",
+      "د ننوت خونه تشه کړه."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم کوډ هغه عنصر پیدا کوي چې id یې price دی؟",
+      "options": [
+        "document.querySelector(\".price\")",
+        "document.querySelector(\"#price\")",
+        "document.price()"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په textContent د یوه عنصر دننه متن بدلېدای شي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "DOM څه دی؟",
+      "options": [
+        "یوه نوې پروګرامي ژبه",
+        "په براوزر کې د پاڼې ونه‌یي ماډل",
+        "د سرور یو ډول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د تڼۍ پر هر کلیک د کوډ د اجرا لپاره کومې پېښې ته غوږ نیسو؟",
+      "options": [
+        "\"click\"",
+        "\"input\"",
+        "\"load\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "د ننوت په خونه کې ټایپ شوی متن د value په ځانګړنه کې دی.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن یو عنصر یوې پېښې ته غوږ نیولو ته چمتو کوي؟",
+      "answer": [
+        "addEventListener",
+        "addEventListener()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "په دې پروژه کې کومه کرښه د تش کار د ورزیاتېدو مخه نیسي؟",
+      "options": [
+        "if (box.value === \"\") return;",
+        "list.append(li);",
+        "box.value = \"\";"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "په دې پروژه کې هر نوی کار د لړلیک دننه یو li عنصر کېږي.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د لړلیک رنګ او واټن د کومې ژبې کار دی؟",
+      "options": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: JavaScript در صفحه",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "DOM",
+        "مدل درختی صفحه که JavaScript با آن کار می‌کند"
+      ],
+      [
+        "addEventListener()",
+        "گوش دادن به یک رویداد روی یک عنصر"
+      ],
+      [
+        "ساختار",
+        "بخش HTML: input، دکمه و ul"
+      ],
+      [
+        "querySelector()",
+        "پیدا کردن اولین عنصری که با یک انتخاب‌گر CSS جور است"
+      ],
+      [
+        "click",
+        "رویدادی که با فشار دادن عنصر رخ می‌دهد"
+      ],
+      [
+        "ظاهر",
+        "بخش CSS: فاصله، رنگ و چیدمان"
+      ]
+    ],
+    "orderTitle": "قدم‌های «قدم‌های ساختن» را به ترتیب بچین.",
+    "order": [
+      "HTML: input، دکمه و فهرست خالی بساز.",
+      "CSS: فاصله و رنگ بده.",
+      "JavaScript: به کلیک دکمه گوش بده.",
+      "با کلیک یک li تازه با متن input بساز.",
+      "خانهٔ ورودی را خالی کن."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کدام کد عنصری با id برابر price را پیدا می‌کند؟",
+      "options": [
+        "document.querySelector(\".price\")",
+        "document.querySelector(\"#price\")",
+        "document.price()"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "با textContent می‌شود متن داخل یک عنصر را عوض کرد.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "DOM چیست؟",
+      "options": [
+        "یک زبان برنامه‌نویسی تازه",
+        "مدل درختی صفحه در مرورگر",
+        "یک نوع سرور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای اجرای کد با هر کلیک روی دکمه، به کدام رویداد گوش می‌دهیم؟",
+      "options": [
+        "\"click\"",
+        "\"input\"",
+        "\"load\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "متن تایپ‌شده در یک خانهٔ ورودی در ویژگی value است.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع یک عنصر را به گوش دادن به رویداد وادار می‌کند؟",
+      "answer": [
+        "addEventListener",
+        "addEventListener()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "در این پروژه، کدام خط جلوی اضافه شدن کار خالی را می‌گیرد؟",
+      "options": [
+        "if (box.value === \"\") return;",
+        "list.append(li);",
+        "box.value = \"\";"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "در این پروژه، هر کار تازه یک عنصر li داخل فهرست می‌شود.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "رنگ و فاصلهٔ فهرست کار کدام زبان است؟",
+      "options": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "answer": 1
+    }
+  ]
+}

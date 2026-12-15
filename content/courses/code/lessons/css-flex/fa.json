@@ -1,0 +1,87 @@
+{
+  "title": "چیدمان با flexbox و صفحهٔ موبایل",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "flexbox عنصرها را در یک ردیف یا ستون می‌چیند و media query صفحه را برای موبایل مرتب می‌کند.",
+  "concept": [
+    {
+      "emoji": "📐",
+      "term": "display: flex",
+      "meaning": "بچه‌های یک جعبه را کنار هم در یک ردیف می‌چیند"
+    },
+    {
+      "emoji": "↕️",
+      "term": "flex-direction",
+      "meaning": "تعیین می‌کند چیدمان ردیفی باشد یا ستونی"
+    },
+    {
+      "emoji": "📱",
+      "term": "media query",
+      "meaning": "قانونی که فقط در اندازهٔ صفحهٔ مشخصی اجرا می‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "سه کارت در یک ردیف",
+      "text": "با display: flex روی جعبهٔ بیرونی، کارت‌ها کنار هم می‌آیند. gap فاصلهٔ بینشان است و justify-content جایشان در ردیف.",
+      "exampleTitle": "کد",
+      "steps": [
+        ".cards {",
+        "  display: flex; gap: 12px; justify-content: center;",
+        "}"
+      ]
+    },
+    {
+      "title": "اول موبایل",
+      "text": "بیشتر مردم با تلفن وارد سایت می‌شوند. اول صفحه را برای صفحهٔ کوچک بساز، بعد با media query برای صفحهٔ بزرگ ردیف کن.",
+      "exampleTitle": "کد",
+      "steps": [
+        ".cards { display: flex; flex-direction: column; }",
+        "@media (min-width: 700px) {",
+        "  .cards { flex-direction: row; }",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام قانون بچه‌های یک جعبه را کنار هم در یک ردیف می‌چیند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "color: flex",
+      "display: flex",
+      "margin: row"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "قانون‌های داخل @media (min-width: 700px) فقط روی صفحه‌های پهن‌تر از ۷۰۰ پیکسل اثر می‌کنند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام ویژگی flexbox فاصلهٔ بین بچه‌ها را تعیین می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "gap"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای اینکه کارت‌ها زیر هم (ستونی) چیده شوند چه می‌نویسیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "flex-direction: column",
+        "flex-direction: row",
+        "display: none"
+      ],
+      "answer": 0
+    }
+  ]
+}

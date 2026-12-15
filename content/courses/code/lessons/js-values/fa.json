@@ -1,0 +1,88 @@
+{
+  "title": "JavaScript: متغیر و نوع داده",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "JavaScript زبان رفتار صفحه است. با let و const مقدار نگه می‌داری و با console.log نتیجه را می‌بینی.",
+  "concept": [
+    {
+      "emoji": "📌",
+      "term": "const",
+      "meaning": "متغیری که بعد از مقدار دادن عوض نمی‌شود"
+    },
+    {
+      "emoji": "✏️",
+      "term": "let",
+      "meaning": "متغیری که می‌شود مقدارش را بعداً عوض کرد"
+    },
+    {
+      "emoji": "🧾",
+      "term": "console.log()",
+      "meaning": "نشان دادن یک مقدار در کنسول مرورگر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ساختن متغیر",
+      "text": "اگر مقدار قرار است عوض شود let بنویس، وگرنه const. نوع‌های اصلی: عدد، متن داخل گیومه، و true یا false.",
+      "exampleTitle": "کد",
+      "steps": [
+        "const name = \"Laila\";",
+        "let score = 0;",
+        "score = score + 10;",
+        "console.log(name, score);   // Laila 10"
+      ]
+    },
+    {
+      "title": "قالب متن",
+      "text": "با علامت ` (بک‌تیک) و ${} می‌توانی متغیر را وسط متن بگذاری.",
+      "exampleTitle": "مثال",
+      "steps": [
+        "const city = \"Herat\";",
+        "console.log(`I live in ${city}`);",
+        "// I live in Herat"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام متغیر را بعداً نمی‌شود دوباره مقدار داد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "let",
+      "const",
+      "var"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در JavaScript، \"5\" با گیومه یک متن است، نه عدد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور یک مقدار را در کنسول مرورگر نشان می‌دهد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "console.log",
+        "console.log()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "اگر let n = 2; n = n * 3; باشد، n چند است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "2",
+        "6",
+        "5"
+      ],
+      "answer": 1
+    }
+  ]
+}

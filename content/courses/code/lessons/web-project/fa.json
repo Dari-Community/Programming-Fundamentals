@@ -1,0 +1,90 @@
+{
+  "title": "پروژه: فهرست کارهای روزانه",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "همه را با هم به کار ببر: HTML برای خانهٔ ورودی و فهرست، CSS برای ظاهر و JavaScript برای اضافه کردن کار تازه.",
+  "concept": [
+    {
+      "emoji": "🧱",
+      "term": "ساختار",
+      "meaning": "بخش HTML: input، دکمه و ul"
+    },
+    {
+      "emoji": "🎨",
+      "term": "ظاهر",
+      "meaning": "بخش CSS: فاصله، رنگ و چیدمان"
+    },
+    {
+      "emoji": "⚡",
+      "term": "رفتار",
+      "meaning": "بخش JavaScript: با کلیک، یک li تازه بساز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "قدم‌های ساختن",
+      "text": "یک برنامهٔ کوچک را همیشه از اسکلت شروع کن و بعد کم‌کم ظاهر و رفتار را اضافه کن.",
+      "exampleTitle": "ترتیب کار",
+      "steps": [
+        "HTML: input، دکمه و فهرست خالی بساز.",
+        "CSS: فاصله و رنگ بده.",
+        "JavaScript: به کلیک دکمه گوش بده.",
+        "با کلیک یک li تازه با متن input بساز.",
+        "خانهٔ ورودی را خالی کن."
+      ]
+    },
+    {
+      "title": "کد JavaScript",
+      "text": "اگر خانهٔ ورودی خالی باشد، چیزی اضافه نکن؛ این کوچک‌ترین اعتبارسنجی است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "add.addEventListener(\"click\", () => {",
+        "  if (box.value === \"\") return;",
+        "  const li = document.createElement(\"li\");",
+        "  li.textContent = box.value;",
+        "  list.append(li);",
+        "  box.value = \"\";",
+        "});"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در این پروژه، کدام خط جلوی اضافه شدن کار خالی را می‌گیرد؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "if (box.value === \"\") return;",
+      "list.append(li);",
+      "box.value = \"\";"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "در این پروژه، هر کار تازه یک عنصر li داخل فهرست می‌شود.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "رنگ و فاصلهٔ فهرست کار کدام زبان است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "بهتر است اول همهٔ JavaScript را بنویسیم و آخر از همه HTML را.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

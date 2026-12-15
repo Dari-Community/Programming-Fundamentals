@@ -1,0 +1,90 @@
+{
+  "title": "په JavaScript کې ارې او حلقه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ارې څو ارزښتونه په ترتیب ساتي. په for...of پر ټولو ګرځې او په push یو څه ورزیاتوې.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "ارې",
+      "meaning": "په [] کې منظم لړلیک، شاخص له صفر"
+    },
+    {
+      "emoji": "📥",
+      "term": "push()",
+      "meaning": "د ارې پای ته د یوه ارزښت ورزیاتول"
+    },
+    {
+      "emoji": "🔁",
+      "term": "for...of",
+      "meaning": "هغه حلقه چې یو په یو د ارې پر ارزښتونو ګرځي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له ارې سره کار",
+      "text": "length د خونو شمېر ورکوي. days[0] لومړۍ خونه ده او وروستۍ خونه تل د length منفي یو په شاخص کې ده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "const days = [\"Sat\", \"Sun\", \"Mon\"];",
+        "days.push(\"Tue\");",
+        "days.length      // 4"
+      ]
+    },
+    {
+      "title": "په حلقه جمع",
+      "text": "یو صفر متغیر جوړ کړه، پر ارې وګرځه او هره شمېره ورزیاته کړه.",
+      "exampleTitle": "مجموعه",
+      "steps": [
+        "const prices = [20, 35, 15];",
+        "let total = 0;",
+        "for (const p of prices) {",
+        "  total += p;",
+        "}",
+        "console.log(total);   // 70"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "که const a = [3, 8, 1]; وي، a[2] څه دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "8",
+      "1",
+      "3"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن د ارې پای ته یو ارزښت ورزیاتوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "push",
+        "push()"
+      ]
+    },
+    {
+      "type": "tf",
+      "prompt": "په JavaScript کې د ارې د لومړۍ خونې شاخص یو دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "د ۵ ارزښتونو یوې ارې length څو دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 0
+    }
+  ]
+}
