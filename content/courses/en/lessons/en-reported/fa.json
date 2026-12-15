@@ -1,0 +1,112 @@
+{
+  "title": "نقل قول غیرمستقیم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "حرف دیگران را نقل کن: said that، told me، asked if.",
+  "concept": [
+    {
+      "emoji": "🗨️",
+      "term": "Said that",
+      "meaning": "گفت که"
+    },
+    {
+      "emoji": "👂",
+      "term": "Told me",
+      "meaning": "به من گفت"
+    },
+    {
+      "emoji": "❓",
+      "term": "Asked if",
+      "meaning": "پرسید که آیا"
+    },
+    {
+      "emoji": "📖",
+      "term": "Explained",
+      "meaning": "توضیح داد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "She said that she was tired.",
+          "meaning": "او گفت که خسته است."
+        },
+        {
+          "text": "He told me to wait.",
+          "meaning": "او به من گفت صبر کنم."
+        },
+        {
+          "text": "They asked if we were ready.",
+          "meaning": "آن‌ها پرسیدند که آیا آماده‌ایم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Said that» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به من گفت",
+      "پرسید که آیا",
+      "گفت که"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به من گفت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Told me",
+        "Asked if",
+        "Explained"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Explained",
+      "options": [
+        "توضیح داد",
+        "گفت که",
+        "به من گفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She said that she was tired.» یعنی «او به من گفت صبر کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She said that she was tired.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They asked if we were ready.» یعنی «آن‌ها پرسیدند که آیا آماده‌ایم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "They asked if we were ready.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پرسید که آیا»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "asked if"
+      ]
+    }
+  ]
+}

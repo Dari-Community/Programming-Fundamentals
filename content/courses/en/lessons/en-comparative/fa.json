@@ -1,0 +1,112 @@
+{
+  "title": "مقایسه: بزرگ‌تر، ارزان‌تر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای مقایسهٔ دو چیز: er + than یا more + than.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "Bigger",
+      "meaning": "بزرگ‌تر"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "Cheaper",
+      "meaning": "ارزان‌تر"
+    },
+    {
+      "emoji": "👍",
+      "term": "Better",
+      "meaning": "بهتر"
+    },
+    {
+      "emoji": "💎",
+      "term": "More expensive",
+      "meaning": "گران‌تر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Kabul is bigger than Herat.",
+          "meaning": "کابل از هرات بزرگ‌تر است."
+        },
+        {
+          "text": "This phone is cheaper.",
+          "meaning": "این تلفن ارزان‌تر است."
+        },
+        {
+          "text": "Gold is more expensive than silver.",
+          "meaning": "طلا از نقره گران‌تر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bigger» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ارزان‌تر",
+      "بهتر",
+      "بزرگ‌تر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ارزان‌تر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Better",
+        "More expensive",
+        "Cheaper"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "More expensive",
+      "options": [
+        "گران‌تر",
+        "بزرگ‌تر",
+        "ارزان‌تر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul is bigger than Herat.» یعنی «این تلفن ارزان‌تر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kabul is bigger than Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gold is more expensive than silver.» یعنی «طلا از نقره گران‌تر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Gold is more expensive than silver.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بهتر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "better"
+      ]
+    }
+  ]
+}

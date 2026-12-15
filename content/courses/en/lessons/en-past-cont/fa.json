@@ -1,0 +1,112 @@
+{
+  "title": "داشتم می‌رفتم که...",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "گذشتهٔ استمراری برای کاری که در جریان بود وقتی چیز دیگری رخ داد.",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "Was walking",
+      "meaning": "داشتم قدم می‌زدم"
+    },
+    {
+      "emoji": "⏸️",
+      "term": "While",
+      "meaning": "در حالی که"
+    },
+    {
+      "emoji": "⚡",
+      "term": "Suddenly",
+      "meaning": "ناگهان"
+    },
+    {
+      "emoji": "📞",
+      "term": "Rang",
+      "meaning": "زنگ زد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I was walking home when it started to rain.",
+          "meaning": "داشتم به خانه می‌رفتم که باران شروع شد."
+        },
+        {
+          "text": "Suddenly, the lights went out.",
+          "meaning": "ناگهان چراغ‌ها خاموش شد."
+        },
+        {
+          "text": "The phone rang while I was cooking.",
+          "meaning": "در حالی که غذا می‌پختم تلفن زنگ زد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was walking» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "داشتم قدم می‌زدم",
+      "در حالی که",
+      "ناگهان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در حالی که» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Suddenly",
+        "While",
+        "Rang"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Rang",
+      "options": [
+        "زنگ زد",
+        "داشتم قدم می‌زدم",
+        "در حالی که"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was walking home when it started to rain.» یعنی «ناگهان چراغ‌ها خاموش شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I was walking home when it started to rain.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The phone rang while I was cooking.» یعنی «در حالی که غذا می‌پختم تلفن زنگ زد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The phone rang while I was cooking.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ناگهان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "suddenly"
+      ]
+    }
+  ]
+}

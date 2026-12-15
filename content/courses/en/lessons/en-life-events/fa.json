@@ -1,0 +1,112 @@
+{
+  "title": "رویدادهای زندگی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "از اتفاق‌های مهم زندگی حرف بزن: به دنیا آمدن، ازدواج، کوچ کردن.",
+  "concept": [
+    {
+      "emoji": "👶",
+      "term": "Was born",
+      "meaning": "به دنیا آمد"
+    },
+    {
+      "emoji": "💍",
+      "term": "Got married",
+      "meaning": "ازدواج کرد"
+    },
+    {
+      "emoji": "🚚",
+      "term": "Moved",
+      "meaning": "کوچ کرد"
+    },
+    {
+      "emoji": "🎓",
+      "term": "Graduated",
+      "meaning": "فارغ شد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I was born in Kandahar.",
+          "meaning": "من در کندهار به دنیا آمدم."
+        },
+        {
+          "text": "My sister got married last spring.",
+          "meaning": "خواهرم بهار گذشته ازدواج کرد."
+        },
+        {
+          "text": "We moved to a new house.",
+          "meaning": "ما به یک خانهٔ نو کوچ کردیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was born» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ازدواج کرد",
+      "به دنیا آمد",
+      "کوچ کرد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ازدواج کرد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Moved",
+        "Got married",
+        "Graduated"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Graduated",
+      "options": [
+        "به دنیا آمد",
+        "فارغ شد",
+        "ازدواج کرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was born in Kandahar.» یعنی «خواهرم بهار گذشته ازدواج کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I was born in Kandahar.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We moved to a new house.» یعنی «ما به یک خانهٔ نو کوچ کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We moved to a new house.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کوچ کرد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "moved"
+      ]
+    }
+  ]
+}

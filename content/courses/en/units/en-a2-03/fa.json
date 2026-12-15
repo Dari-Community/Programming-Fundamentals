@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: مقایسه و توصیف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Bigger",
+        "بزرگ‌تر"
+      ],
+      [
+        "The highest",
+        "بلندترین"
+      ],
+      [
+        "Tall",
+        "قدبلند"
+      ],
+      [
+        "Cheaper",
+        "ارزان‌تر"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «برادرم قدبلند و لاغر است.»",
+    "order": [
+      "My",
+      "brother",
+      "is",
+      "tall",
+      "and",
+      "thin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Cheaper» یعنی چه؟",
+      "speak": "Cheaper",
+      "options": [
+        "بهتر",
+        "ارزان‌تر",
+        "گران‌تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گران‌تر» به انگلیسی کدام است؟",
+      "options": [
+        "Bigger",
+        "More expensive",
+        "Better"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«The best» یعنی چه؟",
+      "speak": "The best",
+      "options": [
+        "بدترین",
+        "بهترین",
+        "زیباترین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زیباترین» به انگلیسی کدام است؟",
+      "options": [
+        "The most beautiful",
+        "The highest",
+        "Worst"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Friendly» یعنی چه؟",
+      "speak": "Friendly",
+      "options": [
+        "خوش‌برخورد",
+        "مجعد",
+        "آرام و کم‌حرف"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«آرام و کم‌حرف» به انگلیسی کدام است؟",
+      "options": [
+        "Quiet",
+        "Tall",
+        "Curly"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She has curly black hair.» یعنی «او موی سیاه و مجعد دارد.».",
+      "speak": "She has curly black hair.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul is bigger than Herat.» یعنی «طلا از نقره گران‌تر است.».",
+      "speak": "Kabul is bigger than Herat.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بلندترین»",
+      "answer": [
+        "the highest"
+      ]
+    }
+  ]
+}

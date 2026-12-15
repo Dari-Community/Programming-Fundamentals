@@ -1,0 +1,112 @@
+{
+  "title": "دعوت کردن و جواب دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دعوت کن، دعوت را بپذیر یا مؤدبانه رد کن.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "Would you like to",
+      "meaning": "دوست داری که"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Party",
+      "meaning": "مهمانی"
+    },
+    {
+      "emoji": "✅",
+      "term": "Sure",
+      "meaning": "حتماً"
+    },
+    {
+      "emoji": "😔",
+      "term": "I'm afraid I can't",
+      "meaning": "متأسفانه نمی‌توانم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Would you like to come to my party?",
+          "meaning": "دوست داری به مهمانی من بیایی؟"
+        },
+        {
+          "text": "Sure, I'd love to!",
+          "meaning": "حتماً، با کمال میل!"
+        },
+        {
+          "text": "I'm afraid I can't come on Friday.",
+          "meaning": "متأسفانه جمعه نمی‌توانم بیایم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Would you like to» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مهمانی",
+      "دوست داری که",
+      "حتماً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مهمانی» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Sure",
+        "I'm afraid I can't",
+        "Party"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I'm afraid I can't",
+      "options": [
+        "دوست داری که",
+        "مهمانی",
+        "متأسفانه نمی‌توانم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Would you like to come to my party?» یعنی «حتماً، با کمال میل!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Would you like to come to my party?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'm afraid I can't come on Friday.» یعنی «متأسفانه جمعه نمی‌توانم بیایم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I'm afraid I can't come on Friday.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «حتماً»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sure"
+      ]
+    }
+  ]
+}

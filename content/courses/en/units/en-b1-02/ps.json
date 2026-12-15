@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: نظر او وړاندیز",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "I think",
+        "فکر کوم"
+      ],
+      [
+        "Because",
+        "ځکه چې"
+      ],
+      [
+        "Let's",
+        "راځه چې"
+      ],
+      [
+        "In my opinion",
+        "زما په نظر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «راځه چې پارک ته لاړ شو.»",
+    "order": [
+      "Let's",
+      "go",
+      "to",
+      "the",
+      "park."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«In my opinion» څه مانا لري؟",
+      "speak": "In my opinion",
+      "options": [
+        "زما په نظر",
+        "موافق کېدل",
+        "مخالف کېدل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مخالف کېدل» په انګلیسي کوم دی؟",
+      "options": [
+        "I think",
+        "Disagree",
+        "Agree"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«So» څه مانا لري؟",
+      "speak": "So",
+      "options": [
+        "نو",
+        "که څه هم",
+        "خو، سره له دې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خو، سره له دې» په انګلیسي کوم دی؟",
+      "options": [
+        "However",
+        "Because",
+        "Although"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How about» څه مانا لري؟",
+      "speak": "How about",
+      "options": [
+        "د ... په اړه دې څه نظر دی",
+        "وړاندیز",
+        "ولې ... ونه کړو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولې ... ونه کړو» په انګلیسي کوم دی؟",
+      "options": [
+        "Why don't we",
+        "Let's",
+        "Suggestion"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«How about watching a film?» یعنې «د یوه فلم کتلو په اړه دې څه نظر دی؟».",
+      "speak": "How about watching a film?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I think learning English is important.» یعنې «زه له تا سره موافق نه یم.».",
+      "speak": "I think learning English is important.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ځکه چې»",
+      "answer": [
+        "because"
+      ]
+    }
+  ]
+}

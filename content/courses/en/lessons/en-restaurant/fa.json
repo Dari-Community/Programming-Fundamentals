@@ -1,0 +1,112 @@
+{
+  "title": "در رستورانت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "غذا سفارش بده، صورت‌حساب بخواه و از غذا تعریف کن.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "Menu",
+      "meaning": "فهرست غذا"
+    },
+    {
+      "emoji": "🧾",
+      "term": "Bill",
+      "meaning": "صورت‌حساب"
+    },
+    {
+      "emoji": "🗒️",
+      "term": "Order",
+      "meaning": "سفارش دادن"
+    },
+    {
+      "emoji": "😋",
+      "term": "Delicious",
+      "meaning": "خوشمزه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Can I see the menu, please?",
+          "meaning": "لطفاً فهرست غذا را ببینم؟"
+        },
+        {
+          "text": "I would like to order kabuli palaw.",
+          "meaning": "می‌خواهم قابلی پلو سفارش بدهم."
+        },
+        {
+          "text": "The food was delicious.",
+          "meaning": "غذا خیلی خوشمزه بود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Menu» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فهرست غذا",
+      "صورت‌حساب",
+      "سفارش دادن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صورت‌حساب» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Order",
+        "Bill",
+        "Delicious"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Delicious",
+      "options": [
+        "خوشمزه",
+        "فهرست غذا",
+        "صورت‌حساب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can I see the menu, please?» یعنی «می‌خواهم قابلی پلو سفارش بدهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Can I see the menu, please?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The food was delicious.» یعنی «غذا خیلی خوشمزه بود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The food was delicious.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سفارش دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "order"
+      ]
+    }
+  ]
+}

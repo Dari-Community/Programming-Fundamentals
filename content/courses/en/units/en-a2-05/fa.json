@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: خرید و غذا",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Price",
+        "قیمت"
+      ],
+      [
+        "Some",
+        "مقداری"
+      ],
+      [
+        "Menu",
+        "فهرست غذا"
+      ],
+      [
+        "Change",
+        "بقیهٔ پول"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «لطفاً فهرست غذا را ببینم؟»",
+    "order": [
+      "Can",
+      "I",
+      "see",
+      "the",
+      "menu,",
+      "please?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Change» یعنی چه؟",
+      "speak": "Change",
+      "options": [
+        "تخفیف",
+        "بقیهٔ پول",
+        "گران"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گران» به انگلیسی کدام است؟",
+      "options": [
+        "Expensive",
+        "Price",
+        "Discount"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Any» یعنی چه؟",
+      "speak": "Any",
+      "options": [
+        "هیچ، اصلاً",
+        "زیاد (نشمردنی)",
+        "زیاد (شمردنی)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زیاد (شمردنی)» به انگلیسی کدام است؟",
+      "options": [
+        "Some",
+        "Many",
+        "Much"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bill» یعنی چه؟",
+      "speak": "Bill",
+      "options": [
+        "سفارش دادن",
+        "صورت‌حساب",
+        "خوشمزه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشمزه» به انگلیسی کدام است؟",
+      "options": [
+        "Menu",
+        "Delicious",
+        "Order"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I would like to order kabuli palaw.» یعنی «می‌خواهم قابلی پلو سفارش بدهم.».",
+      "speak": "I would like to order kabuli palaw.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is the price of this bag?» یعنی «این هم بقیهٔ پولت.».",
+      "speak": "What is the price of this bag?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مقداری»",
+      "answer": [
+        "some"
+      ]
+    }
+  ]
+}

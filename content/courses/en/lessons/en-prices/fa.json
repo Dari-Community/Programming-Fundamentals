@@ -1,0 +1,112 @@
+{
+  "title": "قیمت و پول",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "قیمت بپرس، چانه بزن و بگو گران است یا ارزان.",
+  "concept": [
+    {
+      "emoji": "💰",
+      "term": "Price",
+      "meaning": "قیمت"
+    },
+    {
+      "emoji": "🪙",
+      "term": "Change",
+      "meaning": "بقیهٔ پول"
+    },
+    {
+      "emoji": "📉",
+      "term": "Discount",
+      "meaning": "تخفیف"
+    },
+    {
+      "emoji": "💸",
+      "term": "Expensive",
+      "meaning": "گران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "What is the price of this bag?",
+          "meaning": "قیمت این بکس چند است؟"
+        },
+        {
+          "text": "Can you give me a discount?",
+          "meaning": "می‌توانی برایم تخفیف بدهی؟"
+        },
+        {
+          "text": "Here is your change.",
+          "meaning": "این هم بقیهٔ پولت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Price» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بقیهٔ پول",
+      "تخفیف",
+      "قیمت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بقیهٔ پول» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Change",
+        "Discount",
+        "Expensive"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Expensive",
+      "options": [
+        "گران",
+        "قیمت",
+        "بقیهٔ پول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is the price of this bag?» یعنی «می‌توانی برایم تخفیف بدهی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What is the price of this bag?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Here is your change.» یعنی «این هم بقیهٔ پولت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Here is your change.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تخفیف»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "discount"
+      ]
+    }
+  ]
+}

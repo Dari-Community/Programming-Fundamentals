@@ -1,0 +1,112 @@
+{
+  "title": "د تېر وخت کیسه کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په first، then، after that او finally یوه لنډه کیسه ووایه.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "First",
+      "meaning": "لومړی"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Then",
+      "meaning": "بیا"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "After",
+      "meaning": "وروسته له"
+    },
+    {
+      "emoji": "🏁",
+      "term": "Finally",
+      "meaning": "په پای کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "First, I woke up early.",
+          "meaning": "لومړی، وختي راویښ شوم."
+        },
+        {
+          "text": "Then I had breakfast with my family.",
+          "meaning": "بیا مې له کورنۍ سره ناشته وکړه."
+        },
+        {
+          "text": "Finally, I arrived at work.",
+          "meaning": "په پای کې کار ته ورسېدم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«First» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لومړی",
+      "بیا",
+      "وروسته له"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بیا» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Then",
+        "After",
+        "Finally"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Finally",
+      "options": [
+        "په پای کې",
+        "لومړی",
+        "بیا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«First, I woke up early.» یعنې «بیا مې له کورنۍ سره ناشته وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "First, I woke up early.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Finally, I arrived at work.» یعنې «په پای کې کار ته ورسېدم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Finally, I arrived at work.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وروسته له»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "after"
+      ]
+    }
+  ]
+}

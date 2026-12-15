@@ -1,0 +1,112 @@
+{
+  "title": "اگر باران ببارد...: if + will",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای اتفاق ممکن در آینده: If + حال ساده، will + فعل.",
+  "concept": [
+    {
+      "emoji": "☔",
+      "term": "If it rains",
+      "meaning": "اگر باران ببارد"
+    },
+    {
+      "emoji": "🔮",
+      "term": "Will",
+      "meaning": "خواهد (آینده)"
+    },
+    {
+      "emoji": "🚧",
+      "term": "Unless",
+      "meaning": "مگر اینکه"
+    },
+    {
+      "emoji": "🤏",
+      "term": "Probably",
+      "meaning": "احتمالاً"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "If it rains, we will stay at home.",
+          "meaning": "اگر باران ببارد، در خانه می‌مانیم."
+        },
+        {
+          "text": "You will be late unless you hurry.",
+          "meaning": "اگر عجله نکنی، دیر می‌رسی."
+        },
+        {
+          "text": "I will probably call you tonight.",
+          "meaning": "احتمالاً امشب به تو زنگ می‌زنم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«If it rains» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خواهد (آینده)",
+      "مگر اینکه",
+      "اگر باران ببارد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خواهد (آینده)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Will",
+        "Unless",
+        "Probably"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Probably",
+      "options": [
+        "اگر باران ببارد",
+        "احتمالاً",
+        "خواهد (آینده)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«If it rains, we will stay at home.» یعنی «اگر عجله نکنی، دیر می‌رسی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If it rains, we will stay at home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I will probably call you tonight.» یعنی «احتمالاً امشب به تو زنگ می‌زنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I will probably call you tonight.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مگر اینکه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "unless"
+      ]
+    }
+  ]
+}

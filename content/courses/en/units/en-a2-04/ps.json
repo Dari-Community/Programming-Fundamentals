@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: پلان او بلنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Going to",
+        "غواړم، اراده لرم"
+      ],
+      [
+        "Would you like to",
+        "خوښوې چې"
+      ],
+      [
+        "Meet",
+        "لیدل (کتنه)"
+      ],
+      [
+        "Travel",
+        "سفر کول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «راځه چې په پنځو بجو سره ووینو.»",
+    "order": [
+      "Let's",
+      "meet",
+      "at",
+      "five",
+      "o'clock."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Travel» څه مانا لري؟",
+      "speak": "Travel",
+      "options": [
+        "فارغېدل",
+        "سبا سهار",
+        "سفر کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سبا سهار» په انګلیسي کوم دی؟",
+      "options": [
+        "Tomorrow morning",
+        "Going to",
+        "Graduate"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Party» څه مانا لري؟",
+      "speak": "Party",
+      "options": [
+        "هو، حتماً",
+        "مېلمستیا",
+        "بښنه غواړم، نه شم کولای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بښنه غواړم، نه شم کولای» په انګلیسي کوم دی؟",
+      "options": [
+        "Would you like to",
+        "Sure",
+        "I'm afraid I can't"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«O'clock» څه مانا لري؟",
+      "speak": "O'clock",
+      "options": [
+        "بهر",
+        "بیا به دې وګورم",
+        "بجې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بیا به دې وګورم» په انګلیسي کوم دی؟",
+      "options": [
+        "Meet",
+        "See you then",
+        "Outside"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'll wait outside the bank.» یعنې «د بانک بهر به انتظار وباسم.».",
+      "speak": "I'll wait outside the bank.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am going to visit my uncle.» یعنې «هغه راتلونکی کال فارغېږي.».",
+      "speak": "I am going to visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «خوښوې چې»",
+      "answer": [
+        "would you like to"
+      ]
+    }
+  ]
+}

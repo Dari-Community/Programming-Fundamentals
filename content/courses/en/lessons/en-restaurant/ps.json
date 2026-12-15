@@ -1,0 +1,112 @@
+{
+  "title": "په رستورانت کې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خواړه وغواړه، حساب وغواړه او د خوړو ستاینه وکړه.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "Menu",
+      "meaning": "د خوړو لړلیک"
+    },
+    {
+      "emoji": "🧾",
+      "term": "Bill",
+      "meaning": "حساب"
+    },
+    {
+      "emoji": "🗒️",
+      "term": "Order",
+      "meaning": "غوښتل"
+    },
+    {
+      "emoji": "😋",
+      "term": "Delicious",
+      "meaning": "خوندور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Can I see the menu, please?",
+          "meaning": "مهرباني وکړئ، د خوړو لړلیک وګورم؟"
+        },
+        {
+          "text": "I would like to order kabuli palaw.",
+          "meaning": "غواړم قابلي پلو وغواړم."
+        },
+        {
+          "text": "The food was delicious.",
+          "meaning": "خواړه ډېر خوندور وو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Menu» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د خوړو لړلیک",
+      "حساب",
+      "غوښتل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«حساب» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Order",
+        "Bill",
+        "Delicious"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Delicious",
+      "options": [
+        "خوندور",
+        "د خوړو لړلیک",
+        "حساب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can I see the menu, please?» یعنې «غواړم قابلي پلو وغواړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Can I see the menu, please?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The food was delicious.» یعنې «خواړه ډېر خوندور وو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The food was delicious.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غوښتل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "order"
+      ]
+    }
+  ]
+}

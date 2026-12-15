@@ -1,0 +1,112 @@
+{
+  "title": "قرار گذاشتن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو کجا و چه ساعتی همدیگر را ببینیم.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "Meet",
+      "meaning": "دیدن (قرار)"
+    },
+    {
+      "emoji": "🕔",
+      "term": "O'clock",
+      "meaning": "ساعت (سر ساعت)"
+    },
+    {
+      "emoji": "📍",
+      "term": "Outside",
+      "meaning": "بیرونِ"
+    },
+    {
+      "emoji": "👋",
+      "term": "See you then",
+      "meaning": "پس می‌بینمت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Let's meet at five o'clock.",
+          "meaning": "ساعت پنج همدیگر را ببینیم."
+        },
+        {
+          "text": "I'll wait outside the bank.",
+          "meaning": "بیرون بانک منتظر می‌مانم."
+        },
+        {
+          "text": "Great, see you then!",
+          "meaning": "عالی، پس می‌بینمت!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Meet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دیدن (قرار)",
+      "ساعت (سر ساعت)",
+      "بیرونِ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساعت (سر ساعت)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "O'clock",
+        "Outside",
+        "See you then"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "See you then",
+      "options": [
+        "پس می‌بینمت",
+        "دیدن (قرار)",
+        "ساعت (سر ساعت)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's meet at five o'clock.» یعنی «بیرون بانک منتظر می‌مانم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Let's meet at five o'clock.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Great, see you then!» یعنی «عالی، پس می‌بینمت!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Great, see you then!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بیرونِ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "outside"
+      ]
+    }
+  ]
+}

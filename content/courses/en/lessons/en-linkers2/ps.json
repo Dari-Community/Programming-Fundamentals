@@ -1,0 +1,112 @@
+{
+  "title": "د مفکورو نښلول: moreover، therefore",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په رسمي لیکنه کې مفکورې په moreover، therefore، despite او whereas سره ونښلوه.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Moreover",
+      "meaning": "سربېره پر دې"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Therefore",
+      "meaning": "له دې امله"
+    },
+    {
+      "emoji": "🧱",
+      "term": "Despite",
+      "meaning": "سره له دې"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "Whereas",
+      "meaning": "په داسې حال کې چې (پرتله)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The plan is cheap. Moreover, it is fast.",
+          "meaning": "دا پلان ارزانه دی. سربېره پر دې، چټک هم دی."
+        },
+        {
+          "text": "Despite the rain, the match continued.",
+          "meaning": "سره له باران، لوبه دوام وکړ."
+        },
+        {
+          "text": "He loves maths, whereas I prefer art.",
+          "meaning": "هغه ریاضي خوښوي، په داسې حال کې چې زه هنر غوره ګڼم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Moreover» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سربېره پر دې",
+      "له دې امله",
+      "سره له دې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له دې امله» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Therefore",
+        "Despite",
+        "Whereas"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Whereas",
+      "options": [
+        "سربېره پر دې",
+        "له دې امله",
+        "په داسې حال کې چې (پرتله)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The plan is cheap. Moreover, it is fast.» یعنې «سره له باران، لوبه دوام وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The plan is cheap. Moreover, it is fast.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He loves maths, whereas I prefer art.» یعنې «هغه ریاضي خوښوي، په داسې حال کې چې زه هنر غوره ګڼم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "He loves maths, whereas I prefer art.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سره له دې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "despite"
+      ]
+    }
+  ]
+}

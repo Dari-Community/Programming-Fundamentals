@@ -1,0 +1,112 @@
+{
+  "title": "که شتمن وای...: if + would",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د خیال او ناواقعي حالت لپاره: If + تېر وخت، would + فعل.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "If I were",
+      "meaning": "که زه وای"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Would",
+      "meaning": "به مې کړل (شرطي)"
+    },
+    {
+      "emoji": "🌈",
+      "term": "Imagine",
+      "meaning": "تصور کول"
+    },
+    {
+      "emoji": "🪄",
+      "term": "Could",
+      "meaning": "کولای مې شول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "If I were rich, I would build a school.",
+          "meaning": "که شتمن وای، یو ښوونځی به مې جوړ کړی وای."
+        },
+        {
+          "text": "Imagine you could fly.",
+          "meaning": "تصور وکړه چې الوتلای شوې."
+        },
+        {
+          "text": "What would you do in my place?",
+          "meaning": "ته زما پر ځای وای څه به دې کول؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«If I were» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "به مې کړل (شرطي)",
+      "که زه وای",
+      "تصور کول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به مې کړل (شرطي)» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Would",
+        "Imagine",
+        "Could"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Could",
+      "options": [
+        "که زه وای",
+        "به مې کړل (شرطي)",
+        "کولای مې شول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I were rich, I would build a school.» یعنې «تصور وکړه چې الوتلای شوې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If I were rich, I would build a school.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«What would you do in my place?» یعنې «ته زما پر ځای وای څه به دې کول؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What would you do in my place?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تصور کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "imagine"
+      ]
+    }
+  ]
+}

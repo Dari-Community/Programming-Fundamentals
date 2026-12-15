@@ -1,0 +1,112 @@
+{
+  "title": "ای کاش و پشیمانی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با I wish و should have از آرزو و پشیمانی حرف بزن.",
+  "concept": [
+    {
+      "emoji": "🌠",
+      "term": "I wish",
+      "meaning": "ای کاش"
+    },
+    {
+      "emoji": "😞",
+      "term": "Regret",
+      "meaning": "پشیمانی"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "Should have",
+      "meaning": "باید ... می‌کردم"
+    },
+    {
+      "emoji": "🙏",
+      "term": "If only",
+      "meaning": "فقط اگر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I wish I had more time.",
+          "meaning": "ای کاش وقت بیشتری داشتم."
+        },
+        {
+          "text": "I should have studied harder.",
+          "meaning": "باید بیشتر درس می‌خواندم."
+        },
+        {
+          "text": "If only I knew the answer!",
+          "meaning": "فقط اگر جواب را می‌دانستم!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I wish» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ای کاش",
+      "پشیمانی",
+      "باید ... می‌کردم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پشیمانی» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Should have",
+        "Regret",
+        "If only"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If only",
+      "options": [
+        "ای کاش",
+        "پشیمانی",
+        "فقط اگر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I wish I had more time.» یعنی «باید بیشتر درس می‌خواندم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I wish I had more time.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«If only I knew the answer!» یعنی «فقط اگر جواب را می‌دانستم!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If only I knew the answer!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «باید ... می‌کردم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "should have"
+      ]
+    }
+  ]
+}

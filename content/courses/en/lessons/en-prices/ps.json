@@ -1,0 +1,112 @@
+{
+  "title": "بیه او پیسې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بیه وپوښته، جوړ جاړی وکړه او ووایه ګرانه ده که ارزانه.",
+  "concept": [
+    {
+      "emoji": "💰",
+      "term": "Price",
+      "meaning": "بیه"
+    },
+    {
+      "emoji": "🪙",
+      "term": "Change",
+      "meaning": "پاتې پیسې"
+    },
+    {
+      "emoji": "📉",
+      "term": "Discount",
+      "meaning": "رعایت"
+    },
+    {
+      "emoji": "💸",
+      "term": "Expensive",
+      "meaning": "ګران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "What is the price of this bag?",
+          "meaning": "د دې بکس بیه څو ده؟"
+        },
+        {
+          "text": "Can you give me a discount?",
+          "meaning": "کولای شې ماته رعایت وکړې؟"
+        },
+        {
+          "text": "Here is your change.",
+          "meaning": "دا دې پاتې پیسې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Price» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پاتې پیسې",
+      "رعایت",
+      "بیه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پاتې پیسې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Change",
+        "Discount",
+        "Expensive"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Expensive",
+      "options": [
+        "ګران",
+        "بیه",
+        "پاتې پیسې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is the price of this bag?» یعنې «کولای شې ماته رعایت وکړې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What is the price of this bag?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Here is your change.» یعنې «دا دې پاتې پیسې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Here is your change.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «رعایت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "discount"
+      ]
+    }
+  ]
+}

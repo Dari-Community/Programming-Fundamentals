@@ -1,0 +1,112 @@
+{
+  "title": "پیشنهاد دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Let's، How about و Why don't we پیشنهاد بده.",
+  "concept": [
+    {
+      "emoji": "👫",
+      "term": "Let's",
+      "meaning": "بیا که"
+    },
+    {
+      "emoji": "💡",
+      "term": "How about",
+      "meaning": "نظرت دربارهٔ ... چیست"
+    },
+    {
+      "emoji": "📝",
+      "term": "Suggestion",
+      "meaning": "پیشنهاد"
+    },
+    {
+      "emoji": "🤷",
+      "term": "Why don't we",
+      "meaning": "چرا ... نکنیم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Let's go to the park.",
+          "meaning": "بیا که به پارک برویم."
+        },
+        {
+          "text": "How about watching a film?",
+          "meaning": "نظرت دربارهٔ دیدن یک فیلم چیست؟"
+        },
+        {
+          "text": "Why don't we ask the teacher?",
+          "meaning": "چرا از معلم نپرسیم؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Let's» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بیا که",
+      "نظرت دربارهٔ ... چیست",
+      "پیشنهاد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نظرت دربارهٔ ... چیست» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Suggestion",
+        "Why don't we",
+        "How about"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Why don't we",
+      "options": [
+        "بیا که",
+        "نظرت دربارهٔ ... چیست",
+        "چرا ... نکنیم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's go to the park.» یعنی «نظرت دربارهٔ دیدن یک فیلم چیست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Let's go to the park.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Why don't we ask the teacher?» یعنی «چرا از معلم نپرسیم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Why don't we ask the teacher?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پیشنهاد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "suggestion"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "وخت ټاکل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې چېرته او په څو بجو سره ووینو.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "Meet",
+      "meaning": "لیدل (کتنه)"
+    },
+    {
+      "emoji": "🕔",
+      "term": "O'clock",
+      "meaning": "بجې"
+    },
+    {
+      "emoji": "📍",
+      "term": "Outside",
+      "meaning": "بهر"
+    },
+    {
+      "emoji": "👋",
+      "term": "See you then",
+      "meaning": "بیا به دې وګورم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Let's meet at five o'clock.",
+          "meaning": "راځه چې په پنځو بجو سره ووینو."
+        },
+        {
+          "text": "I'll wait outside the bank.",
+          "meaning": "د بانک بهر به انتظار وباسم."
+        },
+        {
+          "text": "Great, see you then!",
+          "meaning": "ډېر ښه، بیا به دې وګورم!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Meet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لیدل (کتنه)",
+      "بجې",
+      "بهر"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بجې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "O'clock",
+        "Outside",
+        "See you then"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "See you then",
+      "options": [
+        "بیا به دې وګورم",
+        "لیدل (کتنه)",
+        "بجې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's meet at five o'clock.» یعنې «د بانک بهر به انتظار وباسم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Let's meet at five o'clock.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Great, see you then!» یعنې «ډېر ښه، بیا به دې وګورم!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Great, see you then!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بهر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "outside"
+      ]
+    }
+  ]
+}

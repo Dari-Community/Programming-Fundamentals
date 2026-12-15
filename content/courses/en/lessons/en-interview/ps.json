@@ -1,0 +1,112 @@
+{
+  "title": "د دندې مرکه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په یوه د دندې مرکه کې د خپلې تجربې او مهارتونو په اړه ووایه.",
+  "concept": [
+    {
+      "emoji": "🗂️",
+      "term": "Experience",
+      "meaning": "تجربه"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "Skills",
+      "meaning": "مهارتونه"
+    },
+    {
+      "emoji": "📨",
+      "term": "Apply",
+      "meaning": "غوښتنلیک ورکول"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Interview",
+      "meaning": "مرکه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have three years of experience.",
+          "meaning": "درې کاله تجربه لرم."
+        },
+        {
+          "text": "I want to apply for this job.",
+          "meaning": "غواړم د دې دندې لپاره غوښتنلیک ورکړم."
+        },
+        {
+          "text": "My computer skills are good.",
+          "meaning": "زما د کمپیوټر مهارتونه ښه دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Experience» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مهارتونه",
+      "غوښتنلیک ورکول",
+      "تجربه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مهارتونه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Apply",
+        "Interview",
+        "Skills"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Interview",
+      "options": [
+        "مرکه",
+        "تجربه",
+        "مهارتونه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have three years of experience.» یعنې «غواړم د دې دندې لپاره غوښتنلیک ورکړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have three years of experience.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My computer skills are good.» یعنې «زما د کمپیوټر مهارتونه ښه دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My computer skills are good.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «غوښتنلیک ورکول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "apply"
+      ]
+    }
+  ]
+}

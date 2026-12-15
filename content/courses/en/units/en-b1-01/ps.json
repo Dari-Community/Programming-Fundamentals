@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ژوند تجربې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Have been",
+        "تللی یم، وم"
+      ],
+      [
+        "For",
+        "د ... لپاره (موده)"
+      ],
+      [
+        "Was born",
+        "وزېږېد"
+      ],
+      [
+        "Have seen",
+        "لیدلی مې دی"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه په کندهار کې زېږېدلی یم.»",
+    "order": [
+      "I",
+      "was",
+      "born",
+      "in",
+      "Kandahar."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Have seen» څه مانا لري؟",
+      "speak": "Have seen",
+      "options": [
+        "تر اوسه",
+        "لیدلی مې دی",
+        "هېڅ وخت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅ وخت» په انګلیسي کوم دی؟",
+      "options": [
+        "Never",
+        "Have been",
+        "Ever"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Since» څه مانا لري؟",
+      "speak": "Since",
+      "options": [
+        "مخکې له مخکې",
+        "لا تر اوسه",
+        "له (وخت) راهیسې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لا تر اوسه» په انګلیسي کوم دی؟",
+      "options": [
+        "Yet",
+        "For",
+        "Already"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Got married» څه مانا لري؟",
+      "speak": "Got married",
+      "options": [
+        "واده یې وکړ",
+        "کډه شو",
+        "فارغ شو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فارغ شو» په انګلیسي کوم دی؟",
+      "options": [
+        "Was born",
+        "Graduated",
+        "Moved"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«My sister got married last spring.» یعنې «خور مې تېر پسرلی واده وکړ.».",
+      "speak": "My sister got married last spring.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you ever been to Bamyan?» یعنې «هغې هېڅ وخت کب نه دی خوړلی.».",
+      "speak": "Have you ever been to Bamyan?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د ... لپاره (موده)»",
+      "answer": [
+        "for"
+      ]
+    }
+  ]
+}

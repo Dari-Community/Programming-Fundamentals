@@ -1,0 +1,112 @@
+{
+  "title": "تر ټولو لوی، تر ټولو ښه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټولو له منځه د یوه لپاره: the + est یا the most.",
+  "concept": [
+    {
+      "emoji": "🏔️",
+      "term": "The highest",
+      "meaning": "تر ټولو لوړ"
+    },
+    {
+      "emoji": "🥇",
+      "term": "The best",
+      "meaning": "تر ټولو ښه"
+    },
+    {
+      "emoji": "👎",
+      "term": "Worst",
+      "meaning": "تر ټولو بد"
+    },
+    {
+      "emoji": "🌟",
+      "term": "The most beautiful",
+      "meaning": "تر ټولو ښکلی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Noshaq is the highest mountain in Afghanistan.",
+          "meaning": "نوشاخ د افغانستان تر ټولو لوړ غر دی."
+        },
+        {
+          "text": "She is the best student in our class.",
+          "meaning": "هغه زموږ د ټولګي تر ټولو ښه زده‌کوونکې ده."
+        },
+        {
+          "text": "This is the worst day of my life!",
+          "meaning": "دا زما د ژوند تر ټولو بده ورځ ده!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«The highest» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر ټولو ښه",
+      "تر ټولو لوړ",
+      "تر ټولو بد"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ښه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "The best",
+        "Worst",
+        "The most beautiful"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The most beautiful",
+      "options": [
+        "تر ټولو لوړ",
+        "تر ټولو ښکلی",
+        "تر ټولو ښه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Noshaq is the highest mountain in Afghanistan.» یعنې «هغه زموږ د ټولګي تر ټولو ښه زده‌کوونکې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Noshaq is the highest mountain in Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is the worst day of my life!» یعنې «دا زما د ژوند تر ټولو بده ورځ ده!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This is the worst day of my life!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تر ټولو بد»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "worst"
+      ]
+    }
+  ]
+}

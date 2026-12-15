@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: که، کله چې او مجهول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "If it rains",
+        "که باران وشي"
+      ],
+      [
+        "Was walking",
+        "ګرځېدم"
+      ],
+      [
+        "Is made",
+        "جوړېږي"
+      ],
+      [
+        "Will",
+        "به (راتلونکی)"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دلته غالۍ په لاس اوبدل کېږي.»",
+    "order": [
+      "Carpets",
+      "are",
+      "made",
+      "by",
+      "hand",
+      "here."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Will» څه مانا لري؟",
+      "speak": "Will",
+      "options": [
+        "به (راتلونکی)",
+        "مګر دا چې",
+        "ښایي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښایي» په انګلیسي کوم دی؟",
+      "options": [
+        "If it rains",
+        "Unless",
+        "Probably"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«While» څه مانا لري؟",
+      "speak": "While",
+      "options": [
+        "ناڅاپه",
+        "زنګ یې وواهه",
+        "په داسې حال کې چې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زنګ یې وواهه» په انګلیسي کوم دی؟",
+      "options": [
+        "Was walking",
+        "Rang",
+        "Suddenly"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Was built» څه مانا لري؟",
+      "speak": "Was built",
+      "options": [
+        "ویل کېږي",
+        "ولیکل شو",
+        "جوړ شو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولیکل شو» په انګلیسي کوم دی؟",
+      "options": [
+        "Was written",
+        "Is made",
+        "Is spoken"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The Minaret of Jam was built long ago.» یعنې «د جام منار ډېر پخوا جوړ شوی.».",
+      "speak": "The Minaret of Jam was built long ago.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«If it rains, we will stay at home.» یعنې «ښایي نن شپه تاته زنګ ووهم.».",
+      "speak": "If it rains, we will stay at home.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ګرځېدم»",
+      "answer": [
+        "was walking"
+      ]
+    }
+  ]
+}

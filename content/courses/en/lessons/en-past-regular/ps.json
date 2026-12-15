@@ -1,0 +1,112 @@
+{
+  "title": "د ed لرونکي د تېر وخت فعلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ډېری فعلونه په تېر وخت کې ed اخلي: work → worked.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "Worked",
+      "meaning": "کار مې وکړ"
+    },
+    {
+      "emoji": "⚽",
+      "term": "Played",
+      "meaning": "لوبه مې وکړه"
+    },
+    {
+      "emoji": "🏡",
+      "term": "Visited",
+      "meaning": "ورغلم"
+    },
+    {
+      "emoji": "📚",
+      "term": "Studied",
+      "meaning": "درس مې ووایه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I worked in a shop last year.",
+          "meaning": "تېر کال مې په یوه دوکان کې کار وکړ."
+        },
+        {
+          "text": "We visited our grandmother.",
+          "meaning": "موږ انا ته ورغلو."
+        },
+        {
+          "text": "They played football after school.",
+          "meaning": "هغوی له ښوونځي وروسته فوټبال وکړ."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Worked» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لوبه مې وکړه",
+      "کار مې وکړ",
+      "ورغلم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لوبه مې وکړه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Played",
+        "Visited",
+        "Studied"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Studied",
+      "options": [
+        "کار مې وکړ",
+        "درس مې ووایه",
+        "لوبه مې وکړه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I worked in a shop last year.» یعنې «موږ انا ته ورغلو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I worked in a shop last year.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They played football after school.» یعنې «هغوی له ښوونځي وروسته فوټبال وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "They played football after school.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ورغلم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "visited"
+      ]
+    }
+  ]
+}

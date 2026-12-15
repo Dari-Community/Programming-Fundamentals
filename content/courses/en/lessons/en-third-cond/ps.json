@@ -1,0 +1,112 @@
+{
+  "title": "که مې زده وای...: would have",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه تېر وخت لپاره چې نه بدلېږي: If + had + درېیم فعل، would have + درېیم فعل.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "Had known",
+      "meaning": "خبر وم (لرې تېر)"
+    },
+    {
+      "emoji": "🔙",
+      "term": "Would have",
+      "meaning": "به مې کړي وو"
+    },
+    {
+      "emoji": "⏰",
+      "term": "Missed",
+      "meaning": "له لاسه مې ورکړ"
+    },
+    {
+      "emoji": "🍀",
+      "term": "Luckily",
+      "meaning": "له نېکه مرغه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "If I had known, I would have come.",
+          "meaning": "که خبر وای، راغلی به وم."
+        },
+        {
+          "text": "We missed the bus by one minute.",
+          "meaning": "یوه دقیقه وروسته پاتې شوو او بس ولاړ."
+        },
+        {
+          "text": "Luckily, nobody was hurt.",
+          "meaning": "له نېکه مرغه هېڅوک ټپي نه شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Had known» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خبر وم (لرې تېر)",
+      "به مې کړي وو",
+      "له لاسه مې ورکړ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به مې کړي وو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Would have",
+        "Missed",
+        "Luckily"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Luckily",
+      "options": [
+        "له نېکه مرغه",
+        "خبر وم (لرې تېر)",
+        "به مې کړي وو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I had known, I would have come.» یعنې «یوه دقیقه وروسته پاتې شوو او بس ولاړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If I had known, I would have come.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Luckily, nobody was hurt.» یعنې «له نېکه مرغه هېڅوک ټپي نه شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Luckily, nobody was hurt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «له لاسه مې ورکړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "missed"
+      ]
+    }
+  ]
+}

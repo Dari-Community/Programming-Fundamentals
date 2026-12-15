@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: تجربه‌های زندگی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Have been",
+        "رفته‌ام، بوده‌ام"
+      ],
+      [
+        "For",
+        "به مدت"
+      ],
+      [
+        "Was born",
+        "به دنیا آمد"
+      ],
+      [
+        "Have seen",
+        "دیده‌ام"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من در کندهار به دنیا آمدم.»",
+    "order": [
+      "I",
+      "was",
+      "born",
+      "in",
+      "Kandahar."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Have seen» یعنی چه؟",
+      "speak": "Have seen",
+      "options": [
+        "تا به حال",
+        "دیده‌ام",
+        "هیچ وقت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هیچ وقت» به انگلیسی کدام است؟",
+      "options": [
+        "Never",
+        "Have been",
+        "Ever"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Since» یعنی چه؟",
+      "speak": "Since",
+      "options": [
+        "قبلاً",
+        "هنوز",
+        "از (زمان)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هنوز» به انگلیسی کدام است؟",
+      "options": [
+        "Yet",
+        "For",
+        "Already"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Got married» یعنی چه؟",
+      "speak": "Got married",
+      "options": [
+        "ازدواج کرد",
+        "کوچ کرد",
+        "فارغ شد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فارغ شد» به انگلیسی کدام است؟",
+      "options": [
+        "Was born",
+        "Graduated",
+        "Moved"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«My sister got married last spring.» یعنی «خواهرم بهار گذشته ازدواج کرد.».",
+      "speak": "My sister got married last spring.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you ever been to Bamyan?» یعنی «او هیچ وقت ماهی نخورده است.».",
+      "speak": "Have you ever been to Bamyan?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «به مدت»",
+      "answer": [
+        "for"
+      ]
+    }
+  ]
+}

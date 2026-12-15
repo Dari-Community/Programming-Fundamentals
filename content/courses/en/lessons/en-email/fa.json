@@ -1,0 +1,112 @@
+{
+  "title": "نوشتن ایمیل رسمی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "یک ایمیل رسمی را شروع کن، فایل ضمیمه کن و مؤدبانه تمامش کن.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Dear",
+      "meaning": "محترم"
+    },
+    {
+      "emoji": "📎",
+      "term": "Attached",
+      "meaning": "ضمیمه"
+    },
+    {
+      "emoji": "↩️",
+      "term": "Reply",
+      "meaning": "جواب دادن"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Kind regards",
+      "meaning": "با احترام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Dear Mr. Karimi,",
+          "meaning": "جناب کریمی محترم،"
+        },
+        {
+          "text": "Please find my CV attached.",
+          "meaning": "لطفاً خلص سوانحم را در ضمیمه ببینید."
+        },
+        {
+          "text": "I look forward to your reply.",
+          "meaning": "منتظر جواب شما هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dear» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ضمیمه",
+      "محترم",
+      "جواب دادن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ضمیمه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Reply",
+        "Kind regards",
+        "Attached"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Kind regards",
+      "options": [
+        "محترم",
+        "ضمیمه",
+        "با احترام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dear Mr. Karimi,» یعنی «لطفاً خلص سوانحم را در ضمیمه ببینید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dear Mr. Karimi,",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I look forward to your reply.» یعنی «منتظر جواب شما هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I look forward to your reply.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «جواب دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reply"
+      ]
+    }
+  ]
+}

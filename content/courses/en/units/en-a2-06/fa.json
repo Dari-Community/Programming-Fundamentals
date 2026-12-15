@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: سلامتی و سفر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Headache",
+        "سردرد"
+      ],
+      [
+        "Should",
+        "بهتر است، باید"
+      ],
+      [
+        "Passport",
+        "پاسپورت"
+      ],
+      [
+        "Fever",
+        "تب"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «برای دو شب رزرو دارم.»",
+    "order": [
+      "I",
+      "have",
+      "a",
+      "reservation",
+      "for",
+      "two",
+      "nights."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Fever» یعنی چه؟",
+      "speak": "Fever",
+      "options": [
+        "دواخانه",
+        "تب",
+        "زکام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زکام» به انگلیسی کدام است؟",
+      "options": [
+        "Cold",
+        "Headache",
+        "Pharmacy"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Shouldn't» یعنی چه؟",
+      "speak": "Shouldn't",
+      "options": [
+        "استراحت کردن",
+        "نباید",
+        "نصیحت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نصیحت» به انگلیسی کدام است؟",
+      "options": [
+        "Should",
+        "Advice",
+        "Rest"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Luggage» یعنی چه؟",
+      "speak": "Luggage",
+      "options": [
+        "بار و بکس سفر",
+        "رزرو",
+        "سفر (راه)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفر (راه)» به انگلیسی کدام است؟",
+      "options": [
+        "Journey",
+        "Passport",
+        "Reservation"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where can I leave my luggage?» یعنی «بار و بکسم را کجا بگذارم؟».",
+      "speak": "Where can I leave my luggage?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a bad headache.» یعنی «نزدیک این‌جا دواخانه هست؟».",
+      "speak": "I have a bad headache.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بهتر است، باید»",
+      "answer": [
+        "should"
+      ]
+    }
+  ]
+}

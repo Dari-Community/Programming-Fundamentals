@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: اگر، وقتی و مجهول",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "If it rains",
+        "اگر باران ببارد"
+      ],
+      [
+        "Was walking",
+        "داشتم قدم می‌زدم"
+      ],
+      [
+        "Is made",
+        "ساخته می‌شود"
+      ],
+      [
+        "Will",
+        "خواهد (آینده)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این‌جا قالین‌ها با دست بافته می‌شوند.»",
+    "order": [
+      "Carpets",
+      "are",
+      "made",
+      "by",
+      "hand",
+      "here."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Will» یعنی چه؟",
+      "speak": "Will",
+      "options": [
+        "خواهد (آینده)",
+        "مگر اینکه",
+        "احتمالاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«احتمالاً» به انگلیسی کدام است؟",
+      "options": [
+        "If it rains",
+        "Unless",
+        "Probably"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«While» یعنی چه؟",
+      "speak": "While",
+      "options": [
+        "ناگهان",
+        "زنگ زد",
+        "در حالی که"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زنگ زد» به انگلیسی کدام است؟",
+      "options": [
+        "Was walking",
+        "Rang",
+        "Suddenly"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Was built» یعنی چه؟",
+      "speak": "Was built",
+      "options": [
+        "صحبت می‌شود",
+        "نوشته شد",
+        "ساخته شد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشته شد» به انگلیسی کدام است؟",
+      "options": [
+        "Was written",
+        "Is made",
+        "Is spoken"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The Minaret of Jam was built long ago.» یعنی «منار جام خیلی وقت پیش ساخته شد.».",
+      "speak": "The Minaret of Jam was built long ago.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«If it rains, we will stay at home.» یعنی «احتمالاً امشب به تو زنگ می‌زنم.».",
+      "speak": "If it rains, we will stay at home.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «داشتم قدم می‌زدم»",
+      "answer": [
+        "was walking"
+      ]
+    }
+  ]
+}

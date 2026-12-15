@@ -1,0 +1,112 @@
+{
+  "title": "باید او نه باید: should",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په should نصیحت وکړه او په shouldn't ووایه چې کوم کار ښه نه دی.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "Should",
+      "meaning": "ښه دا ده، باید"
+    },
+    {
+      "emoji": "✋",
+      "term": "Shouldn't",
+      "meaning": "نه باید"
+    },
+    {
+      "emoji": "🛌",
+      "term": "Rest",
+      "meaning": "دمه کول"
+    },
+    {
+      "emoji": "💡",
+      "term": "Advice",
+      "meaning": "مشوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "You should drink more water.",
+          "meaning": "ته باید ډېرې اوبه وڅښې."
+        },
+        {
+          "text": "You shouldn't eat too much sugar.",
+          "meaning": "ته باید ډېره بوره ونه خورې."
+        },
+        {
+          "text": "Can you give me some advice?",
+          "meaning": "کولای شې ماته مشوره راکړې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Should» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه باید",
+      "دمه کول",
+      "ښه دا ده، باید"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه باید» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Shouldn't",
+        "Rest",
+        "Advice"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Advice",
+      "options": [
+        "مشوره",
+        "ښه دا ده، باید",
+        "نه باید"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«You should drink more water.» یعنې «ته باید ډېره بوره ونه خورې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "You should drink more water.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you give me some advice?» یعنې «کولای شې ماته مشوره راکړې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Can you give me some advice?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «دمه کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "rest"
+      ]
+    }
+  ]
+}

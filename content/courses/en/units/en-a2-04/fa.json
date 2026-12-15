@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: برنامه و دعوت",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Going to",
+        "قرار است، می‌خواهم"
+      ],
+      [
+        "Would you like to",
+        "دوست داری که"
+      ],
+      [
+        "Meet",
+        "دیدن (قرار)"
+      ],
+      [
+        "Travel",
+        "سفر کردن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «ساعت پنج همدیگر را ببینیم.»",
+    "order": [
+      "Let's",
+      "meet",
+      "at",
+      "five",
+      "o'clock."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Travel» یعنی چه؟",
+      "speak": "Travel",
+      "options": [
+        "فارغ شدن",
+        "فردا صبح",
+        "سفر کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فردا صبح» به انگلیسی کدام است؟",
+      "options": [
+        "Tomorrow morning",
+        "Going to",
+        "Graduate"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Party» یعنی چه؟",
+      "speak": "Party",
+      "options": [
+        "حتماً",
+        "مهمانی",
+        "متأسفانه نمی‌توانم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«متأسفانه نمی‌توانم» به انگلیسی کدام است؟",
+      "options": [
+        "Would you like to",
+        "Sure",
+        "I'm afraid I can't"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«O'clock» یعنی چه؟",
+      "speak": "O'clock",
+      "options": [
+        "بیرونِ",
+        "پس می‌بینمت",
+        "ساعت (سر ساعت)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پس می‌بینمت» به انگلیسی کدام است؟",
+      "options": [
+        "Meet",
+        "See you then",
+        "Outside"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'll wait outside the bank.» یعنی «بیرون بانک منتظر می‌مانم.».",
+      "speak": "I'll wait outside the bank.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am going to visit my uncle.» یعنی «او سال آینده فارغ می‌شود.».",
+      "speak": "I am going to visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دوست داری که»",
+      "answer": [
+        "would you like to"
+      ]
+    }
+  ]
+}

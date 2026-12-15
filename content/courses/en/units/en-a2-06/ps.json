@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: روغتیا او سفر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Headache",
+        "سر درد"
+      ],
+      [
+        "Should",
+        "ښه دا ده، باید"
+      ],
+      [
+        "Passport",
+        "پاسپورټ"
+      ],
+      [
+        "Fever",
+        "تبه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د دوو شپو لپاره مې مخکې کوټه نیولې.»",
+    "order": [
+      "I",
+      "have",
+      "a",
+      "reservation",
+      "for",
+      "two",
+      "nights."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Fever» څه مانا لري؟",
+      "speak": "Fever",
+      "options": [
+        "درملتون",
+        "تبه",
+        "زکام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زکام» په انګلیسي کوم دی؟",
+      "options": [
+        "Cold",
+        "Headache",
+        "Pharmacy"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Shouldn't» څه مانا لري؟",
+      "speak": "Shouldn't",
+      "options": [
+        "دمه کول",
+        "نه باید",
+        "مشوره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مشوره» په انګلیسي کوم دی؟",
+      "options": [
+        "Should",
+        "Advice",
+        "Rest"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Luggage» څه مانا لري؟",
+      "speak": "Luggage",
+      "options": [
+        "د سفر بار او بکس",
+        "مخکې نیونه",
+        "سفر (لار)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سفر (لار)» په انګلیسي کوم دی؟",
+      "options": [
+        "Journey",
+        "Passport",
+        "Reservation"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where can I leave my luggage?» یعنې «خپل بار او بکس چېرته کېږدم؟».",
+      "speak": "Where can I leave my luggage?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a bad headache.» یعنې «دلته نږدې درملتون شته؟».",
+      "speak": "I have a bad headache.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ښه دا ده، باید»",
+      "answer": [
+        "should"
+      ]
+    }
+  ]
+}

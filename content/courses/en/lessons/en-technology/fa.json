@@ -1,0 +1,112 @@
+{
+  "title": "فناوری و امنیت آنلاین",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "از فایده‌ها و خطرهای فناوری و حفظ حریم شخصی حرف بزن.",
+  "concept": [
+    {
+      "emoji": "🔐",
+      "term": "Privacy",
+      "meaning": "حریم شخصی"
+    },
+    {
+      "emoji": "🛡️",
+      "term": "Secure",
+      "meaning": "امن"
+    },
+    {
+      "emoji": "🎣",
+      "term": "Scam",
+      "meaning": "کلاه‌برداری"
+    },
+    {
+      "emoji": "📲",
+      "term": "Device",
+      "meaning": "دستگاه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Never share your password with anyone.",
+          "meaning": "رمزت را هرگز با کسی شریک نکن."
+        },
+        {
+          "text": "This message looks like a scam.",
+          "meaning": "این پیام شبیه کلاه‌برداری است."
+        },
+        {
+          "text": "Keep your device secure.",
+          "meaning": "دستگاهت را امن نگه دار."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Privacy» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "امن",
+      "کلاه‌برداری",
+      "حریم شخصی"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«امن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Scam",
+        "Device",
+        "Secure"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Device",
+      "options": [
+        "دستگاه",
+        "حریم شخصی",
+        "امن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never share your password with anyone.» یعنی «این پیام شبیه کلاه‌برداری است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Never share your password with anyone.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Keep your device secure.» یعنی «دستگاهت را امن نگه دار.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Keep your device secure.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کلاه‌برداری»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "scam"
+      ]
+    }
+  ]
+}

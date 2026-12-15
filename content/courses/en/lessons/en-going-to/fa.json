@@ -1,0 +1,112 @@
+{
+  "title": "برنامه با going to",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای برنامه‌ای که از قبل تصمیمش را گرفته‌ای: am / is / are going to.",
+  "concept": [
+    {
+      "emoji": "🗓️",
+      "term": "Going to",
+      "meaning": "قرار است، می‌خواهم"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Travel",
+      "meaning": "سفر کردن"
+    },
+    {
+      "emoji": "🎓",
+      "term": "Graduate",
+      "meaning": "فارغ شدن"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Tomorrow morning",
+      "meaning": "فردا صبح"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am going to visit my uncle.",
+          "meaning": "می‌خواهم به دیدن کاکایم بروم."
+        },
+        {
+          "text": "We are going to travel to Mazar.",
+          "meaning": "قرار است به مزار سفر کنیم."
+        },
+        {
+          "text": "She is going to graduate next year.",
+          "meaning": "او سال آینده فارغ می‌شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Going to» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "سفر کردن",
+      "فارغ شدن",
+      "قرار است، می‌خواهم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفر کردن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Graduate",
+        "Travel",
+        "Tomorrow morning"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Tomorrow morning",
+      "options": [
+        "فردا صبح",
+        "قرار است، می‌خواهم",
+        "سفر کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am going to visit my uncle.» یعنی «قرار است به مزار سفر کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am going to visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She is going to graduate next year.» یعنی «او سال آینده فارغ می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She is going to graduate next year.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «فارغ شدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "graduate"
+      ]
+    }
+  ]
+}

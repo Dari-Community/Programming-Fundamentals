@@ -1,0 +1,112 @@
+{
+  "title": "موخې او پرمختګ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د خپلو موخو په اړه ووایه او دا چې څنګه غواړې ښه شې.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "Goal",
+      "meaning": "موخه"
+    },
+    {
+      "emoji": "📈",
+      "term": "Improve",
+      "meaning": "ښه کول"
+    },
+    {
+      "emoji": "🏆",
+      "term": "Achieve",
+      "meaning": "ترلاسه کول"
+    },
+    {
+      "emoji": "⏩",
+      "term": "Progress",
+      "meaning": "پرمختګ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "My goal is to become a nurse.",
+          "meaning": "زما موخه نرسه کېدل دي."
+        },
+        {
+          "text": "I want to improve my English.",
+          "meaning": "غواړم خپله انګلیسي ښه کړم."
+        },
+        {
+          "text": "You are making good progress.",
+          "meaning": "ته ښه پرمختګ کوې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Goal» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "موخه",
+      "ښه کول",
+      "ترلاسه کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ښه کول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Achieve",
+        "Improve",
+        "Progress"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Progress",
+      "options": [
+        "پرمختګ",
+        "موخه",
+        "ښه کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My goal is to become a nurse.» یعنې «غواړم خپله انګلیسي ښه کړم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My goal is to become a nurse.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«You are making good progress.» یعنې «ته ښه پرمختګ کوې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "You are making good progress.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ترلاسه کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "achieve"
+      ]
+    }
+  ]
+}

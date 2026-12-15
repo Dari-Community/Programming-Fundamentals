@@ -1,0 +1,112 @@
+{
+  "title": "تل، کله کله، هېڅکله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې یو کار څو ځله کوې.",
+  "concept": [
+    {
+      "emoji": "💯",
+      "term": "Always",
+      "meaning": "تل"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Usually",
+      "meaning": "معمولاً"
+    },
+    {
+      "emoji": "🌗",
+      "term": "Sometimes",
+      "meaning": "کله کله"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Never",
+      "meaning": "هېڅکله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I always drink tea in the morning.",
+          "meaning": "زه تل سهار چای څښم."
+        },
+        {
+          "text": "We sometimes eat at a restaurant.",
+          "meaning": "موږ کله کله په رستورانت کې ډوډۍ خورو."
+        },
+        {
+          "text": "She never comes late.",
+          "meaning": "هغه هېڅکله ناوخته نه راځي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Always» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "معمولاً",
+      "کله کله",
+      "تل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معمولاً» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Sometimes",
+        "Usually",
+        "Never"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Never",
+      "options": [
+        "هېڅکله",
+        "تل",
+        "معمولاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I always drink tea in the morning.» یعنې «موږ کله کله په رستورانت کې ډوډۍ خورو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I always drink tea in the morning.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She never comes late.» یعنې «هغه هېڅکله ناوخته نه راځي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She never comes late.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کله کله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sometimes"
+      ]
+    }
+  ]
+}

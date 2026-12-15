@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: ټولنه او نړۍ",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Pollution",
+        "ککړتیا"
+      ],
+      [
+        "Privacy",
+        "شخصي حریم"
+      ],
+      [
+        "Headline",
+        "د خبر سرلیک"
+      ],
+      [
+        "Climate change",
+        "د اقلیم بدلون"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د راپور له قوله، بیې لوړېږي.»",
+    "order": [
+      "According",
+      "to",
+      "the",
+      "report,",
+      "prices",
+      "are",
+      "rising."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Climate change» څه مانا لري؟",
+      "speak": "Climate change",
+      "options": [
+        "بیا کارول",
+        "د اقلیم بدلون",
+        "وچکالي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وچکالي» په انګلیسي کوم دی؟",
+      "options": [
+        "Drought",
+        "Pollution",
+        "Recycle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Secure» څه مانا لري؟",
+      "speak": "Secure",
+      "options": [
+        "خوندي",
+        "درغلي",
+        "وسیله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وسیله» په انګلیسي کوم دی؟",
+      "options": [
+        "Device",
+        "Privacy",
+        "Scam"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Source» څه مانا لري؟",
+      "speak": "Source",
+      "options": [
+        "د ... له قوله",
+        "سرچینه",
+        "جعلي خبر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«جعلي خبر» په انګلیسي کوم دی؟",
+      "options": [
+        "Headline",
+        "Fake news",
+        "According to"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Always check the source.» یعنې «تل سرچینه وڅېړه.».",
+      "speak": "Always check the source.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Air pollution is a big problem in Kabul.» یعنې «موږ باید پلاستیکي بوتلونه بیا وکاروو.».",
+      "speak": "Air pollution is a big problem in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شخصي حریم»",
+      "answer": [
+        "privacy"
+      ]
+    }
+  ]
+}

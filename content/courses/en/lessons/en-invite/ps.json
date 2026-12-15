@@ -1,0 +1,112 @@
+{
+  "title": "بلنه او ځواب",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بلنه ورکړه، بلنه ومنه یا په ادب یې رد کړه.",
+  "concept": [
+    {
+      "emoji": "💌",
+      "term": "Would you like to",
+      "meaning": "خوښوې چې"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Party",
+      "meaning": "مېلمستیا"
+    },
+    {
+      "emoji": "✅",
+      "term": "Sure",
+      "meaning": "هو، حتماً"
+    },
+    {
+      "emoji": "😔",
+      "term": "I'm afraid I can't",
+      "meaning": "بښنه غواړم، نه شم کولای"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Would you like to come to my party?",
+          "meaning": "خوښوې چې زما مېلمستیا ته راشې؟"
+        },
+        {
+          "text": "Sure, I'd love to!",
+          "meaning": "هو، په ډېره خوښۍ!"
+        },
+        {
+          "text": "I'm afraid I can't come on Friday.",
+          "meaning": "بښنه غواړم، د جمعې په ورځ نه شم راتلای."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Would you like to» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مېلمستیا",
+      "خوښوې چې",
+      "هو، حتماً"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مېلمستیا» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Sure",
+        "I'm afraid I can't",
+        "Party"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I'm afraid I can't",
+      "options": [
+        "خوښوې چې",
+        "مېلمستیا",
+        "بښنه غواړم، نه شم کولای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Would you like to come to my party?» یعنې «هو، په ډېره خوښۍ!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Would you like to come to my party?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'm afraid I can't come on Friday.» یعنې «بښنه غواړم، د جمعې په ورځ نه شم راتلای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I'm afraid I can't come on Friday.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هو، حتماً»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sure"
+      ]
+    }
+  ]
+}

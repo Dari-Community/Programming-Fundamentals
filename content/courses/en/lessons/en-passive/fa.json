@@ -1,0 +1,112 @@
+{
+  "title": "مجهول: is made، was built",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "وقتی کننده مهم نیست: is / was + فعل سوم.",
+  "concept": [
+    {
+      "emoji": "🏭",
+      "term": "Is made",
+      "meaning": "ساخته می‌شود"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "Was built",
+      "meaning": "ساخته شد"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Is spoken",
+      "meaning": "صحبت می‌شود"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Was written",
+      "meaning": "نوشته شد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Carpets are made by hand here.",
+          "meaning": "این‌جا قالین‌ها با دست بافته می‌شوند."
+        },
+        {
+          "text": "The Minaret of Jam was built long ago.",
+          "meaning": "منار جام خیلی وقت پیش ساخته شد."
+        },
+        {
+          "text": "Dari is spoken in many provinces.",
+          "meaning": "دری در بسیاری از ولایت‌ها صحبت می‌شود."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Is made» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ساخته شد",
+      "صحبت می‌شود",
+      "ساخته می‌شود"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساخته شد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Was built",
+        "Is spoken",
+        "Was written"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Was written",
+      "options": [
+        "ساخته می‌شود",
+        "ساخته شد",
+        "نوشته شد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Carpets are made by hand here.» یعنی «منار جام خیلی وقت پیش ساخته شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Carpets are made by hand here.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dari is spoken in many provinces.» یعنی «دری در بسیاری از ولایت‌ها صحبت می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Dari is spoken in many provinces.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «صحبت می‌شود»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "is spoken"
+      ]
+    }
+  ]
+}

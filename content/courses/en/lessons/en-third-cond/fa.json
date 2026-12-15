@@ -1,0 +1,112 @@
+{
+  "title": "اگر می‌دانستم...: would have",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای گذشته‌ای که عوض نمی‌شود: If + had + فعل سوم، would have + فعل سوم.",
+  "concept": [
+    {
+      "emoji": "📜",
+      "term": "Had known",
+      "meaning": "می‌دانستم (گذشتهٔ دور)"
+    },
+    {
+      "emoji": "🔙",
+      "term": "Would have",
+      "meaning": "می‌کردم (در گذشته)"
+    },
+    {
+      "emoji": "⏰",
+      "term": "Missed",
+      "meaning": "از دست دادم"
+    },
+    {
+      "emoji": "🍀",
+      "term": "Luckily",
+      "meaning": "خوشبختانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "If I had known, I would have come.",
+          "meaning": "اگر می‌دانستم، می‌آمدم."
+        },
+        {
+          "text": "We missed the bus by one minute.",
+          "meaning": "یک دقیقه دیر رسیدیم و بس رفت."
+        },
+        {
+          "text": "Luckily, nobody was hurt.",
+          "meaning": "خوشبختانه کسی زخمی نشد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Had known» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "می‌دانستم (گذشتهٔ دور)",
+      "می‌کردم (در گذشته)",
+      "از دست دادم"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌کردم (در گذشته)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Would have",
+        "Missed",
+        "Luckily"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Luckily",
+      "options": [
+        "خوشبختانه",
+        "می‌دانستم (گذشتهٔ دور)",
+        "می‌کردم (در گذشته)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I had known, I would have come.» یعنی «یک دقیقه دیر رسیدیم و بس رفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If I had known, I would have come.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Luckily, nobody was hurt.» یعنی «خوشبختانه کسی زخمی نشد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Luckily, nobody was hurt.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «از دست دادم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "missed"
+      ]
+    }
+  ]
+}

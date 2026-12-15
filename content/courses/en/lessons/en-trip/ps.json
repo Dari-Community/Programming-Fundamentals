@@ -1,0 +1,112 @@
+{
+  "title": "سفر او هوټل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په سفر کې ټکټ، د هوټل کوټه او د سفر بکس سمبال کړه.",
+  "concept": [
+    {
+      "emoji": "🛂",
+      "term": "Passport",
+      "meaning": "پاسپورټ"
+    },
+    {
+      "emoji": "🧳",
+      "term": "Luggage",
+      "meaning": "د سفر بار او بکس"
+    },
+    {
+      "emoji": "🏨",
+      "term": "Reservation",
+      "meaning": "مخکې نیونه"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "Journey",
+      "meaning": "سفر (لار)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have a reservation for two nights.",
+          "meaning": "د دوو شپو لپاره مې مخکې کوټه نیولې."
+        },
+        {
+          "text": "Where can I leave my luggage?",
+          "meaning": "خپل بار او بکس چېرته کېږدم؟"
+        },
+        {
+          "text": "The journey took six hours.",
+          "meaning": "سفر شپږ ساعته ونیو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Passport» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د سفر بار او بکس",
+      "مخکې نیونه",
+      "پاسپورټ"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د سفر بار او بکس» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Reservation",
+        "Journey",
+        "Luggage"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Journey",
+      "options": [
+        "پاسپورټ",
+        "سفر (لار)",
+        "د سفر بار او بکس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a reservation for two nights.» یعنې «خپل بار او بکس چېرته کېږدم؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have a reservation for two nights.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The journey took six hours.» یعنې «سفر شپږ ساعته ونیو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The journey took six hours.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مخکې نیونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reservation"
+      ]
+    }
+  ]
+}

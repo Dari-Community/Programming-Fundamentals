@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: همدا اوس او تل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Now",
+        "اوس"
+      ],
+      [
+        "What are you doing?",
+        "څه کوې؟"
+      ],
+      [
+        "Always",
+        "تل"
+      ],
+      [
+        "Reading",
+        "د لوستلو په حال کې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه تل سهار چای څښم.»",
+    "order": [
+      "I",
+      "always",
+      "drink",
+      "tea",
+      "in",
+      "the",
+      "morning."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Reading» څه مانا لري؟",
+      "speak": "Reading",
+      "options": [
+        "د پخلي په حال کې",
+        "د ورېدو په حال کې",
+        "د لوستلو په حال کې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ورېدو په حال کې» په انګلیسي کوم دی؟",
+      "options": [
+        "Now",
+        "Raining",
+        "Cooking"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Waiting» څه مانا لري؟",
+      "speak": "Waiting",
+      "options": [
+        "د انتظار په حال کې",
+        "کار نه کوي",
+        "د ګرځېدو په حال کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ګرځېدو په حال کې» په انګلیسي کوم دی؟",
+      "options": [
+        "Walking",
+        "What are you doing?",
+        "Not working"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Usually» څه مانا لري؟",
+      "speak": "Usually",
+      "options": [
+        "معمولاً",
+        "کله کله",
+        "هېڅکله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅکله» په انګلیسي کوم دی؟",
+      "options": [
+        "Never",
+        "Always",
+        "Sometimes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We sometimes eat at a restaurant.» یعنې «موږ کله کله په رستورانت کې ډوډۍ خورو.».",
+      "speak": "We sometimes eat at a restaurant.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am reading a book now.» یعنې «بهر باران وري.».",
+      "speak": "I am reading a book now.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څه کوې؟»",
+      "answer": [
+        "what are you doing?"
+      ]
+    }
+  ]
+}
