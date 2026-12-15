@@ -58,9 +58,9 @@
       "type": "mcq",
       "prompt": "د Stack او Queue اصلي توپیر څه دی؟",
       "options": [
-        "رنګ یې",
+        "Stack تل له Queue څخه چټک دی",
         "د وتلو ترتیب: LIFO او FIFO",
-        "د حافظې اندازه"
+        "Queue یوازې عددونه ساتي"
       ],
       "answer": 1
     },
