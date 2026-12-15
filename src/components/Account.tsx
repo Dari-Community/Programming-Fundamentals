@@ -3,7 +3,7 @@ import { useT } from "./ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 
-// Signing in is optional and never blocks learning; without Supabase settings this renders nothing.
+// Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate).
 const sync = () => import("../lib/sync");
 
 export function AccountSection() {
@@ -43,7 +43,7 @@ export function PasswordRecovery() {
 
 type Mode = "signIn" | "signUp" | "reset" | "newPassword";
 
-export function AccountSheet({ initial = "signIn", onClose }: { initial?: Mode; onClose(): void }) {
+export function AccountSheet({ initial = "signIn", onClose, required = false }: { initial?: Mode; onClose(): void; required?: boolean }) {
   const t = useT();
   const [mode, setMode] = useState<Mode>(initial);
   const [email, setEmail] = useState("");
@@ -77,12 +77,12 @@ export function AccountSheet({ initial = "signIn", onClose }: { initial?: Mode; 
   const title = mode === "signUp" ? t.signUp : mode === "reset" ? t.forgotPassword : mode === "newPassword" ? t.newPassword : t.signIn;
   const action = mode === "signUp" ? t.signUp : mode === "reset" ? t.sendReset : mode === "newPassword" ? t.setPassword : t.signIn;
   return (
-    <div className="modal" onClick={onClose}>
+    <div className={required ? "modal sign-in-gate" : "modal"} onClick={required ? undefined : onClose}>
       <form className="modal-card account-sheet" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}>✕</button>
+        {!required && <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}>✕</button>}
         <h3 id="account-title">☁️ {title}</h3>
         {mode === "signIn" || mode === "signUp" ? <>
-          <p>{t.accountHint}</p>
+          <p>{required ? t.signInRequired : t.accountHint}</p>
           <button type="button" className="btn google-btn" disabled={busy} onClick={async () => {
             setBusy(true); setMsg(null);
             try { const r = await (await sync()).signInWithGoogle(); if (!r.ok) bad(r.problem); } catch { bad("other"); } finally { setBusy(false); }

@@ -26,5 +26,7 @@ export interface CloudState {
   status: SyncStatus;
   /** True after opening a password-reset link: ask for a new password. */
   recovery: boolean;
+  /** True once the saved session (or its absence) is known, so the sign-in gate never flashes. */
+  checked: boolean;
 }
-export const useCloud = create<CloudState>(() => ({ user: null, status: "idle", recovery: false }));
+export const useCloud = create<CloudState>(() => ({ user: null, status: "idle", recovery: false, checked: false }));
