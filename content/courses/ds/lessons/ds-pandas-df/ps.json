@@ -1,0 +1,87 @@
+{
+  "title": "pandas او DataFrame",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "pandas د ډېټا جدول Python ته راوړي. هر جدول یو DataFrame دی.",
+  "concept": [
+    {
+      "emoji": "🐼",
+      "term": "pandas",
+      "meaning": "د ډېټا له جدول سره د کار لپاره د Python کتابتون"
+    },
+    {
+      "emoji": "🧾",
+      "term": "DataFrame",
+      "meaning": "په pandas کې له کرښو او ستنو سره جدول"
+    },
+    {
+      "emoji": "📥",
+      "term": "read_csv",
+      "meaning": "هغه فنکشن چې د CSV فایل په DataFrame اړوي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د فایل لوستل",
+      "text": "pandas معمولاً د pd په نوم راوړو. pd.read_csv یو فایل لولي او head لومړۍ پنځه کرښې ښيي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import pandas as pd",
+        "df = pd.read_csv(\"students.csv\")",
+        "df.head()"
+      ]
+    },
+    {
+      "title": "د جدول پېژندل",
+      "text": "له هرې شننې مخکې جدول وپېژنه: shape اندازه وايي، columns د ستنو نومونه او describe د شمېریزو ستنو احصاییز لنډیز.",
+      "exampleTitle": "لومړۍ درې کتنې",
+      "steps": [
+        "df.shape",
+        "df.columns",
+        "df.describe()"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه لارښوونه په pandas کې د CSV فایل لولي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "pd.read_csv(\"data.csv\")",
+      "pd.open(\"data.csv\")",
+      "pd.csv(\"data.csv\")"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "df.head() په عادي حالت کې د جدول لومړۍ پنځه کرښې ښيي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "په pandas کې د ډېټا جدول څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "DataFrame",
+        "array",
+        "list"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه لارښوونه د شمېریزو ستنو احصاییز لنډیز ښيي؟ (df.____())",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "describe",
+        "describe()"
+      ]
+    }
+  ]
+}

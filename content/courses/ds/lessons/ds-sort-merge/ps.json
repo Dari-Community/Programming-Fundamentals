@@ -1,0 +1,83 @@
+{
+  "title": "د جدولونو ترتیبول او یو ځای کول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "کله باید جدول ترتیب کړو او کله دوه جدولونه د یوې ګډې ستن له لارې سره ونښلوو.",
+  "concept": [
+    {
+      "emoji": "↕️",
+      "term": "sort_values",
+      "meaning": "د یوې ستن پر بنسټ د کرښو ترتیبول"
+    },
+    {
+      "emoji": "🔑",
+      "term": "کیلي",
+      "meaning": "هغه ستن چې په دواړو جدولونو کې شته او نښلوي یې"
+    },
+    {
+      "emoji": "🧩",
+      "term": "merge",
+      "meaning": "د ګډې کیلي په مرسته د دوو جدولونو یو ځای کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ترتیبول",
+      "text": "sort_values کرښې له کوچني نه لوی ته ترتیبوي. له لوی نه کوچني ته لپاره ascending=False ورزیات کړه.",
+      "exampleTitle": "درې لومړي زده‌کوونکي",
+      "steps": [
+        "df.sort_values(\"score\", ascending=False)",
+        "df.sort_values(\"score\", ascending=False).head(3)"
+      ]
+    },
+    {
+      "title": "یو ځای کول",
+      "text": "یو جدول د زده‌کوونکي نوم او شمېره لري، بل جدول د زده‌کوونکي شمېره او نمره. د شمېرې پر ستن په merge سره یو بشپړ جدول جوړوې.",
+      "exampleTitle": "پړاوونه",
+      "steps": [
+        "ګډه ستن ومومه.",
+        "ډاډه شه چې ارزښتونه یو شان دي.",
+        "pd.merge(a, b, on=\"id\")"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "له لوی نه کوچني ته د ترتیب لپاره sort_values ته څه ورزیاتوو؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "reverse=True",
+      "big=True",
+      "ascending=False"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د دوو جدولونو د merge لپاره یوې ګډې ستن ته اړتیا ده.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه ستن چې دوه جدولونه سره نښلوي څه نومېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "چاڼ",
+        "کیلي",
+        "NaN"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "sort_values په عادي حالت کې له لوی نه کوچني ته ترتیبوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

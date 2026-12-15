@@ -682,3 +682,5 @@ body.sheet-open { overflow: hidden; }
 .cs-section-head .section-level { min-width: 44px; height: 40px; font-size: .85rem; border-radius: 12px; box-shadow: 0 3px 0 var(--green-d); }
 .jump-card.compact { grid-template-columns: 1fr auto; align-items: center; justify-items: start; text-align: start; padding: .6rem .9rem; border-style: solid; }
 .jump-card.compact .jump-btn { min-width: 0; padding-inline: 1rem; }
+/* Three courses: on a phone the top bar shows only the current course (tap it to switch, like Duolingo's flag). */
+@media (max-width: 560px) { .stats .course-pick .course-ic:not(.active) { display: none; } }

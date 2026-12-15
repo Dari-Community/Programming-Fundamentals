@@ -30,4 +30,6 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 - English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
   `scripts/en_a1_data.py` and `scripts/en_more_data.py`).
 - Programming: `scripts/build_code.py` with `scripts/code_more_data.py`; hand-written chapters keep their own files.
+- Data science: `scripts/build_ds.py` with `scripts/ds_data_1.py` (data basics, statistics) and `scripts/ds_data_2.py`
+  (NumPy, pandas, plots, machine learning basics); shared helpers in `scripts/lesson_kit.py`.
 - Every chapter has exactly three lessons, then a review and an exam; every section ends with a final exam.

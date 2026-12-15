@@ -19,7 +19,7 @@ describe("answers", () => {
 
 describe("path", () => {
   it("builds lessons, review and exam for each unit and unlocks in order", async () => {
-    for (const id of ["code", "en"] as const) {
+    for (const id of ["code", "en", "ds"] as const) {
       const c = await loadCourse(id, "fa");
       expect(pathItems(getOutline(id, "fa")).map((x) => x.id)).toEqual(pathItems(c).map((x) => x.id));
       const items = pathItems(c);
@@ -35,7 +35,7 @@ describe("path", () => {
 
 describe("sections", () => {
   it("every chapter has exactly three lessons and every section ends with its final exam", async () => {
-    for (const id of ["code", "en"] as const) {
+    for (const id of ["code", "en", "ds"] as const) {
       const c = await loadCourse(id, "fa");
       for (const u of c.units) expect(u.lessons.length, u.id).toBe(3);
       const items = pathItems(c);

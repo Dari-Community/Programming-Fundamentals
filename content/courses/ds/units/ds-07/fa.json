@@ -1,0 +1,112 @@
+{
+  "review": {
+    "title": "مرور: پاک‌سازی و نمودار در Python",
+    "intro": "مفهوم‌ها را با معنی‌شان جفت کن و قدم‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "NaN",
+        "علامت pandas برای مقدار گم‌شده"
+      ],
+      [
+        "sort_values",
+        "مرتب کردن سطرها بر اساس یک ستون"
+      ],
+      [
+        "matplotlib",
+        "کتابخانهٔ اصلی Python برای رسم نمودار"
+      ],
+      [
+        "dropna",
+        "حذف سطرهایی که مقدار گم‌شده دارند"
+      ],
+      [
+        "کلید",
+        "ستونی که در هر دو جدول هست و آن‌ها را وصل می‌کند"
+      ],
+      [
+        "plot(kind=...)",
+        "تابع pandas که نوع نمودار را می‌گیرد"
+      ]
+    ],
+    "orderTitle": "قدم‌های «نمودار از جدول» را به ترتیب بچین.",
+    "order": [
+      "import matplotlib.pyplot as plt",
+      "df[\"score\"].plot(kind=\"hist\")",
+      "plt.xlabel(\"score\")",
+      "plt.show()"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "pandas مقدار گم‌شده را چطور نشان می‌دهد؟",
+      "options": [
+        "NaN",
+        "0",
+        "None()"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "dropna سطرهایی را که مقدار گم‌شده دارند حذف می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع خانه‌های خالی را با یک مقدار پر می‌کند؟",
+      "answer": [
+        "fillna",
+        "fillna()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای مرتب کردن از بزرگ به کوچک چه چیزی به sort_values اضافه می‌کنیم؟",
+      "options": [
+        "reverse=True",
+        "big=True",
+        "ascending=False"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "برای merge کردن دو جدول به یک ستون مشترک نیاز داریم.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "ستونی که دو جدول را به هم وصل می‌کند چه نام دارد؟",
+      "options": [
+        "فیلتر",
+        "کلید",
+        "NaN"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای دیدن توزیع نمره‌ها کدام kind مناسب است؟",
+      "options": [
+        "kind=\"hist\"",
+        "kind=\"line\"",
+        "kind=\"pie\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "pandas برای رسم نمودار از matplotlib استفاده می‌کند.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور matplotlib نمودار را نمایش می‌دهد؟ (plt.____())",
+      "answer": [
+        "show",
+        "show()"
+      ]
+    }
+  ]
+}
