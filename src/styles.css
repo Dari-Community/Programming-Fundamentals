@@ -418,3 +418,11 @@ img { max-width: 100%; }
 .backup-note { margin: .75rem 0 0 !important; font-weight: 800; }
 .backup-note.ok { color: var(--green-d) !important; }
 .backup-note.bad { color: var(--red-d) !important; }
+
+/* v0.4: accessibility — a clear ring for keyboard focus, text only screen readers hear */
+:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 3px; }
+.btn:focus-visible, .choice:focus-visible, .chip:focus-visible, .chip-btn:focus-visible, .lang-card:focus-visible, .cp-row:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 2px; }
+.node:focus-visible, .avatar-edit:focus-visible, .swatch:focus-visible { outline: 4px solid var(--blue-d); outline-offset: 5px; }
+.answer-input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #a9cdf2; }
+.popover .btn:focus-visible, .profile-hero :focus-visible { outline-color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

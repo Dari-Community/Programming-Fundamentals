@@ -82,8 +82,8 @@ export const Speech = ({ image, children, className = "" }: { image: string; chi
 
 export function Option({ selected, emoji, title, sub, onClick }: { selected: boolean; emoji: string; title: string; sub?: string; onClick(): void }) {
   return (
-    <button className={`choice opt ${selected ? "selected" : ""}`} onClick={onClick}>
-      <span className="opt-emoji">{emoji}</span>
+    <button className={`choice opt ${selected ? "selected" : ""}`} aria-pressed={selected} onClick={onClick}>
+      <span className="opt-emoji" aria-hidden="true">{emoji}</span>
       <span><strong>{title}</strong>{sub ? <small>{sub}</small> : null}</span>
     </button>
   );

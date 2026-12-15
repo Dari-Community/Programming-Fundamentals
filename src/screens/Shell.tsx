@@ -28,7 +28,7 @@ export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void
   const go = (x: Tab) => { setTab(x); window.scrollTo({ top: 0 }); };
   const nav = (["learn", "friends", "profile"] as const).map((id) => {
     const ic: IconName = id === "learn" ? "home" : id === "friends" ? "users" : "user";
-    return <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} onClick={() => go(id)}>{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={ic} />}<span>{t[id]}</span></button>;
+    return <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={ic} />}<span>{t[id]}</span></button>;
   });
   return (
     <div className="shell">
@@ -58,10 +58,10 @@ function Stats({ className = "", onLang }: { className?: string; onLang(): void 
     <div className={`stats ${className}`}>
       <button className="stat lang" onClick={onLang} title={t.language}>{t.langName}</button>
       <span className={`stat fire ${streakNow(s) ? "on" : ""}`} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
-        <Icon name="fire" />{fd(streakNow(s))}{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
+        <Icon name="fire" /><span className="sr-only">{t.streak}: </span>{fd(streakNow(s))}{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
       </span>
-      <span className="stat goal" title={t.dailyGoal}><GoalRing size={30} />{fd(xpToday(s))}/{fd(goalOf(s).xp)}</span>
-      <span className="stat gem" title={t.xp}><Icon name="gem" />{fd(s.xp)}</span>
+      <span className="stat goal" title={t.dailyGoal}><GoalRing size={30} /><span className="sr-only">{t.dailyGoal}: </span>{fd(xpToday(s))}/{fd(goalOf(s).xp)}</span>
+      <span className="stat gem" title={t.xp}><Icon name="gem" /><span className="sr-only">{t.xp}: </span>{fd(s.xp)}</span>
       <InstallButton compact />
     </div>
   );
@@ -243,13 +243,13 @@ function Profile() {
     <>
       <div className="card profile-hero">
         <button className="avatar-edit" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
-          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen">✏️</span>
+          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true">✏️</span>
         </button>
         <div className="profile-info">
           {nameEdit === null
             ? <h1>{s.profile?.name} <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
             : <form className="name-form" onSubmit={(e) => { e.preventDefault(); if (nameEdit.trim()) s.setName(nameEdit.trim()); setNameEdit(null); }}>
-                <input className="answer-input" value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
+                <input className="answer-input" aria-label={t.yourName} value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
                 <button className="btn primary small">{t.saveCharacter}</button>
               </form>}
           <span>{reason[0]} {reason[1]}</span>
@@ -268,7 +268,7 @@ function Profile() {
       <div className="card course-progress">
         {courses.map((c) => (
           <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>
-            <span className="cp-emoji">{t.courses[c.id][0]}</span>
+            <span className="cp-emoji" aria-hidden="true">{t.courses[c.id][0]}</span>
             <span className="cp-main"><strong>{t.courses[c.id][1]}</strong><small>{t.lessonsDoneOf(fd(c.done), fd(c.total))}</small>
               <span className="bar"><span style={{ width: `${Math.round((c.done / c.total) * 100)}%` }} /></span></span>
           </button>
@@ -286,19 +286,19 @@ function Profile() {
 
       <h2 className="section-title">{t.changeGoal}</h2>
       <div className="goal-chips">{GOALS.map((g, i) => (
-        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
+        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
       ))}</div>
 
       <h2 className="section-title">{t.language}</h2>
       <div className="lang-choices small">
-        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
-        <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
+        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} aria-pressed={s.language === "fa"} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
+        <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} lang="ps" aria-pressed={s.language === "ps"} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
       </div>
 
       <h2 className="section-title">{t.sound}</h2>
       <div className="goal-chips two">
-        <button className={`chip-btn ${s.sound ? "active" : ""}`} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
-        <button className={`chip-btn ${!s.sound ? "active" : ""}`} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
+        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
+        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
       </div>
 
       <Backup />

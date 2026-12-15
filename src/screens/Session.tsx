@@ -156,7 +156,7 @@ function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Cou
 function HeartCount({ hearts, label }: { hearts: number; label: string }) {
   const [shake, setShake] = useState(false), prev = useRef(hearts);
   useEffect(() => { if (hearts < prev.current) { setShake(false); requestAnimationFrame(() => setShake(true)); } prev.current = hearts; }, [hearts]);
-  return <span className={`hearts ${shake ? "shake" : ""}`} title={label}><Icon name="heart" />{fd(hearts)}</span>;
+  return <span className={`hearts ${shake ? "shake" : ""}`} title={label}><Icon name="heart" /><span className="sr-only">{label}: </span>{fd(hearts)}</span>;
 }
 
 function ContinueButton({ onClick, disabled, danger = false }: { onClick(): void; disabled?: boolean; danger?: boolean }) {
@@ -215,11 +215,11 @@ function QuestionStep({ step, frame, guide, onAnswer, onNext }: StepProps & { st
   const answerText = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.answer[0];
   const cls = (v: string) => `choice ${value === v ? "selected" : ""} ${ok !== null && value === v ? (ok ? "right" : "wrong") : ""}`;
   let control: ReactNode;
-  if (q.type === "mcq") control = <div className="choices">{q.options.map((o, i) => <button key={i} className={cls(String(i))} disabled={ok !== null} onClick={() => setValue(String(i))}><span className="key">{fd(i + 1)}</span><span dir="auto">{o}</span></button>)}</div>;
+  if (q.type === "mcq") control = <div className="choices">{q.options.map((o, i) => <button key={i} className={cls(String(i))} aria-pressed={value === String(i)} disabled={ok !== null} onClick={() => setValue(String(i))}><span className="key">{fd(i + 1)}</span><span dir="auto">{o}</span></button>)}</div>;
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} disabled={ok !== null} onClick={() => setValue("true")}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} disabled={ok !== null} onClick={() => setValue("false")}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <input className={`answer-input ${ok === null ? "" : ok ? "right" : "wrong"}`} type="text" autoComplete="off" autoFocus dir="auto" placeholder={t.typeAnswer} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
+  else control = <input className={`answer-input ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoFocus dir="auto" placeholder={t.typeAnswer} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
   return frame(
     <><p className="kicker">{heading}</p>
       <Speech image={step.exam ? mascotImg("wave") : guide.image}>

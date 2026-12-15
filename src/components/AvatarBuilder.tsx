@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Avatar, COUNTS, PALETTE, randomAvatar, type AvatarConfig } from "./Avatar";
 import { useT } from "./ui";
 import { sfx } from "../lib/sound";
+import { fd } from "../lib/text";
 
 type Part = keyof AvatarConfig;
 
@@ -23,9 +24,9 @@ export function AvatarBuilder({ value, onChange }: { value: AvatarConfig; onChan
       </div>
       <div className="builder-options">
         {colors
-          ? colors.map((c, i) => <button key={c} type="button" aria-label={c} className={`swatch ${value[tab] === i ? "selected" : ""}`} style={{ background: c }} onClick={() => set(tab, i)} />)
+          ? colors.map((c, i) => <button key={c} type="button" aria-label={`${t.avatarParts[tab]} ${fd(i + 1)}`} aria-pressed={value[tab] === i} className={`swatch ${value[tab] === i ? "selected" : ""}`} style={{ background: c }} onClick={() => set(tab, i)} />)
           : Array.from({ length: COUNTS[tab as keyof typeof COUNTS] }, (_, i) => (
-            <button key={i} type="button" className={`part-opt ${value[tab] === i ? "selected" : ""}`} onClick={() => set(tab, i)}>
+            <button key={i} type="button" aria-pressed={value[tab] === i} aria-label={names[tab]?.[i] ?? `${t.avatarParts[tab]} ${fd(i + 1)}`} className={`part-opt ${value[tab] === i ? "selected" : ""}`} onClick={() => set(tab, i)}>
               <Avatar a={{ ...value, [tab]: i }} size={58} /><small>{names[tab]?.[i]}</small>
             </button>
           ))}
