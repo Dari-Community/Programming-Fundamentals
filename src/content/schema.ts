@@ -43,11 +43,18 @@ export const UnitFileSchema = z.object({
   exam: z.array(QuestionSchema).min(3),
 });
 
+export const COURSE_ID_LIST = ["code", "en"] as const;
+
+// A course's units are its chapters (each with lessons, a review and an exam). Optional groups show
+// several chapters together as one big unit on the path, for example programming and DSA in one course.
 export const CourseSchema = z.object({
-  id: z.enum(["code", "en", "dsa"]),
+  id: z.enum(COURSE_ID_LIST),
   name: both,
   speech: z.string().optional(),
+  groups: z.array(z.object({ id: text, title: both, description: both, units: z.array(text).min(1) })).min(1).optional(),
   units: z.array(z.object({ id: text, title: both, description: both, lessons: z.array(text).min(1) })).min(1),
+}).refine((c) => !c.groups || JSON.stringify(c.groups.flatMap((g) => g.units)) === JSON.stringify(c.units.map((u) => u.id)), {
+  message: "groups must list every unit once, in the same order as units",
 });
 
 export const CharactersSchema = z.object({

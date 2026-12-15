@@ -1,4 +1,4 @@
-// Barfi AI Teacher: explains English and programming in Dari or Pashto, hints before full answers.
+// Barfi AI Teacher: explains English and programming in Persian or Pashto, hints before full answers.
 // Talks to api/teacher.ts; when that is unavailable the screen says so instead of pretending.
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useStore } from "../store";

@@ -50,14 +50,14 @@ nothing fake (no simulated users, no placeholder buttons, no invented AI replies
 |---|---|---|
 | Multiple choice, true/false, typed answer | all | existing `practice` / `challenge` / `exam` questions |
 | Match pairs | all | unit reviews (existing) and each lesson's `concept` list (term ↔ meaning) |
-| Word arrangement (translation) | English | the lesson's example `phrases`: Dari/Pashto meaning given, arrange the English words |
+| Word arrangement (translation) | English | the lesson's example `phrases`: Persian/Pashto meaning given, arrange the English words |
 | Listening | English | a lesson `phrase` read by the device voice (speechSynthesis), type what you heard |
 | Speaking | English | a lesson `phrase`, checked with SpeechRecognition where the browser has it; the step is left out otherwise and can always be skipped without losing a heart |
 | Order steps | all | unit reviews' `order` lists (existing) |
 
 Not added: predict-the-output, find-the-error, complete-the-code, arrange-code-blocks and coding
 problems as separate exercise types. They need new, carefully checked programming content in both
-Dari and Pashto; the lesson `steps` lists are not always ordered procedures, so deriving
+Persian and Pashto; the lesson `steps` lists are not always ordered procedures, so deriving
 "arrange the blocks" from them would teach wrong orders. Existing MCQs already ask several of these
 questions.
 
@@ -122,7 +122,7 @@ and week. Known limit: this is client-reported XP; acceptable for an open-source
 ## 7. Not done, and why
 
 - Separate programming exercise types (predict output, find the error, complete the code, arrange code blocks,
-  identify the algorithm, coding problems): they need new reviewed content in Dari and Pashto (see §3).
+  identify the algorithm, coding problems): they need new reviewed content in Persian and Pashto (see §3).
 - Push notifications when Barfi is closed: needs a push server and VAPID keys; the reminder works while Barfi is
   open or installed and running.
 - Server-authoritative XP: leagues trust the client within clamps (see §6).

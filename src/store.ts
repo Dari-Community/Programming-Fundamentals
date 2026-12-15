@@ -211,6 +211,11 @@ export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
   return { lessons: w.lessons, xp: weekXp(s, d), correct: w.correct, perfect: w.perfect, combo: w.combo, days: activeDaysInWeek(s, d) };
 }
 
+// The DSA course became part of the programming course; a save that still points at it opens programming.
+function withCourse<T extends { course?: unknown }>(s: T): T {
+  return (s.course as string) === "dsa" ? { ...s, course: "code" } : s;
+}
+
 export const useStore = create<Progress & Actions>()(persist((set, get) => {
   /** Grant achievements whose conditions hold now. */
   const unlock = (silent: boolean): string[] => {
@@ -279,7 +284,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       if (r.passed) ({ goalHit, usedFreeze } = get().complete(r.itemId ?? "", rewards.total, r.extra ?? []));
       const s1 = get();
       const st1 = streakOn(s1.streak, s1.freezes, d);
-      const isCode = r.course === "code" || r.course === "dsa";
+      const isCode = r.course === "code";
       const lessonLike = r.kind !== "practice";
       const words = r.passed && firstTime && r.course === "en" ? r.words ?? 0 : 0;
       const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
@@ -395,9 +400,9 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
   };
 }, {
   name: "barfi-progress", version: 2, storage: createJSONStorage(() => progressStorage),
-  migrate: (s) => ({ ...fresh(), ...(s as Partial<Progress>) }),
+  migrate: (s) => withCourse({ ...fresh(), ...(s as Partial<Progress>) }),
   // Saves from before these fields existed simply get the defaults.
-  merge: (persisted, current) => ({ ...current, ...fresh(), ...(persisted as Partial<Progress>) }),
+  merge: (persisted, current) => withCourse({ ...current, ...fresh(), ...(persisted as Partial<Progress>) }),
   partialize: (s) => Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as Progress,
   onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); } },
 }));

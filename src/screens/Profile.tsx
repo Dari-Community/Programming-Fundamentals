@@ -9,7 +9,7 @@ import { courseStats, achievementStats } from "../lib/stats";
 import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
 import { guideFor } from "../guides";
-import { characters, img } from "../content";
+import { characters, groupOf, img } from "../content";
 import { Avatar } from "../components/Avatar";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { InstallButton } from "../components/Install";
@@ -134,7 +134,7 @@ function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void 
 
       <h3 className="sub-title">{t.language}</h3>
       <div className="lang-choices small">
-        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} aria-pressed={s.language === "fa"} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
+        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} aria-pressed={s.language === "fa"} onClick={() => s.setLanguage("fa")}><span className="lang-big">فارسی</span></button>
         <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} lang="ps" aria-pressed={s.language === "ps"} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
       </div>
 
@@ -191,7 +191,7 @@ function Friends({ onBack }: { onBack(): void }) {
       <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
       <div className="friends-grid">
         {characters.guides.map((c) => {
-          const nums = course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? fd(i + 1) : null)).filter(Boolean);
+          const nums = [...new Set(course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? groupOf(course, i) + 1 : 0)).filter(Boolean))].map(fd);
           return (
             <article key={c.id} className="card friend"><img src={img(c.image)} alt={c.name[lang]} loading="lazy" />
               <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>

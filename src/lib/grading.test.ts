@@ -26,7 +26,7 @@ describe("typo tolerance", () => {
     expect(grade(fill("horse"), "hrse!")).toEqual({ correct: false, almost: false });
     expect(grade(fill("homework"), "hmwrk")).toEqual({ correct: false, almost: false });
   });
-  it("works on Dari and Pashto words", () => {
+  it("works on Persian and Pashto words", () => {
     expect(grade(fill("الگوریتم"), "الگوریتن").almost).toBe(true);
     expect(grade(fill("کلید"), "کلیت").almost).toBe(true);
   });

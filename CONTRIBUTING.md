@@ -1,6 +1,6 @@
 # Contributing to Barfi
 
-Thank you for helping Dari and Pashto speakers learn! You can contribute **lessons**, **translations and reviews**, **code**, or **artwork**. Most help we need is content, and writing a lesson needs no React knowledge, only JSON.
+Thank you for helping Persian and Pashto speakers learn! You can contribute **lessons**, **translations and reviews**, **code**, or **artwork**. Most help we need is content, and writing a lesson needs no React knowledge, only JSON.
 
 ## Quick start
 
@@ -16,7 +16,7 @@ Requires Node.js 20 or newer.
 
 ## Writing or editing lessons
 
-All course text lives in `content/`. Every lesson exists in **both** Dari (`fa.json`) and Pashto (`ps.json`); the tests fail if one is missing.
+All course text lives in `content/`. Every lesson exists in **both** Persian (`fa.json`) and Pashto (`ps.json`); the tests fail if one is missing.
 
 ```text
 content/courses/<course>/course.json              units and the order of their lessons
@@ -26,7 +26,7 @@ content/courses/<course>/units/<unit-id>/fa.json  review + exam for the unit
 content/courses/<course>/units/<unit-id>/ps.json
 ```
 
-`<course>` is `code` (programming), `dsa` (data structures and algorithms) or `en` (English).
+`<course>` is `code` (programming, including data structures and algorithms) or `en` (English). In `code/course.json`, `groups` shows the chapters as two big units on the path: programming basics and DSA.
 
 ### Add a lesson
 
@@ -64,7 +64,7 @@ content/courses/<course>/units/<unit-id>/ps.json
 
 - Short sentences, friendly tone, one idea per screen.
 - Afghan examples: places, food, names, and daily life learners recognise.
-- Use Dari vocabulary as spoken in Afghanistan (for example کمپیوتر, مکتب, صنف), not Iranian Persian (رایانه, مدرسه, کلاس).
+- Use Persian vocabulary as spoken in Afghanistan (for example کمپیوتر, مکتب, صنف), not Iranian Persian (رایانه, مدرسه, کلاس).
 - Pashto text should be checked by a native speaker; mark your PR "needs Pashto review" if you are not one.
 - Never copy text from copyrighted books or sites.
 

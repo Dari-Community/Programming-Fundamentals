@@ -25,7 +25,8 @@ const ProfileSchema = z.object({
 /** A progress object from a file or the cloud. Missing fields get safe defaults; wrong shapes are rejected. */
 export const ProgressSchema = z.object({
   language: z.enum(["fa", "ps"]).nullable().default(null),
-  course: z.enum(["code", "en", "dsa"]).default("code"),
+  // The DSA course is now part of the programming course; old progress that pointed at it opens programming.
+  course: z.preprocess((v) => (v === "dsa" ? "code" : v), z.enum(["code", "en"]).default("code")),
   completed: z.array(z.string().max(120)).max(5000).default([]),
   xp: count.default(0),
   streak: z.object({ count, last: day }).default({ count: 0, last: "" }),

@@ -1,5 +1,5 @@
 name: Language Correction
-description: Report spelling, grammar, translation, or wording issues in Dari or Pashto.
+description: Report spelling, grammar, translation, or wording issues in Persian or Pashto.
 title: "[Language]: "
 labels: ["language", "documentation"]
 body:
@@ -10,7 +10,7 @@ body:
 
         Thank you for helping us improve the language quality of Dari Community projects!
 
-        Please use this template to report spelling, grammar, translation, or wording issues in Dari or Pashto.
+        Please use this template to report spelling, grammar, translation, or wording issues in Persian or Pashto.
 
         ---
 
@@ -18,7 +18,7 @@ body:
 
         از اینکه برای بهبود کیفیت زبانی پروژه‌های دری کامیونتی همکاری می‌کنید، سپاسگزاریم!
 
-        لطفاً از این قالب برای گزارش اشتباهات املایی، دستوری، ترجمه یا جمله‌بندی در زبان دری یا پشتو استفاده کنید.
+        لطفاً از این قالب برای گزارش اشتباهات املایی، دستوری، ترجمه یا جمله‌بندی در زبان فارسی یا پشتو استفاده کنید.
 
   - type: dropdown
     id: language
@@ -26,7 +26,7 @@ body:
       label: Language / زبان
       description: Which language contains the issue?
       options:
-        - Dari / دری
+        - Persian / فارسی
         - Pashto / پښتو
     validations:
       required: true
@@ -99,7 +99,7 @@ body:
         Which language variety or writing standard does your correction follow?
         اصلاح پیشنهادی شما بر اساس کدام گونه یا معیار زبانی است؟
       options:
-        - Standard Afghan Dari / دری معیار افغانستان
+        - Standard Afghan Persian / فارسی معیار افغانستان
         - Standard Afghan Pashto / پښتو معیار افغانستان
         - Commonly Used / کاربرد رایج
         - Other / سایر موارد
