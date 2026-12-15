@@ -1,0 +1,87 @@
+{
+  "title": "د NumPy ارې",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "NumPy د Python کتابتون دی چې له لویو شمېریزو لړلیکونو سره چټک کار کوي.",
+  "concept": [
+    {
+      "emoji": "📦",
+      "term": "کتابتون",
+      "meaning": "چمتو کوډ چې په import سره پروګرام ته ورزیاتېږي"
+    },
+    {
+      "emoji": "🔢",
+      "term": "ارې (array)",
+      "meaning": "د یو ډول شمېرو لړلیک چې NumPy یې چټک حسابوي"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "np",
+      "meaning": "لنډ نوم چې معمولاً NumPy ته ورکوو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لومړۍ ارې",
+      "text": "لومړی کتابتون د np په لنډ نوم راوړو، بیا په np.array یو د Python لړلیک په ارې اړوو.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import numpy as np",
+        "prices = np.array([20, 35, 50])",
+        "print(prices)"
+      ]
+    },
+    {
+      "title": "ولې ارې او نه لړلیک؟",
+      "text": "ارې ټولې شمېرې یو ځای او یو شان ساتي. ځکه نو په NumPy د میلیونونو شمېرو حساب له عادي حلقې ډېر چټک دی.",
+      "exampleTitle": "پرتله",
+      "steps": [
+        "د Python لړلیک: هر ډول شی ساتي.",
+        "د NumPy ارې: یوازې یو ډول، لکه شمېره.",
+        "پر ارې حساب: یو ځای او چټک."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه کرښه NumPy د np په لنډ نوم راوړي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "numpy = np",
+      "import numpy as np",
+      "use numpy np"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د NumPy ارې معمولاً یوازې یو ډول ډېټا لکه شمېره ساتي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "له لړلیک نه د ارې جوړولو لپاره د NumPy کوم فنکشن غږوو؟ (np.____)",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "array",
+        "np.array"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "کتابتون څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "چمتو کوډ چې پروګرام ته یې ورزیاتوو",
+        "یو ډول تېروتنه",
+        "د CSV یو فایل"
+      ],
+      "answer": 0
+    }
+  ]
+}

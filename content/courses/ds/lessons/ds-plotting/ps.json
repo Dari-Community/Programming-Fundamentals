@@ -1,0 +1,88 @@
+{
+  "title": "په Python د ګراف جوړول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په څو کرښو کوډ له یوه DataFrame نه میله‌یي، کرښه‌یي ګراف یا هیسټوګرام جوړوې.",
+  "concept": [
+    {
+      "emoji": "🖌️",
+      "term": "matplotlib",
+      "meaning": "د ګراف جوړولو لپاره د Python اصلي کتابتون"
+    },
+    {
+      "emoji": "📊",
+      "term": "plot(kind=...)",
+      "meaning": "د pandas فنکشن چې د ګراف ډول اخلي"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "د محور نوم",
+      "meaning": "هغه نوم او واحد چې پر هر محور یې لیکو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "ګراف له جدول نه",
+      "text": "pandas پخپله له matplotlib کار اخلي. په plot او د ګراف ډول، یوه ستن انځوروې؛ بیا سرلیک او د محورونو نومونه ږدې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "import matplotlib.pyplot as plt",
+        "df[\"score\"].plot(kind=\"hist\")",
+        "plt.xlabel(\"score\")",
+        "plt.show()"
+      ]
+    },
+    {
+      "title": "سم ډول",
+      "text": "همغه مخکینی قاعده: د ډلو پرتله په bar، د وخت بدلون په line او د وېش بڼه په hist.",
+      "exampleTitle": "د kind ټاکل",
+      "steps": [
+        "kind=\"bar\" ← د ولایتونو پرتله",
+        "kind=\"line\" ← په میاشتو کې بیه",
+        "kind=\"hist\" ← د قد وېش"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د نمرو د وېش لیدلو لپاره کوم kind مناسب دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "kind=\"hist\"",
+      "kind=\"line\"",
+      "kind=\"pie\""
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "pandas د ګراف جوړولو لپاره له matplotlib کار اخلي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د matplotlib کومه لارښوونه ګراف ښيي؟ (plt.____())",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "show",
+        "show()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "د پنځو ولایتونو د پلور پرتلې لپاره کوم kind ښه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "kind=\"bar\"",
+        "kind=\"hist\"",
+        "kind=\"line\""
+      ],
+      "answer": 0
+    }
+  ]
+}

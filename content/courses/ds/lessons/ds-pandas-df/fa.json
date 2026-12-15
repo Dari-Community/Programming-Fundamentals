@@ -1,0 +1,87 @@
+{
+  "title": "pandas و DataFrame",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "pandas جدول داده را در Python می‌آورد. هر جدول یک DataFrame است.",
+  "concept": [
+    {
+      "emoji": "🐼",
+      "term": "pandas",
+      "meaning": "کتابخانهٔ Python برای کار با جدول داده"
+    },
+    {
+      "emoji": "🧾",
+      "term": "DataFrame",
+      "meaning": "جدولی با سطر و ستون در pandas"
+    },
+    {
+      "emoji": "📥",
+      "term": "read_csv",
+      "meaning": "تابعی که یک فایل CSV را به DataFrame تبدیل می‌کند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "خواندن فایل",
+      "text": "pandas را معمولاً با نام pd وارد می‌کنیم. pd.read_csv یک فایل را می‌خواند و head پنج سطر اول را نشان می‌دهد.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import pandas as pd",
+        "df = pd.read_csv(\"students.csv\")",
+        "df.head()"
+      ]
+    },
+    {
+      "title": "شناختن جدول",
+      "text": "قبل از هر تحلیلی جدول را بشناس: shape اندازه را می‌گوید، columns نام ستون‌ها را و describe خلاصهٔ آماری ستون‌های عددی را.",
+      "exampleTitle": "سه نگاه اول",
+      "steps": [
+        "df.shape",
+        "df.columns",
+        "df.describe()"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام دستور فایل CSV را در pandas می‌خواند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "pd.read_csv(\"data.csv\")",
+      "pd.open(\"data.csv\")",
+      "pd.csv(\"data.csv\")"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "df.head() به طور پیش‌فرض پنج سطر اول جدول را نشان می‌دهد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "جدول داده در pandas چه نام دارد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "DataFrame",
+        "array",
+        "list"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور خلاصهٔ آماری ستون‌های عددی را نشان می‌دهد؟ (df.____())",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "describe",
+        "describe()"
+      ]
+    }
+  ]
+}

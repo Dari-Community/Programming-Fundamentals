@@ -1,0 +1,112 @@
+{
+  "review": {
+    "title": "بیاکتنه: په Python کې پاکول او ګراف",
+    "intro": "مفاهیم له خپلو ماناوو سره جوړ کړه او ګامونه په ترتیب کېږده.",
+    "pairs": [
+      [
+        "NaN",
+        "د ورک ارزښت لپاره د pandas نښه"
+      ],
+      [
+        "sort_values",
+        "د یوې ستن پر بنسټ د کرښو ترتیبول"
+      ],
+      [
+        "matplotlib",
+        "د ګراف جوړولو لپاره د Python اصلي کتابتون"
+      ],
+      [
+        "dropna",
+        "د هغو کرښو لرې کول چې ورک ارزښت لري"
+      ],
+      [
+        "کیلي",
+        "هغه ستن چې په دواړو جدولونو کې شته او نښلوي یې"
+      ],
+      [
+        "plot(kind=...)",
+        "د pandas فنکشن چې د ګراف ډول اخلي"
+      ]
+    ],
+    "orderTitle": "د «ګراف له جدول نه» ګامونه په ترتیب کېږده.",
+    "order": [
+      "import matplotlib.pyplot as plt",
+      "df[\"score\"].plot(kind=\"hist\")",
+      "plt.xlabel(\"score\")",
+      "plt.show()"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "pandas ورک ارزښت څنګه ښيي؟",
+      "options": [
+        "NaN",
+        "0",
+        "None()"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "dropna هغه کرښې لرې کوي چې ورک ارزښت لري.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کوم فنکشن تشې خونې په یوه ارزښت ډکوي؟",
+      "answer": [
+        "fillna",
+        "fillna()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "له لوی نه کوچني ته د ترتیب لپاره sort_values ته څه ورزیاتوو؟",
+      "options": [
+        "reverse=True",
+        "big=True",
+        "ascending=False"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "د دوو جدولونو د merge لپاره یوې ګډې ستن ته اړتیا ده.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "هغه ستن چې دوه جدولونه سره نښلوي څه نومېږي؟",
+      "options": [
+        "چاڼ",
+        "کیلي",
+        "NaN"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د نمرو د وېش لیدلو لپاره کوم kind مناسب دی؟",
+      "options": [
+        "kind=\"hist\"",
+        "kind=\"line\"",
+        "kind=\"pie\""
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "pandas د ګراف جوړولو لپاره له matplotlib کار اخلي.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د matplotlib کومه لارښوونه ګراف ښيي؟ (plt.____())",
+      "answer": [
+        "show",
+        "show()"
+      ]
+    }
+  ]
+}

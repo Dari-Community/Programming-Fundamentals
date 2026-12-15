@@ -43,7 +43,7 @@ export const UnitFileSchema = z.object({
   exam: z.array(QuestionSchema).min(3),
 });
 
-export const COURSE_ID_LIST = ["code", "en"] as const;
+export const COURSE_ID_LIST = ["code", "en", "ds"] as const;
 
 // A course's units are its chapters (each with lessons, a review and an exam). Optional groups show
 // several chapters together as one big unit on the path, for example programming and DSA in one course.

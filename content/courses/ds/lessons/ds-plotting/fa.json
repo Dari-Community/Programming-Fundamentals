@@ -1,0 +1,88 @@
+{
+  "title": "رسم نمودار با Python",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "با چند خط کد از یک DataFrame نمودار میله‌ای، خطی یا هیستوگرام می‌سازی.",
+  "concept": [
+    {
+      "emoji": "🖌️",
+      "term": "matplotlib",
+      "meaning": "کتابخانهٔ اصلی Python برای رسم نمودار"
+    },
+    {
+      "emoji": "📊",
+      "term": "plot(kind=...)",
+      "meaning": "تابع pandas که نوع نمودار را می‌گیرد"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "برچسب محور",
+      "meaning": "نام و واحدی که روی هر محور می‌نویسیم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "نمودار از جدول",
+      "text": "pandas خودش از matplotlib استفاده می‌کند. با plot و نوع نمودار، یک ستون را رسم می‌کنی؛ بعد عنوان و نام محورها را می‌گذاری.",
+      "exampleTitle": "کد",
+      "steps": [
+        "import matplotlib.pyplot as plt",
+        "df[\"score\"].plot(kind=\"hist\")",
+        "plt.xlabel(\"score\")",
+        "plt.show()"
+      ]
+    },
+    {
+      "title": "نوع درست",
+      "text": "همان قاعدهٔ قبلی: مقایسهٔ دسته‌ها با bar، تغییر در زمان با line و شکل توزیع با hist.",
+      "exampleTitle": "انتخاب kind",
+      "steps": [
+        "kind=\"bar\" ← مقایسهٔ ولایت‌ها",
+        "kind=\"line\" ← قیمت در ماه‌ها",
+        "kind=\"hist\" ← توزیع قد"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای دیدن توزیع نمره‌ها کدام kind مناسب است؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "kind=\"hist\"",
+      "kind=\"line\"",
+      "kind=\"pie\""
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "pandas برای رسم نمودار از matplotlib استفاده می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام دستور matplotlib نمودار را نمایش می‌دهد؟ (plt.____())",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "show",
+        "show()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "برای مقایسهٔ فروش پنج ولایت کدام kind بهتر است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "kind=\"bar\"",
+        "kind=\"hist\"",
+        "kind=\"line\""
+      ],
+      "answer": 0
+    }
+  ]
+}

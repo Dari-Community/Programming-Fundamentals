@@ -27,7 +27,7 @@ const ProfileSchema = z.object({
 export const ProgressSchema = z.object({
   language: z.enum(["fa", "ps"]).nullable().default(null),
   // The DSA course is now part of the programming course; old progress that pointed at it opens programming.
-  course: z.preprocess((v) => (v === "dsa" ? "code" : v), z.enum(["code", "en"]).default("code")),
+  course: z.preprocess((v) => (v === "dsa" ? "code" : v), z.enum(["code", "en", "ds"]).catch("code").default("code")),
   completed: z.array(z.string().max(120)).max(5000).default([]),
   xp: count.default(0),
   streak: z.object({ count, last: day }).default({ count: 0, last: "" }),
