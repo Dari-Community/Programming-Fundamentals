@@ -7,6 +7,7 @@ import { say } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { pathItems, type PathItem } from "../lib/path";
 import { outOfHearts, recordAnswer, sessionOutcome, startStats } from "../lib/session";
+import { questionId, reviewQuestions } from "../lib/mistakes";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
 import type { Course } from "../content";
@@ -16,24 +17,30 @@ type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
   | { kind: "section"; section: Lesson["sections"][number] }
   | { kind: "tryit"; html: string; chapter?: string }
-  | { kind: "question"; q: Question; exam?: boolean; retry?: boolean }
+  | { kind: "question"; q: Question; id?: string; exam?: boolean; retry?: boolean }
   | { kind: "match" | "order"; data: UnitFile["review"] };
 
-function buildSteps(course: Course, it: PathItem, lang: Lang): Step[] {
-  if (it.kind === "review") { const data = course.unitFiles[it.chapter].review; return [{ kind: "match", data }, { kind: "order", data }]; }
-  if (it.kind === "exam") return course.unitFiles[it.chapter].exam.map((q) => ({ kind: "question", q, exam: true }));
+function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly string[]): Step[] {
+  if (it.kind === "review") {
+    const data = course.unitFiles[it.chapter].review;
+    // Questions this unit's learner got wrong come first, newest mistake first.
+    const again: Step[] = reviewQuestions(course, it.unit, mistakes).map(({ id, q }) => ({ kind: "question", q, id }));
+    return [...again, { kind: "match", data }, { kind: "order", data }];
+  }
+  if (it.kind === "exam") return course.unitFiles[it.chapter].exam.map((q, i) => ({ kind: "question", q, id: questionId(it.id, i), exam: true }));
   const lesson = course.lessons[it.id];
   const steps: Step[] = [{ kind: "intro", lesson }];
   if (lesson.concept.length) steps.push({ kind: "concept", lesson });
   lesson.sections.forEach((section) => steps.push({ kind: "section", section }));
   if (it.kind === "lesson" && it.index === 0 && course.id === "code") { const html = Interactive.diagram(it.chapter, lang); if (html) steps.push({ kind: "tryit", html, chapter: it.chapter }); }
   if (lesson.demo) { const html = Interactive.demo(lesson.demo, lang); if (html) steps.push({ kind: "tryit", html }); }
-  if (lesson.challenge) steps.push({ kind: "question", q: lesson.challenge });
-  lesson.practice.forEach((q) => steps.push({ kind: "question", q }));
+  if (lesson.challenge) steps.push({ kind: "question", q: lesson.challenge, id: questionId(it.id, "c") });
+  lesson.practice.forEach((q, i) => steps.push({ kind: "question", q, id: questionId(it.id, i) }));
   return steps;
 }
 
 interface Props { itemId: string; onExit(): void; onRestart(id: string): void }
+interface Result { passed: boolean; earned: number; accuracy: number; secs: number; goalHit: boolean; usedFreeze: boolean }
 
 export function Session(props: Props) {
   const { course, failed, retry } = useCourse();
@@ -46,13 +53,13 @@ function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Cou
   const store = useStore();
   const items = useMemo(() => pathItems(course), [course]);
   const it = items.find((x) => x.id === itemId)!;
-  const [steps, setSteps] = useState(() => buildSteps(course, it, lang));
+  const [steps, setSteps] = useState(() => buildSteps(course, it, lang, useStore.getState().mistakes ?? []));
   const [pos, setPos] = useState(0);
   const stats = useRef(startStats());
   const [hearts, setHearts] = useState(stats.current.hearts);
   const [phase, setPhase] = useState<"play" | "dead" | "end">("play");
   const [quitting, setQuitting] = useState(false);
-  const [result, setResult] = useState<{ passed: boolean; earned: number; accuracy: number; secs: number; goalHit: boolean } | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
   const guide: GuideView = it.kind === "review" ? reviewGuide(lang) : guideFor(course, it.chapter, lang);
   const speech = !!course.speech;
 
@@ -62,6 +69,7 @@ function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Cou
     stats.current = r.stats;
     setHearts(r.stats.hearts);
     if (ok) sfx.correct(); else sfx.wrong();
+    if (isQuestion && step.id) store.answered(step.id, ok, !step.retry);
     if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
   const advance = () => {
@@ -72,9 +80,9 @@ function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Cou
   function finish() {
     const s = stats.current;
     const { passed, accuracy, earned, extra } = sessionOutcome(it, s, { alreadyDone: store.completed.includes(it.id), unitLessons: course.units[it.unit].lessons });
-    const goalHit = passed ? store.complete(it.id, earned, extra).goalHit : false;
+    const { goalHit, usedFreeze } = passed ? store.complete(it.id, earned, extra) : { goalHit: false, usedFreeze: false };
     if (passed) { sfx.win(); if (goalHit) sfx.goal(); } else sfx.lose();
-    setResult({ passed, earned, accuracy, secs: Math.round((Date.now() - s.started) / 1000), goalHit });
+    setResult({ passed, earned, accuracy, secs: Math.round((Date.now() - s.started) / 1000), goalHit, usedFreeze });
     setPhase("end");
   }
 
@@ -284,7 +292,7 @@ function TryIt({ html, chapter, lang }: { html: string; chapter?: string; lang: 
   return <div className="try-it" ref={ref} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
-function EndScreen({ it, result, correct, answered, onExit, onAgain }: { it: PathItem; result: { passed: boolean; earned: number; accuracy: number; secs: number; goalHit: boolean }; correct: number; answered: number; onExit(): void; onAgain(): void }) {
+function EndScreen({ it, result, correct, answered, onExit, onAgain }: { it: PathItem; result: Result; correct: number; answered: number; onExit(): void; onAgain(): void }) {
   const t = useT();
   const { passed } = result;
   const title = it.kind === "exam" ? (passed ? t.examPassed : t.examFailed) : it.kind === "review" ? t.reviewDone : t.lessonDone;
@@ -296,6 +304,7 @@ function EndScreen({ it, result, correct, answered, onExit, onAgain }: { it: Pat
       <h1>{title}</h1>
       {it.kind === "exam" && <p>{t.score(fd(correct), fd(answered))}</p>}
       {result.goalHit && <p className="goal-hit"><GoalRing size={28} /> {t.goalDone}</p>}
+      {result.usedFreeze && <p className="goal-hit">🛡️ {t.freezeUsed}</p>}
       <div className="end-stats">
         <div className="end-stat gold"><span>{t.totalXp}</span><strong><Icon name="gem" />{fd(result.earned)}</strong></div>
         <div className="end-stat green"><span>{t.accuracy}</span><strong>{fd(result.accuracy)}٪</strong></div>

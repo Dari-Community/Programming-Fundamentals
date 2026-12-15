@@ -1,7 +1,9 @@
 import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import type { CourseId, Lang } from "./content/schema";
-import { daysBetween, today } from "./lib/text";
+import { today } from "./lib/text";
+import { advanceStreak, streakOn, MAX_FREEZES } from "./lib/streak";
+import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
 import { setSoundEnabled } from "./lib/sound";
 
@@ -10,7 +12,8 @@ export const XP = { lesson: 20, review: 30, exam: 50, replay: 5 } as const;
 export const MAX_HEARTS = 5;
 
 export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
-interface Progress {
+/** Everything that belongs to the learner's progress (saved in exports and in the cloud). */
+export interface SyncedProgress {
   language: Lang | null;
   course: CourseId;
   completed: string[];
@@ -18,8 +21,16 @@ interface Progress {
   streak: { count: number; last: string };
   profile: Profile | null;
   today: { date: string; xp: number };
-  sound: boolean;
   bestStreak: number;
+  /** Ids of questions answered wrong (newest last), see lib/mistakes. */
+  mistakes: string[];
+  /** Streak freezes ready to cover a missed day (0 or 1). */
+  freezes: number;
+  /** When this progress last changed (ms since 1970); decides which copy is newer when merging. */
+  updatedAt: number;
+}
+interface Progress extends SyncedProgress {
+  sound: boolean;
 }
 interface Actions {
   setLanguage(l: Lang | null): void;
@@ -30,11 +41,18 @@ interface Actions {
   setSound(on: boolean): void;
   finishOnboarding(p: Profile, course: CourseId, skip: string[]): void;
   /** Record a finished item; returns the XP earned and whether today's goal was just reached. */
-  complete(id: string, xp: number, alsoComplete?: string[]): { goalHit: boolean };
+  complete(id: string, xp: number, alsoComplete?: string[]): { goalHit: boolean; usedFreeze: boolean };
+  /** Remember a wrong answer; a right answer on a first try clears it. */
+  answered(questionId: string, ok: boolean, firstTry: boolean): void;
+  /** Replace the progress with merged or imported progress (keeps device settings such as sound). */
+  applyProgress(p: SyncedProgress): void;
   reset(): void;
 }
 
-const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, sound: true, bestStreak: 0 };
+const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, sound: true, bestStreak: 0, mistakes: [], freezes: MAX_FREEZES, updatedAt: 0 };
+export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes", "updatedAt"] as const satisfies readonly (keyof SyncedProgress)[];
+export const syncedOf = (s: SyncedProgress): SyncedProgress => Object.fromEntries(SYNCED_KEYS.map((k) => [k, s[k]])) as unknown as SyncedProgress;
+const touch = () => ({ updatedAt: Date.now() });
 
 // v0.1 saved a plain object (and the first version used another key); read both so nobody loses progress.
 // Corrupt or hand-edited data must never crash the app: fall back to a fresh start instead.
@@ -60,38 +78,37 @@ export const progressStorage: StateStorage = {
 
 export const useStore = create<Progress & Actions>()(persist((set, get) => ({
   ...fresh,
-  setLanguage: (language) => set({ language }),
-  setCourse: (course) => set({ course }),
-  setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile })),
-  setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile })),
+  setLanguage: (language) => set({ language, ...touch() }),
+  setCourse: (course) => set({ course, ...touch() }),
+  setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile, ...touch() })),
+  setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile, ...touch() })),
   setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
-  setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile })),
-  finishOnboarding: (profile, course, skip) => set((s) => ({ profile, course, completed: [...new Set([...s.completed, ...skip])] })),
+  setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile, ...touch() })),
+  finishOnboarding: (profile, course, skip) => set((s) => ({ profile, course, completed: [...new Set([...s.completed, ...skip])], ...touch() })),
   complete(id, xp, alsoComplete = []) {
     const s = get(), d = today();
     const before = s.today.date === d ? s.today.xp : 0;
     const goalXp = GOALS[s.profile?.goal ?? 1].xp;
-    let streak = s.streak;
-    if (streak.last !== d) {
-      const diff = streak.last ? daysBetween(streak.last, d) : 99;
-      streak = { count: diff === 1 ? streak.count + 1 : 1, last: d };
-    }
+    const { streak, freezes, usedFreeze } = advanceStreak(s.streak, s.freezes ?? MAX_FREEZES, d);
     set({
       completed: [...new Set([...s.completed, id, ...alsoComplete])],
-      xp: s.xp + xp, streak, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp },
+      xp: s.xp + xp, streak, freezes, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp }, ...touch(),
     });
-    return { goalHit: before < goalXp && before + xp >= goalXp };
+    return { goalHit: before < goalXp && before + xp >= goalXp, usedFreeze };
   },
-  reset: () => set({ ...fresh, sound: get().sound }),
+  answered(questionId, ok, firstTry) {
+    const s = get();
+    if (!ok) set({ mistakes: addMistake(s.mistakes ?? [], questionId), ...touch() });
+    else if (firstTry && s.mistakes?.includes(questionId)) set({ mistakes: removeMistake(s.mistakes, questionId), ...touch() });
+  },
+  applyProgress: (p) => set(syncedOf(p)),
+  reset: () => set({ ...fresh, sound: get().sound, ...touch() }),
 }), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => progressStorage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }),
   onRehydrateStorage: () => (s) => { if (s) setSoundEnabled(s.sound !== false); } }));
 
 export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
 
 // Derived values.
-export const streakNow = (s: Progress) => {
-  if (!s.streak.last) return 0;
-  return daysBetween(s.streak.last, today()) <= 1 ? s.streak.count : 0;
-};
+export const streakNow = (s: Progress) => streakOn(s.streak, s.freezes ?? 0, today());
 export const xpToday = (s: Progress) => (s.today.date === today() ? s.today.xp : 0);
 export const goalOf = (s: Progress) => GOALS[s.profile?.goal ?? 1];

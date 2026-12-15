@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf } from "../store";
 import { Icon, GoalRing, Loading, useT, useCourse, useOutline, useLang, mascot, mascotImg, type IconName } from "../components/ui";
-import { fd } from "../lib/text";
+import { fd, today } from "../lib/text";
+import { freezeCovering } from "../lib/streak";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
 import { COURSE_IDS, characters, img, getOutline, type Course } from "../content";
@@ -56,7 +57,9 @@ function Stats({ className = "", onLang }: { className?: string; onLang(): void 
   return (
     <div className={`stats ${className}`}>
       <button className="stat lang" onClick={onLang} title={t.language}>{t.langName}</button>
-      <span className={`stat fire ${streakNow(s) ? "on" : ""}`} title={t.streak}><Icon name="fire" />{fd(streakNow(s))}</span>
+      <span className={`stat fire ${streakNow(s) ? "on" : ""}`} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
+        <Icon name="fire" />{fd(streakNow(s))}{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
+      </span>
       <span className="stat goal" title={t.dailyGoal}><GoalRing size={30} />{fd(xpToday(s))}/{fd(goalOf(s).xp)}</span>
       <span className="stat gem" title={t.xp}><Icon name="gem" />{fd(s.xp)}</span>
       <InstallButton compact />
@@ -130,7 +133,8 @@ function PathView({ course, onStart }: { course: Course; onStart(id: string): vo
   return (
     <>
       <CourseSwitch />
-      <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</div></div>
+      <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
+        {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
       {course.units.map((unit, u) => {
         const guide = guideFor(course, unit.id, lang);
         const unitItems = items.filter((it) => it.unit === u);
@@ -255,6 +259,10 @@ function Profile() {
 
       <h2 className="section-title">{t.stats}</h2>
       <div className="stat-grid">{box("fire", streakNow(s), t.streak, "fire")}{box("gem", s.xp, t.xp, "gem")}{box("star", totalLessons, t.lessons, "star")}{box("trophy", examsPassed, t.units, "trophy")}</div>
+      <div className={`card freeze-card ${s.freezes > 0 ? "ready" : ""}`}>
+        <span className="freeze-ic" aria-hidden="true">🛡️</span>
+        <div><strong>{t.freeze} · {s.freezes > 0 ? t.freezeReady : t.freezeEmpty}</strong><small>{t.freezeHint}</small></div>
+      </div>
 
       <h2 className="section-title">{t.progress}</h2>
       <div className="card course-progress">
