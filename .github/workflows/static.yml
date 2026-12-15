@@ -49,6 +49,9 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    # The main site is on Vercel (trybarfi.vercel.app). GitHub Pages is an optional mirror:
+    # if Pages is turned off in the repo settings, this job must not mark the whole run as failed.
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
