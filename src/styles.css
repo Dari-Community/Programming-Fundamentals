@@ -402,3 +402,4 @@ img { max-width: 100%; }
 .loading { display: grid; justify-items: center; gap: .5rem; padding: 3rem 1rem; text-align: center; color: var(--muted); font-weight: 700; }
 .loading img { width: 120px; animation: bob 1.6s ease-in-out infinite; }
 .loading p { margin: 0; line-height: 1.8; }
+.fb .almost b { font-weight: 900; }

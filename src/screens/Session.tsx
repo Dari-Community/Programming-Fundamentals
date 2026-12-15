@@ -3,7 +3,7 @@ import { useStore, MAX_HEARTS, XP } from "../store";
 import { PASS_PERCENT } from "../i18n/ui";
 import { Icon, GoalRing, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
 import { fd, pick, shuffle } from "../lib/text";
-import { isCorrect } from "../lib/grading";
+import { grade } from "../lib/grading";
 import { say } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { pathItems, type PathItem } from "../lib/path";
@@ -176,14 +176,15 @@ function useEnter(fn: () => void, active = true) {
   }, [active]);
 }
 
-function Feedback({ ok, message, hint, onNext }: { ok: boolean; message?: ReactNode; hint?: string; onNext(): void }) {
+function Feedback({ ok, message, hint, almost, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; onNext(): void }) {
   const t = useT();
   const [praise] = useState(() => pick(t.correct));
   return (
     <div className={`session-foot-inner ${ok ? "good" : "bad"}`}>
-      <div className="fb">
+      <div className="fb" role="status" aria-live="polite">
         <span className="fb-ic"><Icon name={ok ? "check" : "close"} /></span>
-        <div><strong>{ok ? praise : t.wrongTitle}</strong>
+        <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
+          {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
           {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}</div>
       </div>
       <ContinueButton onClick={onNext} danger={!ok} />
@@ -202,8 +203,9 @@ function QuestionStep({ step, frame, guide, onAnswer, onNext }: StepProps & { st
   const q = step.q;
   const [value, setValue] = useState<string | null>(null);
   const [ok, setOk] = useState<boolean | null>(null);
+  const [almost, setAlmost] = useState(false);
   useEffect(() => { if (q.speak) { const id = setTimeout(() => say(q.speak!), 250); return () => clearTimeout(id); } }, [q.speak]);
-  const check = () => { if (value === null || ok !== null || (q.type === "fill" && !value.trim())) return; const r = isCorrect(q, value); setOk(r); onAnswer(r); };
+  const check = () => { if (value === null || ok !== null || (q.type === "fill" && !value.trim())) return; const r = grade(q, value); setOk(r.correct); setAlmost(r.almost); onAnswer(r.correct); };
   useEnter(check, ok === null);
   useEffect(() => {
     if (q.type !== "mcq" || ok !== null) return;
@@ -226,7 +228,7 @@ function QuestionStep({ step, frame, guide, onAnswer, onNext }: StepProps & { st
         {q.intro && <small>{q.intro}</small>}<strong className="q">{q.prompt}</strong>
       </Speech>{control}</>,
     ok === null ? <button className="btn primary wide" disabled={value === null || (q.type === "fill" && !value.trim())} onClick={check}>{t.check}</button>
-      : <Feedback ok={ok} message={ok ? q.success : answerText} hint={ok ? undefined : q.retry} onNext={onNext} />,
+      : <Feedback ok={ok} message={ok ? q.success : answerText} hint={ok ? undefined : q.retry} almost={almost ? answerText : undefined} onNext={onNext} />,
   );
 }
 
