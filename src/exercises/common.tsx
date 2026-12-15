@@ -1,0 +1,64 @@
+// Shared parts of every exercise: the step types, the Continue button, Enter-to-continue and the feedback footer.
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Icon, useT } from "../components/ui";
+import { fd, pick } from "../lib/text";
+import type { GuideView } from "../guides";
+import type { Lesson, Question, UnitFile } from "../content/schema";
+import type { Phrase } from "../lib/exercises";
+
+export type Step =
+  | { kind: "intro" | "concept"; lesson: Lesson }
+  | { kind: "section"; section: Lesson["sections"][number] }
+  | { kind: "tryit"; html: string; chapter?: string }
+  | { kind: "question"; q: Question; id?: string; exam?: boolean; retry?: boolean }
+  | { kind: "match" | "order"; data: UnitFile["review"] }
+  | { kind: "pairs"; id: string; pairs: [string, string][] }
+  | { kind: "arrange"; id: string; phrase: Phrase; words: string[]; extra: string[] }
+  | { kind: "listen"; id: string; phrase: Phrase }
+  | { kind: "speak"; id: string; phrase: Phrase }
+  | { kind: "flash"; id: string; front: string; back: string; english?: boolean };
+
+/** Answers that count for combo, hearts and accuracy. */
+export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit"].includes(s.kind);
+
+export interface StepProps {
+  frame(body: ReactNode, footer: ReactNode, opts?: { mood?: "good" | "bad" }): ReactNode;
+  guide: GuideView; speech: boolean; quitting: boolean;
+  onAnswer(ok: boolean): void; onNext(): void;
+  /** Size of the combo a wrong answer just broke (0 when none), for the feedback footer. */
+  broke: number;
+}
+
+export function useEnter(fn: () => void, active = true) {
+  const ref = useRef(fn); ref.current = fn;
+  useEffect(() => {
+    if (!active) return;
+    const h = (e: KeyboardEvent) => { if (e.key === "Enter" && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); ref.current(); } };
+    const id = setTimeout(() => window.addEventListener("keydown", h), 0);
+    return () => { clearTimeout(id); window.removeEventListener("keydown", h); };
+  }, [active]);
+}
+
+export function ContinueButton({ onClick, disabled, danger = false, label }: { onClick(): void; disabled?: boolean; danger?: boolean; label?: string }) {
+  const t = useT();
+  useEnter(onClick, !disabled);
+  return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={onClick}>{label ?? t.continue}</button>;
+}
+
+export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; broke?: number; onNext(): void }) {
+  const t = useT();
+  const [praise] = useState(() => pick(t.correct));
+  return (
+    <div className={`session-foot-inner ${ok ? "good" : "bad"}`}>
+      <div className="fb" role="status" aria-live="polite">
+        <span className={`fb-ic ${ok ? "pop-in" : "wobble"}`}><Icon name={ok ? "check" : "close"} /></span>
+        <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
+          {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
+          {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
+          {!ok && broke >= 2 && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
+        </div>
+      </div>
+      <ContinueButton onClick={onNext} danger={!ok} />
+    </div>
+  );
+}

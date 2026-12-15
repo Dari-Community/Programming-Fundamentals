@@ -300,7 +300,7 @@ describe("finishing a run in the store (anti-exploit)", () => {
     expect(useStore.getState().freezes).toBe(2);
     expect(gemsOf(useStore.getState())).toBe(10);
     expect(useStore.getState().buy("heart-refill")).toBe("gems");
-    expect(useStore.getState().useHeartRefill()).toBe(false);
+    expect(useStore.getState().spendHeartRefill()).toBe(false);
   });
   it("merges two devices without minting gems or losing claims", () => {
     const a = parseProgress({ ...freshProgress(), gems: { earned: 100, spent: 80 }, achievements: ["xp100"], daily: { ...freshProgress().daily, date: "2026-12-15", claimed: ["d-xp50"] } });

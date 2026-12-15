@@ -5,7 +5,9 @@ import { registerSW } from "virtual:pwa-register";
 import "@fontsource-variable/vazirmatn/wght.css";
 import "./styles.css";
 import "./interactive.css";
+import "./game.css";
 import App from "./App";
+import { Toasts } from "./components/Celebrate";
 import { useT } from "./components/ui";
 import { cloudEnabled } from "./lib/supabase";
 
@@ -27,5 +29,6 @@ createRoot(document.getElementById("app")!).render(
   <StrictMode>
     <App />
     <OfflineToast />
+    <Toasts />
   </StrictMode>,
 );

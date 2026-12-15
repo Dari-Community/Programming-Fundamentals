@@ -17,6 +17,14 @@ const ICONS = {
   users: '<path fill="currentColor" d="M8 11a4 4 0 110-8 4 4 0 010 8zm8 0a3 3 0 110-6 3 3 0 010 6zM1 20c0-3.9 3.1-7 7-7s7 3.1 7 7zm15 0c0-2.2-.8-4.3-2.2-5.8A6 6 0 0123 20z"/>',
   user: '<path fill="currentColor" d="M12 12a5 5 0 110-10 5 5 0 010 10zm-9 10c0-5 4-8 9-8s9 3 9 8z"/>',
   close: '<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>',
+  bolt: '<path fill="currentColor" d="M13.5 2L4 13.5h6.5L9 22l10-12h-6.6z"/>',
+  shield: '<path fill="currentColor" d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/>',
+  cards: '<path fill="currentColor" d="M4 6a2 2 0 012-2h9a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2zm15 1.5l1.3.4a2 2 0 011.4 2.4l-2.6 9.6a2 2 0 01-1.2 1.3c.7-.6 1.1-1.4 1.1-2.4z"/>',
+  podium: '<path fill="currentColor" d="M9 6h6v15H9zM2 11h6v10H2zm14 3h6v7h-6zM12 1.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 3.8 11 3.5z"/>',
+  teacher: '<path fill="currentColor" d="M3 4h18v11H13l-4 4v-4H3zm4 4v2h10V8zm0 3v2h7v-2z"/>',
+  target: '<path fill="currentColor" d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 3a7 7 0 100 14 7 7 0 000-14zm0 3a4 4 0 110 8 4 4 0 010-8zm0 2.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>',
+  shop: '<path fill="currentColor" d="M4 4h16l1 5a3 3 0 01-5 2.2A3 3 0 0112 12a3 3 0 01-4-.8A3 3 0 013 9zm1 9.5A4.9 4.9 0 008 14a5 5 0 004-1.5 5 5 0 007.9 1V21H5z"/>',
+  send: '<path fill="currentColor" d="M3 11.5L21 3l-8.5 18-2.2-7.3z"/>',
 };
 export type IconName = keyof typeof ICONS;
 export const Icon = ({ name }: { name: IconName }) => (

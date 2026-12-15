@@ -131,7 +131,7 @@ interface Actions {
   ensureQuests(): void;
   claimQuest(id: string): { xp: number; gems: number } | null;
   buy(id: string): BuyProblem | null;
-  useHeartRefill(): boolean;
+  spendHeartRefill(): boolean;
   equip(p: Partial<SyncedProgress["equipped"]>): void;
   /** Unlock achievements already earned (silent: gems only, used for progress saved before achievements existed). */
   checkAchievements(silent?: boolean): string[];
@@ -375,7 +375,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       set({ ...patch, ...touch() });
       return null;
     },
-    useHeartRefill() {
+    spendHeartRefill() {
       const s = get();
       if (heartRefillsOf(s) <= 0) return false;
       set({ heartRefills: { ...s.heartRefills, used: s.heartRefills.used + 1 }, ...touch() });
