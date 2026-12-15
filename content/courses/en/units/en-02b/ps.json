@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: عمر، رنګ، a او an",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "How old",
+        "څو کلن"
+      ],
+      [
+        "Red",
+        "سور"
+      ],
+      [
+        "An apple",
+        "یوه مڼه"
+      ],
+      [
+        "Years old",
+        "کلن"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه یوه هګۍ خورم.»",
+    "order": [
+      "I",
+      "eat",
+      "an",
+      "egg."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Years old» څه مانا لري؟",
+      "speak": "Years old",
+      "options": [
+        "ځوان",
+        "زوړ",
+        "کلن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زوړ» په انګلیسي کوم دی؟",
+      "options": [
+        "How old",
+        "Old",
+        "Young"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Blue» څه مانا لري؟",
+      "speak": "Blue",
+      "options": [
+        "زرغون",
+        "شین",
+        "سپین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سپین» په انګلیسي کوم دی؟",
+      "options": [
+        "Red",
+        "White",
+        "Green"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«A cat» څه مانا لري؟",
+      "speak": "A cat",
+      "options": [
+        "یوه پیشو",
+        "هماغه (ټاکلی)",
+        "یوه هګۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«یوه هګۍ» په انګلیسي کوم دی؟",
+      "options": [
+        "An apple",
+        "An egg",
+        "The"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is a cat.» یعنې «دا یوه پیشو ده.».",
+      "speak": "This is a cat.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«How old are you?» یعنې «نیکه مې زوړ دی.».",
+      "speak": "How old are you?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سور»",
+      "answer": [
+        "red"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: سلام او پېژندنه",
+    "title": "بیاکتنه: سلام او روغبړ",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,16 +16,16 @@
         "څنګه یې؟"
       ],
       [
-        "Afghanistan",
-        "افغانستان"
+        "Good morning",
+        "سهار مو پخیر"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه له افغانستانه یم.»",
+    "orderTitle": "دا جمله جوړه کړه: «څنګه یې، ګلنازې؟»",
     "order": [
-      "I",
-      "am",
-      "from",
-      "Afghanistan."
+      "How",
+      "are",
+      "you,",
+      "Gulnaz?"
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«ستا په لیدو خوښ شوم» په انګلیسي کوم دی؟",
+      "options": [
+        "I am",
+        "Nice to meet you",
+        "I am from"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«I am fine» څه مانا لري؟",
       "speak": "I am fine",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Country» څه مانا لري؟",
-      "speak": "Country",
-      "options": [
-        "ښار",
-        "ژبه",
-        "هېواد"
-      ],
-      "answer": 2
-    },
-    {
       "type": "tf",
-      "prompt": "«Where are you from?» یعنې «ته له کومه ځایه یې؟».",
-      "speak": "Where are you from?",
+      "prompt": "«I am fine, thank you.» یعنې «ښه یم، مننه.».",
+      "speak": "I am fine, thank you.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «څنګه یې؟»",
+      "prompt": "په انګلیسي یې ولیکه: «زه یم»",
       "answer": [
-        "how are you?"
+        "i am"
       ]
     }
   ]

@@ -5,7 +5,7 @@ import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { haptic } from "../lib/haptics";
-import { pathItems, type PathItem } from "../lib/path";
+import { pathItems, doneChecker, examQuestions, findItem, type PathItem } from "../lib/path";
 import { outOfHearts, recordAnswer, regainHeart, sessionOutcome, startStats } from "../lib/session";
 import { questionId, reviewQuestions } from "../lib/mistakes";
 import { comboHit, comboMiss, startCombo, winsHeart, celebrates, celebrationLevel, noticesBreak, EXTRA_HEARTS_CAP, type Combo } from "../lib/combo";
@@ -37,7 +37,7 @@ function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly
     const again: Step[] = reviewQuestions(course, it.unit, mistakes).map(({ id, q }) => ({ kind: "question", q, id }));
     return [...again, { kind: "match", data }, { kind: "order", data }];
   }
-  if (it.kind === "exam") return course.unitFiles[it.chapter].exam.map((q, i) => ({ kind: "question", q, id: questionId(it.id, i), exam: true }));
+  if (it.kind === "exam") return examQuestions(course, it).map(({ q, id }) => ({ kind: "question", q, id, exam: true }));
   const lesson = course.lessons[it.id];
   const steps: Step[] = [{ kind: "intro", lesson }];
   if (lesson.concept.length) steps.push({ kind: "concept", lesson });
@@ -73,7 +73,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const store = useStore();
   const items = useMemo(() => pathItems(course), [course]);
   const practice = run.type === "practice";
-  const it = run.type === "path" ? items.find((x) => x.id === run.itemId) ?? null : null;
+  // Resolved once: a jump exam's list of skipped items must not change while it runs.
+  const [it] = useState(() => run.type === "path" ? findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)) : null);
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
   const [steps, setSteps] = useState<Step[]>(() => {
     const s = useStore.getState();

@@ -16,16 +16,16 @@
         "ایا ته یې"
       ],
       [
-        "An apple",
-        "یوه مڼه"
+        "You",
+        "ته"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه یوه هګۍ خورم.»",
+    "orderTitle": "دا جمله جوړه کړه: «ایا ته ښوونکی یې؟»",
     "order": [
-      "I",
-      "eat",
-      "an",
-      "egg."
+      "Are",
+      "you",
+      "a",
+      "teacher?"
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«موږ» په انګلیسي کوم دی؟",
+      "options": [
+        "Am",
+        "We",
+        "Are"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Not» څه مانا لري؟",
       "speak": "Not",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«A cat» څه مانا لري؟",
-      "speak": "A cat",
-      "options": [
-        "یوه پیشو",
-        "هماغه (ټاکلی)",
-        "یوه هګۍ"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«This is a cat.» یعنې «دا یوه پیشو ده.».",
-      "speak": "This is a cat.",
+      "prompt": "«He is not at home.» یعنې «هغه په کور کې نه دی.».",
+      "speak": "He is not at home.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «ایا ته یې»",
+      "prompt": "په انګلیسي یې ولیکه: «یم»",
       "answer": [
-        "are you"
+        "am"
       ]
     }
   ]

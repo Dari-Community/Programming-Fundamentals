@@ -27,12 +27,13 @@ export const outOfHearts = (s: SessionStats) => s.hearts <= 0;
 
 export interface Outcome { passed: boolean; accuracy: number; earned: number; extra: string[] }
 
-/** What finishing a session earns: XP (less for a replay), exams need PASS_PERCENT, a clean review opens its unit. */
+/** What finishing a session earns: XP (less for a replay), exams need PASS_PERCENT, a clean review opens its unit, a jump opens its section. */
 export function sessionOutcome(it: PathItem, s: SessionStats, opts: { alreadyDone: boolean; unitLessons: string[] }): Outcome {
   const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
   const passed = it.kind !== "exam" || accuracy >= PASS_PERCENT;
   if (!passed) return { passed, accuracy, earned: 0, extra: [] };
   const earned = opts.alreadyDone ? XP.replay : XP[it.kind];
-  const extra = it.kind === "review" && s.mistakes <= 2 ? opts.unitLessons : [];
+  // A clean review opens its unit's lessons; a passed jump exam marks everything it skipped as passed.
+  const extra = it.kind === "review" && s.mistakes <= 2 ? opts.unitLessons : it.kind === "exam" && it.covers ? it.covers : [];
   return { passed, accuracy, earned, extra };
 }

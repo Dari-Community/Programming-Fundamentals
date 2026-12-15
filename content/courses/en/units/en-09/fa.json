@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: شهر و راه",
+    "title": "مرور: شهر",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,24 +16,18 @@
         "در، داخل"
       ],
       [
-        "Left",
-        "چپ"
-      ],
-      [
-        "Train",
-        "ریل"
-      ],
-      [
-        "Car",
-        "موتر"
+        "Park",
+        "پارک"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «میدان هوایی کجاست؟»",
+    "orderTitle": "این جمله را بساز: «کتاب روی میز است.»",
     "order": [
-      "Where",
+      "The",
+      "book",
       "is",
+      "on",
       "the",
-      "airport?"
+      "table."
     ]
   },
   "exam": [
@@ -71,6 +65,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«دواخانه» به انگلیسی کدام است؟",
+      "options": [
+        "Library",
+        "Pharmacy",
+        "Market"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«On» یعنی چه؟",
       "speak": "On",
       "options": [
@@ -91,52 +95,9 @@
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«Right» یعنی چه؟",
-      "speak": "Right",
-      "options": [
-        "راست",
-        "نزدیک",
-        "دور"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Plane» یعنی چه؟",
-      "speak": "Plane",
-      "options": [
-        "بایسکل",
-        "طیاره",
-        "پیاده رفتن"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پیاده رفتن» به انگلیسی کدام است؟",
-      "options": [
-        "Walk",
-        "Train",
-        "Bicycle"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Airport» یعنی چه؟",
-      "speak": "Airport",
-      "options": [
-        "میدان هوایی",
-        "تکت",
-        "بکس"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«I have a ticket.» یعنی «من تکت دارم.».",
-      "speak": "I have a ticket.",
+      "prompt": "«The dog is under the bed.» یعنی «سگ زیر بستر است.».",
+      "speak": "The dog is under the bed.",
       "answer": true
     },
     {
@@ -147,9 +108,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «چپ»",
+      "prompt": "به انگلیسی بنویس: «کتابخانه»",
       "answer": [
-        "left"
+        "library"
       ]
     }
   ]

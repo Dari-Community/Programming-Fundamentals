@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: غذا و بازار",
+    "title": "مرور: غذا و نوشیدنی",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,24 +16,15 @@
         "سیب"
       ],
       [
-        "Potato",
-        "کچالو"
-      ],
-      [
-        "Breakfast",
-        "صبحانه"
-      ],
-      [
-        "Money",
-        "پول"
+        "Water",
+        "آب"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «این چند است؟»",
+    "orderTitle": "این جمله را بساز: «انگور شیرین است.»",
     "order": [
-      "How",
-      "much",
-      "is",
-      "this?"
+      "Grapes",
+      "are",
+      "sweet."
     ]
   },
   "exam": [
@@ -71,6 +62,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«بوره» به انگلیسی کدام است؟",
+      "options": [
+        "Milk",
+        "Sugar",
+        "Coffee"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Grapes» یعنی چه؟",
       "speak": "Grapes",
       "options": [
@@ -91,52 +92,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Tomato» یعنی چه؟",
-      "speak": "Tomato",
-      "options": [
-        "بادنجان رومی",
-        "پیاز",
-        "زردک"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Lunch» یعنی چه؟",
-      "speak": "Lunch",
-      "options": [
-        "نان چاشت",
-        "نان شب",
-        "خوشمزه"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«خوشمزه» به انگلیسی کدام است؟",
-      "options": [
-        "Breakfast",
-        "Delicious",
-        "Dinner"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«How much?» یعنی چه؟",
-      "speak": "How much?",
-      "options": [
-        "چند؟",
-        "خریدن",
-        "دکان"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«I want to buy bread.» یعنی «می‌خواهم نان بخرم.».",
-      "speak": "I want to buy bread.",
+      "prompt": "«I eat an apple.» یعنی «من یک سیب می‌خورم.».",
+      "speak": "I eat an apple.",
       "answer": true
     },
     {
@@ -147,9 +105,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «کچالو»",
+      "prompt": "به انگلیسی بنویس: «شیر»",
       "answer": [
-        "potato"
+        "milk"
       ]
     }
   ]

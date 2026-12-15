@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: پوښتنه او منفي",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Don't",
+        "نه کوم"
+      ],
+      [
+        "Do you",
+        "ایا ته... کوې"
+      ],
+      [
+        "What",
+        "څه"
+      ],
+      [
+        "Doesn't",
+        "نه کوي"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «نوم دې څه دی؟»",
+    "order": [
+      "What",
+      "is",
+      "your",
+      "name?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Doesn't» څه مانا لري؟",
+      "speak": "Doesn't",
+      "options": [
+        "نه کوي",
+        "تل",
+        "هېڅکله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅکله» په انګلیسي کوم دی؟",
+      "options": [
+        "Don't",
+        "Always",
+        "Never"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Does she» څه مانا لري؟",
+      "speak": "Does she",
+      "options": [
+        "معمولاً",
+        "ایا هغه... کوي",
+        "کله کله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کله کله» په انګلیسي کوم دی؟",
+      "options": [
+        "Sometimes",
+        "Do you",
+        "Usually"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Where» څه مانا لري؟",
+      "speak": "Where",
+      "options": [
+        "څوک",
+        "ولې",
+        "چېرته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ولې» په انګلیسي کوم دی؟",
+      "options": [
+        "What",
+        "Who",
+        "Why"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the school?» یعنې «ښوونځی چېرته دی؟».",
+      "speak": "Where is the school?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't like coffee.» یعنې «زه تل چای څښم.».",
+      "speak": "I don't like coffee.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ایا ته... کوې»",
+      "answer": [
+        "do you"
+      ]
+    }
+  ]
+}

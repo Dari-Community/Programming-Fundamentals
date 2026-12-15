@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: سلام و آشنایی",
+    "title": "مرور: سلام و احوال‌پرسی",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,16 +16,16 @@
         "چطور هستی؟"
       ],
       [
-        "Afghanistan",
-        "افغانستان"
+        "Good morning",
+        "صبح بخیر"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من از افغانستان هستم.»",
+    "orderTitle": "این جمله را بساز: «چطور هستی، گلناز؟»",
     "order": [
-      "I",
-      "am",
-      "from",
-      "Afghanistan."
+      "How",
+      "are",
+      "you,",
+      "Gulnaz?"
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«از دیدنت خوشحالم» به انگلیسی کدام است؟",
+      "options": [
+        "I am",
+        "Nice to meet you",
+        "I am from"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«I am fine» یعنی چه؟",
       "speak": "I am fine",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Country» یعنی چه؟",
-      "speak": "Country",
-      "options": [
-        "شهر",
-        "زبان",
-        "کشور"
-      ],
-      "answer": 2
-    },
-    {
       "type": "tf",
-      "prompt": "«Where are you from?» یعنی «تو از کجا هستی؟».",
-      "speak": "Where are you from?",
+      "prompt": "«I am fine, thank you.» یعنی «خوبم، تشکر.».",
+      "speak": "I am fine, thank you.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «چطور هستی؟»",
+      "prompt": "به انگلیسی بنویس: «من هستم»",
       "answer": [
-        "how are you?"
+        "i am"
       ]
     }
   ]

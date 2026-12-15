@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: زما کور",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Kitchen",
+        "پخلنځی"
+      ],
+      [
+        "There is",
+        "شته (یو)"
+      ],
+      [
+        "This",
+        "دا"
+      ],
+      [
+        "Bathroom",
+        "تشناب"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا یو کتاب دی.»",
+    "order": [
+      "This",
+      "is",
+      "a",
+      "book."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Bathroom» څه مانا لري؟",
+      "speak": "Bathroom",
+      "options": [
+        "د خوب کوټه",
+        "تشناب",
+        "باغچه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باغچه» په انګلیسي کوم دی؟",
+      "options": [
+        "Kitchen",
+        "Bedroom",
+        "Garden"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«There are» څه مانا لري؟",
+      "speak": "There are",
+      "options": [
+        "څوکۍ",
+        "مېز",
+        "شته (څو)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مېز» په انګلیسي کوم دی؟",
+      "options": [
+        "There is",
+        "Table",
+        "Chair"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» څه مانا لري؟",
+      "speak": "That",
+      "options": [
+        "هو",
+        "هغه",
+        "نه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» په انګلیسي کوم دی؟",
+      "options": [
+        "No",
+        "This",
+        "Yes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«That is my bag.» یعنې «هغه زما بکس دی.».",
+      "speak": "That is my bag.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mother is in the kitchen.» یعنې «موږ یوه باغچه لرو.».",
+      "speak": "Mother is in the kitchen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شته (یو)»",
+      "answer": [
+        "there is"
+      ]
+    }
+  ]
+}

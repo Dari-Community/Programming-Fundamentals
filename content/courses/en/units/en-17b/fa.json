@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سؤال و منفی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Don't",
+        "نمی‌کنم"
+      ],
+      [
+        "Do you",
+        "آیا تو... می‌کنی"
+      ],
+      [
+        "What",
+        "چه"
+      ],
+      [
+        "Doesn't",
+        "نمی‌کند"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «نامت چیست؟»",
+    "order": [
+      "What",
+      "is",
+      "your",
+      "name?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Doesn't» یعنی چه؟",
+      "speak": "Doesn't",
+      "options": [
+        "نمی‌کند",
+        "همیشه",
+        "هیچ‌وقت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هیچ‌وقت» به انگلیسی کدام است؟",
+      "options": [
+        "Don't",
+        "Always",
+        "Never"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Does she» یعنی چه؟",
+      "speak": "Does she",
+      "options": [
+        "معمولاً",
+        "آیا او... می‌کند",
+        "گاهی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«گاهی» به انگلیسی کدام است؟",
+      "options": [
+        "Sometimes",
+        "Do you",
+        "Usually"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Where» یعنی چه؟",
+      "speak": "Where",
+      "options": [
+        "کی",
+        "چرا",
+        "کجا"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چرا» به انگلیسی کدام است؟",
+      "options": [
+        "What",
+        "Who",
+        "Why"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the school?» یعنی «مکتب کجاست؟».",
+      "speak": "Where is the school?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't like coffee.» یعنی «من همیشه چای می‌نوشم.».",
+      "speak": "I don't like coffee.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آیا تو... می‌کنی»",
+      "answer": [
+        "do you"
+      ]
+    }
+  ]
+}

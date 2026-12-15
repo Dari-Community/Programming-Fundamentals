@@ -16,16 +16,16 @@
         "گرم"
       ],
       [
-        "Spring",
-        "بهار"
+        "Shoes",
+        "بوت"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «نوروز در بهار است.»",
+    "orderTitle": "این جمله را بساز: «امروز هوا سرد است.»",
     "order": [
-      "Nowruz",
+      "It",
       "is",
-      "in",
-      "spring."
+      "cold",
+      "today."
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«پوشیدن» به انگلیسی کدام است؟",
+      "options": [
+        "Dress",
+        "Socks",
+        "Wear"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
       "prompt": "«Cold» یعنی چه؟",
       "speak": "Cold",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 0
     },
     {
-      "type": "mcq",
-      "prompt": "«Summer» یعنی چه؟",
-      "speak": "Summer",
-      "options": [
-        "خزان",
-        "تابستان",
-        "زمستان"
-      ],
-      "answer": 1
-    },
-    {
       "type": "tf",
-      "prompt": "«Summer is hot.» یعنی «تابستان گرم است.».",
-      "speak": "Summer is hot.",
+      "prompt": "«Barfi loves snow.» یعنی «برفی برف را دوست دارد.».",
+      "speak": "Barfi loves snow.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «گرم»",
+      "prompt": "به انگلیسی بنویس: «پیراهن زنانه»",
       "answer": [
-        "hot"
+        "dress"
       ]
     }
   ]

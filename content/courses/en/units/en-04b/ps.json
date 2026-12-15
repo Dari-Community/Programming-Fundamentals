@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: سابه، خواړه او بازار",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Potato",
+        "کچالو"
+      ],
+      [
+        "Breakfast",
+        "سهارنی"
+      ],
+      [
+        "Money",
+        "پیسې"
+      ],
+      [
+        "Tomato",
+        "رومي بانجان"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا په څو دی؟»",
+    "order": [
+      "How",
+      "much",
+      "is",
+      "this?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomato» څه مانا لري؟",
+      "speak": "Tomato",
+      "options": [
+        "پیاز",
+        "رومي بانجان",
+        "ګازره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګازره» په انګلیسي کوم دی؟",
+      "options": [
+        "Potato",
+        "Carrot",
+        "Onion"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Lunch» څه مانا لري؟",
+      "speak": "Lunch",
+      "options": [
+        "د ماښام ډوډۍ",
+        "د غرمې ډوډۍ",
+        "خوندور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوندور» په انګلیسي کوم دی؟",
+      "options": [
+        "Breakfast",
+        "Dinner",
+        "Delicious"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How much?» څه مانا لري؟",
+      "speak": "How much?",
+      "options": [
+        "اخیستل",
+        "دوکان",
+        "څومره؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دوکان» په انګلیسي کوم دی؟",
+      "options": [
+        "Money",
+        "Shop",
+        "Buy"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to buy bread.» یعنې «غواړم ډوډۍ واخلم.».",
+      "speak": "I want to buy bread.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like potatoes.» یعنې «مهرباني وکړه دوه پیازونه واخله.».",
+      "speak": "I like potatoes.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «سهارنی»",
+      "answer": [
+        "breakfast"
+      ]
+    }
+  ]
+}

@@ -16,17 +16,16 @@
         "وقت"
       ],
       [
-        "Get up",
-        "بیدار شدن"
+        "Tomorrow",
+        "فردا"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من ساعت شش بیدار می‌شوم.»",
+    "orderTitle": "این جمله را بساز: «ساعت چند است؟»",
     "order": [
-      "I",
-      "get",
-      "up",
-      "at",
-      "six."
+      "What",
+      "time",
+      "is",
+      "it?"
     ]
   },
   "exam": [
@@ -64,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«سال» به انگلیسی کدام است؟",
+      "options": [
+        "Month",
+        "Birthday",
+        "Year"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
       "prompt": "«Morning» یعنی چه؟",
       "speak": "Morning",
       "options": [
@@ -84,20 +93,9 @@
       "answer": 0
     },
     {
-      "type": "mcq",
-      "prompt": "«Wash» یعنی چه؟",
-      "speak": "Wash",
-      "options": [
-        "خوابیدن",
-        "شستن",
-        "هر روز"
-      ],
-      "answer": 1
-    },
-    {
       "type": "tf",
-      "prompt": "«I wash my face.» یعنی «من رویم را می‌شویم.».",
-      "speak": "I wash my face.",
+      "prompt": "«It is seven o'clock.» یعنی «ساعت هفت است.».",
+      "speak": "It is seven o'clock.",
       "answer": true
     },
     {
@@ -108,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «وقت»",
+      "prompt": "به انگلیسی بنویس: «ماه»",
       "answer": [
-        "time"
+        "month"
       ]
     }
   ]

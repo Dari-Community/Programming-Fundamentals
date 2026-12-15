@@ -16,17 +16,16 @@
         "وخت"
       ],
       [
-        "Get up",
-        "پاڅېدل"
+        "Tomorrow",
+        "سبا"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه په شپږو بجو پاڅېږم.»",
+    "orderTitle": "دا جمله جوړه کړه: «څو بجې دي؟»",
     "order": [
-      "I",
-      "get",
-      "up",
-      "at",
-      "six."
+      "What",
+      "time",
+      "is",
+      "it?"
     ]
   },
   "exam": [
@@ -64,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«کال» په انګلیسي کوم دی؟",
+      "options": [
+        "Month",
+        "Birthday",
+        "Year"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
       "prompt": "«Morning» څه مانا لري؟",
       "speak": "Morning",
       "options": [
@@ -84,20 +93,9 @@
       "answer": 0
     },
     {
-      "type": "mcq",
-      "prompt": "«Wash» څه مانا لري؟",
-      "speak": "Wash",
-      "options": [
-        "ویده کېدل",
-        "مینځل",
-        "هره ورځ"
-      ],
-      "answer": 1
-    },
-    {
       "type": "tf",
-      "prompt": "«I wash my face.» یعنې «زه خپل مخ مینځم.».",
-      "speak": "I wash my face.",
+      "prompt": "«It is seven o'clock.» یعنې «اووه بجې دي.».",
+      "speak": "It is seven o'clock.",
       "answer": true
     },
     {
@@ -108,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «وخت»",
+      "prompt": "په انګلیسي یې ولیکه: «میاشت»",
       "answer": [
-        "time"
+        "month"
       ]
     }
   ]

@@ -4,7 +4,7 @@ import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, t
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
 import { levelOf } from "../lib/levels";
-import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
+import { pathItems, currentItemId, isUnlocked, doneChecker, sectionUnlocked, JUMP_PREFIX, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
 import { groupOf, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
@@ -37,8 +37,8 @@ const MAX_OFFSET = 70;
 
 function usePath(course: Course) {
   const completed = useStore((s) => s.completed);
-  const done = useMemo(() => { const set = new Set(completed); return (id: string) => set.has(id); }, [completed]);
   const items = useMemo(() => pathItems(course), [course]);
+  const done = useMemo(() => doneChecker(items, completed), [items, completed]);
   return { course, items, done, current: currentItemId(items, done) };
 }
 
@@ -204,7 +204,8 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
     return () => { clearTimeout(id); document.removeEventListener("click", close); document.removeEventListener("keydown", key); };
   }, [pop]);
 
-  const title = (it: PathItem) => (it.kind === "lesson" ? course.lessons[it.id].title : it.kind === "review" ? t.review : t.exam);
+  const title = (it: PathItem) => (it.kind === "lesson" ? course.lessons[it.id].title : it.kind === "review" ? t.review : it.scope === "final" ? t.finalExam : t.exam);
+  const multi = course.sections.length > 1;
   const g = goalOf(s);
   return (
     <>
@@ -212,7 +213,38 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
         {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
       <div className="mobile-widget"><StreakWidget onOpen={onStreak} /></div>
       <QuestPeek onQuests={onQuests} />
-      {course.groups.map((group, g) => {
+      {course.sections.map((sec, si) => {
+        const secItems = items.filter((it) => it.section === si);
+        const secDone = secItems.filter((it) => done(it.id)).length;
+        const open = sectionUnlocked(items, si, done);
+        const next = course.sections[si + 1];
+        const head = multi && (
+          <header className={`section-head ${open ? "" : "locked"} ${secDone === secItems.length ? "complete" : ""}`}>
+            <span className="section-level">{sec.level}</span>
+            <div><small>{t.sectionN(fd(si + 1))} · {t.unitProgress(fd(secDone), fd(secItems.length))}</small><h2>{sec.title}</h2>
+              {!open && <p>{sec.description}</p>}
+              <AnimatedBar pct={secItems.length ? secDone / secItems.length : 0} className="section-bar" label={t.unitProgress(fd(secDone), fd(secItems.length))} /></div>
+            {!open && <Icon name="lock" />}
+          </header>
+        );
+        // Only the first locked section explains the jump; the ones after it keep a small button.
+        const firstLocked = si > 0 && sectionUnlocked(items, si - 1, done);
+        if (!open) return (
+          <section key={sec.id} className="section locked" aria-label={`${t.sectionN(fd(si + 1))}: ${sec.title}`}>
+            {head}
+            <div className={`jump-card ${firstLocked ? "" : "compact"}`}>
+              {firstLocked && <p><strong>{t.jumpQ}</strong> {t.sectionLocked}</p>}
+              <small>{t.chaptersN(fd(sec.units.length))} · {t.lessonsN(fd(sec.units.reduce((n, u) => n + course.units[u].lessons.length, 0)))}</small>
+              <button className={`btn ${firstLocked ? "primary" : ""} jump-btn`} onClick={() => onStart(`${JUMP_PREFIX}${sec.id}`)}>{t.jumpHere}</button>
+              {firstLocked && <small className="jump-hint">{t.jumpHint}</small>}
+            </div>
+          </section>
+        );
+        return (
+          <section key={sec.id} className="section" aria-label={multi ? `${t.sectionN(fd(si + 1))}: ${sec.title}` : undefined}>
+            {head}
+      {sec.groups.map((g) => {
+        const group = course.groups[g];
         const first = course.units[group.units[0]];
         const groupItems = items.filter((it) => group.units.includes(it.unit));
         const doneCount = groupItems.filter((it) => done(it.id)).length;
@@ -240,7 +272,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                       const x = OFFSETS[i % 8] * dir;
                       const status = done(it.id) ? "done" : it.id === current ? "current" : "locked";
                       const ic: IconName = status === "locked" ? (it.kind === "exam" ? "trophy" : "lock") : status === "done" && it.kind === "lesson" ? "check" : it.kind === "exam" ? "trophy" : it.kind === "review" ? "dumbbell" : "star";
-                      const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? "legendary" : "";
+                      const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? `legendary${it.scope === "final" ? " final" : ""}` : "";
                       // The chapter's guide stands beside the node furthest out, on the opposite side, so it never covers a node.
                       const showMascot = !mascotPlaced && Math.abs(x) === MAX_OFFSET;
                       if (showMascot) mascotPlaced = true;
@@ -262,9 +294,19 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
           </section>
         );
       })}
+            {next && secDone < secItems.length && (
+              <div className="jump-card end">
+                <p><strong>{t.jumpQ}</strong> {t.jumpEnd}</p>
+                <button className="btn jump-btn" onClick={() => onStart(`${JUMP_PREFIX}${next.id}`)}>{t.jumpHere}</button>
+                <small className="jump-hint">{t.jumpHint}</small>
+              </div>
+            )}
+          </section>
+        );
+      })}
       {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
       {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[groupOf(course, pop.it.unit) % 8]}
-        sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
+        sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${pop.it.kind === "exam" && pop.it.scope === "final" ? course.sections[pop.it.section].title : course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
     </>
   );
 }

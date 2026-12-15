@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: سرگرمی و آخر هفته",
+    "title": "مرور: سرگرمی و ورزش",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,20 +16,17 @@
         "شنا کردن"
       ],
       [
-        "Visit",
-        "دیدن کردن"
-      ],
-      [
-        "Will",
-        "خواهم (آینده)"
+        "Hate",
+        "نفرت داشتن"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «به تو زنگ خواهم زد.»",
+    "orderTitle": "این جمله را بساز: «ما جمعه کرکت بازی می‌کنیم.»",
     "order": [
-      "I",
-      "will",
-      "call",
-      "you."
+      "We",
+      "play",
+      "cricket",
+      "on",
+      "Friday."
     ]
   },
   "exam": [
@@ -67,6 +64,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«نقاشی کردن» به انگلیسی کدام است؟",
+      "options": [
+        "Draw",
+        "Play",
+        "Music"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Run» یعنی چه؟",
       "speak": "Run",
       "options": [
@@ -87,41 +94,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Friend» یعنی چه؟",
-      "speak": "Friend",
-      "options": [
-        "میله",
-        "دوست",
-        "استراحت"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Plan» یعنی چه؟",
-      "speak": "Plan",
-      "options": [
-        "هفتهٔ آینده",
-        "به‌زودی",
-        "برنامه"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«به‌زودی» به انگلیسی کدام است؟",
-      "options": [
-        "Soon",
-        "Will",
-        "Next week"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«See you soon.» یعنی «به‌زودی می‌بینمت.».",
-      "speak": "See you soon.",
+      "prompt": "«I run every morning.» یعنی «من هر صبح می‌دوم.».",
+      "speak": "I run every morning.",
       "answer": true
     },
     {
@@ -132,9 +107,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «شنا کردن»",
+      "prompt": "به انگلیسی بنویس: «بازی کردن»",
       "answer": [
-        "swim"
+        "play"
       ]
     }
   ]

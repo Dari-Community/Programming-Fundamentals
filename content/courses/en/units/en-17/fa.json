@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: حال ساده",
+    "title": "مرور: هر روز",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -12,20 +12,21 @@
         "زندگی کردن"
       ],
       [
-        "Don't",
-        "نمی‌کنم"
+        "Get up",
+        "بیدار شدن"
       ],
       [
-        "Do you",
-        "آیا تو... می‌کنی"
+        "Go",
+        "رفتن"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «آیا سیب را دوست داری؟»",
+    "orderTitle": "این جمله را بساز: «من ساعت شش بیدار می‌شوم.»",
     "order": [
-      "Do",
-      "you",
-      "like",
-      "apples?"
+      "I",
+      "get",
+      "up",
+      "at",
+      "six."
     ]
   },
   "exam": [
@@ -63,40 +64,39 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Doesn't» یعنی چه؟",
-      "speak": "Doesn't",
+      "prompt": "«دوست داشتن» به انگلیسی کدام است؟",
       "options": [
-        "نمی‌کند",
-        "همیشه",
-        "هیچ‌وقت"
+        "Like",
+        "Live",
+        "Study"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«هیچ‌وقت» به انگلیسی کدام است؟",
+      "prompt": "«Wash» یعنی چه؟",
+      "speak": "Wash",
       "options": [
-        "Never",
-        "Don't",
-        "Always"
+        "شستن",
+        "خوابیدن",
+        "هر روز"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Does she» یعنی چه؟",
-      "speak": "Does she",
+      "prompt": "«هر روز» به انگلیسی کدام است؟",
       "options": [
-        "آیا او... می‌کند",
-        "معمولاً",
-        "گاهی"
+        "Get up",
+        "Every day",
+        "Sleep"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Yes, I do.» یعنی «بله، دوست دارم.».",
-      "speak": "Yes, I do.",
+      "prompt": "«I wash my face.» یعنی «من رویم را می‌شویم.».",
+      "speak": "I wash my face.",
       "answer": true
     },
     {
@@ -107,9 +107,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «نمی‌کنم»",
+      "prompt": "به انگلیسی بنویس: «زندگی کردن»",
       "answer": [
-        "don't"
+        "live"
       ]
     }
   ]

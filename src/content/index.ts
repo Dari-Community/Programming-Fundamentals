@@ -12,7 +12,9 @@ const packFiles = import.meta.glob<Pack>("./packs/*-*.ts", { import: "default" }
 export interface Unit { id: string; title: string; description: string; lessons: string[] }
 /** One big unit on the path: one or more chapters (units) shown together. */
 export interface UnitGroup { id: string; title: string; description: string; units: number[] }
-export interface CourseOutline { id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[] }
+/** One level of the course (for example English A1): its units by index and its big units (groups) by index. */
+export interface Section { id: string; level: string; title: string; description: string; units: number[]; groups: number[] }
+export interface CourseOutline { id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[]; sections: Section[] }
 export interface Course extends CourseOutline {
   lessons: Record<string, Lesson>;
   unitFiles: Record<string, UnitFile>;
@@ -31,7 +33,17 @@ export function getOutline(id: CourseId, lang: Lang): CourseOutline {
       groups: meta.groups
         ? meta.groups.map((g) => ({ id: g.id, title: g.title[lang], description: g.description[lang], units: g.units.map((id) => meta.units.findIndex((u) => u.id === id)) }))
         : meta.units.map((u, i) => ({ id: u.id, title: u.title[lang], description: u.description[lang], units: [i] })),
+      sections: [],
     });
+    const o = outlines.get(k)!;
+    const unitIndex = (id: string) => meta.units.findIndex((u) => u.id === id);
+    o.sections = meta.sections
+      ? meta.sections.map((sec) => {
+          const units = sec.units.map(unitIndex);
+          return { id: sec.id, level: sec.level[lang], title: sec.title[lang], description: sec.description[lang], units,
+            groups: o.groups.map((g, gi) => (units.includes(g.units[0]) ? gi : -1)).filter((gi) => gi >= 0) };
+        })
+      : [{ id: "all", level: "", title: o.name, description: "", units: meta.units.map((_, i) => i), groups: o.groups.map((_, gi) => gi) }];
   }
   return outlines.get(k)!;
 }
@@ -61,6 +73,8 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
 export const COURSE_IDS: CourseId[] = ["code", "en"];
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
+/** The section a chapter belongs to. */
+export const sectionOf = (course: CourseOutline, unit: number) => Math.max(0, course.sections.findIndex((s) => s.units.includes(unit)));
 export const characters = charactersJson as Characters;
 export const demoStrings = demoStringsJson as Record<Lang, Record<string, string>>;
 export const img = (file: string) => `${import.meta.env.BASE_URL}img/${file}`;

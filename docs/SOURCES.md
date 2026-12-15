@@ -1,0 +1,33 @@
+# Sources for Barfi lessons
+
+Barfi's lessons are written from scratch in Persian (Dari) and Pashto. The references below decide **what**
+is taught and **in which order** (levels, topics, vocabulary); no text, example or exercise is copied from
+them. Exercises are original and are checked by `src/content/solvable.test.ts` and `src/content/content.test.ts`.
+
+## English (sections by CEFR level)
+- Council of Europe, *Common European Framework of Reference for Languages (CEFR)*, global scale and
+  self-assessment descriptors: <https://www.coe.int/en/web/common-european-framework-reference-languages>
+  (decides what each section A1, A2, B1, B2 asks the learner to do).
+- Cambridge English, *English Vocabulary Profile*: <https://www.englishprofile.org/wordlists/evp>
+  (used to check that each word is taught at or near its CEFR level).
+- British Council, *LearnEnglish* grammar and vocabulary by level: <https://learnenglish.britishcouncil.org/>
+  (topic order: greetings, family, daily routine, past and future, and so on).
+
+## Programming
+- MDN Web Docs, *Learn web development*: <https://developer.mozilla.org/en-US/docs/Learn>
+- Python Software Foundation, *The Python Tutorial*: <https://docs.python.org/3/tutorial/>
+- Harvard CS50, *Introduction to Computer Science*: <https://cs50.harvard.edu/x/>
+- freeCodeCamp curriculum: <https://www.freecodecamp.org/learn>
+
+## Data science
+- Kaggle Learn (Python, Pandas, Intro to Machine Learning, Data Visualization): <https://www.kaggle.com/learn>
+- pandas documentation, *Getting started* and *User Guide*: <https://pandas.pydata.org/docs/>
+- NumPy documentation, *NumPy: the absolute basics for beginners*: <https://numpy.org/doc/stable/user/absolute_beginners.html>
+- Google, *Machine Learning Crash Course*: <https://developers.google.com/machine-learning/crash-course>
+- Diez, Çetinkaya-Rundel and Barr, *OpenIntro Statistics* (free textbook): <https://www.openintro.org/book/os/>
+
+## How lessons are built
+- English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
+  `scripts/en_a1_data.py` and `scripts/en_more_data.py`).
+- Programming: `scripts/build_code.py` with `scripts/code_more_data.py`; hand-written chapters keep their own files.
+- Every chapter has exactly three lessons, then a review and an exam; every section ends with a final exam.

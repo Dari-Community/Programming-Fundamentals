@@ -50,12 +50,15 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
         <header className="cs-head">
           <h2>{t.courses[id][1]}</h2>
           <p>{t.courses[id][2]}</p>
-          <div className="cs-totals"><span>{t.unitsN(fd(course.groups.length))}</span><span>{t.chaptersN(fd(course.units.length))}</span><span>{t.lessonsN(fd(lessonCount))}</span></div>
+          <div className="cs-totals">{course.sections.length > 1 && <span>{t.sectionsN(fd(course.sections.length))}</span>}<span>{t.unitsN(fd(course.groups.length))}</span><span>{t.chaptersN(fd(course.units.length))}</span><span>{t.lessonsN(fd(lessonCount))}</span></div>
           <AnimatedBar pct={lessonCount ? lessonsDone / lessonCount : 0} label={t.lessonsDoneOf(fd(lessonsDone), fd(lessonCount))} />
           <small>{t.lessonsDoneOf(fd(lessonsDone), fd(lessonCount))}</small>
         </header>
         <div className="cs-groups">
-          {course.groups.map((g, gi) => {
+          {course.sections.map((sec, si) => (<div key={sec.id} className="cs-section">
+          {course.sections.length > 1 && <h3 className="cs-section-head"><span className="section-level">{sec.level}</span><span>{t.sectionN(fd(si + 1))} · {sec.title}</span></h3>}
+          {sec.groups.map((gi) => {
+            const g = course.groups[gi];
             const units = g.units.map((u) => course.units[u]);
             const n = units.reduce((a, u) => a + u.lessons.length, 0);
             return (
@@ -69,6 +72,7 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
               </article>
             );
           })}
+          </div>))}
         </div>
         <div className="cs-foot">
           {s.course === id

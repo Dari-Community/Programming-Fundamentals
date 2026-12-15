@@ -1,69 +1,54 @@
 {
   "review": {
-    "title": "مرور: حیوانات و طبیعت",
+    "title": "مرور: فصل‌ها و طبیعت",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Cat",
-        "پشک"
-      ],
-      [
-        "Sheep",
-        "گوسفند"
+        "Spring",
+        "بهار"
       ],
       [
         "Mountain",
         "کوه"
       ],
       [
-        "Big",
-        "بزرگ"
+        "Cat",
+        "پشک"
       ],
       [
-        "Long",
-        "دراز"
+        "Summer",
+        "تابستان"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «مویش دراز است.»",
+    "orderTitle": "این جمله را بساز: «پشک خواب است.»",
     "order": [
-      "Her",
-      "hair",
+      "The",
+      "cat",
       "is",
-      "long."
+      "sleeping."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Dog» یعنی چه؟",
-      "speak": "Dog",
+      "prompt": "«Summer» یعنی چه؟",
+      "speak": "Summer",
       "options": [
-        "سگ",
-        "اسپ",
-        "پرنده"
+        "خزان",
+        "زمستان",
+        "تابستان"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«پرنده» به انگلیسی کدام است؟",
+      "prompt": "«زمستان» به انگلیسی کدام است؟",
       "options": [
-        "Bird",
-        "Cat",
-        "Horse"
+        "Spring",
+        "Winter",
+        "Autumn"
       ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Cow» یعنی چه؟",
-      "speak": "Cow",
-      "options": [
-        "گاو",
-        "مرغ",
-        "بز"
-      ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
@@ -88,46 +73,35 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Small» یعنی چه؟",
-      "speak": "Small",
+      "prompt": "«Dog» یعنی چه؟",
+      "speak": "Dog",
       "options": [
-        "تیز",
-        "کوچک",
-        "قوی"
+        "سگ",
+        "اسپ",
+        "پرنده"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Short» یعنی چه؟",
-      "speak": "Short",
+      "prompt": "«پرنده» به انگلیسی کدام است؟",
       "options": [
-        "باز",
-        "کوتاه",
-        "بسته"
+        "Bird",
+        "Cat",
+        "Horse"
       ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«بسته» به انگلیسی کدام است؟",
-      "options": [
-        "Long",
-        "Open",
-        "Closed"
-      ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«The shop is closed.» یعنی «دکان بسته است.».",
-      "speak": "The shop is closed.",
+      "prompt": "«I see a bird.» یعنی «یک پرنده می‌بینم.».",
+      "speak": "I see a bird.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«The cat is sleeping.» یعنی «اسپ‌ها تیز می‌دوند.».",
-      "speak": "The cat is sleeping.",
+      "prompt": "«Nowruz is in spring.» یعنی «زمستان را دوست دارم.».",
+      "speak": "Nowruz is in spring.",
       "answer": false
     },
     {

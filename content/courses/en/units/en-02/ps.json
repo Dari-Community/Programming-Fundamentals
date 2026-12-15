@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: شمېرې او رنګونه",
+    "title": "بیاکتنه: شمېرې",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,20 +16,16 @@
         "یوولس"
       ],
       [
-        "How old",
-        "څو کلن"
-      ],
-      [
-        "Red",
-        "سور"
+        "Two",
+        "دوه"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «اسمان شین دی.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه دولس قلمونه لرم.»",
     "order": [
-      "The",
-      "sky",
-      "is",
-      "blue."
+      "I",
+      "have",
+      "twelve",
+      "pens."
     ]
   },
   "exam": [
@@ -67,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«عدد» په انګلیسي کوم دی؟",
+      "options": [
+        "Six",
+        "Number",
+        "Ten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Twelve» څه مانا لري؟",
       "speak": "Twelve",
       "options": [
@@ -87,41 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Years old» څه مانا لري؟",
-      "speak": "Years old",
-      "options": [
-        "کلن",
-        "ځوان",
-        "زوړ"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Blue» څه مانا لري؟",
-      "speak": "Blue",
-      "options": [
-        "زرغون",
-        "شین",
-        "سپین"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«سپین» په انګلیسي کوم دی؟",
-      "options": [
-        "White",
-        "Red",
-        "Green"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«Barfi is white.» یعنې «برفي سپین دی.».",
-      "speak": "Barfi is white.",
+      "prompt": "«There are twenty students.» یعنې «شل زده‌کوونکي دي.».",
+      "speak": "There are twenty students.",
       "answer": true
     },
     {
@@ -132,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «یوولس»",
+      "prompt": "په انګلیسي یې ولیکه: «شپږ»",
       "answer": [
-        "eleven"
+        "six"
       ]
     }
   ]

@@ -1,7 +1,7 @@
 // Numbers about the learner's progress, built from the saved progress and the bundled course outlines.
 import { COURSE_IDS, getOutline } from "../content";
 import type { CourseId, Lang } from "../content/schema";
-import { pathItems } from "./path";
+import { pathItems, doneChecker } from "./path";
 import { levelOf } from "./levels";
 import { hasPerfectWeek, type AchStats } from "./achievements";
 import type { SyncedProgress } from "../store";
@@ -14,7 +14,8 @@ export function courseStats(completed: readonly string[], lang: Lang = "fa"): Co
   return COURSE_IDS.map((id) => {
     const c = getOutline(id, lang);
     const ids = c.units.flatMap((u) => u.lessons);
-    return { id, total: ids.length, done: ids.filter((x) => done.has(x)).length, complete: pathItems(c).every((it) => done.has(it.id)) };
+    const items = pathItems(c), isDone = doneChecker(items, done);
+    return { id, total: ids.length, done: ids.filter((x) => done.has(x)).length, complete: items.every((it) => isDone(it.id)) };
   });
 }
 

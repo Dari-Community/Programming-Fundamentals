@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: سبزی، وعده و بازار",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Potato",
+        "کچالو"
+      ],
+      [
+        "Breakfast",
+        "صبحانه"
+      ],
+      [
+        "Money",
+        "پول"
+      ],
+      [
+        "Tomato",
+        "بادنجان رومی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این چند است؟»",
+    "order": [
+      "How",
+      "much",
+      "is",
+      "this?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Tomato» یعنی چه؟",
+      "speak": "Tomato",
+      "options": [
+        "پیاز",
+        "بادنجان رومی",
+        "زردک"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زردک» به انگلیسی کدام است؟",
+      "options": [
+        "Potato",
+        "Carrot",
+        "Onion"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Lunch» یعنی چه؟",
+      "speak": "Lunch",
+      "options": [
+        "نان شب",
+        "نان چاشت",
+        "خوشمزه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشمزه» به انگلیسی کدام است؟",
+      "options": [
+        "Breakfast",
+        "Dinner",
+        "Delicious"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How much?» یعنی چه؟",
+      "speak": "How much?",
+      "options": [
+        "خریدن",
+        "دکان",
+        "چند؟"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دکان» به انگلیسی کدام است؟",
+      "options": [
+        "Money",
+        "Shop",
+        "Buy"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to buy bread.» یعنی «می‌خواهم نان بخرم.».",
+      "speak": "I want to buy bread.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like potatoes.» یعنی «لطفاً دو پیاز بخر.».",
+      "speak": "I like potatoes.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «صبحانه»",
+      "answer": [
+        "breakfast"
+      ]
+    }
+  ]
+}

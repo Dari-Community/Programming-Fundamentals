@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: ساده حال",
+    "title": "بیاکتنه: هره ورځ",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -12,20 +12,21 @@
         "اوسېدل"
       ],
       [
-        "Don't",
-        "نه کوم"
+        "Get up",
+        "پاڅېدل"
       ],
       [
-        "Do you",
-        "ایا ته... کوې"
+        "Go",
+        "تلل"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «ایا ته مڼې خوښوې؟»",
+    "orderTitle": "دا جمله جوړه کړه: «زه په شپږو بجو پاڅېږم.»",
     "order": [
-      "Do",
-      "you",
-      "like",
-      "apples?"
+      "I",
+      "get",
+      "up",
+      "at",
+      "six."
     ]
   },
   "exam": [
@@ -63,40 +64,39 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Doesn't» څه مانا لري؟",
-      "speak": "Doesn't",
+      "prompt": "«خوښول» په انګلیسي کوم دی؟",
       "options": [
-        "نه کوي",
-        "تل",
-        "هېڅکله"
+        "Like",
+        "Live",
+        "Study"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«هېڅکله» په انګلیسي کوم دی؟",
+      "prompt": "«Wash» څه مانا لري؟",
+      "speak": "Wash",
       "options": [
-        "Never",
-        "Don't",
-        "Always"
+        "مینځل",
+        "ویده کېدل",
+        "هره ورځ"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Does she» څه مانا لري؟",
-      "speak": "Does she",
+      "prompt": "«هره ورځ» په انګلیسي کوم دی؟",
       "options": [
-        "ایا هغه... کوي",
-        "معمولاً",
-        "کله کله"
+        "Get up",
+        "Every day",
+        "Sleep"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Yes, I do.» یعنې «هو، خوښوم یې.».",
-      "speak": "Yes, I do.",
+      "prompt": "«I wash my face.» یعنې «زه خپل مخ مینځم.».",
+      "speak": "I wash my face.",
       "answer": true
     },
     {
@@ -107,9 +107,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «نه کوم»",
+      "prompt": "په انګلیسي یې ولیکه: «اوسېدل»",
       "answer": [
-        "don't"
+        "live"
       ]
     }
   ]

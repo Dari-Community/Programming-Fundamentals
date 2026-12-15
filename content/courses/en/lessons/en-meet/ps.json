@@ -1,0 +1,112 @@
+{
+  "title": "ملګری، ګاونډی او مېلمه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "نور کسان ور وپېژنه او مېلمه ته ښه راغلاست ووایه.",
+  "concept": [
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "Friend",
+      "meaning": "ملګری"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "Neighbor",
+      "meaning": "ګاونډی"
+    },
+    {
+      "emoji": "🎁",
+      "term": "Guest",
+      "meaning": "مېلمه"
+    },
+    {
+      "emoji": "🚪",
+      "term": "Welcome",
+      "meaning": "ښه راغلې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "This is my friend Ahmad.",
+          "meaning": "دا زما ملګری احمد دی."
+        },
+        {
+          "text": "Welcome, please come in.",
+          "meaning": "ښه راغلې، مهرباني وکړه راننوځه."
+        },
+        {
+          "text": "Our neighbor is very kind.",
+          "meaning": "زموږ ګاونډی ډېر مهربان دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Friend» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ملګری",
+      "ګاونډی",
+      "مېلمه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ګاونډی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Neighbor",
+        "Guest",
+        "Welcome"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Welcome",
+      "options": [
+        "ملګری",
+        "ښه راغلې",
+        "ګاونډی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is my friend Ahmad.» یعنې «ښه راغلې، مهرباني وکړه راننوځه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This is my friend Ahmad.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Our neighbor is very kind.» یعنې «زموږ ګاونډی ډېر مهربان دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Our neighbor is very kind.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مېلمه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "guest"
+      ]
+    }
+  ]
+}

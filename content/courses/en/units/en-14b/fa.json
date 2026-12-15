@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: آخر هفته و برنامه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Visit",
+        "دیدن کردن"
+      ],
+      [
+        "Call",
+        "زنگ زدن"
+      ],
+      [
+        "Will",
+        "خواهم (آینده)"
+      ],
+      [
+        "Friend",
+        "دوست"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «به تو زنگ خواهم زد.»",
+    "order": [
+      "I",
+      "will",
+      "call",
+      "you."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Friend» یعنی چه؟",
+      "speak": "Friend",
+      "options": [
+        "میله",
+        "استراحت",
+        "دوست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«استراحت» به انگلیسی کدام است؟",
+      "options": [
+        "Rest",
+        "Visit",
+        "Picnic"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Message» یعنی چه؟",
+      "speak": "Message",
+      "options": [
+        "عکس",
+        "ویدیو",
+        "پیام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویدیو» به انگلیسی کدام است؟",
+      "options": [
+        "Call",
+        "Video",
+        "Photo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plan» یعنی چه؟",
+      "speak": "Plan",
+      "options": [
+        "برنامه",
+        "هفتهٔ آینده",
+        "به‌زودی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به‌زودی» به انگلیسی کدام است؟",
+      "options": [
+        "Soon",
+        "Will",
+        "Next week"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you soon.» یعنی «به‌زودی می‌بینمت.».",
+      "speak": "See you soon.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«We visit my uncle.» یعنی «جمعه استراحت می‌کنم.».",
+      "speak": "We visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «زنگ زدن»",
+      "answer": [
+        "call"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "حرف‌ها و هجی",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "حرف‌های انگلیسی را بشناس و نامت را هجی کن.",
+  "concept": [
+    {
+      "emoji": "🔤",
+      "term": "Alphabet",
+      "meaning": "الفبا"
+    },
+    {
+      "emoji": "🅰️",
+      "term": "Letter",
+      "meaning": "حرف"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Spell",
+      "meaning": "هجی کردن"
+    },
+    {
+      "emoji": "🔠",
+      "term": "Capital letter",
+      "meaning": "حرف بزرگ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How do you spell your name?",
+          "meaning": "نامت را چطور هجی می‌کنی؟"
+        },
+        {
+          "text": "My name starts with A.",
+          "meaning": "نام من با A شروع می‌شود."
+        },
+        {
+          "text": "English has twenty-six letters.",
+          "meaning": "انگلیسی بیست و شش حرف دارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Alphabet» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "حرف",
+      "هجی کردن",
+      "الفبا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«حرف» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Spell",
+        "Letter",
+        "Capital letter"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Capital letter",
+      "options": [
+        "الفبا",
+        "حرف",
+        "حرف بزرگ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«How do you spell your name?» یعنی «نام من با A شروع می‌شود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "How do you spell your name?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«English has twenty-six letters.» یعنی «انگلیسی بیست و شش حرف دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "English has twenty-six letters.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «هجی کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "spell"
+      ]
+    }
+  ]
+}
