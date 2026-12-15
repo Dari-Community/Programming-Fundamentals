@@ -22,6 +22,9 @@ for (const course of courses) {
       const ids = meta.units.flatMap((u) => [u.id, ...u.lessons]);
       expect(new Set(ids).size).toBe(ids.length);
     });
+    it("has exactly three lessons before every checkpoint", () => {
+      for (const unit of meta.units) expect(unit.lessons.length, unit.id).toBe(3);
+    });
     for (const unit of meta.units) {
       for (const lang of LANGS) {
         it(`${unit.id} review and exam (${lang})`, () => {

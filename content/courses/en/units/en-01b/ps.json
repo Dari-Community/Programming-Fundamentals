@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: له نورو سره پېژندنه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Afghanistan",
+        "افغانستان"
+      ],
+      [
+        "Alphabet",
+        "الفبا"
+      ],
+      [
+        "Friend",
+        "ملګری"
+      ],
+      [
+        "Country",
+        "هېواد"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «دا زما ملګری احمد دی.»",
+    "order": [
+      "This",
+      "is",
+      "my",
+      "friend",
+      "Ahmad."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Country» څه مانا لري؟",
+      "speak": "Country",
+      "options": [
+        "ښار",
+        "ژبه",
+        "هېواد"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژبه» په انګلیسي کوم دی؟",
+      "options": [
+        "Afghanistan",
+        "Language",
+        "City"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Letter» څه مانا لري؟",
+      "speak": "Letter",
+      "options": [
+        "هجې کول",
+        "توری",
+        "لوی توری"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لوی توری» په انګلیسي کوم دی؟",
+      "options": [
+        "Capital letter",
+        "Alphabet",
+        "Spell"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Neighbor» څه مانا لري؟",
+      "speak": "Neighbor",
+      "options": [
+        "مېلمه",
+        "ګاونډی",
+        "ښه راغلې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ښه راغلې» په انګلیسي کوم دی؟",
+      "options": [
+        "Welcome",
+        "Friend",
+        "Guest"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welcome, please come in.» یعنې «ښه راغلې، مهرباني وکړه راننوځه.».",
+      "speak": "Welcome, please come in.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Afghanistan.» یعنې «زه په دوو ژبو خبرې کوم.».",
+      "speak": "I am from Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «الفبا»",
+      "answer": [
+        "alphabet"
+      ]
+    }
+  ]
+}

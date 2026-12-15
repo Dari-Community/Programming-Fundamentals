@@ -1,69 +1,54 @@
 {
   "review": {
-    "title": "بیاکتنه: څاروي او طبیعت",
+    "title": "بیاکتنه: موسمونه او طبیعت",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
-        "Cat",
-        "پیشو"
-      ],
-      [
-        "Sheep",
-        "پسه"
+        "Spring",
+        "پسرلی"
       ],
       [
         "Mountain",
         "غر"
       ],
       [
-        "Big",
-        "لوی"
+        "Cat",
+        "پیشو"
       ],
       [
-        "Long",
-        "اوږد"
+        "Summer",
+        "اوړی"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «د هغې ویښتان اوږده دي.»",
+    "orderTitle": "دا جمله جوړه کړه: «پیشو ویده ده.»",
     "order": [
-      "Her",
-      "hair",
+      "The",
+      "cat",
       "is",
-      "long."
+      "sleeping."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Dog» څه مانا لري؟",
-      "speak": "Dog",
+      "prompt": "«Summer» څه مانا لري؟",
+      "speak": "Summer",
       "options": [
-        "سپی",
-        "آس",
-        "مرغه"
+        "منی",
+        "ژمی",
+        "اوړی"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«مرغه» په انګلیسي کوم دی؟",
+      "prompt": "«ژمی» په انګلیسي کوم دی؟",
       "options": [
-        "Bird",
-        "Cat",
-        "Horse"
+        "Spring",
+        "Winter",
+        "Autumn"
       ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Cow» څه مانا لري؟",
-      "speak": "Cow",
-      "options": [
-        "غوا",
-        "چرګه",
-        "وزه"
-      ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
@@ -88,46 +73,35 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Small» څه مانا لري؟",
-      "speak": "Small",
+      "prompt": "«Dog» څه مانا لري؟",
+      "speak": "Dog",
       "options": [
-        "چټک",
-        "کوچنی",
-        "پیاوړی"
+        "سپی",
+        "آس",
+        "مرغه"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«Short» څه مانا لري؟",
-      "speak": "Short",
+      "prompt": "«مرغه» په انګلیسي کوم دی؟",
       "options": [
-        "خلاص",
-        "لنډ",
-        "بند"
+        "Bird",
+        "Cat",
+        "Horse"
       ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«بند» په انګلیسي کوم دی؟",
-      "options": [
-        "Long",
-        "Open",
-        "Closed"
-      ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«The shop is closed.» یعنې «دوکان بند دی.».",
-      "speak": "The shop is closed.",
+      "prompt": "«I see a bird.» یعنې «یوه مرغه وینم.».",
+      "speak": "I see a bird.",
       "answer": true
     },
     {
       "type": "tf",
-      "prompt": "«The cat is sleeping.» یعنې «آسونه چټک منډې وهي.».",
-      "speak": "The cat is sleeping.",
+      "prompt": "«Nowruz is in spring.» یعنې «ژمی مې خوښ دی.».",
+      "speak": "Nowruz is in spring.",
       "answer": false
     },
     {

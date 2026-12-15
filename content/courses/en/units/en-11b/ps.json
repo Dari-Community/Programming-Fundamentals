@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: فارم او صفتونه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Sheep",
+        "پسه"
+      ],
+      [
+        "Big",
+        "لوی"
+      ],
+      [
+        "Long",
+        "اوږد"
+      ],
+      [
+        "Cow",
+        "غوا"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د هغې ویښتان اوږده دي.»",
+    "order": [
+      "Her",
+      "hair",
+      "is",
+      "long."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Cow» څه مانا لري؟",
+      "speak": "Cow",
+      "options": [
+        "غوا",
+        "چرګه",
+        "وزه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وزه» په انګلیسي کوم دی؟",
+      "options": [
+        "Sheep",
+        "Chicken",
+        "Goat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Small» څه مانا لري؟",
+      "speak": "Small",
+      "options": [
+        "کوچنی",
+        "چټک",
+        "پیاوړی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیاوړی» په انګلیسي کوم دی؟",
+      "options": [
+        "Big",
+        "Strong",
+        "Fast"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Short» څه مانا لري؟",
+      "speak": "Short",
+      "options": [
+        "خلاص",
+        "لنډ",
+        "بند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بند» په انګلیسي کوم دی؟",
+      "options": [
+        "Long",
+        "Closed",
+        "Open"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The shop is closed.» یعنې «دوکان بند دی.».",
+      "speak": "The shop is closed.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cow gives milk.» یعنې «چرګه په باغچه کې ده.».",
+      "speak": "The cow gives milk.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «لوی»",
+      "answer": [
+        "big"
+      ]
+    }
+  ]
+}

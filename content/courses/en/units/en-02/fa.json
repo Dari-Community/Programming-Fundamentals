@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: اعداد و رنگ‌ها",
+    "title": "مرور: اعداد",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,20 +16,16 @@
         "یازده"
       ],
       [
-        "How old",
-        "چند ساله"
-      ],
-      [
-        "Red",
-        "سرخ"
+        "Two",
+        "دو"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «آسمان آبی است.»",
+    "orderTitle": "این جمله را بساز: «من دوازده قلم دارم.»",
     "order": [
-      "The",
-      "sky",
-      "is",
-      "blue."
+      "I",
+      "have",
+      "twelve",
+      "pens."
     ]
   },
   "exam": [
@@ -67,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«عدد» به انگلیسی کدام است؟",
+      "options": [
+        "Six",
+        "Number",
+        "Ten"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Twelve» یعنی چه؟",
       "speak": "Twelve",
       "options": [
@@ -87,41 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Years old» یعنی چه؟",
-      "speak": "Years old",
-      "options": [
-        "ساله",
-        "جوان",
-        "پیر"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Blue» یعنی چه؟",
-      "speak": "Blue",
-      "options": [
-        "سبز",
-        "آبی",
-        "سفید"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«سفید» به انگلیسی کدام است؟",
-      "options": [
-        "White",
-        "Red",
-        "Green"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«Barfi is white.» یعنی «برفی سفید است.».",
-      "speak": "Barfi is white.",
+      "prompt": "«There are twenty students.» یعنی «بیست شاگرد هست.».",
+      "speak": "There are twenty students.",
       "answer": true
     },
     {
@@ -132,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «یازده»",
+      "prompt": "به انگلیسی بنویس: «شش»",
       "answer": [
-        "eleven"
+        "six"
       ]
     }
   ]

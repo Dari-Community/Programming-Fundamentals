@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: خواړه او بازار",
+    "title": "بیاکتنه: خواړه او څښاک",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,24 +16,15 @@
         "مڼه"
       ],
       [
-        "Potato",
-        "کچالو"
-      ],
-      [
-        "Breakfast",
-        "سهارنی"
-      ],
-      [
-        "Money",
-        "پیسې"
+        "Water",
+        "اوبه"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «دا په څو دی؟»",
+    "orderTitle": "دا جمله جوړه کړه: «انګور خواږه دي.»",
     "order": [
-      "How",
-      "much",
-      "is",
-      "this?"
+      "Grapes",
+      "are",
+      "sweet."
     ]
   },
   "exam": [
@@ -71,6 +62,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«بوره» په انګلیسي کوم دی؟",
+      "options": [
+        "Milk",
+        "Sugar",
+        "Coffee"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Grapes» څه مانا لري؟",
       "speak": "Grapes",
       "options": [
@@ -91,52 +92,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Tomato» څه مانا لري؟",
-      "speak": "Tomato",
-      "options": [
-        "رومي بانجان",
-        "پیاز",
-        "ګازره"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Lunch» څه مانا لري؟",
-      "speak": "Lunch",
-      "options": [
-        "د غرمې ډوډۍ",
-        "د ماښام ډوډۍ",
-        "خوندور"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«خوندور» په انګلیسي کوم دی؟",
-      "options": [
-        "Breakfast",
-        "Delicious",
-        "Dinner"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«How much?» څه مانا لري؟",
-      "speak": "How much?",
-      "options": [
-        "څومره؟",
-        "اخیستل",
-        "دوکان"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«I want to buy bread.» یعنې «غواړم ډوډۍ واخلم.».",
-      "speak": "I want to buy bread.",
+      "prompt": "«I eat an apple.» یعنې «زه یوه مڼه خورم.».",
+      "speak": "I eat an apple.",
       "answer": true
     },
     {
@@ -147,9 +105,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «کچالو»",
+      "prompt": "په انګلیسي یې ولیکه: «شیدې»",
       "answer": [
-        "potato"
+        "milk"
       ]
     }
   ]

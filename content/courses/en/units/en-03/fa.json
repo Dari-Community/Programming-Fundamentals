@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور: خانواده و خانه",
+    "title": "مرور: خانواده",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -16,23 +16,16 @@
         "خانه"
       ],
       [
-        "Kitchen",
-        "آشپزخانه"
-      ],
-      [
-        "There is",
-        "هست (یکی)"
+        "Father",
+        "پدر"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «در اتاق یک چوکی هست.»",
+    "orderTitle": "این جمله را بساز: «لطفاً دروازه را باز کن.»",
     "order": [
-      "There",
-      "is",
-      "a",
-      "chair",
-      "in",
+      "Open",
       "the",
-      "room."
+      "door,",
+      "please."
     ]
   },
   "exam": [
@@ -70,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«خاله» به انگلیسی کدام است؟",
+      "options": [
+        "Aunt",
+        "Have",
+        "Uncle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Door» یعنی چه؟",
       "speak": "Door",
       "options": [
@@ -90,41 +93,9 @@
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«Bathroom» یعنی چه؟",
-      "speak": "Bathroom",
-      "options": [
-        "اتاق خواب",
-        "باغچه",
-        "تشناب"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«There are» یعنی چه؟",
-      "speak": "There are",
-      "options": [
-        "چوکی",
-        "هستند (چندتا)",
-        "میز"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«میز» به انگلیسی کدام است؟",
-      "options": [
-        "There is",
-        "Chair",
-        "Table"
-      ],
-      "answer": 2
-    },
-    {
       "type": "tf",
-      "prompt": "«There are three books.» یعنی «سه کتاب هست.».",
-      "speak": "There are three books.",
+      "prompt": "«My house is big.» یعنی «خانهٔ من بزرگ است.».",
+      "speak": "My house is big.",
       "answer": true
     },
     {
@@ -135,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «خانه»",
+      "prompt": "به انگلیسی بنویس: «داشتن»",
       "answer": [
-        "house"
+        "have"
       ]
     }
   ]

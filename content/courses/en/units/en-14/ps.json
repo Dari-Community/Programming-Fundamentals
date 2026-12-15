@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: سرګرمۍ او د اونۍ پای",
+    "title": "بیاکتنه: سرګرمۍ او ورزش",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,20 +16,17 @@
         "لامبو وهل"
       ],
       [
-        "Visit",
-        "لیدنه کول"
-      ],
-      [
-        "Will",
-        "به (راتلونکی)"
+        "Hate",
+        "کرکه لرل"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه به تاته زنګ ووهم.»",
+    "orderTitle": "دا جمله جوړه کړه: «موږ د جمعې په ورځ کرکټ کوو.»",
     "order": [
-      "I",
-      "will",
-      "call",
-      "you."
+      "We",
+      "play",
+      "cricket",
+      "on",
+      "Friday."
     ]
   },
   "exam": [
@@ -67,6 +64,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«انځورول» په انګلیسي کوم دی؟",
+      "options": [
+        "Draw",
+        "Play",
+        "Music"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Run» څه مانا لري؟",
       "speak": "Run",
       "options": [
@@ -87,41 +94,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«Friend» څه مانا لري؟",
-      "speak": "Friend",
-      "options": [
-        "مېله",
-        "ملګری",
-        "دمه"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Plan» څه مانا لري؟",
-      "speak": "Plan",
-      "options": [
-        "راتلونکې اونۍ",
-        "ژر",
-        "پلان"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«ژر» په انګلیسي کوم دی؟",
-      "options": [
-        "Soon",
-        "Will",
-        "Next week"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«See you soon.» یعنې «ژر به دې وینم.».",
-      "speak": "See you soon.",
+      "prompt": "«I run every morning.» یعنې «زه هر سهار منډې وهم.».",
+      "speak": "I run every morning.",
       "answer": true
     },
     {
@@ -132,9 +107,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «لامبو وهل»",
+      "prompt": "په انګلیسي یې ولیکه: «لوبه کول»",
       "answer": [
-        "swim"
+        "play"
       ]
     }
   ]

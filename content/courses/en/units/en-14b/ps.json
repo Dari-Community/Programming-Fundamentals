@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: د اونۍ پای او پلان",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Visit",
+        "لیدنه کول"
+      ],
+      [
+        "Call",
+        "زنګ وهل"
+      ],
+      [
+        "Will",
+        "به (راتلونکی)"
+      ],
+      [
+        "Friend",
+        "ملګری"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه به تاته زنګ ووهم.»",
+    "order": [
+      "I",
+      "will",
+      "call",
+      "you."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Friend» څه مانا لري؟",
+      "speak": "Friend",
+      "options": [
+        "مېله",
+        "دمه",
+        "ملګری"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دمه» په انګلیسي کوم دی؟",
+      "options": [
+        "Rest",
+        "Visit",
+        "Picnic"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Message» څه مانا لري؟",
+      "speak": "Message",
+      "options": [
+        "عکس",
+        "ویډیو",
+        "پیغام"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ویډیو» په انګلیسي کوم دی؟",
+      "options": [
+        "Call",
+        "Video",
+        "Photo"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plan» څه مانا لري؟",
+      "speak": "Plan",
+      "options": [
+        "پلان",
+        "راتلونکې اونۍ",
+        "ژر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ژر» په انګلیسي کوم دی؟",
+      "options": [
+        "Soon",
+        "Will",
+        "Next week"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«See you soon.» یعنې «ژر به دې وینم.».",
+      "speak": "See you soon.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«We visit my uncle.» یعنې «جمعه دمه کوم.».",
+      "speak": "We visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «زنګ وهل»",
+      "answer": [
+        "call"
+      ]
+    }
+  ]
+}

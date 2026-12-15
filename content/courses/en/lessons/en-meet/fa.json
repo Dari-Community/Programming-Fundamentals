@@ -1,0 +1,112 @@
+{
+  "title": "دوست، همسایه و مهمان",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دیگران را معرفی کن و به مهمان خوش‌آمد بگو.",
+  "concept": [
+    {
+      "emoji": "🧑‍🤝‍🧑",
+      "term": "Friend",
+      "meaning": "دوست"
+    },
+    {
+      "emoji": "🏘️",
+      "term": "Neighbor",
+      "meaning": "همسایه"
+    },
+    {
+      "emoji": "🎁",
+      "term": "Guest",
+      "meaning": "مهمان"
+    },
+    {
+      "emoji": "🚪",
+      "term": "Welcome",
+      "meaning": "خوش آمدی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "This is my friend Ahmad.",
+          "meaning": "این دوستم احمد است."
+        },
+        {
+          "text": "Welcome, please come in.",
+          "meaning": "خوش آمدی، لطفاً داخل بیا."
+        },
+        {
+          "text": "Our neighbor is very kind.",
+          "meaning": "همسایهٔ ما خیلی مهربان است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Friend» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دوست",
+      "همسایه",
+      "مهمان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«همسایه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Neighbor",
+        "Guest",
+        "Welcome"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Welcome",
+      "options": [
+        "دوست",
+        "خوش آمدی",
+        "همسایه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is my friend Ahmad.» یعنی «خوش آمدی، لطفاً داخل بیا.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This is my friend Ahmad.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Our neighbor is very kind.» یعنی «همسایهٔ ما خیلی مهربان است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Our neighbor is very kind.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مهمان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "guest"
+      ]
+    }
+  ]
+}

@@ -16,16 +16,16 @@
         "آیا تو هستی"
       ],
       [
-        "An apple",
-        "یک سیب"
+        "You",
+        "تو"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من یک تخم می‌خورم.»",
+    "orderTitle": "این جمله را بساز: «آیا تو معلم هستی؟»",
     "order": [
-      "I",
-      "eat",
-      "an",
-      "egg."
+      "Are",
+      "you",
+      "a",
+      "teacher?"
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«ما» به انگلیسی کدام است؟",
+      "options": [
+        "Am",
+        "We",
+        "Are"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«Not» یعنی چه؟",
       "speak": "Not",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 1
     },
     {
-      "type": "mcq",
-      "prompt": "«A cat» یعنی چه؟",
-      "speak": "A cat",
-      "options": [
-        "یک پشک",
-        "همان (معین)",
-        "یک تخم"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«This is a cat.» یعنی «این یک پشک است.».",
-      "speak": "This is a cat.",
+      "prompt": "«He is not at home.» یعنی «او در خانه نیست.».",
+      "speak": "He is not at home.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «آیا تو هستی»",
+      "prompt": "به انگلیسی بنویس: «هستم»",
       "answer": [
-        "are you"
+        "am"
       ]
     }
   ]

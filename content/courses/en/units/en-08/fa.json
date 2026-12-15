@@ -12,24 +12,19 @@
         "پسر"
       ],
       [
-        "This",
-        "این"
-      ],
-      [
         "Math",
         "ریاضی"
       ],
       [
-        "What",
-        "چه"
+        "Pen",
+        "قلم"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «نامت چیست؟»",
+    "orderTitle": "این جمله را بساز: «ریاضی را دوست دارم.»",
     "order": [
-      "What",
-      "is",
-      "your",
-      "name?"
+      "I",
+      "like",
+      "math."
     ]
   },
   "exam": [
@@ -67,24 +62,13 @@
     },
     {
       "type": "mcq",
-      "prompt": "«That» یعنی چه؟",
-      "speak": "That",
+      "prompt": "«مردم» به انگلیسی کدام است؟",
       "options": [
-        "آن",
-        "بله",
-        "نه"
+        "People",
+        "Boy",
+        "Children"
       ],
       "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«نه» به انگلیسی کدام است؟",
-      "options": [
-        "This",
-        "Yes",
-        "No"
-      ],
-      "answer": 2
     },
     {
       "type": "mcq",
@@ -99,29 +83,18 @@
     },
     {
       "type": "mcq",
-      "prompt": "«Where» یعنی چه؟",
-      "speak": "Where",
+      "prompt": "«درس» به انگلیسی کدام است؟",
       "options": [
-        "کجا",
-        "کی",
-        "چرا"
+        "Math",
+        "Lesson",
+        "Homework"
       ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«چرا» به انگلیسی کدام است؟",
-      "options": [
-        "What",
-        "Who",
-        "Why"
-      ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«Where is the school?» یعنی «مکتب کجاست؟».",
-      "speak": "Where is the school?",
+      "prompt": "«Do your homework.» یعنی «کارخانگی‌ات را انجام بده.».",
+      "speak": "Do your homework.",
       "answer": true
     },
     {
@@ -132,9 +105,9 @@
     },
     {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «این»",
+      "prompt": "به انگلیسی بنویس: «پسر»",
       "answer": [
-        "this"
+        "boy"
       ]
     }
   ]

@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: آشنایی با دیگران",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Afghanistan",
+        "افغانستان"
+      ],
+      [
+        "Alphabet",
+        "الفبا"
+      ],
+      [
+        "Friend",
+        "دوست"
+      ],
+      [
+        "Country",
+        "کشور"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این دوستم احمد است.»",
+    "order": [
+      "This",
+      "is",
+      "my",
+      "friend",
+      "Ahmad."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Country» یعنی چه؟",
+      "speak": "Country",
+      "options": [
+        "شهر",
+        "زبان",
+        "کشور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«زبان» به انگلیسی کدام است؟",
+      "options": [
+        "Afghanistan",
+        "Language",
+        "City"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Letter» یعنی چه؟",
+      "speak": "Letter",
+      "options": [
+        "هجی کردن",
+        "حرف",
+        "حرف بزرگ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«حرف بزرگ» به انگلیسی کدام است؟",
+      "options": [
+        "Capital letter",
+        "Alphabet",
+        "Spell"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Neighbor» یعنی چه؟",
+      "speak": "Neighbor",
+      "options": [
+        "مهمان",
+        "همسایه",
+        "خوش آمدی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوش آمدی» به انگلیسی کدام است؟",
+      "options": [
+        "Welcome",
+        "Friend",
+        "Guest"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Welcome, please come in.» یعنی «خوش آمدی، لطفاً داخل بیا.».",
+      "speak": "Welcome, please come in.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Afghanistan.» یعنی «من دو زبان گپ می‌زنم.».",
+      "speak": "I am from Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «الفبا»",
+      "answer": [
+        "alphabet"
+      ]
+    }
+  ]
+}

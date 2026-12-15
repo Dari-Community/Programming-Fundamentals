@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: راه و سفر",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Left",
+        "چپ"
+      ],
+      [
+        "Train",
+        "ریل"
+      ],
+      [
+        "Car",
+        "موتر"
+      ],
+      [
+        "Right",
+        "راست"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «میدان هوایی کجاست؟»",
+    "order": [
+      "Where",
+      "is",
+      "the",
+      "airport?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Right» یعنی چه؟",
+      "speak": "Right",
+      "options": [
+        "راست",
+        "نزدیک",
+        "دور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دور» به انگلیسی کدام است؟",
+      "options": [
+        "Left",
+        "Far",
+        "Near"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plane» یعنی چه؟",
+      "speak": "Plane",
+      "options": [
+        "بایسکل",
+        "طیاره",
+        "پیاده رفتن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیاده رفتن» به انگلیسی کدام است؟",
+      "options": [
+        "Train",
+        "Walk",
+        "Bicycle"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Airport» یعنی چه؟",
+      "speak": "Airport",
+      "options": [
+        "تکت",
+        "بکس",
+        "میدان هوایی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بکس» به انگلیسی کدام است؟",
+      "options": [
+        "Car",
+        "Ticket",
+        "Bag"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a ticket.» یعنی «من تکت دارم.».",
+      "speak": "I have a ticket.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Turn left.» یعنی «دور است؟».",
+      "speak": "Turn left.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ریل»",
+      "answer": [
+        "train"
+      ]
+    }
+  ]
+}

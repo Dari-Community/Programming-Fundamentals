@@ -1,10 +1,14 @@
-"""Builds the A1 English course: new lesson files, course.json (three big units) and every chapter's review and exam.
+"""Builds the English course: generated lesson files, course.json (CEFR sections of three-lesson chapters)
+and every chapter's review and exam.
 
-Run from the repo root: python3 scripts/build_en_a1.py
+Run from the repo root: python3 scripts/build_en.py
 """
 import hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from en_a1_data import LESSONS, GROUPS
+from en_a1_data import LESSONS as A1_LESSONS
+import en_more_data
+from en_course import SECTIONS
+LESSONS = A1_LESSONS + [l for name in ("A1_EXTRA", "A2", "B1", "B2") for l in getattr(en_more_data, name, [])]
 
 ROOT = "content/courses/en"
 T = {
@@ -69,15 +73,16 @@ for spec in LESSONS:
 
 # 2. course.json
 course = read(f"{ROOT}/course.json")
-units, groups = [], []
-for gid, gfa, gps, dfa, dps, chapters in GROUPS:
-    groups.append({"id": gid, "title": {"fa": gfa, "ps": gps}, "description": {"fa": dfa, "ps": dps}, "units": [c[0] for c in chapters]})
+units, sections = [], []
+for sid, level, sfa, sps, dfa, dps, chapters in SECTIONS:
+    sections.append({"id": sid, "level": {"fa": level, "ps": level}, "title": {"fa": sfa, "ps": sps}, "description": {"fa": dfa, "ps": dps}, "units": [c[0] for c in chapters]})
     for cid, cfa, cps, cdfa, cdps, lessons in chapters:
+        assert len(lessons) == 3, f"{cid} must have exactly three lessons"
         units.append({"id": cid, "title": {"fa": cfa, "ps": cps}, "description": {"fa": cdfa, "ps": cdps}, "lessons": lessons})
 listed = [l for u in units for l in u["lessons"]]
 on_disk = sorted(os.listdir(f"{ROOT}/lessons"))
 assert sorted(listed) == on_disk, set(on_disk) ^ set(listed)
-write(f"{ROOT}/course.json", {"id": course["id"], "name": course["name"], "speech": course["speech"], "groups": groups, "units": units})
+write(f"{ROOT}/course.json", {"id": course["id"], "name": course["name"], "speech": course["speech"], "sections": sections, "units": units})
 
 # 3. review and exam for every chapter
 for u in units:
@@ -112,4 +117,9 @@ for u in units:
                      "orderTitle": t["order"].format(ph["meaning"]), "order": ph["text"].split()},
           "exam": exam,
         })
-print(len(LESSONS), "new lessons,", len(listed), "lessons in", len(units), "chapters,", len(groups), "units")
+# old chapter folders that no longer exist
+for d in os.listdir(f"{ROOT}/units"):
+    if d not in {u["id"] for u in units}:
+        for f in os.listdir(f"{ROOT}/units/{d}"): os.remove(f"{ROOT}/units/{d}/{f}")
+        os.rmdir(f"{ROOT}/units/{d}")
+print(len(LESSONS), "generated lessons,", len(listed), "lessons in", len(units), "chapters,", len(sections), "sections")

@@ -666,3 +666,29 @@ body.sheet-open { overflow: hidden; }
 .sw-day em { font-style: normal; font-size: .65rem; font-weight: 800; opacity: .85; }
 .sw-note { font-size: .78rem; font-weight: 700; opacity: .95; }
 .sidenav .nav-btn span { white-space: nowrap; }
+
+/* Sections: the big levels of a course (A1, A2, ...). Locked sections show only their header and "Jump here". */
+.section { margin-bottom: 1.5rem; }
+.section-head { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; margin: .5rem 0 1rem; border-radius: 20px; border: 2px solid var(--line); border-bottom-width: 5px; background: var(--card); }
+.section-head > div { flex: 1; min-width: 0; }
+.section-head small { color: var(--muted); font-weight: 800; font-size: .8rem; }
+.section-head h2 { margin: .1rem 0 .3rem; font-size: 1.15rem; font-weight: 900; }
+.section-head p { margin: 0 0 .4rem; color: var(--muted); font-size: .88rem; line-height: 1.7; }
+.section-head > .icon { width: 28px; height: 28px; color: var(--faint); flex: none; }
+.section-level { flex: none; display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 .4rem; border-radius: 16px; background: var(--green); color: #fff; font-weight: 900; font-size: .95rem; box-shadow: 0 4px 0 var(--green-d); direction: ltr; text-align: center; line-height: 1.2; }
+.section-head.complete .section-level { background: var(--gold); box-shadow: 0 4px 0 var(--gold-d); }
+.section-head.locked { background: var(--soft); }
+.section-head.locked .section-level { background: var(--line-d); box-shadow: 0 4px 0 var(--line); color: var(--ink); }
+.section-bar { height: 10px; }
+.section.locked .section-head { margin-bottom: .6rem; }
+.jump-card { display: grid; gap: .5rem; justify-items: center; text-align: center; padding: 1rem; border-radius: 20px; border: 2px dashed var(--line-d); background: var(--card); }
+.jump-card p { margin: 0; line-height: 1.8; font-size: .92rem; }
+.jump-card small { color: var(--muted); font-weight: 700; font-size: .8rem; line-height: 1.7; }
+.jump-card .jump-btn { min-width: 60%; }
+.jump-card.end { margin: 1.25rem 0 .5rem; border-style: solid; }
+.node.legendary.final { width: 96px; height: 84px; }
+.node.legendary.final .icon { width: 46px; height: 46px; }
+.cs-section-head { display: flex; align-items: center; gap: .6rem; margin: 1rem 0 .5rem; font-size: 1rem; font-weight: 900; }
+.cs-section-head .section-level { min-width: 44px; height: 40px; font-size: .85rem; border-radius: 12px; box-shadow: 0 3px 0 var(--green-d); }
+.jump-card.compact { grid-template-columns: 1fr auto; align-items: center; justify-items: start; text-align: start; padding: .6rem .9rem; border-style: solid; }
+.jump-card.compact .jump-btn { min-width: 0; padding-inline: 1rem; }

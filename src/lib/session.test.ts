@@ -3,9 +3,9 @@ import { outOfHearts, recordAnswer, sessionOutcome, startStats, type SessionStat
 import { MAX_HEARTS, XP } from "../store";
 import type { PathItem } from "./path";
 
-const lesson: PathItem = { kind: "lesson", id: "variables", unit: 0, chapter: "chapter-01", index: 0, count: 3 };
-const review: PathItem = { kind: "review", id: "review-chapter-01", unit: 0, chapter: "chapter-01" };
-const exam: PathItem = { kind: "exam", id: "exam-chapter-01", unit: 0, chapter: "chapter-01" };
+const lesson: PathItem = { kind: "lesson", id: "variables", unit: 0, chapter: "chapter-01", section: 0, index: 0, count: 3 };
+const review: PathItem = { kind: "review", id: "review-chapter-01", unit: 0, chapter: "chapter-01", section: 0 };
+const exam: PathItem = { kind: "exam", id: "exam-chapter-01", unit: 0, chapter: "chapter-01", section: 0 };
 const play = (answers: boolean[], opts = {}) => answers.reduce<SessionStats>((s, ok) => recordAnswer(s, ok, opts).stats, startStats(0));
 
 describe("lesson session", () => {
@@ -45,5 +45,19 @@ describe("lesson session", () => {
     const lessons = ["a", "b"];
     expect(sessionOutcome(review, play([true, false, true]), { alreadyDone: false, unitLessons: lessons })).toMatchObject({ earned: XP.review, extra: lessons });
     expect(sessionOutcome(review, play([false, false, false, true]), { alreadyDone: false, unitLessons: lessons }).extra).toEqual([]);
+  });
+});
+
+describe("jump exam", () => {
+  const jump: PathItem = { kind: "exam", id: "jump-s2", unit: 3, chapter: "chapter-04", section: 0, scope: "jump", covers: ["a", "b", "exam-chapter-04"] };
+  it("passing marks every skipped item as passed", () => {
+    expect(sessionOutcome(jump, play([true, true, true, true]), { alreadyDone: false, unitLessons: [] }).extra).toEqual(["a", "b", "exam-chapter-04"]);
+  });
+  it("failing opens nothing and costs no hearts", () => {
+    const s = play([false, false, true], { exam: true });
+    expect(s.hearts).toBe(MAX_HEARTS);
+    const o = sessionOutcome(jump, s, { alreadyDone: false, unitLessons: [] });
+    expect(o.passed).toBe(false);
+    expect(o.extra).toEqual([]);
   });
 });

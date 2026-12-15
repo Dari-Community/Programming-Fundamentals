@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: مزرعه و صفت‌ها",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Sheep",
+        "گوسفند"
+      ],
+      [
+        "Big",
+        "بزرگ"
+      ],
+      [
+        "Long",
+        "دراز"
+      ],
+      [
+        "Cow",
+        "گاو"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «مویش دراز است.»",
+    "order": [
+      "Her",
+      "hair",
+      "is",
+      "long."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Cow» یعنی چه؟",
+      "speak": "Cow",
+      "options": [
+        "گاو",
+        "مرغ",
+        "بز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بز» به انگلیسی کدام است؟",
+      "options": [
+        "Sheep",
+        "Chicken",
+        "Goat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Small» یعنی چه؟",
+      "speak": "Small",
+      "options": [
+        "کوچک",
+        "تیز",
+        "قوی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«قوی» به انگلیسی کدام است؟",
+      "options": [
+        "Big",
+        "Strong",
+        "Fast"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Short» یعنی چه؟",
+      "speak": "Short",
+      "options": [
+        "باز",
+        "کوتاه",
+        "بسته"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بسته» به انگلیسی کدام است؟",
+      "options": [
+        "Long",
+        "Closed",
+        "Open"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The shop is closed.» یعنی «دکان بسته است.».",
+      "speak": "The shop is closed.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cow gives milk.» یعنی «مرغ در باغچه است.».",
+      "speak": "The cow gives milk.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بزرگ»",
+      "answer": [
+        "big"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "توري او هجې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "انګلیسي توري وپېژنه او خپل نوم هجې کړه.",
+  "concept": [
+    {
+      "emoji": "🔤",
+      "term": "Alphabet",
+      "meaning": "الفبا"
+    },
+    {
+      "emoji": "🅰️",
+      "term": "Letter",
+      "meaning": "توری"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Spell",
+      "meaning": "هجې کول"
+    },
+    {
+      "emoji": "🔠",
+      "term": "Capital letter",
+      "meaning": "لوی توری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "How do you spell your name?",
+          "meaning": "خپل نوم څنګه هجې کوې؟"
+        },
+        {
+          "text": "My name starts with A.",
+          "meaning": "زما نوم په A پیلېږي."
+        },
+        {
+          "text": "English has twenty-six letters.",
+          "meaning": "انګلیسي شپږویشت توري لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Alphabet» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "توری",
+      "هجې کول",
+      "الفبا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«توری» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Spell",
+        "Letter",
+        "Capital letter"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Capital letter",
+      "options": [
+        "الفبا",
+        "توری",
+        "لوی توری"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«How do you spell your name?» یعنې «زما نوم په A پیلېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "How do you spell your name?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«English has twenty-six letters.» یعنې «انګلیسي شپږویشت توري لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "English has twenty-six letters.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هجې کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "spell"
+      ]
+    }
+  ]
+}

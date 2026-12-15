@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: خانهٔ من",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Kitchen",
+        "آشپزخانه"
+      ],
+      [
+        "There is",
+        "هست (یکی)"
+      ],
+      [
+        "This",
+        "این"
+      ],
+      [
+        "Bathroom",
+        "تشناب"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «این یک کتاب است.»",
+    "order": [
+      "This",
+      "is",
+      "a",
+      "book."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Bathroom» یعنی چه؟",
+      "speak": "Bathroom",
+      "options": [
+        "اتاق خواب",
+        "تشناب",
+        "باغچه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«باغچه» به انگلیسی کدام است؟",
+      "options": [
+        "Kitchen",
+        "Bedroom",
+        "Garden"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«There are» یعنی چه؟",
+      "speak": "There are",
+      "options": [
+        "چوکی",
+        "میز",
+        "هستند (چندتا)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«میز» به انگلیسی کدام است؟",
+      "options": [
+        "There is",
+        "Table",
+        "Chair"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» یعنی چه؟",
+      "speak": "That",
+      "options": [
+        "بله",
+        "آن",
+        "نه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» به انگلیسی کدام است؟",
+      "options": [
+        "No",
+        "This",
+        "Yes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«That is my bag.» یعنی «آن کیف من است.».",
+      "speak": "That is my bag.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mother is in the kitchen.» یعنی «ما یک باغچه داریم.».",
+      "speak": "Mother is in the kitchen.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «هست (یکی)»",
+      "answer": [
+        "there is"
+      ]
+    }
+  ]
+}

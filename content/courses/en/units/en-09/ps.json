@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: ښار او لار",
+    "title": "بیاکتنه: ښار",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,24 +16,18 @@
         "کې، دننه"
       ],
       [
-        "Left",
-        "کیڼ"
-      ],
-      [
-        "Train",
-        "اورګاډی"
-      ],
-      [
-        "Car",
-        "موټر"
+        "Park",
+        "پارک"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «هوايي ډګر چېرته دی؟»",
+    "orderTitle": "دا جمله جوړه کړه: «کتاب پر مېز دی.»",
     "order": [
-      "Where",
+      "The",
+      "book",
       "is",
+      "on",
       "the",
-      "airport?"
+      "table."
     ]
   },
   "exam": [
@@ -71,6 +65,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«درملتون» په انګلیسي کوم دی؟",
+      "options": [
+        "Library",
+        "Pharmacy",
+        "Market"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
       "prompt": "«On» څه مانا لري؟",
       "speak": "On",
       "options": [
@@ -91,52 +95,9 @@
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«Right» څه مانا لري؟",
-      "speak": "Right",
-      "options": [
-        "ښي",
-        "نږدې",
-        "لرې"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Plane» څه مانا لري؟",
-      "speak": "Plane",
-      "options": [
-        "بایسکل",
-        "الوتکه",
-        "پلی تلل"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«پلی تلل» په انګلیسي کوم دی؟",
-      "options": [
-        "Walk",
-        "Train",
-        "Bicycle"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«Airport» څه مانا لري؟",
-      "speak": "Airport",
-      "options": [
-        "هوايي ډګر",
-        "ټکټ",
-        "بکس"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«I have a ticket.» یعنې «زه ټکټ لرم.».",
-      "speak": "I have a ticket.",
+      "prompt": "«The dog is under the bed.» یعنې «سپی د کټ لاندې دی.».",
+      "speak": "The dog is under the bed.",
       "answer": true
     },
     {
@@ -147,9 +108,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «کیڼ»",
+      "prompt": "په انګلیسي یې ولیکه: «کتابتون»",
       "answer": [
-        "left"
+        "library"
       ]
     }
   ]

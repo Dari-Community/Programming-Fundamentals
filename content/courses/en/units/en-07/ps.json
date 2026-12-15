@@ -12,20 +12,20 @@
         "ګرم"
       ],
       [
-        "Spring",
-        "پسرلی"
-      ],
-      [
         "Shoes",
         "بوټان"
+      ],
+      [
+        "Scarf",
+        "شال"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «نوروز په پسرلي کې دی.»",
+    "orderTitle": "دا جمله جوړه کړه: «نن هوا سړه ده.»",
     "order": [
-      "Nowruz",
+      "It",
       "is",
-      "in",
-      "spring."
+      "cold",
+      "today."
     ]
   },
   "exam": [
@@ -63,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«اغوستل» په انګلیسي کوم دی؟",
+      "options": [
+        "Dress",
+        "Socks",
+        "Wear"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
       "prompt": "«Cold» څه مانا لري؟",
       "speak": "Cold",
       "options": [
@@ -83,20 +93,9 @@
       "answer": 0
     },
     {
-      "type": "mcq",
-      "prompt": "«Summer» څه مانا لري؟",
-      "speak": "Summer",
-      "options": [
-        "منی",
-        "اوړی",
-        "ژمی"
-      ],
-      "answer": 1
-    },
-    {
       "type": "tf",
-      "prompt": "«Summer is hot.» یعنې «اوړی ګرم دی.».",
-      "speak": "Summer is hot.",
+      "prompt": "«Barfi loves snow.» یعنې «برفي واوره خوښوي.».",
+      "speak": "Barfi loves snow.",
       "answer": true
     },
     {
@@ -107,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «ګرم»",
+      "prompt": "په انګلیسي یې ولیکه: «کمیس»",
       "answer": [
-        "hot"
+        "dress"
       ]
     }
   ]

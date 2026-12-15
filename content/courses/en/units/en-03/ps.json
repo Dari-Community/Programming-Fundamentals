@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "بیاکتنه: کورنۍ او کور",
+    "title": "بیاکتنه: کورنۍ",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -16,23 +16,16 @@
         "کور"
       ],
       [
-        "Kitchen",
-        "پخلنځی"
-      ],
-      [
-        "There is",
-        "شته (یو)"
+        "Father",
+        "پلار"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «په کوټه کې یوه څوکۍ شته.»",
+    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړه دروازه پرانیزه.»",
     "order": [
-      "There",
-      "is",
-      "a",
-      "chair",
-      "in",
+      "Open",
       "the",
-      "room."
+      "door,",
+      "please."
     ]
   },
   "exam": [
@@ -70,6 +63,16 @@
     },
     {
       "type": "mcq",
+      "prompt": "«ترور» په انګلیسي کوم دی؟",
+      "options": [
+        "Aunt",
+        "Have",
+        "Uncle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Door» څه مانا لري؟",
       "speak": "Door",
       "options": [
@@ -90,41 +93,9 @@
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«Bathroom» څه مانا لري؟",
-      "speak": "Bathroom",
-      "options": [
-        "د خوب کوټه",
-        "باغچه",
-        "تشناب"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«There are» څه مانا لري؟",
-      "speak": "There are",
-      "options": [
-        "څوکۍ",
-        "شته (څو)",
-        "مېز"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«مېز» په انګلیسي کوم دی؟",
-      "options": [
-        "There is",
-        "Chair",
-        "Table"
-      ],
-      "answer": 2
-    },
-    {
       "type": "tf",
-      "prompt": "«There are three books.» یعنې «درې کتابونه شته.».",
-      "speak": "There are three books.",
+      "prompt": "«My house is big.» یعنې «زما کور لوی دی.».",
+      "speak": "My house is big.",
       "answer": true
     },
     {
@@ -135,9 +106,9 @@
     },
     {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «کور»",
+      "prompt": "په انګلیسي یې ولیکه: «لرل»",
       "answer": [
-        "house"
+        "have"
       ]
     }
   ]
