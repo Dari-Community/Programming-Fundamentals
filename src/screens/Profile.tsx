@@ -1,0 +1,249 @@
+// Profile: character, level, stats, learning calendar, weekly chart, achievements gallery, settings, account, backup.
+// Also hosts the "Barfi's friends" page (the four guides). Loaded on demand.
+import { useRef, useState } from "react";
+import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
+import { Icon, useT, useLang, useOutline, mascot, type IconName } from "../components/ui";
+import { fd, today } from "../lib/text";
+import { levelOf } from "../lib/levels";
+import { courseStats, achievementStats } from "../lib/stats";
+import { ACHIEVEMENTS } from "../lib/achievements";
+import { THEMES } from "../lib/shop";
+import { guideFor } from "../guides";
+import { characters, img } from "../content";
+import { Avatar } from "../components/Avatar";
+import { AvatarBuilder } from "../components/AvatarBuilder";
+import { InstallButton } from "../components/Install";
+import { AccountSection } from "../components/Account";
+import { AnimatedBar, CountUp } from "../components/motion";
+import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
+import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
+
+export default function Profile({ friends, onFriends, onShop, onBack }: { friends: boolean; onFriends(): void; onShop(): void; onBack(): void }) {
+  return friends ? <Friends onBack={onBack} /> : <ProfileMain onFriends={onFriends} onShop={onShop} />;
+}
+
+function ProfileMain({ onFriends, onShop }: { onFriends(): void; onShop(): void }) {
+  const t = useT(), s = useStore(), lang = useLang();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(avatarOf(s));
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
+  const [remNote, setRemNote] = useState<string | null>(null);
+  const lvl = levelOf(s.xp);
+  const courses = courseStats(s.completed, lang);
+  const stats = achievementStats(s);
+  const reason = t.onb.reasons[s.profile?.reason ?? 3];
+  const box = (ic: IconName | string, val: number, label: string, cls: string) => (
+    <div className={`card stat-box ${cls}`}>{ic.length > 2 ? <Icon name={ic as IconName} /> : <span className="emoji-ic">{ic}</span>}<strong><CountUp value={val} from={0} /></strong><span>{label}</span></div>
+  );
+
+  if (editing) return (
+    <>
+      <h1 className="page-title">{t.editCharacter}</h1>
+      <AvatarBuilder value={draft} onChange={setDraft} />
+      <div className="builder-actions">
+        <button className="btn ghost" onClick={() => setEditing(false)}>{t.onb.back}</button>
+        <button className="btn primary" onClick={() => { s.setAvatar(draft); setEditing(false); }}>{t.saveCharacter}</button>
+      </div>
+    </>
+  );
+
+  const toggleReminders = async (on: boolean) => {
+    setRemNote(null);
+    if (!on) return s.setReminders(false);
+    const r = await enableReminders();
+    if (r === "granted") { s.setReminders(true); startReminders(); }
+    else setRemNote(r === "unsupported" ? t.remindersUnsupported : t.remindersDenied);
+  };
+  const unlocked = new Set(s.achievements ?? []);
+
+  return (
+    <>
+      <div className="card profile-hero">
+        <button className={`avatar-edit frame-${s.equipped?.frame ?? "none"}`} onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
+          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true">✏️</span>
+        </button>
+        <div className="profile-info">
+          {nameEdit === null
+            ? <h1>{s.profile?.name} <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
+            : <form className="name-form" onSubmit={(e) => { e.preventDefault(); if (nameEdit.trim()) s.setName(nameEdit.trim()); setNameEdit(null); }}>
+                <input className="answer-input" aria-label={t.yourName} value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
+                <button className="btn primary small">{t.saveCharacter}</button>
+              </form>}
+          <span>{reason[0]} {reason[1]}</span>
+          <div className="hero-level"><span className="lvl-badge">{fd(lvl.level)}</span><AnimatedBar pct={lvl.pct} className="level-bar light" label={t.xpToNext(fd(lvl.into), fd(lvl.need))} /></div>
+          <small className="hero-sub">{t.xpToNext(fd(lvl.into), fd(lvl.need))}</small>
+          <div className="hero-actions">
+            <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}>🎨 {t.editCharacter}</button>
+            <button className="btn white small" onClick={onShop}>💎 {t.shop} ({fd(gemsOf(s))})</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 className="section-title">{t.stats}</h2>
+      <div className="stat-grid">
+        {box("fire", streakNow(s), t.streak, "fire")}
+        {box("bolt", s.xp, t.totalXpLabel, "gem")}
+        {box("star", stats.lessons, t.lessons, "star")}
+        {box("trophy", stats.examsPassed, t.units, "trophy")}
+        {box("⚡", s.bestCombo ?? 0, t.highestCombo, "combo")}
+        {box("🔤", s.wordsLearned ?? 0, t.vocabLearned, "words")}
+        {box("💻", stats.codeLessons, t.programmingProgress, "code")}
+        {box("gem", gemsOf(s), t.gems, "gems")}
+      </div>
+
+      <h2 className="section-title">{t.weeklyActivity}</h2>
+      <WeekChart />
+      <h2 className="section-title">{t.calendar}</h2>
+      <StreakCalendar />
+
+      <h2 className="section-title">{t.progress}</h2>
+      <div className="card course-progress">
+        {courses.map((c) => (
+          <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>
+            <span className="cp-emoji" aria-hidden="true">{t.courses[c.id][0]}</span>
+            <span className="cp-main"><strong>{t.courses[c.id][1]}</strong><small>{t.lessonsDoneOf(fd(c.done), fd(c.total))}</small>
+              <AnimatedBar pct={c.done / c.total} label={t.lessonsDoneOf(fd(c.done), fd(c.total))} /></span>
+          </button>
+        ))}
+      </div>
+
+      <h2 className="section-title">{t.achievements} <small className="muted">{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></h2>
+      <div className="badges">
+        {ACHIEVEMENTS.map((a, i) => {
+          const [name, how] = t.achievementTexts[a.id as keyof typeof t.achievementTexts];
+          const on = unlocked.has(a.id), p = a.progress(stats);
+          return (
+            <div key={a.id} className={`badge ${on ? "earned" : ""}`} title={how} style={{ "--d": `${i * 35}ms` } as React.CSSProperties}>
+              <span className="badge-ic">{a.icon}</span><strong>{name}</strong><small>{how}</small>
+              {on ? <span className="badge-reward">💎 {fd(a.gems)}</span> : <AnimatedBar pct={p} className="badge-bar" label={`${name} ${Math.round(p * 100)}%`} />}
+            </div>
+          );
+        })}
+      </div>
+
+      <button className="card friends-link" onClick={onFriends}>
+        <span className="fl-faces">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt="" loading="lazy" />)}</span>
+        <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
+      </button>
+
+      <h2 className="section-title">{t.settings}</h2>
+      <h3 className="sub-title">{t.changeGoal}</h3>
+      <div className="goal-chips">{GOALS.map((g, i) => (
+        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
+      ))}</div>
+
+      <h3 className="sub-title">{t.language}</h3>
+      <div className="lang-choices small">
+        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} aria-pressed={s.language === "fa"} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
+        <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} lang="ps" aria-pressed={s.language === "ps"} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
+      </div>
+
+      <h3 className="sub-title">{t.appearance}</h3>
+      <div className="goal-chips three">{(["system", "light", "dark"] as ThemeMode[]).map((m) => (
+        <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => s.setThemeMode(m)}><strong>{m === "dark" ? "🌙" : m === "light" ? "☀️" : "📱"} {t.themeModes[m]}</strong></button>
+      ))}</div>
+      <h3 className="sub-title">{t.accentTheme}</h3>
+      <div className="theme-swatches">{THEMES.map((th) => {
+        const owned = th === "barfi" || (s.owned ?? []).includes(`theme-${th}`);
+        return <button key={th} className={`theme-swatch th-${th} ${s.equipped?.theme === th ? "active" : ""}`} aria-pressed={s.equipped?.theme === th} disabled={!owned}
+          onClick={() => s.equip({ theme: th })} title={owned ? t.themes[th] : `${t.themes[th]} · ${t.shop}`}><span />{t.themes[th]}{!owned && " 🔒"}</button>;
+      })}</div>
+
+      <h3 className="sub-title">{t.sound}</h3>
+      <div className="goal-chips two">
+        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
+        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
+      </div>
+      {typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && <>
+        <h3 className="sub-title">{t.haptics}</h3>
+        <div className="goal-chips two">
+          <button className={`chip-btn ${s.haptics ? "active" : ""}`} aria-pressed={s.haptics} onClick={() => s.setHaptics(true)}><strong>📳 {t.on}</strong></button>
+          <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => s.setHaptics(false)}><strong>🔕 {t.off}</strong></button>
+        </div>
+      </>}
+      {notificationsSupported() && <>
+        <h3 className="sub-title">{t.reminders}</h3>
+        <div className="card reminder-card">
+          <p>{t.remindersHint}</p>
+          <div className="goal-chips two">
+            <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => toggleReminders(true)}><strong>🔔 {t.on}</strong></button>
+            <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => toggleReminders(false)}><strong>🔕 {t.off}</strong></button>
+          </div>
+          {remNote && <p className="backup-note bad" role="status">{remNote}</p>}
+        </div>
+      </>}
+
+      <AccountSection />
+      <Backup />
+
+      <InstallButton />
+      <button className="btn danger-outline" onClick={() => { if (confirm(t.resetConfirm)) s.reset(); }}>{t.reset}</button>
+    </>
+  );
+}
+
+function Friends({ onBack }: { onBack(): void }) {
+  const t = useT(), lang = useLang(), course = useOutline();
+  return (
+    <>
+      <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>
+      <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
+      <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
+      <div className="friends-grid">
+        {characters.guides.map((c) => {
+          const nums = course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? fd(i + 1) : null)).filter(Boolean);
+          return (
+            <article key={c.id} className="card friend"><img src={img(c.image)} alt={c.name[lang]} loading="lazy" />
+              <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>
+                {nums.length > 0 && <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span>}</div>
+            </article>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+// Export progress as a JSON file, or bring one back and merge it with what is here.
+function Backup() {
+  const t = useT();
+  const file = useRef<HTMLInputElement>(null);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const exportFile = async () => {
+    const { makeBackup } = await import("../lib/progress");
+    const blob = new Blob([JSON.stringify(makeBackup(syncedOf(useStore.getState())), null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `barfi-progress-${today()}.json`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  const importFile = async (f: File | undefined) => {
+    if (!f) return;
+    try {
+      const { parseBackup, mergeProgress } = await import("../lib/progress");
+      const incoming = parseBackup(await f.text());
+      const s = useStore.getState();
+      s.applyProgress({ ...mergeProgress(syncedOf(s), incoming), updatedAt: Date.now() });
+      setNote({ ok: true, text: t.importDone });
+    } catch {
+      setNote({ ok: false, text: t.importFailed });
+    } finally {
+      if (file.current) file.current.value = "";
+    }
+  };
+  return (
+    <>
+      <h2 className="section-title">{t.backup}</h2>
+      <div className="card backup-card">
+        <p>{t.backupHint}</p>
+        <div className="goal-chips two">
+          <button className="chip-btn" onClick={exportFile}><strong><span aria-hidden="true">⬇️ </span>{t.exportProgress}</strong></button>
+          <button className="chip-btn" onClick={() => file.current?.click()}><strong><span aria-hidden="true">⬆️ </span>{t.importProgress}</strong></button>
+        </div>
+        <input ref={file} type="file" accept="application/json,.json" hidden aria-label={t.importProgress} onChange={(e) => importFile(e.target.files?.[0])} />
+        {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
+      </div>
+    </>
+  );
+}

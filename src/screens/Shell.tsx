@@ -1,17 +1,32 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf, syncedOf } from "../store";
-import { Icon, GoalRing, Loading, useT, useCourse, useOutline, useLang, mascot, mascotImg, type IconName } from "../components/ui";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf } from "../store";
+import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
+import { levelOf } from "../lib/levels";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
-import { COURSE_IDS, characters, img, getOutline, type Course } from "../content";
+import { COURSE_IDS, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
-import { AvatarBuilder } from "../components/AvatarBuilder";
 import { InstallButton } from "../components/Install";
-import { AccountSection } from "../components/Account";
+import { AnimatedBar, CountUp, Flame } from "../components/motion";
+import { QuestList } from "../components/QuestList";
+import { burst } from "../lib/fx";
+import type { PracticeMode } from "../lib/practice";
 
-export type Tab = "learn" | "friends" | "profile";
+const Practice = lazy(() => import("./Practice"));
+const Leaderboard = lazy(() => import("./Leaderboard"));
+const Teacher = lazy(() => import("./Teacher"));
+const Profile = lazy(() => import("./Profile"));
+const Shop = lazy(() => import("./Shop"));
+const Quests = lazy(() => import("./Quests"));
+
+export type Tab = "learn" | "practice" | "league" | "teacher" | "profile";
+export type View = Tab | "shop" | "quests" | "friends";
+const TABS: { id: Tab; icon: IconName }[] = [
+  { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
+];
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" ? "profile" : v === "quests" ? "learn" : v);
 const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
 const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
 const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
@@ -23,14 +38,30 @@ function usePath(course: Course) {
   return { course, items, done, current: currentItemId(items, done) };
 }
 
-export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void; onStart(id: string): void }) {
+interface ShellProps {
+  view: View; setView(v: View): void;
+  onStart(id: string): void; onPractice(mode: PracticeMode): void;
+  teacherDraft: string; clearDraft(): void;
+}
+
+export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearDraft }: ShellProps) {
   const t = useT(), lang = useLang();
   const avatar = useStore(avatarOf);
-  const go = (x: Tab) => { setTab(x); window.scrollTo({ top: 0 }); };
-  const nav = (["learn", "friends", "profile"] as const).map((id) => {
-    const ic: IconName = id === "learn" ? "home" : id === "friends" ? "users" : "user";
-    return <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={ic} />}<span>{t[id]}</span></button>;
-  });
+  const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
+  const tab = parentOf(view);
+  const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "league" ? t.league : id === "teacher" ? t.teacher : t[id]);
+  const nav = TABS.map(({ id, icon }) => (
+    <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
+      {id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}<span>{label(id)}</span>
+    </button>
+  ));
+  const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} />
+    : view === "practice" ? <Practice onPractice={onPractice} onStart={onStart} />
+    : view === "league" ? <Leaderboard />
+    : view === "teacher" ? <Teacher draft={teacherDraft} clearDraft={clearDraft} />
+    : view === "shop" ? <Shop onBack={() => go("profile")} />
+    : view === "quests" ? <Quests onBack={() => go("learn")} />
+    : <Profile friends={view === "friends"} onFriends={() => go("friends")} onShop={() => go("shop")} onBack={() => go("profile")} />;
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>
@@ -38,12 +69,17 @@ export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void
         {nav}
       </nav>
       <main className="main">
-        <Stats className="mobile-only" onLang={() => go("profile")} />
-        <div className="content">{tab === "learn" ? <Learn onStart={onStart} /> : tab === "friends" ? <Friends /> : <Profile />}</div>
+        <Stats className="mobile-only" go={go} />
+        <div className="content"><Suspense fallback={<Loading />}>{screen}</Suspense></div>
       </main>
       <aside className="rail">
-        <Stats onLang={() => go("profile")} />
+        <Stats go={go} />
+        <LevelCard />
         <RailCard onStart={onStart} />
+        <div className="card rail-quests">
+          <div className="card-head"><strong>{t.dailyQuests}</strong><button className="link-btn" onClick={() => go("quests")}>{t.allQuests}</button></div>
+          <QuestList compact />
+        </div>
         <GoalCard />
         <InstallButton />
         <p className="rail-foot">{t.footer}</p>
@@ -53,17 +89,29 @@ export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void
   );
 }
 
-function Stats({ className = "", onLang }: { className?: string; onLang(): void }) {
+function Stats({ className = "", go }: { className?: string; go(v: View): void }) {
   const t = useT(), s = useStore();
+  const streak = streakNow(s), lvl = levelOf(s.xp);
   return (
     <div className={`stats ${className}`}>
-      <button className="stat lang" onClick={onLang} title={t.language}>{t.langName}</button>
-      <span className={`stat fire ${streakNow(s) ? "on" : ""}`} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
-        <Icon name="fire" /><span className="sr-only">{t.streak}: </span>{fd(streakNow(s))}{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
-      </span>
-      <span className="stat goal" title={t.dailyGoal}><GoalRing size={30} /><span className="sr-only">{t.dailyGoal}: </span>{fd(xpToday(s))}/{fd(goalOf(s).xp)}</span>
-      <span className="stat gem" title={t.xp}><Icon name="gem" /><span className="sr-only">{t.xp}: </span>{fd(s.xp)}</span>
+      <button className="stat lang" onClick={() => go("profile")} title={t.language}>{t.langName}</button>
+      <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
+        <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
+      </button>
+      <button className="stat gem" onClick={() => go("shop")} title={t.gems}><Icon name="gem" /><span className="sr-only">{t.gems}: </span><CountUp value={gemsOf(s)} /></button>
+      <span className="stat xp" title={`${t.levelN(fd(lvl.level))} · ${fd(s.xp)} XP`}><span className="lvl-badge" aria-hidden="true">{fd(lvl.level)}</span><span className="sr-only">{t.levelN(fd(lvl.level))}, {t.xp}: </span><CountUp value={s.xp} /></span>
       <InstallButton compact />
+    </div>
+  );
+}
+
+function LevelCard() {
+  const t = useT(), s = useStore();
+  const l = levelOf(s.xp);
+  return (
+    <div className="card level-card">
+      <span className="lvl-badge big">{fd(l.level)}</span>
+      <div><strong>{t.levelN(fd(l.level))}</strong><AnimatedBar pct={l.pct} className="level-bar" label={t.xpToNext(fd(l.into), fd(l.need))} /><small>{t.xpToNext(fd(l.into), fd(l.need))}</small></div>
     </div>
   );
 }
@@ -87,7 +135,7 @@ function RailCardFor({ course, onStart }: { course: Course; onStart(id: string):
   const g = cur.kind === "review" ? reviewGuide(lang) : guideFor(course, unit.id, lang);
   return (
     <div className="card rail-card">
-      <img src={g.image} alt={g.name} />
+      <img src={g.image} alt={g.name} loading="lazy" />
       <div><small>{t.unit} {fd(cur.unit + 1)} · {g.name}، {g.home}</small><strong>{unit.title}</strong></div>
       <button className="btn primary" onClick={() => onStart(cur.id)}>{t.start}</button>
     </div>
@@ -108,18 +156,40 @@ function CourseSwitch() {
 }
 
 // The course's lessons load on demand; show Barfi thinking until they arrive.
-function Learn({ onStart }: { onStart(id: string): void }) {
+function Learn({ onStart, onQuests }: { onStart(id: string): void; onQuests(): void }) {
   const { course, failed, retry } = useCourse();
   if (!course) return <><CourseSwitch /><Loading failed={failed} onRetry={retry} /></>;
-  return <PathView course={course} onStart={onStart} />;
+  return <PathView course={course} onStart={onStart} onQuests={onQuests} />;
 }
 
-function PathView({ course, onStart }: { course: Course; onStart(id: string): void }) {
+function QuestPeek({ onQuests }: { onQuests(): void }) {
+  const t = useT(), s = useStore();
+  const d = dailyOf(s);
+  return (
+    <div className="card quest-peek mobile-quests">
+      <div className="card-head"><strong><Icon name="target" /> {t.dailyQuests}</strong><button className="link-btn" onClick={onQuests}>{t.allQuests} ({fd(d.claimed.length)}/{fd(d.quests.length || 3)})</button></div>
+      <QuestList compact />
+    </div>
+  );
+}
+
+const LAST_CURRENT = "barfi-last-current";
+
+function PathView({ course, onStart, onQuests }: { course: Course; onStart(id: string): void; onQuests(): void }) {
   const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect } | null>(null);
+  // A node that became available since the path was last shown plays its unlock animation once.
+  const [unlocking] = useState(() => {
+    try {
+      const key = `${LAST_CURRENT}:${course.id}`, prev = localStorage.getItem(key);
+      if (current) localStorage.setItem(key, current);
+      return prev && current && prev !== current ? current : null;
+    } catch { return null; }
+  });
 
   useEffect(() => { requestAnimationFrame(() => document.querySelector(".node.current")?.scrollIntoView({ block: "center", behavior: "smooth" })); }, [course.id]);
+  useEffect(() => { if (unlocking) { const id = setTimeout(() => burst(document.querySelector(".node.current"), 1.5), 450); return () => clearTimeout(id); } }, [unlocking]);
   useEffect(() => {
     if (!pop) return;
     const close = () => setPop(null);
@@ -136,221 +206,87 @@ function PathView({ course, onStart }: { course: Course; onStart(id: string): vo
       <CourseSwitch />
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
         {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
+      <QuestPeek onQuests={onQuests} />
       {course.units.map((unit, u) => {
         const guide = guideFor(course, unit.id, lang);
         const unitItems = items.filter((it) => it.unit === u);
+        const doneCount = unitItems.filter((it) => done(it.id)).length;
         return (
-          <section key={unit.id} className="unit" style={{ "--unit": UNIT_COLORS[u % 8], "--unit-shade": UNIT_SHADES[u % 8] } as React.CSSProperties}>
+          <section key={unit.id} className={`unit ${doneCount === unitItems.length ? "complete" : ""}`} style={{ "--unit": UNIT_COLORS[u % 8], "--unit-shade": UNIT_SHADES[u % 8] } as React.CSSProperties}>
             <header className="unit-banner">
-              <div><small>{t.unit} {fd(u + 1)}</small><h2>{unit.title}</h2><p>{unit.description}</p></div>
-              <img src={guide.image} alt={guide.name} title={`${guide.name} · ${guide.home}`} />
+              <div><small>{t.unit} {fd(u + 1)} <span className="unit-count">{t.unitProgress(fd(doneCount), fd(unitItems.length))}</span></small><h2>{unit.title}</h2><p>{unit.description}</p>
+                <AnimatedBar pct={doneCount / unitItems.length} className="unit-bar" label={t.unitProgress(fd(doneCount), fd(unitItems.length))} /></div>
+              <img src={guide.image} alt={guide.name} title={`${guide.name} · ${guide.home}`} loading="lazy" />
             </header>
-            <div className="unit-path">
+            <UnitPath sig={unitItems.map((it) => (done(it.id) ? "d" : it.id === current ? "c" : "l")).join("")}>
               {unitItems.map((it, i) => {
                 const status = done(it.id) ? "done" : it.id === current ? "current" : "locked";
                 const ic: IconName = status === "locked" ? (it.kind === "exam" ? "trophy" : "lock") : status === "done" && it.kind === "lesson" ? "check" : it.kind === "exam" ? "trophy" : it.kind === "review" ? "dumbbell" : "star";
+                const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? "legendary" : "";
                 return (
                   <div key={it.id} className="node-row" style={{ "--x": `${OFFSETS[i % 8]}px` } as React.CSSProperties}>
                     {status === "current" && <span className="start-bubble">{t.start}</span>}
-                    <button className={`node ${status} ${it.kind}`} aria-label={title(it)} onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect() }); }}><Icon name={ic} /></button>
+                    <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}
+                      onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect() }); }}><Icon name={ic} /></button>
                   </div>
                 );
               })}
-              <img className={`path-mascot ${u % 2 === 0 ? "left" : "right"}`} src={u === 0 ? mascotImg("wave") : guide.image} alt="" aria-hidden="true" />
-            </div>
+              <img className={`path-mascot ${u % 2 === 0 ? "left" : "right"}`} src={u === 0 ? mascotImg("wave") : guide.image} alt="" aria-hidden="true" loading="lazy" />
+            </UnitPath>
           </section>
         );
       })}
       {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
-      {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} color={UNIT_COLORS[pop.it.unit % 8]}
-        sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : course.units[pop.it.unit].title} onStart={() => onStart(pop.it.id)} />}
+      {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[pop.it.unit % 8]}
+        sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
     </>
   );
 }
 
-function Popover({ it, rect, title, sub, locked, isDone, color, onStart }: { it: PathItem; rect: DOMRect; title: string; sub: string; locked: boolean; isDone: boolean; color: string; onStart(): void }) {
-  const t = useT();
-  const w = Math.min(300, window.innerWidth - 24);
-  const left = Math.max(12, Math.min(window.innerWidth - w - 12, rect.left + rect.width / 2 - w / 2));
-  const xp = isDone ? XP.replay : XP[it.kind];
+/** The nodes of one unit, joined by connectors drawn from their measured centres (done segments filled in). */
+function UnitPath({ children, sig }: { children: React.ReactNode; sig: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [segs, setSegs] = useState<{ d: string; state: string }[]>([]);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => {
+      const box = el.getBoundingClientRect();
+      const nodes = [...el.querySelectorAll<HTMLElement>(".node")];
+      const pts = nodes.map((n) => { const r = n.getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2, s: n.dataset.status ?? "locked" }; });
+      setSize({ w: box.width, h: box.height });
+      setSegs(pts.slice(1).map((p, i) => {
+        const a = pts[i], my = (a.y + p.y) / 2;
+        return { d: `M${a.x.toFixed(1)} ${a.y.toFixed(1)} C${a.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${my.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`, state: a.s === "done" && p.s === "done" ? "done" : a.s === "done" && p.s === "current" ? "active" : "locked" };
+      }));
+    };
+    measure();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, [sig]);
   return (
-    <div className={`popover ${locked ? "locked" : ""}`} onClick={(e) => e.stopPropagation()}
-      style={{ top: rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "#e5e5e5" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
-      <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
-      {locked ? <button className="btn" disabled>{t.locked}</button>
-        : <button className="btn white" onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
+    <div className="unit-path" ref={ref}>
+      <svg className="connectors" width={size.w} height={size.h} aria-hidden="true">
+        {segs.map((s, i) => <path key={i} d={s.d} className={`seg ${s.state}`} />)}
+      </svg>
+      {children}
     </div>
   );
 }
 
-function Friends() {
-  const t = useT(), lang = useLang(), course = useOutline();
-  return (
-    <>
-      <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
-      <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
-      <div className="friends-grid">
-        {characters.guides.map((c) => {
-          const nums = course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? fd(i + 1) : null)).filter(Boolean);
-          return (
-            <article key={c.id} className="card friend"><img src={img(c.image)} alt={c.name[lang]} />
-              <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>
-                {nums.length > 0 && <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span>}</div>
-            </article>
-          );
-        })}
-      </div>
-    </>
-  );
-}
-
-function Profile() {
-  const t = useT(), s = useStore(), lang = useLang();
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(avatarOf(s));
-  const [nameEdit, setNameEdit] = useState<string | null>(null);
-  const box = (ic: IconName, val: number, label: string, cls: string) => <div className={`card stat-box ${cls}`}><Icon name={ic} /><strong>{fd(val)}</strong><span>{label}</span></div>;
-  const reason = t.onb.reasons[s.profile?.reason ?? 3];
-  const done = new Set(s.completed);
-  const courses = COURSE_IDS.map((id) => {
-    const c = getOutline(id, lang);
-    const ids = c.units.flatMap((u) => u.lessons);
-    const items = pathItems(c);
-    return { id, total: ids.length, done: ids.filter((x) => done.has(x)).length, complete: items.every((it) => done.has(it.id)) };
-  });
-  const totalLessons = courses.reduce((n, c) => n + c.done, 0);
-  const examsPassed = s.completed.filter((id) => id.startsWith("exam-")).length;
-  const earned = [
-    totalLessons >= 1,
-    Math.max(s.bestStreak ?? 0, streakNow(s)) >= 3,
-    s.xp >= 100,
-    examsPassed >= 1,
-    courses.every((c) => c.done > 0),
-    courses.some((c) => c.complete),
-  ];
-
-  if (editing) return (
-    <>
-      <h1 className="page-title">{t.editCharacter}</h1>
-      <AvatarBuilder value={draft} onChange={setDraft} />
-      <div className="builder-actions">
-        <button className="btn ghost" onClick={() => setEditing(false)}>{t.onb.back}</button>
-        <button className="btn primary" onClick={() => { s.setAvatar(draft); setEditing(false); }}>{t.saveCharacter}</button>
-      </div>
-    </>
-  );
-
-  return (
-    <>
-      <div className="card profile-hero">
-        <button className="avatar-edit" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
-          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true">✏️</span>
-        </button>
-        <div className="profile-info">
-          {nameEdit === null
-            ? <h1>{s.profile?.name} <button className="link-btn" onClick={() => setNameEdit(s.profile?.name ?? "")}>{t.editName}</button></h1>
-            : <form className="name-form" onSubmit={(e) => { e.preventDefault(); if (nameEdit.trim()) s.setName(nameEdit.trim()); setNameEdit(null); }}>
-                <input className="answer-input" aria-label={t.yourName} value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
-                <button className="btn primary small">{t.saveCharacter}</button>
-              </form>}
-          <span>{reason[0]} {reason[1]}</span>
-          <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}>🎨 {t.editCharacter}</button>
-        </div>
-      </div>
-
-      <h2 className="section-title">{t.stats}</h2>
-      <div className="stat-grid">{box("fire", streakNow(s), t.streak, "fire")}{box("gem", s.xp, t.xp, "gem")}{box("star", totalLessons, t.lessons, "star")}{box("trophy", examsPassed, t.units, "trophy")}</div>
-      <div className={`card freeze-card ${s.freezes > 0 ? "ready" : ""}`}>
-        <span className="freeze-ic" aria-hidden="true">🛡️</span>
-        <div><strong>{t.freeze} · {s.freezes > 0 ? t.freezeReady : t.freezeEmpty}</strong><small>{t.freezeHint}</small></div>
-      </div>
-
-      <h2 className="section-title">{t.progress}</h2>
-      <div className="card course-progress">
-        {courses.map((c) => (
-          <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>
-            <span className="cp-emoji" aria-hidden="true">{t.courses[c.id][0]}</span>
-            <span className="cp-main"><strong>{t.courses[c.id][1]}</strong><small>{t.lessonsDoneOf(fd(c.done), fd(c.total))}</small>
-              <span className="bar"><span style={{ width: `${Math.round((c.done / c.total) * 100)}%` }} /></span></span>
-          </button>
-        ))}
-      </div>
-
-      <h2 className="section-title">{t.achievements}</h2>
-      <div className="badges">
-        {t.badges.map(([emoji, name, how], i) => (
-          <div key={i} className={`badge ${earned[i] ? "earned" : ""}`} title={how}>
-            <span className="badge-ic">{emoji}</span><strong>{name}</strong><small>{how}</small>
-          </div>
-        ))}
-      </div>
-
-      <h2 className="section-title">{t.changeGoal}</h2>
-      <div className="goal-chips">{GOALS.map((g, i) => (
-        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
-      ))}</div>
-
-      <h2 className="section-title">{t.language}</h2>
-      <div className="lang-choices small">
-        <button className={`lang-card ${s.language === "fa" ? "active" : ""}`} aria-pressed={s.language === "fa"} onClick={() => s.setLanguage("fa")}><span className="lang-big">دری</span></button>
-        <button className={`lang-card ${s.language === "ps" ? "active" : ""}`} lang="ps" aria-pressed={s.language === "ps"} onClick={() => s.setLanguage("ps")}><span className="lang-big">پښتو</span></button>
-      </div>
-
-      <h2 className="section-title">{t.sound}</h2>
-      <div className="goal-chips two">
-        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
-        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
-      </div>
-
-      <AccountSection />
-      <Backup />
-
-      <InstallButton />
-      <button className="btn danger-outline" onClick={() => { if (confirm(t.resetConfirm)) s.reset(); }}>{t.reset}</button>
-    </>
-  );
-}
-
-// Export progress as a JSON file, or bring one back and merge it with what is here.
-function Backup() {
+function Popover({ it, rect, title, sub, locked, isDone, replayPaid, color, onStart }: { it: PathItem; rect: DOMRect; title: string; sub: string; locked: boolean; isDone: boolean; replayPaid: boolean; color: string; onStart(): void }) {
   const t = useT();
-  const file = useRef<HTMLInputElement>(null);
-  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  const exportFile = async () => {
-    const { makeBackup } = await import("../lib/progress");
-    const blob = new Blob([JSON.stringify(makeBackup(syncedOf(useStore.getState())), null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `barfi-progress-${today()}.json`;
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  };
-  const importFile = async (f: File | undefined) => {
-    if (!f) return;
-    try {
-      const { parseBackup, mergeProgress } = await import("../lib/progress");
-      const incoming = parseBackup(await f.text());
-      const s = useStore.getState();
-      s.applyProgress({ ...mergeProgress(syncedOf(s), incoming), updatedAt: Date.now() });
-      setNote({ ok: true, text: t.importDone });
-    } catch {
-      setNote({ ok: false, text: t.importFailed });
-    } finally {
-      if (file.current) file.current.value = "";
-    }
-  };
+  const w = Math.min(300, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(window.innerWidth - w - 12, rect.left + rect.width / 2 - w / 2));
+  const xp = isDone ? (replayPaid ? 0 : XP.replay) : XP[it.kind];
   return (
-    <>
-      <h2 className="section-title">{t.backup}</h2>
-      <div className="card backup-card">
-        <p>{t.backupHint}</p>
-        <div className="goal-chips two">
-          <button className="chip-btn" onClick={exportFile}><strong><span aria-hidden="true">⬇️ </span>{t.exportProgress}</strong></button>
-          <button className="chip-btn" onClick={() => file.current?.click()}><strong><span aria-hidden="true">⬆️ </span>{t.importProgress}</strong></button>
-        </div>
-        <input ref={file} type="file" accept="application/json,.json" hidden aria-label={t.importProgress} onChange={(e) => importFile(e.target.files?.[0])} />
-        {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
-      </div>
-    </>
+    <div className={`popover ${locked ? "locked" : ""}`} onClick={(e) => e.stopPropagation()}
+      style={{ top: rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
+      <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
+      {locked ? <button className="btn" disabled>{t.locked}</button>
+        : <button className="btn white" autoFocus onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
+    </div>
   );
 }
