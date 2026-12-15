@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["img/*.webp", "img/*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
+      includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
         name: "برفی · Barfi",
         short_name: "برفی",
@@ -31,7 +31,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Fonts: woff2 only (every browser that runs a service worker reads woff2).
         globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}"],
+        globIgnores: ["**/*.woff"],
         navigateFallback: "index.html",
       },
     }),
