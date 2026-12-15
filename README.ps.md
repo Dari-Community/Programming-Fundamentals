@@ -9,7 +9,7 @@
 
 **پروګرام‌لیکنه او انګلیسي ژبه په فارسي یا پښتو، په لنډو او لوبو ډوله درسونو زده کړه؛ حتی له انټرنېټ پرته.**
 
-[برفي پرانیزه](https://dari-community.github.io/barfi/)
+[برفي پرانیزه](https://laal-community.github.io/barfi/)
 </div>
 
 برفي د ډولینګو په څېر د زده‌کړې یو اپ دی چې د فارسي او پښتو ژبو ویونکو لپاره جوړ شوی. زده‌کوونکی خپله ژبه او کورس ټاکي او ګام په ګام پر یوې لارې مخ ته ځي. برفي په موبایل کې نصبېدای شي او له لومړي ځل پرانیستلو وروسته له انټرنېټ پرته هم کار کوي.
@@ -57,7 +57,7 @@ React 19 · TypeScript · Vite · vite-plugin-pwa (Workbox) · Zustand · Zod ·
 ## په کمپیوټر کې چلول
 
 ```bash
-git clone https://github.com/Dari-Community/barfi.git
+git clone https://github.com/Laal-Community/barfi.git
 cd barfi
 npm install
 npm run dev
@@ -112,7 +112,7 @@ barfi/
 
 1. په [Supabase](https://supabase.com) کې یوه پروژه جوړه کړه.
 2. د `supabase/migrations/0001_progress.sql` او بیا د `0002_gamification.sql` منځپانګه د پروژې په SQL Editor کې وچلوه. لومړی فایل د `progress` جدول جوړوي او دویم یې د اونیزو لیګونو لپاره د `profiles` او `weekly_xp` جدولونه (ټول له RLS او اړینو لاسرسیو سره).
-3. په Authentication → URL Configuration کې د سایټ پته (`Site URL`) او د بېرته ستنېدو پتې (`Redirect URLs`) ولیکه؛ د بېلګې په توګه `https://dari-community.github.io/barfi/` او د Vercel پته. د برېښنالیک د تایید او د پټنوم د بدلولو لینک `window.location.origin + BASE_URL` ته ستنېږي.
+3. په Authentication → URL Configuration کې د سایټ پته (`Site URL`) او د بېرته ستنېدو پتې (`Redirect URLs`) ولیکه؛ د بېلګې په توګه `https://laal-community.github.io/barfi/` او د Vercel پته. د برېښنالیک د تایید او د پټنوم د بدلولو لینک `window.location.origin + BASE_URL` ته ستنېږي.
 4. دوه متغیرونه تنظیم کړه:
 
 | متغیر | ارزښت |

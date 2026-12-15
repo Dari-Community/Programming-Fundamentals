@@ -9,7 +9,7 @@
 
 **برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر؛ حتی بدون انترنت.**
 
-[باز کردن برفی](https://dari-community.github.io/barfi/)
+[باز کردن برفی](https://laal-community.github.io/barfi/)
 </div>
 
 برفی یک اپ یادگیری به سبک دولینگو برای فارسی‌زبانان و پښتوزبانان است. یادگیرنده زبان خود و دوره را انتخاب می‌کند و قدم‌به‌قدم روی یک مسیر پیش می‌رود. برفی را می‌شود روی گوشی نصب کرد و بعد از اولین باز کردن، بدون انترنت هم کار می‌کند.
@@ -57,7 +57,7 @@ React 19 · TypeScript · Vite · vite-plugin-pwa (Workbox) · Zustand · Zod ·
 ## اجرا در کمپیوتر
 
 ```bash
-git clone https://github.com/Dari-Community/barfi.git
+git clone https://github.com/Laal-Community/barfi.git
 cd barfi
 npm install
 npm run dev
@@ -112,7 +112,7 @@ barfi/
 
 1. یک پروژه در [Supabase](https://supabase.com) بساز.
 2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم).
-3. در Authentication → URL Configuration، نشانی سایت (`Site URL`) و نشانی‌های برگشت (`Redirect URLs`) را بگذار؛ مثلاً `https://dari-community.github.io/barfi/` و نشانی Vercel. پیوند تأیید ایمیل و تغییر رمز به `window.location.origin + BASE_URL` برمی‌گردد.
+3. در Authentication → URL Configuration، نشانی سایت (`Site URL`) و نشانی‌های برگشت (`Redirect URLs`) را بگذار؛ مثلاً `https://laal-community.github.io/barfi/` و نشانی Vercel. پیوند تأیید ایمیل و تغییر رمز به `window.location.origin + BASE_URL` برمی‌گردد.
 4. دو متغیر را تنظیم کن:
 
 | متغیر | مقدار |
