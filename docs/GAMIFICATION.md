@@ -52,7 +52,7 @@ nothing fake (no simulated users, no placeholder buttons, no invented AI replies
 | Match pairs | all | unit reviews (existing) and each lesson's `concept` list (term ↔ meaning) |
 | Word arrangement (translation) | English | the lesson's example `phrases`: Persian/Pashto meaning given, arrange the English words |
 | Listening | English | a lesson `phrase` read by the device voice (speechSynthesis), type what you heard |
-| Speaking | English | a lesson `phrase`, checked with SpeechRecognition where the browser has it; the step is left out otherwise and can always be skipped without losing a heart |
+| Speaking | English | a lesson `phrase`, checked with SpeechRecognition where the browser has it; the step is left out otherwise and can always be skipped without spending energy |
 | Order steps | all | unit reviews' `order` lists (existing) |
 
 Not added: predict-the-output, find-the-error, complete-the-code, arrange-code-blocks and coding
@@ -64,9 +64,7 @@ questions.
 ## 4. What was improved and what was added
 
 ### Improved (existing features extended, not duplicated)
-- **Hearts**: per-course config (`lib/config.ts` `HEARTS_BY_COURSE`), animated loss/regain, a combo of 5 in a row
-  wins a heart back, heart refills bought in the shop continue a lesson from the out-of-hearts screen, the
-  screen explains why hearts were lost and how to win them back. Practice-hub sessions never cost hearts.
+- **Hearts → Energy** (December 2026): hearts were replaced by energy; see §8.
 - **XP**: `lib/rewards.ts` adds perfect, combo and unit bonuses to the existing flat XP; replay and practice caps;
   XP history per day (`history`) feeds weekly XP, the weekly chart and the streak calendar.
 - **Streak**: animated flame, up to two shields (one refills every 7 days as before, one from the shop), shields
@@ -80,7 +78,7 @@ questions.
 - **Achievements**: the 6 old badges are part of an 18-achievement system with stored unlocks and gem rewards;
   progress saved before this work unlocks what it already earned (gems only, silently).
 - **Avatar builder**: accessory tab for owned shop accessories; profile frames.
-- **Sound**: combo, milestone, combo break, XP tick, achievement, level up, streak, heart, claim; no audio before the
+- **Sound**: combo, milestone, combo break, XP tick, achievement, level up, streak, energy, claim; no audio before the
   first touch or key press.
 - **Account**: Continue with Google next to email/password; weekly XP and the public profile are saved with the
   existing debounced cloud save.
@@ -90,7 +88,7 @@ questions.
 - Canvas particles (`lib/fx.ts`), count-up numbers and animated bars (`components/motion.tsx`), haptics (`lib/haptics.ts`).
 - Daily quests and weekly challenges (`lib/quests.ts`, `components/QuestList.tsx`, `screens/Quests.tsx`).
 - Practice hub (`lib/practice.ts`, `screens/Practice.tsx`) with spaced repetition (`lib/srs.ts`).
-- Gems and the shop (`lib/shop.ts`, `screens/Shop.tsx`): streak shield, heart refill, 3 accent themes, 4 avatar accessories, 2 frames.
+- Gems and the shop (`lib/shop.ts`, `screens/Shop.tsx`): streak shield, energy refill (was heart refill), 3 accent themes, 4 avatar accessories, 2 frames.
 - Leagues (`lib/league.ts`, `lib/leaderboard.ts`, `screens/Leaderboard.tsx`, `supabase/migrations/0002_gamification.sql`).
 - Profile stats (`screens/Profile.tsx`, `components/StreakCalendar.tsx`): level, totals, highest combo, words, weekly chart, calendar, gallery.
 - AI teacher (`api/teacher.ts`, `lib/teacher.ts`, `screens/Teacher.tsx`).
@@ -100,9 +98,11 @@ questions.
 
 | What | Where |
 |---|---|
-| Combo milestones, bonus XP, session cap, heart-back combo | `src/lib/combo.ts` |
+| Combo milestones, bonus XP, session cap | `src/lib/combo.ts` |
+| Energy: max, regeneration, costs, bonuses, combo energy cap | `src/lib/energy.ts` |
+| Real-money products and prices (AFN) | `api/_lib/pay.ts` (and `fulfill_purchase` in `0003_payments.sql`), shown prices in `src/lib/pay.ts` |
 | Perfect / unit / practice XP, practice sessions per day | `src/lib/rewards.ts` |
-| Base XP, hearts per course | `src/lib/config.ts` |
+| Base XP | `src/lib/config.ts` |
 | Level curve | `src/lib/levels.ts` |
 | Quest pools and rewards | `src/lib/quests.ts` |
 | Achievements and gem rewards | `src/lib/achievements.ts` |
@@ -126,3 +126,49 @@ and week. Known limit: this is client-reported XP; acceptable for an open-source
 - Push notifications when Barfi is closed: needs a push server and VAPID keys; the reminder works while Barfi is
   open or installed and running.
 - Server-authoritative XP: leagues trust the client within clamps (see §6).
+
+## 8. Energy (replaces hearts)
+
+All rules are pure functions in `src/lib/energy.ts` (tests: `src/lib/energy.test.ts`).
+
+| Rule | Value |
+|---|---|
+| Full energy | 30 (`MAX_ENERGY`) |
+| Regeneration | +1 every 4 minutes below full (`REGEN_MS`), so 0 → 30 takes exactly 2 hours. Worked out from timestamps (`energy: { value, at }`), so it refills while Barfi is closed or offline. Partial progress toward the next point is kept when energy is spent. A clock that jumps backwards or a future timestamp never creates energy. |
+| Cost | Each answered exercise costs 1; a wrong answer costs 2 in all. Match-the-pairs charges only mistakes (1 per wrong match), so a pairs step is not 5× the price of a question. Flashcards, intro/concept/try-it steps and skipped speaking steps are free. |
+| Combo | Every 5 right in a row gives +1, even above full, up to 35 (`ENERGY_BONUS_CAP`). Nothing regenerates above 30. |
+| Finishing | A passed lesson / review / exam gives +1; a perfect one +2 more (never above 30). Practice gives none. |
+| Out of energy | The session pauses before the next exercise (nothing is lost). The screen shows a live countdown to the next point and to full, a stored energy refill if the learner has one, "refill for 40 gems" otherwise, and Barfi Plus when checkout is configured. When a point comes back, "Continue" appears. A match/order step interrupted by 0 energy starts again. |
+| Practice hub | Free: never spends energy. |
+| Barfi Plus | Unlimited energy while `plus_until` is in the future (shown as ∞). |
+
+Migration: saves from before energy (store version < 3) and cloud copies with `heartRefills` keep their unused
+refills as energy refills (`migrateHearts` in `store.ts`, `parseProgress` in `lib/progress.ts`) and start with
+full energy. Merging two devices takes the energy of the copy changed most recently (energy goes up and down, so
+"take the larger" would let two devices double it); a copy written by an older app version (no energy) never
+overrides a real one.
+
+## 9. Buying with money (HesabPay)
+
+Two products, paid through HesabPay's hosted checkout (https://docs.hesab.com):
+
+| Product | Price | What it gives |
+|---|---|---|
+| 100 gems (`gems100`) | 60 AFN | 100 gems, added on the server (`entitlements.paid_gems`) |
+| Barfi Plus (`plus30`) | 50 AFN | Unlimited energy for 30 days from payment (added on top of a running period). No automatic renewal: the learner buys again when they want. |
+
+Barfi has no ads, so nothing is promised about ads.
+
+Flow: the shop's "Buy" section (hidden unless `GET /api/pay/create` answers `{ configured: true }`) →
+`POST /api/pay/create` with the learner's Supabase access token (checked with Supabase `auth/v1/user`) → a
+`pending` row in `purchases` → HesabPay `create-session` with our own price and the purchase id as `user_id`
+→ the browser goes to HesabPay → HesabPay calls `POST /api/pay/webhook` → the webhook verifies the signature with
+HesabPay's `verify-signature` endpoint → `public.fulfill_purchase()` applies it once (per purchase and per
+HesabPay transaction id; retries answer 200 "duplicate"; a lower amount is kept for review and grants nothing;
+a failure event never downgrades a paid purchase). The browser return (`/?pay=success|failure`) is only a
+hint: the app polls its own purchase row and reads `entitlements` (RLS: each learner reads only their own rows;
+only the service role writes). Gems shown = earned in the app + bought (server) − spent.
+
+Setup: run `supabase/migrations/0003_payments.sql`; set `HESABPAY_API_KEY`, `HESABPAY_ENV` (`sandbox` default /
+`production`) and `SUPABASE_SERVICE_ROLE_KEY` in Vercel (optional `SUPABASE_URL`, `APP_URL`); register
+`https://<domain>/api/pay/webhook` in the HesabPay portal for `payment_success` and `payment_failure`.

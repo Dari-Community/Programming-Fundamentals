@@ -166,10 +166,10 @@ button.stat:hover { background: var(--soft); }
   100% { transform: none; }
 }
 
-.cb-heart { position: absolute; left: 50%; top: 66%; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .8rem; border-radius: 999px; background: #fff; color: var(--red); font-weight: 900; font-size: 1.6rem; box-shadow: 0 6px 18px rgba(229,83,75,.4); transform: translate(-50%, -50%);
-  animation: cb-heart 1.15s .25s cubic-bezier(.5,0,.7,.4) both; }
-.cb-heart .icon { width: 1.7rem; height: 1.7rem; }
-@keyframes cb-heart {
+.cb-energy { position: absolute; left: 50%; top: 66%; display: inline-flex; align-items: center; gap: .3rem; padding: .3rem .8rem; border-radius: 999px; background: #fff; color: var(--energy-d, #c98306); font-weight: 900; font-size: 1.6rem; box-shadow: 0 6px 18px rgba(242,165,22,.45); transform: translate(-50%, -50%);
+  animation: cb-energy 1.15s .25s cubic-bezier(.5,0,.7,.4) both; }
+.cb-energy .icon { width: 1.7rem; height: 1.7rem; }
+@keyframes cb-energy {
   0% { transform: translate(-50%, -50%) scale(.2); opacity: 0; }
   25% { transform: translate(-50%, -50%) scale(1.25); opacity: 1; }
   45% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
@@ -190,18 +190,9 @@ button.stat:hover { background: var(--soft); }
 @media (prefers-reduced-motion: reduce) {
   /* Calm fallback: a soft tint with the number and the word, no flashes, rays, flames or flying. */
   .cb-flash, .cb-rays, .cb-ring, .cb-flames, .cb-mascot { display: none; }
-  .cb-heart { top: 58%; }
+  .cb-energy { top: 58%; }
 }
 
-/* ---------- hearts ---------- */
-.hearts.lose { animation: heart-lose .5s ease-in-out; }
-.hearts.gain { animation: heart-gain .6s cubic-bezier(.3,1.8,.5,1); }
-@keyframes heart-lose { 20% { transform: translateX(-4px) scale(.9); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } }
-@keyframes heart-gain { 30% { transform: scale(1.45); filter: drop-shadow(0 0 8px rgba(229,83,75,.7)); } }
-.hearts-num { display: inline-block; animation: pop-in .3s ease-out; }
-.hearts-empty { display: flex; gap: .4rem; justify-content: center; color: var(--line-d); margin-top: .5rem; }
-.hearts-empty span { animation: rise-in .4s ease-out backwards; animation-delay: calc(var(--i) * 80ms); }
-.hearts-empty .icon { width: 2rem; height: 2rem; }
 .hint-line { color: var(--muted); font-weight: 700; font-size: .9rem; line-height: 1.8; margin: .5rem 0; }
 
 /* ---------- exercises ---------- */
@@ -239,7 +230,7 @@ button.stat:hover { background: var(--soft); }
 .end-mini { display: flex; flex-wrap: wrap; gap: .4rem 1rem; justify-content: center; font-weight: 800; color: var(--muted); font-size: .9rem; margin-bottom: 1rem; }
 .end-mini span { display: inline-flex; align-items: center; gap: .25rem; }
 .end-mini .icon { width: 1.1rem; height: 1.1rem; color: var(--green); }
-.end-mini .bad .icon { color: var(--red); } .end-mini .heart .icon { color: var(--red); }
+.end-mini .bad .icon { color: var(--red); }
 .end-achievements { width: 100%; display: grid; gap: .5rem; margin-bottom: 1rem; }
 .end-achievements h2 { font-size: 1rem; margin: 0; }
 .ach-card { display: flex; align-items: center; gap: .8rem; padding: .7rem .9rem; border-radius: 16px; border: 2px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, var(--card)); text-align: start; }
@@ -481,7 +472,6 @@ button.stat:hover { background: var(--soft); }
 .unit-count { display: inline-block; margin-inline-start: .4rem; padding: 0 .5rem; border-radius: 99px; background: rgba(255,255,255,.22); }
 .quest-reward { display: inline-flex; gap: .45rem; }
 .nowrap { white-space: nowrap; }
-.heart-lost { margin-top: .3rem !important; font-size: .88rem; }
 
 /* ---------- living characters (components/Character.tsx) ---------- */
 /* .char takes the mood moves (jump, droop, dance); .char-body breathes and talks; .char-lid blinks. */

@@ -1,23 +1,25 @@
-// The gem shop: streak shields, heart refills, themes, character accessories and profile frames. No real money.
-import { useRef, useState } from "react";
-import { useStore, gemsOf, heartRefillsOf, avatarOf } from "../store";
+// The shop: gems buy streak shields, energy refills, themes, character accessories and profile frames.
+// "Buy" (100 gems, Barfi Plus) uses real money through HesabPay and only appears when the server has checkout set up.
+import { useEffect, useRef, useState } from "react";
+import { useStore, gemsOf, energyRefillsOf, avatarOf, plusOf, type Paid } from "../store";
 import { Icon, useT } from "../components/ui";
 import { CountUp } from "../components/motion";
 import { Avatar, DEFAULT_AVATAR } from "../components/Avatar";
-import { SHOP, MAX_FREEZES, MAX_HEART_REFILLS, buyProblem, type ShopItem, type ItemKind, type Theme, type Frame } from "../lib/shop";
+import { SHOP, MAX_FREEZES, MAX_ENERGY_REFILLS, buyProblem, type ShopItem, type ItemKind, type Theme, type Frame } from "../lib/shop";
 import { burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
 import { haptic } from "../lib/haptics";
 import { fd } from "../lib/text";
+import { checkPayConfigured, refreshEntitlements, startCheckout, usePay, PAY_PRICES, type CheckoutProblem, type PayProduct } from "../lib/pay";
 
 const GROUPS: { key: "power" | "themes" | "accessories" | "frames"; kinds: ItemKind[] }[] = [
-  { key: "power", kinds: ["freeze", "hearts"] }, { key: "themes", kinds: ["theme"] }, { key: "accessories", kinds: ["accessory"] }, { key: "frames", kinds: ["frame"] },
+  { key: "power", kinds: ["freeze", "energy"] }, { key: "themes", kinds: ["theme"] }, { key: "accessories", kinds: ["accessory"] }, { key: "frames", kinds: ["frame"] },
 ];
 
 export default function Shop({ onBack }: { onBack(): void }) {
   const t = useT(), s = useStore();
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
-  const wallet = { gems: gemsOf(s), freezes: s.freezes, heartRefills: heartRefillsOf(s), owned: s.owned ?? [] };
+  const wallet = { gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [] };
   const avatar = avatarOf(s);
   const item = (it: ShopItem) => <ShopCard key={it.id} it={it} problem={buyProblem(wallet, it.id)} onNote={setNote} />;
   return (
@@ -29,6 +31,7 @@ export default function Shop({ onBack }: { onBack(): void }) {
       </div>
       <p className="hint-line">{t.shopEarn}</p>
       {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}
+      <BuySection />
       {GROUPS.map((g) => (
         <section key={g.key}>
           <h2 className="section-title">{t.shopGroups[g.key]}</h2>
@@ -45,7 +48,7 @@ function ShopCard({ it, problem, onNote }: { it: ShopItem; problem: ReturnType<t
   const ref = useRef<HTMLDivElement>(null);
   const [name, desc] = t.items[it.id as keyof typeof t.items];
   const owned = problem === "owned";
-  const stock = it.kind === "freeze" ? `${fd(s.freezes)}/${fd(MAX_FREEZES)}` : it.kind === "hearts" ? `${fd(heartRefillsOf(s))}/${fd(MAX_HEART_REFILLS)}` : null;
+  const stock = it.kind === "freeze" ? `${fd(s.freezes)}/${fd(MAX_FREEZES)}` : it.kind === "energy" ? `${fd(energyRefillsOf(s))}/${fd(MAX_ENERGY_REFILLS)}` : null;
   const equipped = (it.kind === "theme" && s.equipped?.theme === it.value) || (it.kind === "frame" && s.equipped?.frame === it.value) || (it.kind === "accessory" && (s.profile?.avatar?.acc ?? 0) === it.value);
   const buy = () => {
     const p = s.buy(it.id);
@@ -71,3 +74,40 @@ function ShopCard({ it, problem, onNote }: { it: ShopItem; problem: ReturnType<t
   );
 }
 
+
+/** Real-money products. Hidden unless the server says checkout is configured, so no button can lead nowhere. */
+function BuySection() {
+  const t = useT(), lang = useStore((s) => s.language) ?? "fa";
+  const paid = useStore((s) => s.paid) as Paid | undefined;
+  const plus = useStore((s) => plusOf(s));
+  const { configured, sandbox, busy, returned } = usePay();
+  const [problem, setProblem] = useState<CheckoutProblem | null>(null);
+  useEffect(() => { void checkPayConfigured().then((ok) => { if (ok) void refreshEntitlements(); }); }, []);
+  if (configured !== true) return null;
+  const buy = async (p: PayProduct) => { setProblem(null); const x = await startCheckout(p); if (x) setProblem(x); };
+  const until = paid?.plusUntil ? new Date(paid.plusUntil).toLocaleDateString(lang === "ps" ? "ps-AF" : "fa-AF", { year: "numeric", month: "long", day: "numeric" }) : "";
+  const status = returned && (returned.status === "checking" ? t.payChecking : returned.status === "paid" ? t.payPaid : returned.status === "pending" ? t.payPending : t.payFailed);
+  return (
+    <section className="buy-section" aria-labelledby="buy-title">
+      <h2 className="section-title" id="buy-title">{t.shopBuy}</h2>
+      {status && <p className={`backup-note ${returned!.status === "paid" ? "ok" : returned!.status === "failed" ? "bad" : ""}`} role="status">{status}</p>}
+      {problem && <p className="backup-note bad" role="status">{t.payProblems[problem]}</p>}
+      <div className="shop-grid buy-grid">
+        <div className={`card shop-item buy-item plus-item ${plus ? "equipped" : ""}`}>
+          <span className="shop-ic plus-ic" aria-hidden="true"><Icon name="bolt" /></span>
+          <div className="shop-text"><strong>{t.plusName} · {t.plusUnlimited}</strong><small>{t.plusDesc}</small>
+            {plus && until && <small className="stock">{t.plusActiveUntil(until)}</small>}</div>
+          <button className="btn small primary buy-btn money" disabled={busy !== null} onClick={() => void buy("plus30")}
+            aria-label={`${t.buy} ${t.plusName}, ${t.afn(fd(PAY_PRICES.plus30))} ${t.perMonth}`}>{t.afn(fd(PAY_PRICES.plus30))}<small>/{t.perMonth}</small></button>
+        </div>
+        <div className="card shop-item buy-item">
+          <span className="shop-ic" aria-hidden="true"><Icon name="gem" /></span>
+          <div className="shop-text"><strong>{t.buyGemsName}</strong><small>{t.buyGemsDesc}</small></div>
+          <button className="btn small primary buy-btn money" disabled={busy !== null} onClick={() => void buy("gems100")}
+            aria-label={`${t.buy} ${t.buyGemsName}, ${t.afn(fd(PAY_PRICES.gems100))}`}>{t.afn(fd(PAY_PRICES.gems100))}</button>
+        </div>
+      </div>
+      <p className="hint-line pay-note"><Icon name="lock" /> {t.payWith}{sandbox ? ` · ${t.paySandbox}` : ""}</p>
+    </section>
+  );
+}

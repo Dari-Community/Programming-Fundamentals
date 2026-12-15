@@ -13,10 +13,11 @@ interface Props extends StepProps {
   need: number;
   isRight(chosen: string[]): boolean;
   answer: string[];
-  /** Review mode: a wrong order costs a heart and the learner tries again; otherwise show the answer and move on. */
+  /** Review mode: a wrong order costs energy and the learner tries again; otherwise show the answer and move on. */
   retryUntilRight?: boolean;
   ltr?: boolean; numbered?: boolean; say?: string;
-  hearts: number; outOfHearts(): void;
+  /** Energy left (Infinity with Barfi Plus or in practice). */
+  energy: number; outOfEnergy(): void;
 }
 
 export function ArrangeStep(p: Props) {
@@ -29,7 +30,7 @@ export function ArrangeStep(p: Props) {
   const check = () => { if (!full || ok !== null) return; const r = p.isRight(chosen.map((i) => p.tiles[i])); setOk(r); p.onAnswer(r); if (r && p.say) setTimeout(() => say(p.say!), 150); };
   useEnter(check, ok === null);
   const dir = p.ltr ? "ltr" : undefined;
-  const retry = () => { if (p.hearts <= 0) return p.outOfHearts(); setChosen([]); setOk(null); setRound((n) => n + 1); };
+  const retry = () => { if (p.energy <= 0) return p.outOfEnergy(); setChosen([]); setOk(null); setRound((n) => n + 1); };
   const next = ok || !p.retryUntilRight ? p.onNext : retry;
   return p.frame(
     <><p className="kicker">{p.kicker}</p><h1 className="step-title" dir="auto">{p.title}</h1>

@@ -1,4 +1,4 @@
-// Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, heart back).
+// Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, energy back).
 import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { useT, mascotImg } from "./ui";

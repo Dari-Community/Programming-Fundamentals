@@ -5,8 +5,10 @@ import { fd, shuffle } from "../lib/text";
 import { Feedback, type StepProps } from "./common";
 import { solvablePairs } from "../lib/exercises";
 
-export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft, frame, onAnswer, onNext, hearts, outOfHearts }: StepProps & {
-  title: string; kicker?: string; pairs: [string, string][]; done?: string; ltrLeft?: boolean; hearts: number; outOfHearts(): void;
+export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft, frame, onAnswer, onNext, energy, outOfEnergy }: StepProps & {
+  title: string; kicker?: string; pairs: [string, string][]; done?: string; ltrLeft?: boolean;
+  /** Energy left (Infinity with Barfi Plus or in practice); at 0 the session pauses on the out-of-energy screen. */
+  energy: number; outOfEnergy(): void;
 }) {
   const t = useT();
   // Only pairs where every tile has exactly one partner reach the board (see lib/exercises.ts).
@@ -18,7 +20,7 @@ export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft
   const [justMatched, setJustMatched] = useState<number | null>(null);
   const [wrong, setWrong] = useState<number[] | null>(null);
   const [done, setDone] = useState(false);
-  useEffect(() => { if (hearts <= 0) { const id = setTimeout(outOfHearts, 500); return () => clearTimeout(id); } }, [hearts, outOfHearts]);
+  useEffect(() => { if (energy <= 0 && !done) { const id = setTimeout(outOfEnergy, 500); return () => clearTimeout(id); } }, [energy, outOfEnergy, done]);
   useEffect(() => { if (justMatched === null) return; const id = setTimeout(() => setJustMatched(null), 450); return () => clearTimeout(id); }, [justMatched]);
   const choose = (side: "l" | "r", i: number) => {
     const next = { ...sel, [side]: i };

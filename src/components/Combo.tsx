@@ -13,12 +13,12 @@ const LEVEL_COLORS: Record<number, string[]> = {
 };
 /** Combo words for the levels: 5 → comboTiers[3], 10 → [5], 15 → [6], 20+ → [7]. */
 const WORD_TIER = [0, 3, 5, 6, 7] as const;
-/** When the flying heart lands on the hearts counter (ms); the counter updates then. */
-export const HEART_LANDS_MS = 1150;
+/** When the flying bolt lands on the energy counter (ms); the counter updates then. */
+export const ENERGY_LANDS_MS = 1150;
 /** How long the celebration stays on screen (ms). Calm (reduced motion) is shorter. */
 export const BLAST_MS = [0, 1600, 1750, 1900, 2050] as const;
 
-export interface Blast { key: number; count: number; heart: boolean; bonus: number | null }
+export interface Blast { key: number; count: number; energy: boolean; bonus: number | null }
 
 /** A small, still counter that appears only once the combo reaches 5. */
 export function ComboMeter({ count, broke }: { count: number; broke: number }) {
@@ -44,7 +44,7 @@ export function ComboMeter({ count, broke }: { count: number; broke: number }) {
 export function ComboBlast({ blast }: { blast: Blast | null }) {
   const t = useT();
   const [show, setShow] = useState<Blast | null>(null);
-  const heartRef = useRef<HTMLDivElement>(null);
+  const boltRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!blast) return;
     setShow(blast);
@@ -60,10 +60,10 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
       shake(document.querySelector(".session"));
       if (lvl >= 3) timers.push(setTimeout(() => shake(document.querySelector(".session")), 450));
     }
-    if (blast.heart) {
-      // The "+1 heart" flies to the hearts counter in the header, which pops when it lands.
-      const target = document.querySelector(".session-top .hearts");
-      const h = heartRef.current;
+    if (blast.energy) {
+      // The "+1 energy" bolt flies to the energy counter in the header, which pops when it lands.
+      const target = document.querySelector(".session-top .energy");
+      const h = boltRef.current;
       if (target && h) {
         const r = target.getBoundingClientRect();
         h.style.setProperty("--tx", `${r.left + r.width / 2 - innerWidth / 2}px`);
@@ -78,7 +78,7 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
   return (
     <>
       <div className="sr-only" role="status" aria-live="polite">
-        {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.heart ? (t.heartExtra(show.count)) : ""}
+        {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.energy ? t.energyCombo(show.count) : ""}
       </div>
       <div key={show.key} className={`cb lvl-${lvl}`} style={{ "--cb-ms": `${BLAST_MS[lvl]}ms` } as React.CSSProperties} aria-hidden="true">
         <div className="cb-bg" />
@@ -97,7 +97,7 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
           {show.bonus ? <div className="cb-bonus">{t.comboBonus(fd(show.bonus))}</div> : null}
         </div>
         <img className="cb-mascot" src={mascotImg("celebrate")} alt="" />
-        {show.heart && <div ref={heartRef} className="cb-heart"><span dir="ltr">+{fd(1)}</span><Icon name="heart" /></div>}
+        {show.energy && <div ref={boltRef} className="cb-energy"><span dir="ltr">+{fd(1)}</span><Icon name="bolt" /></div>}
       </div>
     </>
   );

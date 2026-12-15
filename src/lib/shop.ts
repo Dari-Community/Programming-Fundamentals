@@ -1,14 +1,16 @@
-// The gem shop. No real money: gems come only from quests, achievements and streak milestones.
-export type ItemKind = "freeze" | "hearts" | "theme" | "accessory" | "frame";
+// The gem shop. Gems come from quests, achievements and streak milestones, and can also be bought
+// (100 gems for 60 AFN through HesabPay, see lib/pay.ts); this file only spends them.
+export type ItemKind = "freeze" | "energy" | "theme" | "accessory" | "frame";
 export interface ShopItem { id: string; kind: ItemKind; price: number; icon: string; /** theme / accessory / frame value */ value?: string | number }
 
 import { MAX_FREEZES } from "./streak";
 export { MAX_FREEZES };
-export const MAX_HEART_REFILLS = 3;
+/** Energy refills that can wait unused (bought in the shop, used on the out-of-energy screen). */
+export const MAX_ENERGY_REFILLS = 3;
 
 export const SHOP: readonly ShopItem[] = [
   { id: "freeze", kind: "freeze", price: 50, icon: "🛡️" },
-  { id: "heart-refill", kind: "hearts", price: 30, icon: "❤️‍🩹" },
+  { id: "energy-refill", kind: "energy", price: 40, icon: "⚡" },
   { id: "theme-sunset", kind: "theme", price: 100, icon: "🌅", value: "sunset" },
   { id: "theme-night", kind: "theme", price: 100, icon: "🌌", value: "night" },
   { id: "theme-garden", kind: "theme", price: 100, icon: "🌷", value: "garden" },
@@ -26,7 +28,7 @@ export type Theme = (typeof THEMES)[number];
 export const FRAMES = ["none", "snow", "gold"] as const;
 export type Frame = (typeof FRAMES)[number];
 
-export interface Wallet { gems: number; freezes: number; heartRefills: number; owned: readonly string[] }
+export interface Wallet { gems: number; freezes: number; energyRefills: number; owned: readonly string[] }
 export type BuyProblem = "unknown" | "gems" | "full" | "owned";
 
 export function buyProblem(w: Wallet, id: string): BuyProblem | null {
@@ -34,7 +36,7 @@ export function buyProblem(w: Wallet, id: string): BuyProblem | null {
   if (!it) return "unknown";
   if ((it.kind === "theme" || it.kind === "accessory" || it.kind === "frame") && w.owned.includes(id)) return "owned";
   if (it.kind === "freeze" && w.freezes >= MAX_FREEZES) return "full";
-  if (it.kind === "hearts" && w.heartRefills >= MAX_HEART_REFILLS) return "full";
+  if (it.kind === "energy" && w.energyRefills >= MAX_ENERGY_REFILLS) return "full";
   if (w.gems < it.price) return "gems";
   return null;
 }

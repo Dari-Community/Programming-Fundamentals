@@ -1,7 +1,8 @@
 // Saving, checking and merging copies of the learner's progress (backup files and the cloud).
 // Loaded on demand: it pulls in Zod, which the rest of the app does not need at start-up.
 import { z } from "zod";
-import { GOALS, syncedOf, type SyncedProgress } from "../store";
+import { GOALS, syncedOf, migrateHearts, type SyncedProgress } from "../store";
+import { ENERGY_BONUS_CAP, MAX_ENERGY } from "./energy";
 import { MAX_MISTAKES } from "./mistakes";
 import { MAX_FREEZES } from "./streak";
 import { THEMES, FRAMES } from "./shop";
@@ -50,7 +51,10 @@ export const ProgressSchema = z.object({
   weekly: z.object({ start: day, quests: ids, claimed: ids, lessons: count, correct: count, perfect: count, combo: count }).catch(freshWeekly).default(freshWeekly),
   achievements: ids.catch([]).default([]),
   owned: ids.catch([]).default([]),
-  heartRefills: z.object({ bought: count, used: count }).catch({ bought: 0, used: 0 }).default({ bought: 0, used: 0 }),
+  energyRefills: z.object({ bought: count, used: count }).catch({ bought: 0, used: 0 }).default({ bought: 0, used: 0 }),
+  // A copy with no energy (written before energy existed) gets full energy at time 0, so any copy that has real energy wins a merge.
+  energy: z.object({ value: z.number().finite().min(0).max(ENERGY_BONUS_CAP).transform(Math.floor), at: count })
+    .catch({ value: MAX_ENERGY, at: 0 }).default({ value: MAX_ENERGY, at: 0 }),
   equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none") }).catch({ theme: "barfi", frame: "none" }).default({ theme: "barfi", frame: "none" }),
   srs: z.record(z.string().max(160), z.object({ b: z.number().int().min(0).max(5), due: day, lapses: count, seen: count })).catch({}).default({})
     .transform((d) => Object.fromEntries(Object.entries(d).slice(0, MAX_CARDS)) as Deck),
@@ -64,6 +68,11 @@ export const makeBackup = (p: SyncedProgress, now = new Date()): Backup => ({ ap
 
 /** Read progress from cloud data or any object; throws when it is not Barfi progress. */
 export function parseProgress(data: unknown): SyncedProgress {
+  // Copies saved with hearts: unused heart refills become energy refills. (No energy given here: the schema default is used.)
+  if (data && typeof data === "object" && "heartRefills" in data) {
+    const { energy, ...rest } = migrateHearts(data as Record<string, unknown>);
+    data = "energy" in data ? { ...rest, energy } : rest;
+  }
   return ProgressSchema.parse(data) as SyncedProgress;
 }
 
@@ -120,7 +129,10 @@ export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgr
     daily, weekly,
     achievements: union(a.achievements, b.achievements),
     owned: union(a.owned, b.owned),
-    heartRefills: { bought: Math.max(a.heartRefills.bought, b.heartRefills.bought), used: Math.max(a.heartRefills.used, b.heartRefills.used) },
+    energyRefills: { bought: Math.max(a.energyRefills.bought, b.energyRefills.bought), used: Math.max(a.energyRefills.used, b.energyRefills.used) },
+    // Energy goes up and down, so it is not a growing total: the copy changed most recently wins,
+    // unless that copy never had energy (written by an app from before energy).
+    energy: { ...(newer.energy.at > 0 || older.energy.at === 0 ? newer.energy : older.energy) },
     equipped: { ...newer.equipped },
     srs: mergeDecks(a.srs, b.srs),
     language: newer.language ?? older.language,

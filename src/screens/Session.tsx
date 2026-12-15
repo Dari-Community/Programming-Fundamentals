@@ -1,23 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useStore, heartRefillsOf } from "../store";
+import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
 import { Icon, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { haptic } from "../lib/haptics";
 import { pathItems, doneChecker, examQuestions, findItem, type PathItem } from "../lib/path";
-import { outOfHearts, recordAnswer, regainHeart, sessionOutcome, startStats } from "../lib/session";
+import { recordAnswer, sessionOutcome, startStats } from "../lib/session";
 import { questionId, reviewQuestions } from "../lib/mistakes";
-import { comboHit, comboMiss, startCombo, winsHeart, celebrates, celebrationLevel, noticesBreak, EXTRA_HEARTS_CAP, type Combo } from "../lib/combo";
+import { comboHit, comboMiss, startCombo, celebrates, celebrationLevel, noticesBreak, type Combo } from "../lib/combo";
+import { answerCost, canAnswer, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
+import { itemById } from "../lib/shop";
+import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
 import { deriveExercises, arrangementCorrect } from "../lib/exercises";
 import { buildPractice, type PracticeMode } from "../lib/practice";
-import { heartsFor } from "../lib/config";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
-import { ComboBlast, ComboMeter, HEART_LANDS_MS, type Blast } from "../components/Combo";
+import { ComboBlast, ComboMeter, ENERGY_LANDS_MS, type Blast } from "../components/Combo";
 import { reducedMotion } from "../lib/fx";
 import { useToasts } from "../components/Celebrate";
-import { ContinueButton, HeartLost, type Step, type StepProps } from "../exercises/common";
+import { ContinueButton, EnergyLost, isExercise, type Step, type StepProps } from "../exercises/common";
 import { QuestionStep } from "../exercises/Question";
 import { PairsStep } from "../exercises/Pairs";
 import { ArrangeStep } from "../exercises/Arrange";
@@ -81,18 +83,19 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     if (run.type === "practice") return buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA"));
     return it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
   });
-  const maxHearts = heartsFor(course.id);
   const [pos, setPos] = useState(0);
-  const stats = useRef(startStats(Date.now(), maxHearts));
+  const stats = useRef(startStats(Date.now()));
   const combo = useRef<Combo>(startCombo());
   const [comboCount, setComboCount] = useState(0);
   const [broke, setBroke] = useState(0);
   const [blast, setBlast] = useState<Blast | null>(null);
-  const heartTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(heartTimer.current), []);
-  const [hearts, setHearts] = useState(maxHearts);
-  const [lostHeart, setLostHeart] = useState(false);
-  const [phase, setPhase] = useState<"play" | "dead" | "end">("play");
+  // Energy lives in the store (it regenerates over time); practice sessions and Barfi Plus never spend it.
+  const plus = useStore((s) => plusOf(s));
+  const energyNowValue = useEnergyTick();
+  const free = practice || plus;
+  const energy = free ? Infinity : energyNowValue;
+  const [lostEnergy, setLostEnergy] = useState(0);
+  const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
   const [quitting, setQuitting] = useState(false);
   const [result, setResult] = useState<SessionResult | null>(null);
   const finished = useRef(false);
@@ -107,23 +110,27 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const answer = (ok: boolean, step?: Step) => {
     if (step?.kind === "flash") { store.reviewed(step.id, ok); return; }
     const isQuestion = step?.kind === "question";
-    const heartsBefore = stats.current.hearts;
     const r = recordAnswer(stats.current, ok, { question: isQuestion && !practice, exam: (isQuestion && step.exam) || practice });
     stats.current = r.stats;
-    let heartLater = false;
+    const cost = free ? 0 : answerCost(ok, { pairMatch: step?.kind === "match" || step?.kind === "pairs" });
+    const left = cost ? store.spendEnergy(cost) : energyOf(useStore.getState());
     if (ok) {
       const before = combo.current.bonus;
       const { combo: c } = comboHit(combo.current);
       combo.current = c;
       sfx.correct();
-      // Combos stay quiet until 5 in a row; every 5 (5, 10, 15, ...) gets the full-screen celebration.
+      // Combos stay quiet until 5 in a row; every 5 (5, 10, 15, ...) gets the full-screen celebration and +1 energy.
       if (celebrates(c.count)) {
-        const heart = !practice && winsHeart(c.count, stats.current.hearts, maxHearts);
-        if (heart) { stats.current = regainHeart(stats.current, maxHearts + EXTRA_HEARTS_CAP); heartLater = !reducedMotion(); }
+        const bolt = !free && winsEnergy(c.count, left);
         setTimeout(() => sfx.combo(c.count), 120);
-        if (heart) setTimeout(() => sfx.heart(), HEART_LANDS_MS - 120);
+        if (bolt) {
+          // The energy counter goes up when the flying bolt lands on it (at once with reduced motion).
+          const lands = reducedMotion() ? 0 : ENERGY_LANDS_MS;
+          setTimeout(() => useStore.getState().gainEnergy(1), lands);
+          setTimeout(() => sfx.energy(), Math.max(0, lands - 120));
+        }
         haptic.combo(3 + celebrationLevel(c.count));
-        setBlast({ key: Date.now(), count: c.count, heart, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
+        setBlast({ key: Date.now(), count: c.count, energy: bolt, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
       } else haptic.correct();
       setBroke(0);
     } else {
@@ -139,24 +146,31 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       }
     }
     setComboCount(combo.current.count);
-    setLostHeart(stats.current.hearts < heartsBefore);
-    clearTimeout(heartTimer.current);
-    // A heart won by a combo shows on the counter when the flying heart lands there.
-    if (heartLater) { setHearts(heartsBefore); heartTimer.current = setTimeout(() => setHearts(stats.current.hearts), HEART_LANDS_MS); }
-    else setHearts(stats.current.hearts);
+    setLostEnergy(ok ? 0 : cost);
     if (isQuestion && step.id) store.answered(step.id, ok, !step.retry);
     if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
+  /** Out of energy: the session pauses (nothing is lost) until energy comes back, a refill, or Plus. */
+  const needsEnergy = (i: number) => i < steps.length && isExercise(steps[i]) && !canAnswer(useStore.getState().energy, Date.now(), free);
   const advance = () => {
-    setBroke(0); setLostHeart(false);
-    if (!practice && outOfHearts(stats.current)) { sfx.lose(); setDeadMid(false); return setPhase("dead"); }
-    if (pos + 1 < steps.length) return setPos(pos + 1);
+    setBroke(0); setLostEnergy(0);
+    if (pos + 1 < steps.length) {
+      if (needsEnergy(pos + 1)) { sfx.lose(); setEmptyMid(false); return setPhase("empty"); }
+      return setPos(pos + 1);
+    }
     finish();
   };
-  // Out of hearts in the middle of a match or order step: after a refill that step starts again.
-  const [deadMid, setDeadMid] = useState(false);
+  // Out of energy in the middle of a match or order step: when energy is back that step starts again.
+  const [emptyMid, setEmptyMid] = useState(false);
   const [round, setRound] = useState(0);
-  const dead = useCallback(() => { sfx.lose(); setDeadMid(true); setPhase("dead"); }, []);
+  const outOfEnergy = useCallback(() => { sfx.lose(); setEmptyMid(true); setPhase("empty"); }, []);
+  // A session that opens on an exercise (exams, reviews) with no energy shows the out-of-energy screen first.
+  useEffect(() => { if (pos === 0 && needsEnergy(0)) { setEmptyMid(true); setPhase("empty"); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const resume = () => {
+    setPhase("play");
+    if (emptyMid) setRound((n) => n + 1);
+    else if (pos + 1 < steps.length) setPos(pos + 1); else finish();
+  };
   function finish() {
     if (finished.current) return; // a double tap on Continue must never finish twice
     finished.current = true;
@@ -174,7 +188,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     if (summary.questsReady.length) setTimeout(() => toast({ kind: "quest" }), 1800);
     setResult({
       kind: it ? it.kind : "practice", passed: outcome.passed, accuracy: outcome.accuracy, secs: Math.round((Date.now() - s.started) / 1000),
-      correct: s.correct, wrong: s.mistakes, answered: s.answered, hearts: s.hearts, maxHearts: practice ? 0 : maxHearts, maxCombo: combo.current.max, summary,
+      correct: s.correct, wrong: s.mistakes, answered: s.answered, energy: free ? null : energyOf(useStore.getState()), plus, maxCombo: combo.current.max, summary,
     });
     setPhase("end");
   }
@@ -186,28 +200,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     </section>
   );
 
-  if (phase === "dead") {
-    const refills = heartRefillsOf(store);
-    return (
-      <section className="end-screen">
-        <img className="end-mascot" src={mascotImg("think")} alt="" />
-        <div className="hearts-empty" aria-hidden="true">{Array.from({ length: maxHearts }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties}><Icon name="heart" /></span>)}</div>
-        <h1>{t.outOfHearts}</h1><p>{t.outOfHeartsSub}</p><p className="hint-line">❤️ {t.heartRegainHint}</p>
-        <div className="end-actions">
-          {refills > 0 && <button className="btn primary wide" onClick={() => {
-            if (!store.spendHeartRefill()) return;
-            stats.current = regainHeart(stats.current, maxHearts, maxHearts);
-            setHearts(stats.current.hearts); sfx.heart(); toast({ kind: "text", icon: "❤️", text: t.refillUsed });
-            setPhase("play");
-            if (deadMid) setRound((n) => n + 1);
-            else if (pos + 1 < steps.length) setPos(pos + 1); else finish();
-          }}>❤️‍🩹 {t.useRefill(fd(refills))}</button>}
-          <button className={`btn wide ${refills > 0 ? "ghost" : "primary"}`} onClick={onRestart}>{t.tryAgain}</button>
-          <button className="btn ghost wide" onClick={onExit}>{t.backHome}</button>
-        </div>
-      </section>
-    );
-  }
+  if (phase === "empty") return <OutOfEnergy onResume={resume} onExit={onExit} />;
   if (phase === "end" && result) return <LessonComplete result={result} onExit={onExit} onAgain={onRestart}
     onAskTeacher={onAskTeacher && wrongs.current.length ? () => onAskTeacher(wrongs.current.slice(0, 3).join("\n")) : undefined} />;
 
@@ -222,10 +215,10 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         </div>
         <ComboMeter count={comboCount} broke={broke} />
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
-          : practice ? null : <HeartCount hearts={hearts} label={t.heartsLabel} />}
+          : practice ? null : <EnergyCount energy={energyNowValue} plus={plus} label={t.energyLabel} />}
       </header>
       <div key={`${pos}-${round}`} className="session-body step-in">{body}</div>
-      <footer className={`session-foot ${opts?.mood ?? ""}`}><HeartLost.Provider value={lostHeart}>{footer}</HeartLost.Provider></footer>
+      <footer className={`session-foot ${opts?.mood ?? ""}`}><EnergyLost.Provider value={lostEnergy}>{footer}</EnergyLost.Provider></footer>
       {quitting && (
         <div className="modal" onClick={() => setQuitting(false)}>
           <div className="modal-card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
@@ -267,12 +260,12 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     }
     case "tryit": return frame(<><p className="kicker">{t.tryIt}</p><TryIt html={step.html} chapter={step.chapter} lang={lang} /></>, cont);
     case "question": return <QuestionStep key={`${pos}-${round}`} step={step} {...common} />;
-    case "match": return <PairsStep key={`${pos}-${round}`} {...common} kicker={step.data.title} title={t.matchTitle} pairs={step.data.pairs} done={step.data.intro} ltrLeft={speech} hearts={hearts} outOfHearts={dead} />;
-    case "pairs": return <PairsStep key={`${pos}-${round}`} {...common} title={t.pairsTitle} kicker={t.newWords} pairs={step.pairs} ltrLeft={speech} hearts={hearts} outOfHearts={dead} />;
+    case "match": return <PairsStep key={`${pos}-${round}`} {...common} kicker={step.data.title} title={t.matchTitle} pairs={step.data.pairs} done={step.data.intro} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
+    case "pairs": return <PairsStep key={`${pos}-${round}`} {...common} title={t.pairsTitle} kicker={t.newWords} pairs={step.pairs} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "order": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.orderTitle} title={step.data.orderTitle} hint={t.orderHint} tiles={step.data.order} need={step.data.order.length}
-      answer={step.data.order} isRight={(c) => c.every((x, k) => x === step.data.order[k]) && c.length === step.data.order.length} retryUntilRight numbered ltr={speech} hearts={hearts} outOfHearts={dead} />;
+      answer={step.data.order} isRight={(c) => c.every((x, k) => x === step.data.order[k]) && c.length === step.data.order.length} retryUntilRight numbered ltr={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} title={step.phrase.meaning} hint={t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
-      answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} hearts={hearts} outOfHearts={dead} />;
+      answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "flash": return <FlashStep key={`${pos}-${round}`} {...common} front={step.front} back={step.back} english={step.english} />;
@@ -280,13 +273,73 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   }
 }
 
-function HeartCount({ hearts, label }: { hearts: number; label: string }) {
-  const [anim, setAnim] = useState<"" | "lose" | "gain">(""), prev = useRef(hearts);
+/** The current energy, re-read every second so regeneration shows up while the screen is open. */
+function useEnergyTick() {
+  const stored = useStore((s) => s.energy);
+  const [now, setNow] = useState(() => Date.now());
+  const full = energyOf({ energy: stored }, now) >= MAX_ENERGY;
   useEffect(() => {
-    if (hearts !== prev.current) { const kind = hearts < prev.current ? "lose" : "gain"; setAnim(""); requestAnimationFrame(() => setAnim(kind)); }
-    prev.current = hearts;
-  }, [hearts]);
-  return <span className={`hearts ${anim}`} title={label}><Icon name="heart" /><span className="sr-only">{label}: </span><span key={hearts} className="hearts-num">{fd(hearts)}</span></span>;
+    if (full) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [full]);
+  return energyOf({ energy: stored }, Math.max(now, Date.now()));
+}
+
+function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; label: string }) {
+  const [anim, setAnim] = useState<"" | "lose" | "gain">(""), prev = useRef(energy);
+  useEffect(() => {
+    if (energy !== prev.current) { const kind = energy < prev.current ? "lose" : "gain"; setAnim(""); requestAnimationFrame(() => setAnim(kind)); }
+    prev.current = energy;
+  }, [energy]);
+  return <span className={`energy ${anim} ${plus ? "plus" : ""}`} title={label}><Icon name="bolt" /><span className="sr-only">{label}: </span>
+    <span key={plus ? "inf" : energy} className="energy-num">{plus ? "∞" : fd(energy)}</span></span>;
+}
+
+/** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Plus. */
+export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; onExit(): void; preview?: { configured: boolean } }) {
+  const t = useT(), store = useStore();
+  const toast = useToasts((s) => s.push);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  const configured = usePay((p) => p.configured);
+  const busy = usePay((p) => p.busy);
+  const [problem, setProblem] = useState<CheckoutProblem | "gems" | null>(null);
+  useEffect(() => { if (!preview) void checkPayConfigured(); }, [preview]);
+  const energy = energyOf(store, now);
+  const ready = energy > 0 || plusOf(store, now);
+  const refills = energyRefillsOf(store);
+  const price = itemById("energy-refill")!.price;
+  const gems = gemsOf(store);
+  const showPlus = preview ? preview.configured : configured === true;
+  const refilled = () => { sfx.energy(); toast({ kind: "text", icon: "⚡", text: t.refillUsed }); onResume(); };
+  return (
+    <section className="end-screen energy-empty">
+      <img className="end-mascot" src={mascotImg("think")} alt="" />
+      <div className="energy-meter" aria-hidden="true"><Icon name="bolt" /><span>{fd(energy)}/{fd(MAX_ENERGY)}</span></div>
+      <h1>{t.outOfEnergy}</h1><p>{t.outOfEnergySub}</p>
+      <p className="energy-countdown" role="timer" aria-live="off">
+        <span>{t.nextEnergyIn(fd(formatCountdown(msToNext(store.energy, now))))}</span>
+        <small>{t.fullEnergyIn(fd(formatCountdown(msToFull(store.energy, now))))}</small>
+      </p>
+      {problem && <p className="backup-note bad" role="status">{problem === "gems" ? t.buyProblems.gems : t.payProblems[problem]}</p>}
+      <div className="end-actions">
+        {ready && <button className="btn primary wide" onClick={onResume}>{t.continue}</button>}
+        {!ready && refills > 0 && <button className="btn primary wide" onClick={() => { if (store.useEnergyRefill()) refilled(); }}>⚡ {t.useRefill(fd(refills))}</button>}
+        {!ready && refills === 0 && <button className="btn primary wide buy-refill" onClick={() => {
+          const p = store.buyEnergyRefill();
+          if (p === "gems") { setProblem("gems"); sfx.wrong(); return; }
+          if (!p) refilled();
+        }}><Icon name="gem" /> {t.refillForGems(fd(price))} <small className="have">({fd(gems)})</small></button>}
+        {!ready && showPlus && <button className="btn wide plus-btn" disabled={busy !== null} onClick={async () => {
+          setProblem(null);
+          const p = await startCheckout("plus30");
+          if (p) setProblem(p);
+        }}><span className="plus-badge">{t.plusName}</span> {t.plusUnlimited} · {t.afn(fd(PAY_PRICES.plus30))}</button>}
+        <button className="btn ghost wide" onClick={onExit}>{t.backHome}</button>
+      </div>
+    </section>
+  );
 }
 
 function TryIt({ html, chapter, lang }: { html: string; chapter?: string; lang: Lang }) {

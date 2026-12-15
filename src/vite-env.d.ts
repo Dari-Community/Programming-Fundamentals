@@ -5,4 +5,6 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string;
   /** Supabase anon or publishable key (public; Row Level Security protects the data). */
   readonly VITE_SUPABASE_ANON_KEY?: string;
+  /** Optional: origin of the payment functions when they are not on this site (e.g. the GitHub Pages mirror). */
+  readonly VITE_PAY_URL?: string;
 }

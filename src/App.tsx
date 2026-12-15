@@ -8,6 +8,7 @@ import { cloudEnabled, useCloud } from "./lib/supabase";
 import { startReminders } from "./lib/reminders";
 import { TEACHER_ENABLED } from "./lib/config";
 import { useStreakBadge } from "./components/StreakWidget";
+import { handlePayReturn } from "./lib/pay";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -57,6 +58,12 @@ export default function App() {
     s.ensureQuests();
     if (s.reminders) startReminders();
   }, []);
+
+  // Back from HesabPay checkout (/?pay=…): open the shop and wait there for the server to confirm the payment.
+  useEffect(() => {
+    if (!signedIn && cloudEnabled) return;
+    if (new URLSearchParams(window.location.search).has("pay")) { setView("shop"); void handlePayReturn(); }
+  }, [signedIn]);
 
   // Sign-in is required: nothing else opens until the learner is signed in.
   if (cloudEnabled && !authChecked) return <Loading />;

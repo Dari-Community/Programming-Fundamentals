@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { comboHit, comboMiss, comboTier, milestoneAt, startCombo, winsHeart, celebrates, celebrationLevel, showsMeter, noticesBreak, MAX_COMBO_BONUS, COMBO_MILESTONES, type Combo } from "./combo";
+import { comboHit, comboMiss, comboTier, milestoneAt, startCombo, celebrates, celebrationLevel, showsMeter, noticesBreak, MAX_COMBO_BONUS, COMBO_MILESTONES, type Combo } from "./combo";
 import { levelOf, xpAtLevel, xpForLevel, MAX_LEVEL } from "./levels";
 import { computeRewards, BONUS, PRACTICE_SESSIONS_PER_DAY } from "./rewards";
 import { XP } from "./config";
@@ -10,7 +10,6 @@ import { clampWeeklyXp, moveFor, nextLeague, rankRows, zones, MAX_WEEKLY_XP, MAX
 import { buyProblem, ownedAccessories, MAX_FREEZES } from "./shop";
 import { arrangementCorrect, deriveExercises, sameSentence, plain } from "./exercises";
 import { addDays, weekStart } from "./text";
-import { regainHeart, startStats } from "./session";
 import { useStore, gemsOf, dailyOf, weekXp, freshProgress, type RunResult } from "../store";
 import { parseProgress, mergeProgress } from "./progress";
 import type { Lesson } from "../content/schema";
@@ -53,15 +52,6 @@ describe("combo", () => {
     let c = startCombo();
     for (let round = 0; round < 50; round++) c = comboMiss(hits(3, c)).combo;
     expect(c.bonus).toBe(MAX_COMBO_BONUS);
-  });
-  it("wins back a heart at every 5 in a row while hearts are missing", () => {
-    expect(winsHeart(5, 3, 5)).toBe(true);
-    expect(winsHeart(10, 4, 5)).toBe(true);
-    expect(winsHeart(5, 5, 5)).toBe(true); // extra heart above full
-    expect(winsHeart(15, 7, 5)).toBe(true);
-    expect(winsHeart(20, 10, 5)).toBe(false); // extra-heart cap reached
-    expect(winsHeart(4, 1, 5)).toBe(false);
-    expect(regainHeart(startStats(0, 2), 3, 5).hearts).toBe(3);
   });
 });
 
@@ -217,11 +207,12 @@ describe("leagues", () => {
 });
 
 describe("shop rules", () => {
-  const w = { gems: 100, freezes: 1, heartRefills: 0, owned: [] as string[] };
+  const w = { gems: 100, freezes: 1, energyRefills: 0, owned: [] as string[] };
   it("needs enough gems and room", () => {
     expect(buyProblem(w, "freeze")).toBeNull();
     expect(buyProblem({ ...w, freezes: MAX_FREEZES }, "freeze")).toBe("full");
-    expect(buyProblem({ ...w, gems: 10 }, "heart-refill")).toBe("gems");
+    expect(buyProblem({ ...w, gems: 10 }, "energy-refill")).toBe("gems");
+    expect(buyProblem({ ...w, energyRefills: 3 }, "energy-refill")).toBe("full");
     expect(buyProblem({ ...w, owned: ["theme-night"] }, "theme-night")).toBe("owned");
     expect(buyProblem(w, "nope")).toBe("unknown");
     expect(ownedAccessories(["acc-medal"])).toEqual([0, 4]);
@@ -311,8 +302,8 @@ describe("finishing a run in the store (anti-exploit)", () => {
     expect(useStore.getState().buy("freeze")).toBeNull();
     expect(useStore.getState().freezes).toBe(2);
     expect(gemsOf(useStore.getState())).toBe(10);
-    expect(useStore.getState().buy("heart-refill")).toBe("gems");
-    expect(useStore.getState().spendHeartRefill()).toBe(false);
+    expect(useStore.getState().buy("energy-refill")).toBe("gems");
+    expect(useStore.getState().useEnergyRefill()).toBe(false);
   });
   it("merges two devices without minting gems or losing claims", () => {
     const a = parseProgress({ ...freshProgress(), gems: { earned: 100, spent: 80 }, achievements: ["xp100"], daily: { ...freshProgress().daily, date: "2026-12-15", claimed: ["d-xp50"] } });

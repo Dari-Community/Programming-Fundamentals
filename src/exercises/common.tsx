@@ -19,7 +19,7 @@ export type Step =
   | { kind: "speak"; id: string; phrase: Phrase }
   | { kind: "flash"; id: string; front: string; back: string; english?: boolean };
 
-/** Answers that count for combo, hearts and accuracy. */
+/** Answers that count for combo, energy and accuracy. */
 export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit"].includes(s.kind);
 
 export interface StepProps {
@@ -46,13 +46,13 @@ export function ContinueButton({ onClick, disabled, danger = false, label }: { o
   return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={onClick}>{label ?? t.continue}</button>;
 }
 
-/** True right after a wrong answer cost a heart, so the feedback can say why the heart went. */
-export const HeartLost = createContext(false);
+/** Energy the last wrong answer cost (0 when none, e.g. practice or Barfi Plus), so the feedback can say why. */
+export const EnergyLost = createContext(0);
 
 export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; broke?: number; onNext(): void }) {
   const t = useT();
   const [praise] = useState(() => pick(t.correct));
-  const lost = useContext(HeartLost);
+  const lost = useContext(EnergyLost);
   return (
     <div className={`session-foot-inner ${ok ? "good" : "bad"}`}>
       <div className="fb" role="status" aria-live="polite">
@@ -60,7 +60,7 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
         <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
           {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
           {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
-          {!ok && lost && <p className="heart-lost"><span aria-hidden="true">❤️ −۱  </span>{t.heartLost} {t.heartRegainHint}</p>}
+          {!ok && lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
           {!ok && noticesBreak(broke) && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
       </div>
