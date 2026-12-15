@@ -3,7 +3,8 @@ import { useStore } from "./store";
 import { useLang, Loading } from "./components/ui";
 import { Shell, type View } from "./screens/Shell";
 import type { Run } from "./screens/Session";
-import { PasswordRecovery } from "./components/Account";
+import { PasswordRecovery, AccountSheet } from "./components/Account";
+import { cloudEnabled, useCloud } from "./lib/supabase";
 import { startReminders } from "./lib/reminders";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
@@ -34,6 +35,8 @@ export default function App() {
   const lang = useLang();
   const hasLanguage = useStore((s) => !!s.language);
   const hasProfile = useStore((s) => !!s.profile);
+  const signedIn = useCloud((c) => !!c.user);
+  const authChecked = useCloud((c) => c.checked);
   const [view, setView] = useState<View>("learn");
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
@@ -48,6 +51,9 @@ export default function App() {
     if (s.reminders) startReminders();
   }, []);
 
+  // Sign-in is required: nothing else opens until the learner is signed in.
+  if (cloudEnabled && !authChecked) return <Loading />;
+  if (cloudEnabled && !signedIn) return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
   if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading />}><Onboarding /></Suspense><PasswordRecovery /></>;
   if (active) return <Suspense fallback={<Loading />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); if (active.type === "path") setView("learn"); }}

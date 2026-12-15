@@ -17,11 +17,11 @@ export async function startSync() {
   if (started) return;
   started = true;
   const sb = await getSupabase();
-  if (!sb) return;
+  if (!sb) return useCloud.setState({ checked: true });
   sb.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") useCloud.setState({ recovery: true });
     const u = session?.user ?? null;
-    useCloud.setState({ user: u ? { id: u.id, email: u.email ?? "" } : null });
+    useCloud.setState({ user: u ? { id: u.id, email: u.email ?? "" } : null, checked: true });
     if (u && u.id !== userId) {
       userId = u.id;
       // Supabase asks not to await its own calls inside this callback.

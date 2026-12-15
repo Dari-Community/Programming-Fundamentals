@@ -430,6 +430,8 @@ img { max-width: 100%; }
 .account-card .account-who { color: var(--ink); font-weight: 800; overflow-wrap: anywhere; }
 .account-status.saved { color: var(--green-d) !important; } .account-status.error { color: var(--red-d) !important; }
 .account-sheet { position: relative; text-align: start; }
+.sign-in-gate { background: var(--bg, #151b26); place-items: center; }
+.sign-in-gate .modal-card { border-radius: 24px; }
 .account-sheet h3 { text-align: center; }
 .account-sheet p { text-align: center; font-size: .92rem; line-height: 1.8; }
 .sheet-close { position: absolute; top: .8rem; inset-inline-end: .8rem; font-size: 1.1rem; }
