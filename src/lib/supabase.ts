@@ -1,0 +1,30 @@
+// Optional cloud save. Without VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY the app stays exactly as before:
+// offline and local only. The Supabase library itself is loaded only when cloud save is on.
+import { create } from "zustand";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+const url = import.meta.env.VITE_SUPABASE_URL?.trim();
+const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
+
+export const cloudEnabled = !!(url && key);
+
+let client: Promise<SupabaseClient | null> | null = null;
+export function getSupabase(): Promise<SupabaseClient | null> {
+  if (!cloudEnabled) return Promise.resolve(null);
+  client ??= import("@supabase/supabase-js").then(({ createClient }) =>
+    createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "barfi-auth" } }));
+  return client;
+}
+
+/** Where confirmation and password-reset emails send the learner back to (works on Vercel and GitHub Pages). */
+export const authRedirect = () => `${window.location.origin}${import.meta.env.BASE_URL}`;
+
+export type SyncStatus = "idle" | "saving" | "saved" | "offline" | "error";
+export interface CloudState {
+  /** The signed-in learner, or null. */
+  user: { id: string; email: string } | null;
+  status: SyncStatus;
+  /** True after opening a password-reset link: ask for a new password. */
+  recovery: boolean;
+}
+export const useCloud = create<CloudState>(() => ({ user: null, status: "idle", recovery: false }));

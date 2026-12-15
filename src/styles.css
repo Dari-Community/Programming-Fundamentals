@@ -426,3 +426,16 @@ img { max-width: 100%; }
 .answer-input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px #a9cdf2; }
 .popover .btn:focus-visible, .profile-hero :focus-visible { outline-color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.account-card p { margin: 0 0 .75rem; color: var(--muted); line-height: 1.8; font-size: .92rem; }
+.account-card .account-who { color: var(--ink); font-weight: 800; overflow-wrap: anywhere; }
+.account-status.saved { color: var(--green-d) !important; } .account-status.error { color: var(--red-d) !important; }
+.account-sheet { position: relative; text-align: start; }
+.account-sheet h3 { text-align: center; }
+.account-sheet p { text-align: center; font-size: .92rem; line-height: 1.8; }
+.sheet-close { position: absolute; top: .8rem; inset-inline-end: .8rem; font-size: 1.1rem; }
+.field { display: grid; gap: .3rem; font-weight: 800; }
+.field small { color: var(--muted); font-weight: 600; }
+.field .answer-input { min-height: 0; padding: .7rem .9rem; font-size: 1rem; text-align: left; }
+.account-msg { font-weight: 800; margin: 0 !important; }
+.account-msg.ok { color: var(--green-d) !important; } .account-msg.bad { color: var(--red-d) !important; }
+.account-sheet .link-btn { font-size: .9rem; padding: .25rem; }

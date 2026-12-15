@@ -9,6 +9,7 @@ import { COURSE_IDS, characters, img, getOutline, type Course } from "../content
 import { Avatar } from "../components/Avatar";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { InstallButton } from "../components/Install";
+import { AccountSection } from "../components/Account";
 
 export type Tab = "learn" | "friends" | "profile";
 const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
@@ -301,6 +302,7 @@ function Profile() {
         <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
       </div>
 
+      <AccountSection />
       <Backup />
 
       <InstallButton />

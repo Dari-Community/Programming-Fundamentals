@@ -7,10 +7,14 @@ import "./styles.css";
 import "./interactive.css";
 import App from "./App";
 import { useT } from "./components/ui";
+import { cloudEnabled } from "./lib/supabase";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
 let notifyOffline: (() => void) | null = null;
 registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
+
+// Optional cloud save: loads Supabase in the background only when it is configured; learning never waits for it.
+if (cloudEnabled) void import("./lib/sync").then((m) => m.startSync()).catch(() => { /* offline or blocked: stay local */ });
 
 function OfflineToast() {
   const t = useT();
