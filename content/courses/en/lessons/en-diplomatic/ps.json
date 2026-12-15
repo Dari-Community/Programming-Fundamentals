@@ -1,0 +1,112 @@
+{
+  "title": "مؤدب او ډیپلوماتیک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د مخالفت یا بد خبر لپاره کلمې نرمې کړه چې اړیکه خرابه نه شي.",
+  "concept": [
+    {
+      "emoji": "😔",
+      "term": "I'm afraid",
+      "meaning": "له بده مرغه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Would you mind",
+      "meaning": "ستونزه نه لري که..."
+    },
+    {
+      "emoji": "🤝",
+      "term": "With respect",
+      "meaning": "په درناوي (د مخالفت مخکې)"
+    },
+    {
+      "emoji": "🪶",
+      "term": "Slightly",
+      "meaning": "لږ څه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I'm afraid we can't accept the offer.",
+          "meaning": "له بده مرغه وړاندیز نشو منلای."
+        },
+        {
+          "text": "Would you mind closing the window?",
+          "meaning": "ستونزه نه لري چې کړکۍ وتړې؟"
+        },
+        {
+          "text": "With respect, I see it differently.",
+          "meaning": "په درناوي، زه یې بل ډول وینم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I'm afraid» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ستونزه نه لري که...",
+      "په درناوي (د مخالفت مخکې)",
+      "له بده مرغه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ستونزه نه لري که...» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "With respect",
+        "Would you mind",
+        "Slightly"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Slightly",
+      "options": [
+        "لږ څه",
+        "له بده مرغه",
+        "ستونزه نه لري که..."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'm afraid we can't accept the offer.» یعنې «ستونزه نه لري چې کړکۍ وتړې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I'm afraid we can't accept the offer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«With respect, I see it differently.» یعنې «په درناوي، زه یې بل ډول وینم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "With respect, I see it differently.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «په درناوي (د مخالفت مخکې)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "with respect"
+      ]
+    }
+  ]
+}

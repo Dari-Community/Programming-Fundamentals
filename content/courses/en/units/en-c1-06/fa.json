@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "مرور: بحث دربارهٔ جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Inequality",
+        "نابرابری"
+      ],
+      [
+        "Hypothesis",
+        "فرضیه"
+      ],
+      [
+        "Headline",
+        "تیتر خبر"
+      ],
+      [
+        "Sustainable",
+        "پایدار"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «تیتر خبر گمراه‌کننده بود.»",
+    "order": [
+      "The",
+      "headline",
+      "was",
+      "misleading."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Sustainable» یعنی چه؟",
+      "speak": "Sustainable",
+      "options": [
+        "اخلاقی",
+        "پایدار",
+        "پاسخ‌گویی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پاسخ‌گویی» به انگلیسی کدام است؟",
+      "options": [
+        "Inequality",
+        "Accountability",
+        "Ethical"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Findings» یعنی چه؟",
+      "speak": "Findings",
+      "options": [
+        "قابل اعتماد",
+        "سوگیری",
+        "یافته‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سوگیری» به انگلیسی کدام است؟",
+      "options": [
+        "Hypothesis",
+        "Bias",
+        "Reliable"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Misleading» یعنی چه؟",
+      "speak": "Misleading",
+      "options": [
+        "معتبر و باورپذیر",
+        "راستی‌آزمایی کردن",
+        "گمراه‌کننده"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«راستی‌آزمایی کردن» به انگلیسی کدام است؟",
+      "options": [
+        "Headline",
+        "Credible",
+        "Fact-check"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Always fact-check before you share.» یعنی «همیشه پیش از هم‌رسانی، راستی‌آزمایی کن.».",
+      "speak": "Always fact-check before you share.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Inequality between cities and villages is growing.» یعنی «رهبران باید پاسخ‌گو باشند.».",
+      "speak": "Inequality between cities and villages is growing.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «فرضیه»",
+      "answer": [
+        "hypothesis"
+      ]
+    }
+  ]
+}

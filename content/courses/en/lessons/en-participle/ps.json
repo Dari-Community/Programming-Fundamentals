@@ -1,0 +1,112 @@
+{
+  "title": "لنډې وصفي جملې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Having finished یا Feeling tired دوې جملې لنډې او یوه کړه.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "Having finished",
+      "meaning": "له پای ته رسولو وروسته"
+    },
+    {
+      "emoji": "😴",
+      "term": "Feeling tired",
+      "meaning": "ځکه چې ستړی و"
+    },
+    {
+      "emoji": "📝",
+      "term": "Written in",
+      "meaning": "چې په ... لیکل شوی"
+    },
+    {
+      "emoji": "👀",
+      "term": "Seeing",
+      "meaning": "په لیدو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Having finished my work, I went home.",
+          "meaning": "د کار له پای ته رسولو وروسته کور ته ولاړم."
+        },
+        {
+          "text": "Feeling tired, she went to bed early.",
+          "meaning": "ځکه چې ستړې وه، ژر ویده شوه."
+        },
+        {
+          "text": "The book, written in Dari, sold well.",
+          "meaning": "هغه کتاب چې په دري لیکل شوی و، ښه وپلورل شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Having finished» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له پای ته رسولو وروسته",
+      "ځکه چې ستړی و",
+      "چې په ... لیکل شوی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ځکه چې ستړی و» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Written in",
+        "Feeling tired",
+        "Seeing"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Seeing",
+      "options": [
+        "په لیدو",
+        "له پای ته رسولو وروسته",
+        "ځکه چې ستړی و"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Having finished my work, I went home.» یعنې «ځکه چې ستړې وه، ژر ویده شوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Having finished my work, I went home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The book, written in Dari, sold well.» یعنې «هغه کتاب چې په دري لیکل شوی و، ښه وپلورل شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The book, written in Dari, sold well.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «چې په ... لیکل شوی»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "written in"
+      ]
+    }
+  ]
+}

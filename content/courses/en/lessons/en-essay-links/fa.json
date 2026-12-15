@@ -1,0 +1,112 @@
+{
+  "title": "پیوند در مقاله",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مقاله، کلمه‌های پیوندی راه فکر تو را به خواننده نشان می‌دهند.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Furthermore",
+      "meaning": "افزون بر این"
+    },
+    {
+      "emoji": "🔃",
+      "term": "Nevertheless",
+      "meaning": "با این حال"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Consequently",
+      "meaning": "در نتیجه"
+    },
+    {
+      "emoji": "↔️",
+      "term": "In contrast",
+      "meaning": "در مقابل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Furthermore, the cost is very low.",
+          "meaning": "افزون بر این، هزینه خیلی کم است."
+        },
+        {
+          "text": "It was difficult; nevertheless, we finished.",
+          "meaning": "سخت بود؛ با این حال تمامش کردیم."
+        },
+        {
+          "text": "Prices rose; consequently, sales fell.",
+          "meaning": "قیمت‌ها بالا رفت؛ در نتیجه فروش پایین آمد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Furthermore» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "افزون بر این",
+      "با این حال",
+      "در نتیجه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«با این حال» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Consequently",
+        "Nevertheless",
+        "In contrast"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In contrast",
+      "options": [
+        "در مقابل",
+        "افزون بر این",
+        "با این حال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Furthermore, the cost is very low.» یعنی «سخت بود؛ با این حال تمامش کردیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Furthermore, the cost is very low.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Prices rose; consequently, sales fell.» یعنی «قیمت‌ها بالا رفت؛ در نتیجه فروش پایین آمد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Prices rose; consequently, sales fell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «در نتیجه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "consequently"
+      ]
+    }
+  ]
+}

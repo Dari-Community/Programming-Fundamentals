@@ -1,0 +1,112 @@
+{
+  "title": "خلاصه و نتیجه‌گیری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پایان مقاله یا سخنرانی باید حرف اصلی را کوتاه و روشن جمع کند.",
+  "concept": [
+    {
+      "emoji": "🧾",
+      "term": "In summary",
+      "meaning": "به طور خلاصه"
+    },
+    {
+      "emoji": "🧮",
+      "term": "All things considered",
+      "meaning": "با در نظر گرفتن همه چیز"
+    },
+    {
+      "emoji": "🌍",
+      "term": "On the whole",
+      "meaning": "روی هم رفته"
+    },
+    {
+      "emoji": "🏁",
+      "term": "To conclude",
+      "meaning": "در پایان"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "In summary, the project was a success.",
+          "meaning": "به طور خلاصه، پروژه موفق بود."
+        },
+        {
+          "text": "All things considered, it was a good year.",
+          "meaning": "با در نظر گرفتن همه چیز، سال خوبی بود."
+        },
+        {
+          "text": "To conclude, we need more research.",
+          "meaning": "در پایان، به پژوهش بیشتری نیاز داریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«In summary» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "به طور خلاصه",
+      "با در نظر گرفتن همه چیز",
+      "روی هم رفته"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«با در نظر گرفتن همه چیز» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "On the whole",
+        "All things considered",
+        "To conclude"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "To conclude",
+      "options": [
+        "به طور خلاصه",
+        "در پایان",
+        "با در نظر گرفتن همه چیز"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«In summary, the project was a success.» یعنی «با در نظر گرفتن همه چیز، سال خوبی بود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "In summary, the project was a success.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«To conclude, we need more research.» یعنی «در پایان، به پژوهش بیشتری نیاز داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "To conclude, we need more research.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «روی هم رفته»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "on the whole"
+      ]
+    }
+  ]
+}

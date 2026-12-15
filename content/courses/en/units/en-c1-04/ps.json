@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: د مقالې لیکل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Furthermore",
+        "سربېره پر دې"
+      ],
+      [
+        "Proponents argue",
+        "پلویان استدلال کوي"
+      ],
+      [
+        "In summary",
+        "په لنډه توګه"
+      ],
+      [
+        "Nevertheless",
+        "سره له دې هم"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «په لنډه توګه، پروژه بریالۍ وه.»",
+    "order": [
+      "In",
+      "summary,",
+      "the",
+      "project",
+      "was",
+      "a",
+      "success."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Nevertheless» څه مانا لري؟",
+      "speak": "Nevertheless",
+      "options": [
+        "په پایله کې",
+        "سره له دې هم",
+        "برعکس"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«برعکس» په انګلیسي کوم دی؟",
+      "options": [
+        "Furthermore",
+        "In contrast",
+        "Consequently"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Critics claim» څه مانا لري؟",
+      "speak": "Critics claim",
+      "options": [
+        "شواهد ښيي",
+        "نیوکه‌کوونکي ادعا کوي",
+        "ډېری خلک باور لري"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ډېری خلک باور لري» په انګلیسي کوم دی؟",
+      "options": [
+        "Proponents argue",
+        "It is widely believed",
+        "Evidence suggests"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«All things considered» څه مانا لري؟",
+      "speak": "All things considered",
+      "options": [
+        "د ټولو شیانو په پام کې نیولو سره",
+        "په ټولیزه توګه",
+        "په پای کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په پای کې» په انګلیسي کوم دی؟",
+      "options": [
+        "To conclude",
+        "In summary",
+        "On the whole"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«All things considered, it was a good year.» یعنې «د ټولو شیانو په پام کې نیولو سره، ښه کال و.».",
+      "speak": "All things considered, it was a good year.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Furthermore, the cost is very low.» یعنې «بیې لوړې شوې؛ په پایله کې پلور ټیټ شو.».",
+      "speak": "Furthermore, the cost is very low.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پلویان استدلال کوي»",
+      "answer": [
+        "proponents argue"
+      ]
+    }
+  ]
+}

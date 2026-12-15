@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: دستور زبان پیشرفته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Never have I",
+        "هرگز ... نکرده‌ام"
+      ],
+      [
+        "Mixed conditional",
+        "شرطی مختلط (گذشته و حال)"
+      ],
+      [
+        "Having finished",
+        "بعد از تمام کردن"
+      ],
+      [
+        "Not only",
+        "نه تنها"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بعد از تمام کردن کارم، به خانه رفتم.»",
+    "order": [
+      "Having",
+      "finished",
+      "my",
+      "work,",
+      "I",
+      "went",
+      "home."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Not only» یعنی چه؟",
+      "speak": "Not only",
+      "options": [
+        "نه تنها",
+        "به هیچ وجه",
+        "به ندرت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به ندرت» به انگلیسی کدام است؟",
+      "options": [
+        "Never have I",
+        "Under no circumstances",
+        "Seldom"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«If I had known» یعنی چه؟",
+      "speak": "If I had known",
+      "options": [
+        "وگرنه",
+        "تا حالا",
+        "اگر از قبل می‌دانستم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تا حالا» به انگلیسی کدام است؟",
+      "options": [
+        "Mixed conditional",
+        "By now",
+        "Otherwise"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Feeling tired» یعنی چه؟",
+      "speak": "Feeling tired",
+      "options": [
+        "که به ... نوشته شده",
+        "چون خسته بود",
+        "با دیدن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«با دیدن» به انگلیسی کدام است؟",
+      "options": [
+        "Seeing",
+        "Having finished",
+        "Written in"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feeling tired, she went to bed early.» یعنی «چون خسته بود، زود خوابید.».",
+      "speak": "Feeling tired, she went to bed early.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never have I seen such a view.» یعنی «تازه رسیده بودیم که باران شروع شد.».",
+      "speak": "Never have I seen such a view.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شرطی مختلط (گذشته و حال)»",
+      "answer": [
+        "mixed conditional"
+      ]
+    }
+  ]
+}

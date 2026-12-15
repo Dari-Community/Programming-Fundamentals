@@ -1,0 +1,112 @@
+{
+  "title": "شرطی مختلط",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "گذشته را به حال وصل کن: If I had studied, I would be a doctor now.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "Mixed conditional",
+      "meaning": "شرطی مختلط (گذشته و حال)"
+    },
+    {
+      "emoji": "⏪",
+      "term": "If I had known",
+      "meaning": "اگر از قبل می‌دانستم"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Otherwise",
+      "meaning": "وگرنه"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "By now",
+      "meaning": "تا حالا"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "If I had saved money, I would be rich now.",
+          "meaning": "اگر پول پس‌انداز کرده بودم، حالا پولدار بودم."
+        },
+        {
+          "text": "If she were taller, she would have joined the team.",
+          "meaning": "اگر قدش بلندتر بود، به تیم پیوسته بود."
+        },
+        {
+          "text": "Leave now, otherwise you will miss the bus.",
+          "meaning": "حالا برو، وگرنه به بس نمی‌رسی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mixed conditional» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اگر از قبل می‌دانستم",
+      "شرطی مختلط (گذشته و حال)",
+      "وگرنه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اگر از قبل می‌دانستم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Otherwise",
+        "If I had known",
+        "By now"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "By now",
+      "options": [
+        "شرطی مختلط (گذشته و حال)",
+        "تا حالا",
+        "اگر از قبل می‌دانستم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I had saved money, I would be rich now.» یعنی «اگر قدش بلندتر بود، به تیم پیوسته بود.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If I had saved money, I would be rich now.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leave now, otherwise you will miss the bus.» یعنی «حالا برو، وگرنه به بس نمی‌رسی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Leave now, otherwise you will miss the bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «وگرنه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "otherwise"
+      ]
+    }
+  ]
+}

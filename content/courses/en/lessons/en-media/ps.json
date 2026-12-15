@@ -1,0 +1,112 @@
+{
+  "title": "رسنۍ او نقادانه لوستل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د یوه خبر تر منلو مخکې وپوښته: سرچینه څوک ده او ایا د باور وړ ده؟",
+  "concept": [
+    {
+      "emoji": "🗞️",
+      "term": "Headline",
+      "meaning": "د خبر سرلیک"
+    },
+    {
+      "emoji": "🎭",
+      "term": "Misleading",
+      "meaning": "غولوونکی"
+    },
+    {
+      "emoji": "🏅",
+      "term": "Credible",
+      "meaning": "معتبر او د منلو وړ"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Fact-check",
+      "meaning": "د حقیقت ازموینه کول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The headline was misleading.",
+          "meaning": "د خبر سرلیک غولوونکی و."
+        },
+        {
+          "text": "Always fact-check before you share.",
+          "meaning": "تل تر شریکولو مخکې د حقیقت ازموینه وکړه."
+        },
+        {
+          "text": "Is this website a credible source?",
+          "meaning": "ایا دا وېبسایټ معتبره سرچینه ده؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headline» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "غولوونکی",
+      "معتبر او د منلو وړ",
+      "د خبر سرلیک"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غولوونکی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Misleading",
+        "Credible",
+        "Fact-check"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Fact-check",
+      "options": [
+        "د خبر سرلیک",
+        "غولوونکی",
+        "د حقیقت ازموینه کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The headline was misleading.» یعنې «تل تر شریکولو مخکې د حقیقت ازموینه وکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The headline was misleading.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is this website a credible source?» یعنې «ایا دا وېبسایټ معتبره سرچینه ده؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Is this website a credible source?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «معتبر او د منلو وړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "credible"
+      ]
+    }
+  ]
+}

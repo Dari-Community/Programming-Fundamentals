@@ -1,0 +1,112 @@
+{
+  "title": "آوردن دلیل و دیدگاه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در بحث علمی، نظر دیگران را منصفانه بیاور و بگو شواهد چه می‌گویند.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "Proponents argue",
+      "meaning": "طرفداران استدلال می‌کنند"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Critics claim",
+      "meaning": "منتقدان ادعا می‌کنند"
+    },
+    {
+      "emoji": "🔬",
+      "term": "Evidence suggests",
+      "meaning": "شواهد نشان می‌دهد"
+    },
+    {
+      "emoji": "👥",
+      "term": "It is widely believed",
+      "meaning": "بسیاری باور دارند"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Proponents argue that the tax is fair.",
+          "meaning": "طرفداران استدلال می‌کنند که این مالیات منصفانه است."
+        },
+        {
+          "text": "Critics claim that it hurts the poor.",
+          "meaning": "منتقدان ادعا می‌کنند که به فقرا آسیب می‌زند."
+        },
+        {
+          "text": "Evidence suggests that exercise improves memory.",
+          "meaning": "شواهد نشان می‌دهد که ورزش حافظه را بهتر می‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Proponents argue» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "طرفداران استدلال می‌کنند",
+      "منتقدان ادعا می‌کنند",
+      "شواهد نشان می‌دهد"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«منتقدان ادعا می‌کنند» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Evidence suggests",
+        "It is widely believed",
+        "Critics claim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "It is widely believed",
+      "options": [
+        "طرفداران استدلال می‌کنند",
+        "بسیاری باور دارند",
+        "منتقدان ادعا می‌کنند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Proponents argue that the tax is fair.» یعنی «منتقدان ادعا می‌کنند که به فقرا آسیب می‌زند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Proponents argue that the tax is fair.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Evidence suggests that exercise improves memory.» یعنی «شواهد نشان می‌دهد که ورزش حافظه را بهتر می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Evidence suggests that exercise improves memory.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شواهد نشان می‌دهد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "evidence suggests"
+      ]
+    }
+  ]
+}

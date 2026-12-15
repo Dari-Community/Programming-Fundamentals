@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: نرم، دقیق او مؤدب",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "To some extent",
+        "تر یوه حده"
+      ],
+      [
+        "What I need is",
+        "هغه څه چې اړتیا ورته لرم ... دي"
+      ],
+      [
+        "I'm afraid",
+        "له بده مرغه"
+      ],
+      [
+        "Arguably",
+        "ویلای شو"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «له بده مرغه وړاندیز نشو منلای.»",
+    "order": [
+      "I'm",
+      "afraid",
+      "we",
+      "can't",
+      "accept",
+      "the",
+      "offer."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Arguably» څه مانا لري؟",
+      "speak": "Arguably",
+      "options": [
+        "معمولاً ... کول، تمایل لرل",
+        "داسې ښکاري چې",
+        "ویلای شو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«داسې ښکاري چې» په انګلیسي کوم دی؟",
+      "options": [
+        "It seems that",
+        "To some extent",
+        "Tend to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«It was he who» څه مانا لري؟",
+      "speak": "It was he who",
+      "options": [
+        "خبره دا ده چې",
+        "هغه و چې",
+        "په رښتیا، په حقیقت کې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په رښتیا، په حقیقت کې» په انګلیسي کوم دی؟",
+      "options": [
+        "What I need is",
+        "Indeed",
+        "The thing is"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Would you mind» څه مانا لري؟",
+      "speak": "Would you mind",
+      "options": [
+        "په درناوي (د مخالفت مخکې)",
+        "لږ څه",
+        "ستونزه نه لري که..."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لږ څه» په انګلیسي کوم دی؟",
+      "options": [
+        "I'm afraid",
+        "With respect",
+        "Slightly"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Would you mind closing the window?» یعنې «ستونزه نه لري چې کړکۍ وتړې؟».",
+      "speak": "Would you mind closing the window?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«To some extent, I agree with you.» یعنې «ځوانان معمولاً ناوخته ویده کېږي.».",
+      "speak": "To some extent, I agree with you.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هغه څه چې اړتیا ورته لرم ... دي»",
+      "answer": [
+        "what i need is"
+      ]
+    }
+  ]
+}

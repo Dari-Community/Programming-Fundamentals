@@ -1,0 +1,112 @@
+{
+  "title": "پژوهش و علم",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زبان پژوهش: فرضیه، یافته‌ها، روش و سوگیری.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Hypothesis",
+      "meaning": "فرضیه"
+    },
+    {
+      "emoji": "📑",
+      "term": "Findings",
+      "meaning": "یافته‌ها"
+    },
+    {
+      "emoji": "✅",
+      "term": "Reliable",
+      "meaning": "قابل اعتماد"
+    },
+    {
+      "emoji": "🧲",
+      "term": "Bias",
+      "meaning": "سوگیری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The findings support our hypothesis.",
+          "meaning": "یافته‌ها فرضیهٔ ما را تأیید می‌کنند."
+        },
+        {
+          "text": "This source is not reliable.",
+          "meaning": "این منبع قابل اعتماد نیست."
+        },
+        {
+          "text": "A small sample can create bias.",
+          "meaning": "یک نمونهٔ کوچک می‌تواند سوگیری بسازد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hypothesis» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یافته‌ها",
+      "قابل اعتماد",
+      "فرضیه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یافته‌ها» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Reliable",
+        "Findings",
+        "Bias"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Bias",
+      "options": [
+        "فرضیه",
+        "سوگیری",
+        "یافته‌ها"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The findings support our hypothesis.» یعنی «این منبع قابل اعتماد نیست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The findings support our hypothesis.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«A small sample can create bias.» یعنی «یک نمونهٔ کوچک می‌تواند سوگیری بسازد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "A small sample can create bias.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «قابل اعتماد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reliable"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "جمله‌های وصفی کوتاه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Having finished یا Feeling tired دو جمله را کوتاه و یکی کن.",
+  "concept": [
+    {
+      "emoji": "✅",
+      "term": "Having finished",
+      "meaning": "بعد از تمام کردن"
+    },
+    {
+      "emoji": "😴",
+      "term": "Feeling tired",
+      "meaning": "چون خسته بود"
+    },
+    {
+      "emoji": "📝",
+      "term": "Written in",
+      "meaning": "که به ... نوشته شده"
+    },
+    {
+      "emoji": "👀",
+      "term": "Seeing",
+      "meaning": "با دیدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Having finished my work, I went home.",
+          "meaning": "بعد از تمام کردن کارم، به خانه رفتم."
+        },
+        {
+          "text": "Feeling tired, she went to bed early.",
+          "meaning": "چون خسته بود، زود خوابید."
+        },
+        {
+          "text": "The book, written in Dari, sold well.",
+          "meaning": "کتابی که به دری نوشته شده بود، خوب فروش رفت."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Having finished» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بعد از تمام کردن",
+      "چون خسته بود",
+      "که به ... نوشته شده"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«چون خسته بود» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Written in",
+        "Feeling tired",
+        "Seeing"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Seeing",
+      "options": [
+        "با دیدن",
+        "بعد از تمام کردن",
+        "چون خسته بود"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Having finished my work, I went home.» یعنی «چون خسته بود، زود خوابید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Having finished my work, I went home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The book, written in Dari, sold well.» یعنی «کتابی که به دری نوشته شده بود، خوب فروش رفت.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The book, written in Dari, sold well.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «که به ... نوشته شده»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "written in"
+      ]
+    }
+  ]
+}

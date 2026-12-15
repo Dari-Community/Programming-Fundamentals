@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: نرم، دقیق و مؤدب",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "To some extent",
+        "تا اندازه‌ای"
+      ],
+      [
+        "What I need is",
+        "چیزی که لازم دارم ... است"
+      ],
+      [
+        "I'm afraid",
+        "متأسفانه"
+      ],
+      [
+        "Arguably",
+        "می‌شود گفت"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «متأسفانه نمی‌توانیم پیشنهاد را بپذیریم.»",
+    "order": [
+      "I'm",
+      "afraid",
+      "we",
+      "can't",
+      "accept",
+      "the",
+      "offer."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Arguably» یعنی چه؟",
+      "speak": "Arguably",
+      "options": [
+        "معمولاً ... کردن، گرایش داشتن",
+        "به نظر می‌رسد که",
+        "می‌شود گفت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«به نظر می‌رسد که» به انگلیسی کدام است؟",
+      "options": [
+        "It seems that",
+        "To some extent",
+        "Tend to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«It was he who» یعنی چه؟",
+      "speak": "It was he who",
+      "options": [
+        "مسئله این است که",
+        "او بود که",
+        "در واقع، به راستی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در واقع، به راستی» به انگلیسی کدام است؟",
+      "options": [
+        "What I need is",
+        "Indeed",
+        "The thing is"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Would you mind» یعنی چه؟",
+      "speak": "Would you mind",
+      "options": [
+        "با احترام (پیش از مخالفت)",
+        "کمی",
+        "اشکالی ندارد اگر..."
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کمی» به انگلیسی کدام است؟",
+      "options": [
+        "I'm afraid",
+        "With respect",
+        "Slightly"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Would you mind closing the window?» یعنی «اشکالی ندارد کلکین را ببندی؟».",
+      "speak": "Would you mind closing the window?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«To some extent, I agree with you.» یعنی «جوان‌ها معمولاً دیر می‌خوابند.».",
+      "speak": "To some extent, I agree with you.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چیزی که لازم دارم ... است»",
+      "answer": [
+        "what i need is"
+      ]
+    }
+  ]
+}

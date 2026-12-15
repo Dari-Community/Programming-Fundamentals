@@ -1,0 +1,115 @@
+{
+  "review": {
+    "title": "بیاکتنه: د نړۍ په اړه بحث",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Inequality",
+        "نابرابري"
+      ],
+      [
+        "Hypothesis",
+        "فرضیه"
+      ],
+      [
+        "Headline",
+        "د خبر سرلیک"
+      ],
+      [
+        "Sustainable",
+        "دوامداره"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د خبر سرلیک غولوونکی و.»",
+    "order": [
+      "The",
+      "headline",
+      "was",
+      "misleading."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Sustainable» څه مانا لري؟",
+      "speak": "Sustainable",
+      "options": [
+        "اخلاقي",
+        "دوامداره",
+        "ځوابوینه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ځوابوینه» په انګلیسي کوم دی؟",
+      "options": [
+        "Inequality",
+        "Accountability",
+        "Ethical"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Findings» څه مانا لري؟",
+      "speak": "Findings",
+      "options": [
+        "د باور وړ",
+        "تعصب",
+        "موندنې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تعصب» په انګلیسي کوم دی؟",
+      "options": [
+        "Hypothesis",
+        "Bias",
+        "Reliable"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Misleading» څه مانا لري؟",
+      "speak": "Misleading",
+      "options": [
+        "معتبر او د منلو وړ",
+        "د حقیقت ازموینه کول",
+        "غولوونکی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د حقیقت ازموینه کول» په انګلیسي کوم دی؟",
+      "options": [
+        "Headline",
+        "Credible",
+        "Fact-check"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Always fact-check before you share.» یعنې «تل تر شریکولو مخکې د حقیقت ازموینه وکړه.».",
+      "speak": "Always fact-check before you share.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Inequality between cities and villages is growing.» یعنې «مشران باید ځوابوینه ومني.».",
+      "speak": "Inequality between cities and villages is growing.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «فرضیه»",
+      "answer": [
+        "hypothesis"
+      ]
+    }
+  ]
+}

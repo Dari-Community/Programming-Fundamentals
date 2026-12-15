@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرمختللی ګرامر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Never have I",
+        "هېڅکله مې ... نه دي کړي"
+      ],
+      [
+        "Mixed conditional",
+        "ګډ شرطي (تېر او اوس)"
+      ],
+      [
+        "Having finished",
+        "له پای ته رسولو وروسته"
+      ],
+      [
+        "Not only",
+        "نه یوازې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «د کار له پای ته رسولو وروسته کور ته ولاړم.»",
+    "order": [
+      "Having",
+      "finished",
+      "my",
+      "work,",
+      "I",
+      "went",
+      "home."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Not only» څه مانا لري؟",
+      "speak": "Not only",
+      "options": [
+        "نه یوازې",
+        "په هېڅ صورت",
+        "ډېر لږ، کله ناکله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ډېر لږ، کله ناکله» په انګلیسي کوم دی؟",
+      "options": [
+        "Never have I",
+        "Under no circumstances",
+        "Seldom"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«If I had known» څه مانا لري؟",
+      "speak": "If I had known",
+      "options": [
+        "که نه نو",
+        "تر اوسه",
+        "که مې له مخکې پوهېدلی وای"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تر اوسه» په انګلیسي کوم دی؟",
+      "options": [
+        "Mixed conditional",
+        "By now",
+        "Otherwise"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Feeling tired» څه مانا لري؟",
+      "speak": "Feeling tired",
+      "options": [
+        "چې په ... لیکل شوی",
+        "ځکه چې ستړی و",
+        "په لیدو"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په لیدو» په انګلیسي کوم دی؟",
+      "options": [
+        "Seeing",
+        "Having finished",
+        "Written in"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Feeling tired, she went to bed early.» یعنې «ځکه چې ستړې وه، ژر ویده شوه.».",
+      "speak": "Feeling tired, she went to bed early.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never have I seen such a view.» یعنې «لا رسېدلي وو چې باران پیل شو.».",
+      "speak": "Never have I seen such a view.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ګډ شرطي (تېر او اوس)»",
+      "answer": [
+        "mixed conditional"
+      ]
+    }
+  ]
+}

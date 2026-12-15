@@ -1,0 +1,112 @@
+{
+  "title": "د دلیل او لیدلوري راوړل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په علمي بحث کې د نورو نظر په انصاف راوړه او ووایه چې شواهد څه وايي.",
+  "concept": [
+    {
+      "emoji": "🗣️",
+      "term": "Proponents argue",
+      "meaning": "پلویان استدلال کوي"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Critics claim",
+      "meaning": "نیوکه‌کوونکي ادعا کوي"
+    },
+    {
+      "emoji": "🔬",
+      "term": "Evidence suggests",
+      "meaning": "شواهد ښيي"
+    },
+    {
+      "emoji": "👥",
+      "term": "It is widely believed",
+      "meaning": "ډېری خلک باور لري"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Proponents argue that the tax is fair.",
+          "meaning": "پلویان استدلال کوي چې دا مالیه عادلانه ده."
+        },
+        {
+          "text": "Critics claim that it hurts the poor.",
+          "meaning": "نیوکه‌کوونکي ادعا کوي چې بې‌وزلو ته زیان رسوي."
+        },
+        {
+          "text": "Evidence suggests that exercise improves memory.",
+          "meaning": "شواهد ښيي چې ورزش حافظه ښه کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Proponents argue» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پلویان استدلال کوي",
+      "نیوکه‌کوونکي ادعا کوي",
+      "شواهد ښيي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نیوکه‌کوونکي ادعا کوي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Evidence suggests",
+        "It is widely believed",
+        "Critics claim"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "It is widely believed",
+      "options": [
+        "پلویان استدلال کوي",
+        "ډېری خلک باور لري",
+        "نیوکه‌کوونکي ادعا کوي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Proponents argue that the tax is fair.» یعنې «نیوکه‌کوونکي ادعا کوي چې بې‌وزلو ته زیان رسوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Proponents argue that the tax is fair.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Evidence suggests that exercise improves memory.» یعنې «شواهد ښيي چې ورزش حافظه ښه کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Evidence suggests that exercise improves memory.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «شواهد ښيي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "evidence suggests"
+      ]
+    }
+  ]
+}

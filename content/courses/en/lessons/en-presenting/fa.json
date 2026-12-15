@@ -1,0 +1,112 @@
+{
+  "title": "ارائه دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "یک ارائهٔ خوب نقشهٔ راه دارد: شروع، رفتن به بخش بعد، جمع‌بندی و سؤال.",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "Draw your attention to",
+      "meaning": "توجه شما را به ... جلب کنم"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "Moving on",
+      "meaning": "برویم سراغ بخش بعد"
+    },
+    {
+      "emoji": "🔁",
+      "term": "To recap",
+      "meaning": "برای مرور دوباره"
+    },
+    {
+      "emoji": "📊",
+      "term": "As you can see",
+      "meaning": "همان‌طور که می‌بینید"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I'd like to draw your attention to this chart.",
+          "meaning": "می‌خواهم توجه شما را به این نمودار جلب کنم."
+        },
+        {
+          "text": "Moving on, let's look at the costs.",
+          "meaning": "برویم سراغ بخش بعد: هزینه‌ها."
+        },
+        {
+          "text": "As you can see, sales doubled.",
+          "meaning": "همان‌طور که می‌بینید، فروش دو برابر شد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Draw your attention to» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "توجه شما را به ... جلب کنم",
+      "برویم سراغ بخش بعد",
+      "برای مرور دوباره"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«برویم سراغ بخش بعد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "To recap",
+        "Moving on",
+        "As you can see"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "As you can see",
+      "options": [
+        "همان‌طور که می‌بینید",
+        "توجه شما را به ... جلب کنم",
+        "برویم سراغ بخش بعد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'd like to draw your attention to this chart.» یعنی «برویم سراغ بخش بعد: هزینه‌ها.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I'd like to draw your attention to this chart.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«As you can see, sales doubled.» یعنی «همان‌طور که می‌بینید، فروش دو برابر شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "As you can see, sales doubled.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «برای مرور دوباره»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "to recap"
+      ]
+    }
+  ]
+}

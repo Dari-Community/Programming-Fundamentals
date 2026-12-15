@@ -1,0 +1,112 @@
+{
+  "title": "په مقاله کې نښلول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په مقاله کې نښلوونکې کلمې لوستونکي ته ستا د فکر لاره ښيي.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Furthermore",
+      "meaning": "سربېره پر دې"
+    },
+    {
+      "emoji": "🔃",
+      "term": "Nevertheless",
+      "meaning": "سره له دې هم"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Consequently",
+      "meaning": "په پایله کې"
+    },
+    {
+      "emoji": "↔️",
+      "term": "In contrast",
+      "meaning": "برعکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Furthermore, the cost is very low.",
+          "meaning": "سربېره پر دې، لګښت ډېر لږ دی."
+        },
+        {
+          "text": "It was difficult; nevertheless, we finished.",
+          "meaning": "ګران و؛ سره له دې هم پای ته مو ورساوه."
+        },
+        {
+          "text": "Prices rose; consequently, sales fell.",
+          "meaning": "بیې لوړې شوې؛ په پایله کې پلور ټیټ شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Furthermore» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سربېره پر دې",
+      "سره له دې هم",
+      "په پایله کې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سره له دې هم» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Consequently",
+        "Nevertheless",
+        "In contrast"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In contrast",
+      "options": [
+        "برعکس",
+        "سربېره پر دې",
+        "سره له دې هم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Furthermore, the cost is very low.» یعنې «ګران و؛ سره له دې هم پای ته مو ورساوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Furthermore, the cost is very low.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Prices rose; consequently, sales fell.» یعنې «بیې لوړې شوې؛ په پایله کې پلور ټیټ شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Prices rose; consequently, sales fell.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «په پایله کې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "consequently"
+      ]
+    }
+  ]
+}

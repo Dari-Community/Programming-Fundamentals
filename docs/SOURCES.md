@@ -12,6 +12,12 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
   (used to check that each word is taught at or near its CEFR level).
 - British Council, *LearnEnglish* grammar and vocabulary by level: <https://learnenglish.britishcouncil.org/>
   (topic order: greetings, family, daily routine, past and future, and so on).
+- For C1 (sections C1 · fluent and flexible, C1 · academic and professional): the CEFR *Companion Volume* (2020) C1
+  descriptors for spoken interaction, written production and mediation:
+  <https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume>;
+  the *English Vocabulary Profile* C1 entries (for example arguably, consensus, hypothesis, accountability);
+  and British Council *LearnEnglish* C1 grammar (inversion, mixed conditionals, participle clauses, cleft sentences):
+  <https://learnenglish.britishcouncil.org/grammar/c1-grammar>.
 
 ## Programming
 - MDN Web Docs, *Learn web development*: <https://developer.mozilla.org/en-US/docs/Learn>
@@ -39,7 +45,7 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 
 ## How lessons are built
 - English lessons: `scripts/build_en.py` (course outline in `scripts/en_course.py`, lesson data in
-  `scripts/en_a1_data.py` and `scripts/en_more_data.py`).
+  `scripts/en_a1_data.py`, `scripts/en_more_data.py` and `scripts/en_c1_data.py` for C1).
 - Programming: `scripts/build_code.py` with `scripts/code_more_data.py` and `scripts/code_web_data.py` (web section); hand-written chapters keep their own files.
 - Data science: `scripts/build_ds.py` with `scripts/ds_data_1.py` (data basics, statistics), `scripts/ds_data_2.py`
   (NumPy, pandas, plots, machine learning basics) and `scripts/ds_data_3.py` (charts, more probability, more pandas,

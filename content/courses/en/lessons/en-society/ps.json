@@ -1,0 +1,112 @@
+{
+  "title": "ټولنه او اخلاق",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د عدالت، مسؤولیت او راتلونکي په اړه د بحث کلمې.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "Inequality",
+      "meaning": "نابرابري"
+    },
+    {
+      "emoji": "♻️",
+      "term": "Sustainable",
+      "meaning": "دوامداره"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Ethical",
+      "meaning": "اخلاقي"
+    },
+    {
+      "emoji": "🧾",
+      "term": "Accountability",
+      "meaning": "ځوابوینه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Inequality between cities and villages is growing.",
+          "meaning": "د ښارونو او کلیو ترمنځ نابرابري زیاتېږي."
+        },
+        {
+          "text": "We need a sustainable way to use water.",
+          "meaning": "د اوبو د کارولو یوې دوامداره لارې ته اړتیا لرو."
+        },
+        {
+          "text": "Leaders must accept accountability.",
+          "meaning": "مشران باید ځوابوینه ومني."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Inequality» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نابرابري",
+      "دوامداره",
+      "اخلاقي"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دوامداره» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ethical",
+        "Sustainable",
+        "Accountability"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Accountability",
+      "options": [
+        "نابرابري",
+        "دوامداره",
+        "ځوابوینه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Inequality between cities and villages is growing.» یعنې «د اوبو د کارولو یوې دوامداره لارې ته اړتیا لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Inequality between cities and villages is growing.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leaders must accept accountability.» یعنې «مشران باید ځوابوینه ومني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Leaders must accept accountability.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «اخلاقي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ethical"
+      ]
+    }
+  ]
+}

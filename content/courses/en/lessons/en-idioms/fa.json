@@ -1,0 +1,112 @@
+{
+  "title": "اصطلاح‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "اصطلاح معنایی دارد که از تک‌تک کلمه‌ها پیدا نیست، مثل the tip of the iceberg.",
+  "concept": [
+    {
+      "emoji": "🧊",
+      "term": "The tip of the iceberg",
+      "meaning": "مشت نمونهٔ خروار"
+    },
+    {
+      "emoji": "📄",
+      "term": "On the same page",
+      "meaning": "هم‌نظر و هماهنگ"
+    },
+    {
+      "emoji": "✂️",
+      "term": "Cut corners",
+      "meaning": "سرسری و ارزان کار کردن"
+    },
+    {
+      "emoji": "🎁",
+      "term": "A blessing in disguise",
+      "meaning": "خیری که در ظاهر شر بود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "These complaints are just the tip of the iceberg.",
+          "meaning": "این شکایت‌ها فقط مشت نمونهٔ خروار است."
+        },
+        {
+          "text": "Let's make sure we are on the same page.",
+          "meaning": "بیا مطمئن شویم که هم‌نظریم."
+        },
+        {
+          "text": "Losing that job was a blessing in disguise.",
+          "meaning": "از دست دادن آن کار در واقع به نفعم شد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«The tip of the iceberg» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مشت نمونهٔ خروار",
+      "هم‌نظر و هماهنگ",
+      "سرسری و ارزان کار کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هم‌نظر و هماهنگ» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "On the same page",
+        "Cut corners",
+        "A blessing in disguise"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "A blessing in disguise",
+      "options": [
+        "خیری که در ظاهر شر بود",
+        "مشت نمونهٔ خروار",
+        "هم‌نظر و هماهنگ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«These complaints are just the tip of the iceberg.» یعنی «بیا مطمئن شویم که هم‌نظریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "These complaints are just the tip of the iceberg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Losing that job was a blessing in disguise.» یعنی «از دست دادن آن کار در واقع به نفعم شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Losing that job was a blessing in disguise.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «سرسری و ارزان کار کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "cut corners"
+      ]
+    }
+  ]
+}
