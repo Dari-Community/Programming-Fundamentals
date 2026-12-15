@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { useStore, MAX_HEARTS, XP } from "../store";
-import { PASS_PERCENT } from "../i18n/ui";
+import { useStore } from "../store";
 import { Icon, GoalRing, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
 import { fd, pick, shuffle } from "../lib/text";
 import { grade } from "../lib/grading";
 import { say } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { pathItems, type PathItem } from "../lib/path";
+import { outOfHearts, recordAnswer, sessionOutcome, startStats } from "../lib/session";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
 import type { Course } from "../content";
@@ -48,40 +48,31 @@ function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Cou
   const it = items.find((x) => x.id === itemId)!;
   const [steps, setSteps] = useState(() => buildSteps(course, it, lang));
   const [pos, setPos] = useState(0);
-  const [hearts, setHearts] = useState(MAX_HEARTS);
+  const stats = useRef(startStats());
+  const [hearts, setHearts] = useState(stats.current.hearts);
   const [phase, setPhase] = useState<"play" | "dead" | "end">("play");
   const [quitting, setQuitting] = useState(false);
-  const stats = useRef({ mistakes: 0, answered: 0, correct: 0, started: Date.now() });
   const [result, setResult] = useState<{ passed: boolean; earned: number; accuracy: number; secs: number; goalHit: boolean } | null>(null);
   const guide: GuideView = it.kind === "review" ? reviewGuide(lang) : guideFor(course, it.chapter, lang);
   const speech = !!course.speech;
 
   const answer = (ok: boolean, step?: Step) => {
-    const s = stats.current; s.answered++;
-    if (ok) { s.correct++; sfx.correct(); return; }
-    sfx.wrong();
-    s.mistakes++;
-    if (step?.kind === "question" && step.exam) return;
-    setHearts((h) => h - 1);
-    if (step?.kind === "question") setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
+    const isQuestion = step?.kind === "question";
+    const r = recordAnswer(stats.current, ok, { question: isQuestion, exam: isQuestion && step.exam });
+    stats.current = r.stats;
+    setHearts(r.stats.hearts);
+    if (ok) sfx.correct(); else sfx.wrong();
+    if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
   const advance = () => {
-    if (hearts <= 0) { sfx.lose(); return setPhase("dead"); }
+    if (outOfHearts(stats.current)) { sfx.lose(); return setPhase("dead"); }
     if (pos + 1 < steps.length) return setPos(pos + 1);
     finish();
   };
   function finish() {
     const s = stats.current;
-    const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
-    const passed = it.kind !== "exam" || accuracy >= PASS_PERCENT;
-    let earned = 0, goalHit = false;
-    if (passed) {
-      const already = store.completed.includes(it.id);
-      earned = already ? XP.replay : XP[it.kind];
-      // A clean review also opens the rest of its unit.
-      const extra = it.kind === "review" && s.mistakes <= 2 ? course.units[it.unit].lessons : [];
-      goalHit = store.complete(it.id, earned, extra).goalHit;
-    }
+    const { passed, accuracy, earned, extra } = sessionOutcome(it, s, { alreadyDone: store.completed.includes(it.id), unitLessons: course.units[it.unit].lessons });
+    const goalHit = passed ? store.complete(it.id, earned, extra).goalHit : false;
     if (passed) { sfx.win(); if (goalHit) sfx.goal(); } else sfx.lose();
     setResult({ passed, earned, accuracy, secs: Math.round((Date.now() - s.started) / 1000), goalHit });
     setPhase("end");
