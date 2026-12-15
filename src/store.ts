@@ -37,19 +37,24 @@ interface Actions {
 const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, sound: true, bestStreak: 0 };
 
 // v0.1 saved a plain object (and the first version used another key); read both so nobody loses progress.
-const storage: StateStorage = {
+// Corrupt or hand-edited data must never crash the app: fall back to a fresh start instead.
+const parseJSON = (raw: string | null): unknown => {
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+};
+export const progressStorage: StateStorage = {
   getItem(name) {
-    const raw = localStorage.getItem(name);
-    if (raw) {
-      const parsed = JSON.parse(raw);
+    const parsed = parseJSON(localStorage.getItem(name));
+    if (parsed && typeof parsed === "object") {
       return JSON.stringify("state" in parsed ? parsed : { state: { ...fresh, ...parsed }, version: 0 });
     }
-    const legacy = JSON.parse(localStorage.getItem("programming-fundamentals-progress") || "null");
+    const legacy = parseJSON(localStorage.getItem("programming-fundamentals-progress")) as { completed?: unknown; xp?: unknown } | null;
     const legacyLang = localStorage.getItem("pf-language");
-    if (!legacy && !legacyLang) return null;
-    return JSON.stringify({ state: { ...fresh, language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0) }, version: 0 });
+    if ((!legacy || typeof legacy !== "object") && !legacyLang) return null;
+    const completed = Array.isArray(legacy?.completed) ? legacy.completed.filter((x): x is string => typeof x === "string") : [];
+    return JSON.stringify({ state: { ...fresh, language: legacyLang === "ps" ? "ps" : "fa", completed, xp: Number(legacy?.xp) || 0 }, version: 0 });
   },
-  setItem: (name, value) => localStorage.setItem(name, value),
+  setItem: (name, value) => { try { localStorage.setItem(name, value); } catch { /* storage full or blocked: keep going in memory */ } },
   removeItem: (name) => localStorage.removeItem(name),
 };
 
@@ -78,7 +83,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => ({
     return { goalHit: before < goalXp && before + xp >= goalXp };
   },
   reset: () => set({ ...fresh, sound: get().sound }),
-}), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => storage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }),
+}), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => progressStorage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }),
   onRehydrateStorage: () => (s) => { if (s) setSoundEnabled(s.sound !== false); } }));
 
 export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;

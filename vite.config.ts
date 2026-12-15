@@ -38,5 +38,5 @@ export default defineConfig({
   ],
   // All lessons are bundled so they work offline (about 150 KB gzipped).
   build: { chunkSizeWarningLimit: 900 },
-  test: { environment: "node" },
+  test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 });
