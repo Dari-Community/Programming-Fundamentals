@@ -3,11 +3,14 @@ import { useEffect, useState } from "react";
 import { useT } from "../components/ui";
 import { fd, shuffle } from "../lib/text";
 import { Feedback, type StepProps } from "./common";
+import { solvablePairs } from "../lib/exercises";
 
-export function PairsStep({ title, kicker, pairs, done: doneText, ltrLeft, frame, onAnswer, onNext, hearts, outOfHearts }: StepProps & {
+export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft, frame, onAnswer, onNext, hearts, outOfHearts }: StepProps & {
   title: string; kicker?: string; pairs: [string, string][]; done?: string; ltrLeft?: boolean; hearts: number; outOfHearts(): void;
 }) {
   const t = useT();
+  // Only pairs where every tile has exactly one partner reach the board (see lib/exercises.ts).
+  const [pairs] = useState(() => solvablePairs(given));
   const [left] = useState(() => shuffle(pairs.map((p, i) => ({ i, text: p[0] }))));
   const [right] = useState(() => shuffle(pairs.map((p, i) => ({ i, text: p[1] }))));
   const [sel, setSel] = useState<{ l: number | null; r: number | null }>({ l: null, r: null });
