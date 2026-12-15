@@ -1,5 +1,6 @@
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf } from "../store";
+import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
+import { MAX_ENERGY, msToNext, formatCountdown } from "../lib/energy";
 import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
@@ -103,10 +104,33 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
       <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
         <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
       </button>
+      <EnergyStat go={go} />
       <button className="stat gem" onClick={() => go("shop")} title={t.gems}><Icon name="gem" /><span className="sr-only">{t.gems}: </span><CountUp value={gemsOf(s)} /></button>
       <span className="stat xp" title={`${t.levelN(fd(lvl.level))} · ${fd(s.xp)} XP`}><span className="lvl-badge" aria-hidden="true">{fd(lvl.level)}</span><span className="sr-only">{t.levelN(fd(lvl.level))}, {t.xp}: </span><CountUp value={s.xp} /></span>
       <InstallButton compact />
     </div>
+  );
+}
+
+/** Energy in the top bar: the number (∞ with Barfi Plus), and when below full, the time to the next point. */
+function EnergyStat({ go }: { go(v: View): void }) {
+  const t = useT();
+  const stored = useStore((s) => s.energy);
+  const plus = useStore((s) => plusOf(s));
+  const [now, setNow] = useState(() => Date.now());
+  const value = energyOf({ energy: stored }, now);
+  useEffect(() => {
+    if (plus || value >= MAX_ENERGY) return;
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [plus, value]);
+  const next = !plus && value < MAX_ENERGY ? formatCountdown(msToNext(stored, now)) : "";
+  const title = plus ? `${t.plusName} · ${t.plusUnlimited}` : next ? `${t.energyLabel} ${fd(value)}/${fd(MAX_ENERGY)} · ${t.nextEnergyIn(fd(next))}` : t.energyFull;
+  return (
+    <button className={`stat energy-stat ${plus ? "plus" : value === 0 ? "empty" : ""}`} onClick={() => go("shop")} title={title}>
+      <Icon name="bolt" /><span className="sr-only">{t.energyLabel}: </span>
+      <span>{plus ? "∞" : fd(value)}</span>{next && <small className="energy-next" aria-hidden="true">{fd(next)}</small>}
+    </button>
   );
 }
 

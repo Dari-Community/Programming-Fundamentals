@@ -267,16 +267,22 @@ def s_combo(level):
     return x
 
 
-def s_heart():
-    # A warm "bloop-ding": a quick upward slide into a two-bell chime.
-    x = buf(0.9)
-    t = t_axis(0.16)
-    f = 400 + 900 * (t / 0.16) ** 1.5
-    slide = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / 0.16)
-    add(x, slide * 0.4, 0)
-    add(x, bell(note(84), 0.8, 0.6, decay=0.4), 0.12)
-    add(x, bell(note(91), 0.7, 0.5, decay=0.35), 0.2)
-    add(x, marimba(note(79), 0.4, 0.3), 0.12)
+def s_energy():
+    # An electric "charge-up": a buzzy rising sweep (two detuned saws through a low-pass), a crackle,
+    # then a bright two-bell "ding" and a sparkle as the bolt lands.
+    x = buf(1.0)
+    sec = 0.24
+    t = t_axis(sec)
+    f = 180 + 1400 * (t / sec) ** 1.8
+    ph = np.cumsum(f) / SR
+    saw = ((ph % 1.0) * 2 - 1) + ((ph * 1.01 % 1.0) * 2 - 1)
+    sweep = onepole_lp(saw, 2600) * np.sin(np.pi * np.clip(t / sec, 0, 1)) ** 0.7
+    add(x, sweep * 0.22, 0)
+    crackle = rng.uniform(-1, 1, len(t)) * (rng.uniform(0, 1, len(t)) > 0.985)
+    add(x, onepole_lp(crackle, 6000) * 0.5 * (t / sec), 0)
+    add(x, bell(note(88), 0.8, 0.6, decay=0.35), 0.2)
+    add(x, bell(note(95), 0.7, 0.45, decay=0.3), 0.27)
+    add(x, shimmer(0.5, base=2637, count=6, vol=0.18), 0.24)
     return x
 
 
@@ -393,7 +399,7 @@ if __name__ == "__main__":
     write("match", s_match(), -4)
     for lvl in (1, 2, 3, 4):
         write(f"combo{lvl}", s_combo(lvl), -1, 72)
-    write("heart", s_heart(), -3)
+    write("energy", s_energy(), -3)
     write("win", s_win(), -1, 72)
     write("levelup", s_levelup(), -1, 72)
     write("lose", s_lose(), -3, 72)

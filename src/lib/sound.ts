@@ -9,7 +9,7 @@ export const setSoundEnabled = (on: boolean) => { enabled = on; };
 
 export const SOUND_FILES = [
   "tap", "select", "tick", "correct", "wrong", "match", "combo1", "combo2", "combo3", "combo4",
-  "heart", "win", "levelup", "lose", "goal", "achievement", "claim", "streak", "break",
+  "energy", "win", "levelup", "lose", "goal", "achievement", "claim", "streak", "break",
 ] as const;
 export type SoundName = (typeof SOUND_FILES)[number];
 
@@ -88,7 +88,8 @@ export const sfx = {
   achievement() { play("achievement", [[659, 0, 0.2], [880, 0.09, 0.2], [1319, 0.18, 0.4]]); },
   levelUp() { play("levelup", [[392, 0, 0.2], [523, 0.08, 0.2], [784, 0.16, 0.2], [1046, 0.24, 0.5]]); },
   streak() { play("streak", [[440, 0, 0.2], [659, 0.1, 0.2], [880, 0.2, 0.5]]); },
-  heart() { play("heart", [[784, 0, 0.1], [1175, 0.08, 0.18]]); },
+  /** Energy won (every 5 in a row) or refilled: an electric charge-up into a bright ding. */
+  energy() { play("energy", [[523, 0, 0.08], [784, 0.05, 0.1], [1319, 0.12, 0.2]]); },
   claim() { play("claim", [[988, 0, 0.12], [1319, 0.06, 0.12], [1760, 0.12, 0.2]]); },
 };
 

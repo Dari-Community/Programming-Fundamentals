@@ -1,6 +1,6 @@
 // Cloud save: merge local and cloud progress on sign-in, then save every change (debounced) while online.
 import type { AuthError } from "@supabase/supabase-js";
-import { useStore, syncedOf, SYNCED_KEYS, weekXp } from "../store";
+import { useStore, syncedOf, SYNCED_KEYS, weekXp, noPaid } from "../store";
 import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
@@ -25,9 +25,10 @@ export async function startSync() {
     if (u && u.id !== userId) {
       userId = u.id;
       // Supabase asks not to await its own calls inside this callback.
-      setTimeout(() => void pullAndMerge(), 0);
+      setTimeout(() => { void pullAndMerge(); void import("./pay").then((m) => m.refreshEntitlements()); }, 0);
     } else if (!u) {
       userId = null; dirty = false; clearTimeout(timer); setStatus("idle");
+      useStore.getState().setPaid(noPaid()); // bought gems and Plus belong to the account, not the device
     }
   });
   useStore.subscribe((s, prev) => {

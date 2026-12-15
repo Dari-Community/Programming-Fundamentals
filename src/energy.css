@@ -1,0 +1,69 @@
+/* Energy (replaces hearts) and the real-money "Buy" section of the shop. Kept in its own file. */
+:root { --energy: #f2a516; --energy-d: #c98306; --energy-l: #fff4dc; --plus: #7a4fb3; }
+:root[data-theme="dark"] { --energy-l: #3a2f17; }
+
+/* top bar and session header */
+.stat.energy-stat { color: var(--energy); position: relative; }
+.stat.energy-stat.empty { color: #a3abba; }
+.stat.energy-stat.plus { color: var(--plus); }
+.stat.energy-stat .icon { width: 1.5rem; height: 1.5rem; }
+.energy-next { font-size: .68rem; font-weight: 800; color: var(--muted); margin-inline-start: .1rem; font-variant-numeric: tabular-nums; }
+.energy { display: inline-flex; align-items: center; gap: .25rem; color: var(--energy); font-weight: 900; font-size: 1.1rem; }
+.energy.plus { color: var(--plus); }
+.energy .icon { width: 1.4rem; height: 1.4rem; }
+.energy.lose { animation: energy-lose .5s ease-in-out; }
+.energy.gain { animation: energy-gain .6s cubic-bezier(.3,1.8,.5,1); }
+.energy-num { display: inline-block; min-width: 1.4em; text-align: center; animation: pop-in .3s ease-out; font-variant-numeric: tabular-nums; }
+@keyframes energy-lose { 20% { transform: translateX(-4px) scale(.9); opacity: .7; } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } }
+@keyframes energy-gain { 30% { transform: scale(1.45); filter: drop-shadow(0 0 8px rgba(242,165,22,.75)); } }
+
+/* feedback line after a wrong answer */
+.energy-lost { margin-top: .3rem !important; font-size: .88rem; display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.energy-lost-ic { color: var(--energy-d); display: inline-flex; }
+.energy-lost-ic .icon { width: 1rem; height: 1rem; }
+
+/* out-of-energy screen */
+.energy-empty .energy-meter { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; padding: .35rem .9rem; border-radius: 999px;
+  background: var(--energy-l); color: var(--energy-d); font-weight: 900; font-size: 1.2rem; }
+.energy-empty .energy-meter .icon { width: 1.8rem; height: 1.8rem; animation: energy-wait 2.4s ease-in-out infinite; }
+@keyframes energy-wait { 50% { opacity: .45; transform: scale(.92); } }
+.energy-countdown { display: grid; gap: .15rem; margin: .75rem auto 0; font-weight: 800; font-variant-numeric: tabular-nums; }
+.energy-countdown span { font-size: 1.15rem; color: var(--ink); }
+.energy-countdown small { color: var(--muted); font-weight: 700; }
+.buy-refill .icon { width: 1.1rem; height: 1.1rem; }
+.buy-refill .have { opacity: .8; font-weight: 700; }
+.btn.plus-btn:not(:disabled) { --c: var(--plus); --s: #5a3687; --t: #fff; }
+.plus-badge { font-weight: 900; }
+
+/* lesson complete */
+.end-mini .energy-left .icon { color: var(--energy); }
+.energy-bonus { color: var(--energy-d); }
+
+/* shop: buy with money */
+.buy-section { margin-bottom: 1.25rem; }
+.buy-item .shop-ic { display: grid; place-items: center; color: var(--blue); }
+.buy-item .shop-ic .icon { width: 2rem; height: 2rem; }
+.plus-item { border-color: color-mix(in srgb, var(--plus) 45%, var(--line)); background: linear-gradient(135deg, color-mix(in srgb, var(--plus) 10%, var(--card)), var(--card)); }
+.plus-item .plus-ic { color: var(--plus); }
+.buy-btn.money { white-space: nowrap; }
+.pay-note { display: flex; align-items: flex-start; gap: .35rem; }
+.pay-note .icon { width: 1rem; height: 1rem; flex: none; margin-top: .2rem; color: var(--muted); }
+.buy-btn.money small { font-weight: 700; opacity: .85; margin-inline-start: .15rem; }
+.plus-item .buy-btn.money:not(:disabled) { --c: var(--plus); --s: #5a3687; --t: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .energy.lose, .energy.gain, .energy-num, .energy-empty .energy-meter .icon { animation: none !important; }
+}
+
+/* Top bar on phones: the energy stat must fit beside streak, gems, level and the course chip (no sideways scroll at 360 px).
+   The next-point countdown stays in the button's title; the level badge stands in for the XP number. */
+@media (max-width: 440px) {
+  .stats { gap: .25rem; padding-inline: .6rem; }
+  .stats .energy-next { display: none; }
+  .stats .stat.xp .count-up { display: none; }
+}
+@media (max-width: 380px) {
+  .stats { padding-inline: .4rem; gap: .15rem; }
+  .stats .stat { padding-inline: .1rem; }
+  .stat.energy-stat .icon { width: 1.25rem; height: 1.25rem; }
+}

@@ -16,7 +16,9 @@ import type { RunKind } from "../lib/rewards";
 
 export interface SessionResult {
   kind: RunKind; passed: boolean; accuracy: number; secs: number;
-  correct: number; wrong: number; answered: number; hearts: number; maxHearts: number; maxCombo: number;
+  correct: number; wrong: number; answered: number;
+  /** Energy left after the run (null in practice), and whether Barfi Plus made it unlimited. */
+  energy: number | null; plus: boolean; maxCombo: number;
   summary: FinishSummary;
 }
 
@@ -79,7 +81,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       <div className="end-mini">
         <span><Icon name="check" /> {t.correctCount} {fd(result.correct)}</span>
         <span className="bad"><Icon name="close" /> {t.wrongCount} {fd(result.wrong)}</span>
-        {result.maxHearts > 0 && <span className="heart"><Icon name="heart" /> {t.heartsLeft} {fd(result.hearts)}/{fd(result.maxHearts)}</span>}
+        {result.energy !== null && <span className="energy-left"><Icon name="bolt" /> {t.energyLeft} {result.plus ? "∞" : fd(result.energy)}{sum.energyBonus > 0 && !result.plus && <b className="energy-bonus"> {t.energyBonus(fd(sum.energyBonus))}</b>}</span>}
         {passed && <span className="streak"><Flame on={streakNow(s) > 0} size={18} /> {t.streakDays(fd(sum.streakAfter))}</span>}
       </div>
 

@@ -7,7 +7,8 @@ import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
 import { setSoundEnabled } from "./lib/sound";
 import { setHapticsEnabled } from "./lib/haptics";
-import { XP, MAX_HEARTS } from "./lib/config";
+import { XP } from "./lib/config";
+import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
 import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
 import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, pickQuests, questById, type Counters } from "./lib/quests";
@@ -16,7 +17,7 @@ import { recordInDeck, type Deck } from "./lib/srs";
 import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
 import { achievementStats } from "./lib/stats";
 
-export { XP, MAX_HEARTS };
+export { XP, MAX_ENERGY };
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
 /** Days of XP history kept (streak calendar, weekly chart, weekly XP). */
 export const HISTORY_DAYS = 120;
@@ -62,7 +63,10 @@ export interface SyncedProgress {
   achievements: string[];
   /** Shop items owned for good (themes, accessories, frames). */
   owned: string[];
-  heartRefills: { bought: number; used: number };
+  /** Energy refills bought with gems and not used yet (bought − used, at most MAX_ENERGY_REFILLS). */
+  energyRefills: { bought: number; used: number };
+  /** Energy as it was at a moment; the current value adds what regenerated since (see lib/energy). */
+  energy: EnergyState;
   equipped: { theme: Theme; frame: Frame };
   /** Spaced-repetition deck (question ids and vocabulary cards). */
   srs: Deck;
@@ -77,7 +81,12 @@ interface Device {
   reminders: boolean;
   /** Ids of recently finished runs, so a finish can never be counted twice. */
   sessions: string[];
+  /** Paid gems and Barfi Plus, read from the server for the signed-in learner (never written by the app). */
+  paid: Paid;
 }
+/** What the learner bought with real money, as the server recorded it. */
+export interface Paid { userId: string | null; gems: number; plusUntil: number; checkedAt: number }
+export const noPaid = (): Paid => ({ userId: null, gems: 0, plusUntil: 0, checkedAt: 0 });
 type Progress = SyncedProgress & Device;
 
 export interface RunResult {
@@ -102,6 +111,8 @@ export interface FinishSummary {
   levelBefore: number; levelAfter: number;
   streakBefore: number; streakAfter: number;
   streakMilestone: number | null; milestoneGems: number;
+  /** Energy given for finishing (lesson +1, perfect +2 more, never above full). */
+  energyBonus: number;
   achievements: string[];
   /** Quests finished by this run, ready to claim. */
   questsReady: string[];
@@ -131,7 +142,16 @@ interface Actions {
   ensureQuests(): void;
   claimQuest(id: string): { xp: number; gems: number } | null;
   buy(id: string): BuyProblem | null;
-  spendHeartRefill(): boolean;
+  /** Spend energy for an answer (nothing with Barfi Plus); returns the energy left. */
+  spendEnergy(cost: number): number;
+  /** Add energy (combo reward up to ENERGY_BONUS_CAP by default). */
+  gainEnergy(n: number, cap?: number): number;
+  /** Use one stored energy refill: energy goes back to full. */
+  useEnergyRefill(): boolean;
+  /** Buy a refill with gems and use it at once (out-of-energy screen). */
+  buyEnergyRefill(): BuyProblem | null;
+  /** Store what the server says the learner bought (paid gems, Plus). */
+  setPaid(p: Paid): void;
   equip(p: Partial<SyncedProgress["equipped"]>): void;
   /** Unlock achievements already earned (silent: gems only, used for progress saved before achievements existed). */
   checkAchievements(silent?: boolean): string[];
@@ -146,14 +166,14 @@ export const freshProgress = (): SyncedProgress => ({
   language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 },
   bestStreak: 0, mistakes: [], freezes: START_FREEZES, gems: { earned: 0, spent: 0 }, bestCombo: 0, perfectLessons: 0, wordsLearned: 0,
   questsClaimed: 0, history: {}, shieldDays: [], daily: freshDaily(), weekly: freshWeekly(), achievements: [], owned: [],
-  heartRefills: { bought: 0, used: 0 }, equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
+  energyRefills: { bought: 0, used: 0 }, energy: fullEnergy(0), equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
 });
-const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [] });
+const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid() });
 const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
 export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
   "gems", "bestCombo", "perfectLessons", "wordsLearned", "questsClaimed", "history", "shieldDays", "daily", "weekly", "achievements",
-  "owned", "heartRefills", "equipped", "srs", "updatedAt"] as const satisfies readonly (keyof SyncedProgress)[];
+  "owned", "energyRefills", "energy", "equipped", "srs", "updatedAt"] as const satisfies readonly (keyof SyncedProgress)[];
 export const syncedOf = (s: SyncedProgress): SyncedProgress => Object.fromEntries(SYNCED_KEYS.map((k) => [k, s[k]])) as unknown as SyncedProgress;
 const touch = () => ({ updatedAt: Date.now() });
 
@@ -188,8 +208,23 @@ export const progressStorage: StateStorage = {
   removeItem: (name) => localStorage.removeItem(name),
 };
 
-export const gemsOf = (s: Pick<SyncedProgress, "gems">) => Math.max(0, (s.gems?.earned ?? 0) - (s.gems?.spent ?? 0));
-export const heartRefillsOf = (s: Pick<SyncedProgress, "heartRefills">) => Math.max(0, (s.heartRefills?.bought ?? 0) - (s.heartRefills?.used ?? 0));
+/** Gems to spend: earned in the app, plus gems bought (as the server recorded them), minus spent. */
+export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid }) => Math.max(0, (s.gems?.earned ?? 0) + (s.paid?.gems ?? 0) - (s.gems?.spent ?? 0));
+export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Math.max(0, (s.energyRefills?.bought ?? 0) - (s.energyRefills?.used ?? 0));
+/** True while Barfi Plus (unlimited energy) is active for this learner. */
+export const plusOf = (s: { paid?: Paid }, now = Date.now()) => plusActive(s.paid?.plusUntil, now);
+/** Energy right now (after regeneration). */
+export const energyOf = (s: Pick<SyncedProgress, "energy">, now = Date.now()) => energyAt(s.energy, now).value;
+
+/** Bring progress saved with hearts (store version < 3) to energy: unused heart refills become energy refills. */
+export function migrateHearts<T extends Record<string, unknown>>(p: T, now = Date.now()): T {
+  const o = { ...p } as Record<string, unknown>;
+  const old = o.heartRefills as { bought?: unknown; used?: unknown } | undefined;
+  if (!o.energyRefills && old && typeof old === "object") o.energyRefills = { bought: Number(old.bought) || 0, used: Number(old.used) || 0 };
+  delete o.heartRefills;
+  if (!o.energy || typeof o.energy !== "object") o.energy = fullEnergy(now);
+  return o as T;
+}
 
 /** Today's daily state (a fresh one when the day changed). */
 export const dailyOf = (s: Pick<SyncedProgress, "daily">, d = today()) => (s.daily?.date === d ? s.daily : freshDaily(d));
@@ -269,7 +304,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const empty: Rewards = { base: 0, perfect: 0, combo: 0, unit: 0, total: 0, perfectRun: false };
       const lvl0 = levelOf(s0.xp).level, st0 = streakOn(s0.streak, s0.freezes, d);
       if ((s0.sessions ?? []).includes(r.sessionId)) {
-        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, achievements: [], questsReady: [], firstTime: false };
+        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false };
       }
       get().ensureQuests();
       const s = get();
@@ -289,6 +324,9 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const words = r.passed && firstTime && r.course === "en" ? r.words ?? 0 : 0;
       const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
       const milestone = r.passed ? crossedMilestone(st0, st1) : null;
+      const energyBefore = energyAt(s1.energy);
+      const energyAfter = gainEnergy(energyBefore, finishBonus({ passed: r.passed, practice: r.kind === "practice", perfect: r.passed && rewards.perfectRun }), Date.now(), MAX_ENERGY);
+      const energyBonus = energyAfter.value - energyBefore.value;
       const milestoneGems = milestone ? streakMilestoneGems(milestone) : 0;
       const nextDaily: Daily = {
         ...daily,
@@ -314,13 +352,14 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         perfectLessons: (s1.perfectLessons ?? 0) + (perfect && firstTime ? 1 : 0),
         wordsLearned: (s1.wordsLearned ?? 0) + words,
         gems: { ...s1.gems, earned: s1.gems.earned + milestoneGems },
+        energy: energyAfter,
         ...touch(),
       });
       const achievements = unlock(false);
       const s2 = get();
       return {
         duplicate: false, rewards, goalHit, usedFreeze, levelBefore: lvl0, levelAfter: levelOf(s2.xp).level, streakBefore: st0, streakAfter: st1,
-        streakMilestone: milestone, milestoneGems, achievements, questsReady: readyQuests(s, s2), firstTime,
+        streakMilestone: milestone, milestoneGems, energyBonus, achievements, questsReady: readyQuests(s, s2), firstTime,
       };
     },
     answered(questionId, ok, firstTry) {
@@ -365,12 +404,12 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     buy(id) {
       const s = get();
-      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, heartRefills: heartRefillsOf(s), owned: s.owned ?? [] }, id);
+      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [] }, id);
       if (problem) return problem;
       const it = itemById(id)!;
       const patch: Partial<SyncedProgress> = { gems: { ...s.gems, spent: s.gems.spent + it.price } };
       if (it.kind === "freeze") patch.freezes = Math.min(MAX_FREEZES, s.freezes + 1);
-      else if (it.kind === "hearts") patch.heartRefills = { ...s.heartRefills, bought: s.heartRefills.bought + 1 };
+      else if (it.kind === "energy") patch.energyRefills = { ...s.energyRefills, bought: s.energyRefills.bought + 1 };
       else {
         patch.owned = [...(s.owned ?? []), id];
         if (it.kind === "theme") patch.equipped = { ...s.equipped, theme: it.value as Theme };
@@ -380,12 +419,33 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       set({ ...patch, ...touch() });
       return null;
     },
-    spendHeartRefill() {
+    spendEnergy(cost) {
       const s = get();
-      if (heartRefillsOf(s) <= 0) return false;
-      set({ heartRefills: { ...s.heartRefills, used: s.heartRefills.used + 1 }, ...touch() });
+      const energy = spend(s.energy, cost, Date.now(), plusOf(s));
+      if (energy.value !== energyOf(s) || energy.at !== s.energy?.at) set({ energy, ...touch() });
+      return energy.value;
+    },
+    gainEnergy(n, cap = ENERGY_BONUS_CAP) {
+      const s = get();
+      const energy = gainEnergy(s.energy, n, Date.now(), cap);
+      set({ energy, ...touch() });
+      return energy.value;
+    },
+    useEnergyRefill() {
+      const s = get();
+      if (energyRefillsOf(s) <= 0 || energyOf(s) >= MAX_ENERGY) return false;
+      set({ energyRefills: { ...s.energyRefills, used: s.energyRefills.used + 1 }, energy: refillEnergy(s.energy), ...touch() });
       return true;
     },
+    buyEnergyRefill() {
+      const s = get();
+      if (energyOf(s) >= MAX_ENERGY) return "full";
+      const it = itemById("energy-refill")!;
+      if (gemsOf(s) < it.price) return "gems";
+      set({ gems: { ...s.gems, spent: s.gems.spent + it.price }, energy: refillEnergy(s.energy), ...touch() });
+      return null;
+    },
+    setPaid: (paid) => set({ paid }),
     equip(p) {
       const s = get();
       const owns = (kind: "theme" | "frame", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
@@ -396,13 +456,14 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),
-    reset: () => { const s = get(); set({ ...fresh(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, ...touch() }); },
+    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, ...touch() }); },
   };
 }, {
-  name: "barfi-progress", version: 2, storage: createJSONStorage(() => progressStorage),
-  migrate: (s) => withCourse({ ...fresh(), ...(s as Partial<Progress>) }),
+  name: "barfi-progress", version: 3, storage: createJSONStorage(() => progressStorage),
+  // v3: hearts became energy (unused heart refills are kept as energy refills; energy starts full).
+  migrate: (s) => withCourse({ ...fresh(), energy: fullEnergy(), ...migrateHearts((s ?? {}) as Record<string, unknown>) }) as unknown as Progress,
   // Saves from before these fields existed simply get the defaults.
-  merge: (persisted, current) => withCourse({ ...current, ...fresh(), ...(persisted as Partial<Progress>) }),
+  merge: (persisted, current) => withCourse({ ...current, ...fresh(), energy: fullEnergy(), ...(persisted as Partial<Progress>) }),
   partialize: (s) => Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as Progress,
   onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); } },
 }));
