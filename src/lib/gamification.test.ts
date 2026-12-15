@@ -47,7 +47,9 @@ describe("combo", () => {
   it("wins back a heart at every 5 in a row while hearts are missing", () => {
     expect(winsHeart(5, 3, 5)).toBe(true);
     expect(winsHeart(10, 4, 5)).toBe(true);
-    expect(winsHeart(5, 5, 5)).toBe(false);
+    expect(winsHeart(5, 5, 5)).toBe(true); // extra heart above full
+    expect(winsHeart(15, 7, 5)).toBe(true);
+    expect(winsHeart(20, 10, 5)).toBe(false); // extra-heart cap reached
     expect(winsHeart(4, 1, 5)).toBe(false);
     expect(regainHeart(startStats(0, 2), 3, 5).hearts).toBe(3);
   });

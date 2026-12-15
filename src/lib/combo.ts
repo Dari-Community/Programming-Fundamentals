@@ -19,8 +19,10 @@ export const COMBO_MILESTONES: readonly Milestone[] = [
 export const LEGENDARY_EVERY = 5;
 /** The most combo bonus XP one session can pay (and only on a first completion, see rewards.ts). */
 export const MAX_COMBO_BONUS = 15;
-/** A combo this big wins back one lost heart (once per milestone). */
+/** Every 5 right answers in a row (5, 10, 15, ...) gives one extra heart, even above the full count. */
 export const HEART_BACK_AT = 5;
+/** How many hearts combos can add above the full count in one session. */
+export const EXTRA_HEARTS_CAP = 5;
 
 export interface Combo { count: number; max: number; bonus: number; milestones: number }
 export const startCombo = (): Combo => ({ count: 0, max: 0, bonus: 0, milestones: 0 });
@@ -52,5 +54,5 @@ export function comboMiss(c: Combo): { combo: Combo; broke: number } {
   return { combo: { ...c, count: 0 }, broke: c.count };
 }
 
-/** True when this right answer should give a lost heart back. */
-export const winsHeart = (count: number, hearts: number, max: number) => hearts < max && count > 0 && count % HEART_BACK_AT === 0;
+/** True when this right answer earns a heart: every multiple of 5 in a row, up to the extra-heart cap. */
+export const winsHeart = (count: number, hearts: number, max: number) => hearts < max + EXTRA_HEARTS_CAP && count > 0 && count % HEART_BACK_AT === 0;

@@ -8,7 +8,7 @@ import { haptic } from "../lib/haptics";
 import { pathItems, type PathItem } from "../lib/path";
 import { outOfHearts, recordAnswer, regainHeart, sessionOutcome, startStats } from "../lib/session";
 import { questionId, reviewQuestions } from "../lib/mistakes";
-import { comboHit, comboMiss, startCombo, winsHeart, type Combo } from "../lib/combo";
+import { comboHit, comboMiss, startCombo, winsHeart, EXTRA_HEARTS_CAP, type Combo } from "../lib/combo";
 import { deriveExercises, arrangementCorrect } from "../lib/exercises";
 import { buildPractice, type PracticeMode } from "../lib/practice";
 import { heartsFor } from "../lib/config";
@@ -116,9 +116,10 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         setAnnounce({ key: Date.now(), count: c.count, tier: milestone.tier, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
       } else { if (c.count >= 2) setTimeout(() => sfx.comboUp(c.count), 140); haptic.correct(); }
       if (!practice && winsHeart(c.count, stats.current.hearts, maxHearts)) {
-        stats.current = regainHeart(stats.current, maxHearts);
+        const extra = stats.current.hearts >= maxHearts;
+        stats.current = regainHeart(stats.current, maxHearts + EXTRA_HEARTS_CAP);
         setTimeout(() => sfx.heart(), 420);
-        toast({ kind: "text", icon: "❤️", text: t.heartBack });
+        toast({ kind: "text", icon: "❤️", text: extra ? t.heartExtra(c.count) : t.heartBack });
       }
       setBroke(0);
     } else {
