@@ -1,16 +1,39 @@
 import { create } from "zustand";
 import { persist, createJSONStorage, type StateStorage } from "zustand/middleware";
 import type { CourseId, Lang } from "./content/schema";
-import { daysBetween, today } from "./lib/text";
+import { today, weekStart, addDays } from "./lib/text";
+import { advanceStreak, streakOn, crossedMilestone, streakMilestoneGems, MAX_FREEZES } from "./lib/streak";
+import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
 import { setSoundEnabled } from "./lib/sound";
+import { setHapticsEnabled } from "./lib/haptics";
+import { XP, MAX_HEARTS } from "./lib/config";
+import { levelOf } from "./lib/levels";
+import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
+import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, pickQuests, questById, type Counters } from "./lib/quests";
+import { achievementById, newlyUnlocked } from "./lib/achievements";
+import { recordInDeck, type Deck } from "./lib/srs";
+import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
+import { achievementStats } from "./lib/stats";
 
+export { XP, MAX_HEARTS };
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
-export const XP = { lesson: 20, review: 30, exam: 50, replay: 5 } as const;
-export const MAX_HEARTS = 5;
+/** Days of XP history kept (streak calendar, weekly chart, weekly XP). */
+export const HISTORY_DAYS = 120;
+/** A new learner starts with one streak shield. */
+export const START_FREEZES = 1;
 
 export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
-interface Progress {
+export interface Daily {
+  date: string; quests: string[]; claimed: string[];
+  lessons: number; correct: number; words: number; combo: number; code: number; perfect: number;
+  /** Items whose replay already paid XP today, and practice sessions that paid. */
+  replays: string[]; practice: number;
+}
+export interface Weekly { start: string; quests: string[]; claimed: string[]; lessons: number; correct: number; perfect: number; combo: number }
+
+/** Everything that belongs to the learner's progress (saved in exports and in the cloud). */
+export interface SyncedProgress {
   language: Lang | null;
   course: CourseId;
   completed: string[];
@@ -18,9 +41,73 @@ interface Progress {
   streak: { count: number; last: string };
   profile: Profile | null;
   today: { date: string; xp: number };
-  sound: boolean;
   bestStreak: number;
+  /** Ids of questions answered wrong (newest last), see lib/mistakes. */
+  mistakes: string[];
+  /** Streak shields ready to cover missed days (0 to MAX_FREEZES). */
+  freezes: number;
+  /** Gems as two growing totals, so merging two devices can never create gems. */
+  gems: { earned: number; spent: number };
+  bestCombo: number;
+  perfectLessons: number;
+  /** English words met in finished lessons (each lesson counted once). */
+  wordsLearned: number;
+  questsClaimed: number;
+  /** XP earned per day (YYYY-MM-DD → XP), last HISTORY_DAYS days. */
+  history: Record<string, number>;
+  /** Days a streak shield saved. */
+  shieldDays: string[];
+  daily: Daily;
+  weekly: Weekly;
+  achievements: string[];
+  /** Shop items owned for good (themes, accessories, frames). */
+  owned: string[];
+  heartRefills: { bought: number; used: number };
+  equipped: { theme: Theme; frame: Frame };
+  /** Spaced-repetition deck (question ids and vocabulary cards). */
+  srs: Deck;
+  /** When this progress last changed (ms since 1970); decides which copy is newer when merging. */
+  updatedAt: number;
 }
+export type ThemeMode = "system" | "light" | "dark";
+interface Device {
+  sound: boolean;
+  haptics: boolean;
+  themeMode: ThemeMode;
+  reminders: boolean;
+  /** Ids of recently finished runs, so a finish can never be counted twice. */
+  sessions: string[];
+}
+type Progress = SyncedProgress & Device;
+
+export interface RunResult {
+  sessionId: string;
+  kind: RunKind;
+  /** The path item, for lessons, reviews and exams. */
+  itemId?: string;
+  course: CourseId;
+  passed: boolean;
+  correct: number; answered: number; mistakes: number;
+  maxCombo: number; comboBonus: number;
+  /** Lessons a clean review opens. */
+  extra?: string[];
+  /** English words in this lesson (counted once, on the first completion). */
+  words?: number;
+  unitComplete?: boolean;
+}
+export interface FinishSummary {
+  duplicate: boolean;
+  rewards: Rewards;
+  goalHit: boolean; usedFreeze: boolean;
+  levelBefore: number; levelAfter: number;
+  streakBefore: number; streakAfter: number;
+  streakMilestone: number | null; milestoneGems: number;
+  achievements: string[];
+  /** Quests finished by this run, ready to claim. */
+  questsReady: string[];
+  firstTime: boolean;
+}
+
 interface Actions {
   setLanguage(l: Lang | null): void;
   setCourse(c: CourseId): void;
@@ -28,65 +115,296 @@ interface Actions {
   setName(n: string): void;
   setAvatar(a: AvatarConfig): void;
   setSound(on: boolean): void;
+  setHaptics(on: boolean): void;
+  setThemeMode(m: ThemeMode): void;
+  setReminders(on: boolean): void;
   finishOnboarding(p: Profile, course: CourseId, skip: string[]): void;
-  /** Record a finished item; returns the XP earned and whether today's goal was just reached. */
-  complete(id: string, xp: number, alsoComplete?: string[]): { goalHit: boolean };
+  /** Record a finished item (low level: XP, streak, history); returns whether today's goal was just reached. */
+  complete(id: string, xp: number, alsoComplete?: string[]): { goalHit: boolean; usedFreeze: boolean };
+  /** Record a whole finished run once (rewards, counters, quests, achievements). */
+  finishRun(r: RunResult): FinishSummary;
+  /** Remember a wrong answer; a right answer on a first try clears it. Also schedules it for spaced repetition. */
+  answered(questionId: string, ok: boolean, firstTry: boolean): void;
+  /** A flashcard or practice answer: moves the card in the spaced-repetition deck. */
+  reviewed(cardId: string, ok: boolean): void;
+  /** Make sure today's quests and this week's challenges are picked. */
+  ensureQuests(): void;
+  claimQuest(id: string): { xp: number; gems: number } | null;
+  buy(id: string): BuyProblem | null;
+  spendHeartRefill(): boolean;
+  equip(p: Partial<SyncedProgress["equipped"]>): void;
+  /** Unlock achievements already earned (silent: gems only, used for progress saved before achievements existed). */
+  checkAchievements(silent?: boolean): string[];
+  /** Replace the progress with merged or imported progress (keeps device settings such as sound). */
+  applyProgress(p: SyncedProgress): void;
   reset(): void;
 }
 
-const fresh: Progress = { language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 }, sound: true, bestStreak: 0 };
+const freshDaily = (date = ""): Daily => ({ date, quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, perfect: 0, replays: [], practice: 0 });
+const freshWeekly = (start = ""): Weekly => ({ start, quests: [], claimed: [], lessons: 0, correct: 0, perfect: 0, combo: 0 });
+export const freshProgress = (): SyncedProgress => ({
+  language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 },
+  bestStreak: 0, mistakes: [], freezes: START_FREEZES, gems: { earned: 0, spent: 0 }, bestCombo: 0, perfectLessons: 0, wordsLearned: 0,
+  questsClaimed: 0, history: {}, shieldDays: [], daily: freshDaily(), weekly: freshWeekly(), achievements: [], owned: [],
+  heartRefills: { bought: 0, used: 0 }, equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
+});
+const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [] });
+const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
+
+export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
+  "gems", "bestCombo", "perfectLessons", "wordsLearned", "questsClaimed", "history", "shieldDays", "daily", "weekly", "achievements",
+  "owned", "heartRefills", "equipped", "srs", "updatedAt"] as const satisfies readonly (keyof SyncedProgress)[];
+export const syncedOf = (s: SyncedProgress): SyncedProgress => Object.fromEntries(SYNCED_KEYS.map((k) => [k, s[k]])) as unknown as SyncedProgress;
+const touch = () => ({ updatedAt: Date.now() });
+
+/** Add XP to a day in the history, dropping days older than HISTORY_DAYS. */
+export function addHistory(h: Record<string, number>, day: string, xp: number): Record<string, number> {
+  const from = addDays(day, -HISTORY_DAYS);
+  const out: Record<string, number> = {};
+  for (const [d, v] of Object.entries(h)) if (d >= from) out[d] = v;
+  out[day] = (out[day] ?? 0) + Math.max(0, xp);
+  return out;
+}
 
 // v0.1 saved a plain object (and the first version used another key); read both so nobody loses progress.
-const storage: StateStorage = {
+// Corrupt or hand-edited data must never crash the app: fall back to a fresh start instead.
+const parseJSON = (raw: string | null): unknown => {
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+};
+export const progressStorage: StateStorage = {
   getItem(name) {
-    const raw = localStorage.getItem(name);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return JSON.stringify("state" in parsed ? parsed : { state: { ...fresh, ...parsed }, version: 0 });
+    const parsed = parseJSON(localStorage.getItem(name));
+    if (parsed && typeof parsed === "object") {
+      return JSON.stringify("state" in parsed ? parsed : { state: { ...fresh(), ...parsed }, version: 0 });
     }
-    const legacy = JSON.parse(localStorage.getItem("programming-fundamentals-progress") || "null");
+    const legacy = parseJSON(localStorage.getItem("programming-fundamentals-progress")) as { completed?: unknown; xp?: unknown } | null;
     const legacyLang = localStorage.getItem("pf-language");
-    if (!legacy && !legacyLang) return null;
-    return JSON.stringify({ state: { ...fresh, language: legacyLang || "fa", completed: legacy?.completed || [], xp: Number(legacy?.xp || 0) }, version: 0 });
+    if ((!legacy || typeof legacy !== "object") && !legacyLang) return null;
+    const completed = Array.isArray(legacy?.completed) ? legacy.completed.filter((x): x is string => typeof x === "string") : [];
+    return JSON.stringify({ state: { ...fresh(), language: legacyLang === "ps" ? "ps" : "fa", completed, xp: Number(legacy?.xp) || 0 }, version: 0 });
   },
-  setItem: (name, value) => localStorage.setItem(name, value),
+  setItem: (name, value) => { try { localStorage.setItem(name, value); } catch { /* storage full or blocked: keep going in memory */ } },
   removeItem: (name) => localStorage.removeItem(name),
 };
 
-export const useStore = create<Progress & Actions>()(persist((set, get) => ({
-  ...fresh,
-  setLanguage: (language) => set({ language }),
-  setCourse: (course) => set({ course }),
-  setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile })),
-  setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile })),
-  setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
-  setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile })),
-  finishOnboarding: (profile, course, skip) => set((s) => ({ profile, course, completed: [...new Set([...s.completed, ...skip])] })),
-  complete(id, xp, alsoComplete = []) {
-    const s = get(), d = today();
-    const before = s.today.date === d ? s.today.xp : 0;
-    const goalXp = GOALS[s.profile?.goal ?? 1].xp;
-    let streak = s.streak;
-    if (streak.last !== d) {
-      const diff = streak.last ? daysBetween(streak.last, d) : 99;
-      streak = { count: diff === 1 ? streak.count + 1 : 1, last: d };
-    }
+export const gemsOf = (s: Pick<SyncedProgress, "gems">) => Math.max(0, (s.gems?.earned ?? 0) - (s.gems?.spent ?? 0));
+export const heartRefillsOf = (s: Pick<SyncedProgress, "heartRefills">) => Math.max(0, (s.heartRefills?.bought ?? 0) - (s.heartRefills?.used ?? 0));
+
+/** Today's daily state (a fresh one when the day changed). */
+export const dailyOf = (s: Pick<SyncedProgress, "daily">, d = today()) => (s.daily?.date === d ? s.daily : freshDaily(d));
+export const weeklyOf = (s: Pick<SyncedProgress, "weekly">, d = today()) => (s.weekly?.start === weekStart(d) ? s.weekly : freshWeekly(weekStart(d)));
+export const weekXp = (s: Pick<SyncedProgress, "history">, d = today()) => {
+  const w = weekStart(d);
+  return Object.entries(s.history ?? {}).reduce((n, [day, xp]) => (day >= w && day <= d ? n + xp : n), 0);
+};
+export const activeDaysInWeek = (s: Pick<SyncedProgress, "history">, d = today()) => {
+  const w = weekStart(d);
+  return Object.entries(s.history ?? {}).filter(([day, xp]) => day >= w && day <= d && xp > 0).length;
+};
+export function dailyCounters(s: SyncedProgress, d = today()): Counters {
+  const x = dailyOf(s, d);
+  return { lessons: x.lessons, xp: s.history?.[d] ?? 0, correct: x.correct, words: x.words, combo: x.combo, code: x.code, perfect: x.perfect };
+}
+export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
+  const w = weeklyOf(s, d);
+  return { lessons: w.lessons, xp: weekXp(s, d), correct: w.correct, perfect: w.perfect, combo: w.combo, days: activeDaysInWeek(s, d) };
+}
+
+export const useStore = create<Progress & Actions>()(persist((set, get) => {
+  /** Grant achievements whose conditions hold now. */
+  const unlock = (silent: boolean): string[] => {
+    const s = get();
+    const ids = newlyUnlocked(achievementStats(s), s.achievements ?? []);
+    if (!ids.length) return ids;
+    const gems = ids.reduce((n, id) => n + (achievementById(id)?.gems ?? 0), 0);
+    const xp = silent ? 0 : gems; // retro unlocks pay gems only, so old progress does not jump in this week's league
+    const d = today();
     set({
-      completed: [...new Set([...s.completed, id, ...alsoComplete])],
-      xp: s.xp + xp, streak, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp },
+      achievements: [...(s.achievements ?? []), ...ids],
+      gems: { ...s.gems, earned: s.gems.earned + gems },
+      ...(xp ? { xp: s.xp + xp, history: addHistory(s.history ?? {}, d, xp), today: { date: d, xp: (s.today.date === d ? s.today.xp : 0) + xp } } : {}),
+      ...touch(),
     });
-    return { goalHit: before < goalXp && before + xp >= goalXp };
-  },
-  reset: () => set({ ...fresh, sound: get().sound }),
-}), { name: "barfi-progress", version: 1, storage: createJSONStorage(() => storage), migrate: (s) => ({ ...fresh, ...(s as Partial<Progress>) }),
-  onRehydrateStorage: () => (s) => { if (s) setSoundEnabled(s.sound !== false); } }));
+    return ids;
+  };
+  const readyQuests = (before: SyncedProgress, after: SyncedProgress): string[] => {
+    const d = today();
+    const done = (ids: string[], c0: Counters, c1: Counters) => ids.filter((id) => { const q = questById(id)!; return q && (c0[q.metric] ?? 0) < q.target && (c1[q.metric] ?? 0) >= q.target; });
+    return [...done(dailyOf(after, d).quests, dailyCounters(before, d), dailyCounters(after, d)), ...done(weeklyOf(after, d).quests, weeklyCounters(before, d), weeklyCounters(after, d))];
+  };
+  return {
+    ...fresh(),
+    setLanguage: (language) => set({ language, ...touch() }),
+    setCourse: (course) => set({ course, ...touch() }),
+    setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile, ...touch() })),
+    setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile, ...touch() })),
+    setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
+    setHaptics: (haptics) => { setHapticsEnabled(haptics); set({ haptics }); },
+    setThemeMode: (themeMode) => set({ themeMode }),
+    setReminders: (reminders) => set({ reminders }),
+    setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile, ...touch() })),
+    finishOnboarding: (profile, course, skip) => set((s) => ({ profile, course, completed: [...new Set([...s.completed, ...skip])], ...touch() })),
+    complete(id, xp, alsoComplete = []) {
+      const s = get(), d = today();
+      const before = s.today.date === d ? s.today.xp : 0;
+      const goalXp = GOALS[s.profile?.goal ?? 1].xp;
+      const { streak, freezes, usedFreeze, covered } = advanceStreak(s.streak, s.freezes ?? START_FREEZES, d);
+      set({
+        completed: id ? [...new Set([...s.completed, id, ...alsoComplete])] : s.completed,
+        xp: s.xp + xp, streak, freezes, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp },
+        history: addHistory(s.history ?? {}, d, xp),
+        shieldDays: covered.length ? [...(s.shieldDays ?? []), ...covered].slice(-60) : s.shieldDays ?? [],
+        ...touch(),
+      });
+      return { goalHit: before < goalXp && before + xp >= goalXp, usedFreeze };
+    },
+    finishRun(r) {
+      const s0 = get(), d = today();
+      const empty: Rewards = { base: 0, perfect: 0, combo: 0, unit: 0, total: 0, perfectRun: false };
+      const lvl0 = levelOf(s0.xp).level, st0 = streakOn(s0.streak, s0.freezes, d);
+      if ((s0.sessions ?? []).includes(r.sessionId)) {
+        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, achievements: [], questsReady: [], firstTime: false };
+      }
+      get().ensureQuests();
+      const s = get();
+      const daily = dailyOf(s, d), weekly = weeklyOf(s, d);
+      const firstTime = !!r.itemId && !s.completed.includes(r.itemId);
+      const rewards = computeRewards({
+        kind: r.kind, passed: r.passed, firstTime, replayPaidToday: !!r.itemId && daily.replays.includes(r.itemId),
+        practicePaidToday: daily.practice, mistakes: r.mistakes, answered: r.answered, comboBonus: r.comboBonus, unitComplete: r.unitComplete && firstTime,
+      });
+      set({ sessions: [...(s.sessions ?? []), r.sessionId].slice(-30) });
+      let goalHit = false, usedFreeze = false;
+      if (r.passed) ({ goalHit, usedFreeze } = get().complete(r.itemId ?? "", rewards.total, r.extra ?? []));
+      const s1 = get();
+      const st1 = streakOn(s1.streak, s1.freezes, d);
+      const isCode = r.course === "code" || r.course === "dsa";
+      const lessonLike = r.kind !== "practice";
+      const words = r.passed && firstTime && r.course === "en" ? r.words ?? 0 : 0;
+      const perfect = r.passed && rewards.perfectRun && r.kind !== "practice" ? 1 : 0;
+      const milestone = r.passed ? crossedMilestone(st0, st1) : null;
+      const milestoneGems = milestone ? streakMilestoneGems(milestone) : 0;
+      const nextDaily: Daily = {
+        ...daily,
+        lessons: daily.lessons + (r.passed && lessonLike ? 1 : 0),
+        correct: daily.correct + (r.passed ? r.correct : 0),
+        words: daily.words + words,
+        combo: Math.max(daily.combo, r.maxCombo),
+        code: daily.code + (r.passed && lessonLike && isCode ? 1 : 0),
+        perfect: daily.perfect + perfect,
+        replays: r.passed && !firstTime && r.itemId && rewards.base > 0 ? [...daily.replays, r.itemId] : daily.replays,
+        practice: daily.practice + (r.kind === "practice" && rewards.base > 0 ? 1 : 0),
+      };
+      const nextWeekly: Weekly = {
+        ...weekly,
+        lessons: weekly.lessons + (r.passed && lessonLike ? 1 : 0),
+        correct: weekly.correct + (r.passed ? r.correct : 0),
+        perfect: weekly.perfect + perfect,
+        combo: Math.max(weekly.combo, r.maxCombo),
+      };
+      set({
+        daily: nextDaily, weekly: nextWeekly,
+        bestCombo: Math.max(s1.bestCombo ?? 0, r.maxCombo),
+        perfectLessons: (s1.perfectLessons ?? 0) + (perfect && firstTime ? 1 : 0),
+        wordsLearned: (s1.wordsLearned ?? 0) + words,
+        gems: { ...s1.gems, earned: s1.gems.earned + milestoneGems },
+        ...touch(),
+      });
+      const achievements = unlock(false);
+      const s2 = get();
+      return {
+        duplicate: false, rewards, goalHit, usedFreeze, levelBefore: lvl0, levelAfter: levelOf(s2.xp).level, streakBefore: st0, streakAfter: st1,
+        streakMilestone: milestone, milestoneGems, achievements, questsReady: readyQuests(s, s2), firstTime,
+      };
+    },
+    answered(questionId, ok, firstTry) {
+      const s = get(), d = today();
+      const srs = recordInDeck(s.srs ?? {}, questionId, ok, d);
+      if (!ok) set({ mistakes: addMistake(s.mistakes ?? [], questionId), srs, ...touch() });
+      else if (firstTry && s.mistakes?.includes(questionId)) set({ mistakes: removeMistake(s.mistakes, questionId), srs, ...touch() });
+      else if (srs !== s.srs) set({ srs, ...touch() });
+    },
+    reviewed(cardId, ok) {
+      const s = get();
+      set({ srs: recordInDeck(s.srs ?? {}, cardId, ok, today(), true), ...touch() });
+      if (ok && s.mistakes?.includes(cardId)) set({ mistakes: removeMistake(s.mistakes, cardId) });
+    },
+    ensureQuests() {
+      const s = get(), d = today(), w = weekStart(d);
+      const daily = dailyOf(s, d), weekly = weeklyOf(s, d);
+      const patch: Partial<SyncedProgress> = {};
+      if (s.daily?.date !== d || !daily.quests.length) patch.daily = { ...daily, quests: pickQuests(DAILY_POOL, d, s.course, DAILY_COUNT) };
+      if (s.weekly?.start !== w || !weekly.quests.length) patch.weekly = { ...weekly, quests: pickQuests(WEEKLY_POOL, w, s.course, WEEKLY_COUNT) };
+      if (patch.daily || patch.weekly) set({ ...patch, ...touch() });
+    },
+    claimQuest(id) {
+      get().ensureQuests();
+      const s = get(), d = today();
+      const q = questById(id);
+      if (!q) return null;
+      const isDaily = id.startsWith("d-");
+      const scope = isDaily ? dailyOf(s, d) : weeklyOf(s, d);
+      const counters = isDaily ? dailyCounters(s, d) : weeklyCounters(s, d);
+      if (!canClaim(id, scope.quests, counters, scope.claimed)) return null;
+      const claimed = [...scope.claimed, id];
+      set({
+        ...(isDaily ? { daily: { ...(scope as Daily), claimed } } : { weekly: { ...(scope as Weekly), claimed } }),
+        gems: { ...s.gems, earned: s.gems.earned + q.gems },
+        xp: s.xp + q.xp, history: addHistory(s.history ?? {}, d, q.xp), today: { date: d, xp: (s.today.date === d ? s.today.xp : 0) + q.xp },
+        questsClaimed: (s.questsClaimed ?? 0) + 1,
+        ...touch(),
+      });
+      unlock(false);
+      return { xp: q.xp, gems: q.gems };
+    },
+    buy(id) {
+      const s = get();
+      const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, heartRefills: heartRefillsOf(s), owned: s.owned ?? [] }, id);
+      if (problem) return problem;
+      const it = itemById(id)!;
+      const patch: Partial<SyncedProgress> = { gems: { ...s.gems, spent: s.gems.spent + it.price } };
+      if (it.kind === "freeze") patch.freezes = Math.min(MAX_FREEZES, s.freezes + 1);
+      else if (it.kind === "hearts") patch.heartRefills = { ...s.heartRefills, bought: s.heartRefills.bought + 1 };
+      else {
+        patch.owned = [...(s.owned ?? []), id];
+        if (it.kind === "theme") patch.equipped = { ...s.equipped, theme: it.value as Theme };
+        if (it.kind === "frame") patch.equipped = { ...s.equipped, frame: it.value as Frame };
+        if (it.kind === "accessory" && s.profile) patch.profile = { ...s.profile, avatar: { ...(s.profile.avatar ?? DEFAULT_AVATAR), acc: it.value as number } };
+      }
+      set({ ...patch, ...touch() });
+      return null;
+    },
+    spendHeartRefill() {
+      const s = get();
+      if (heartRefillsOf(s) <= 0) return false;
+      set({ heartRefills: { ...s.heartRefills, used: s.heartRefills.used + 1 }, ...touch() });
+      return true;
+    },
+    equip(p) {
+      const s = get();
+      const owns = (kind: "theme" | "frame", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
+      const next = { ...s.equipped };
+      if (p.theme && owns("theme", p.theme)) next.theme = p.theme;
+      if (p.frame && owns("frame", p.frame)) next.frame = p.frame;
+      set({ equipped: next, ...touch() });
+    },
+    checkAchievements: (silent = false) => unlock(silent),
+    applyProgress: (p) => set(syncedOf(p)),
+    reset: () => { const s = get(); set({ ...fresh(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, ...touch() }); },
+  };
+}, {
+  name: "barfi-progress", version: 2, storage: createJSONStorage(() => progressStorage),
+  migrate: (s) => ({ ...fresh(), ...(s as Partial<Progress>) }),
+  // Saves from before these fields existed simply get the defaults.
+  merge: (persisted, current) => ({ ...current, ...fresh(), ...(persisted as Partial<Progress>) }),
+  partialize: (s) => Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as Progress,
+  onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); } },
+}));
 
 export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
 
 // Derived values.
-export const streakNow = (s: Progress) => {
-  if (!s.streak.last) return 0;
-  return daysBetween(s.streak.last, today()) <= 1 ? s.streak.count : 0;
-};
-export const xpToday = (s: Progress) => (s.today.date === today() ? s.today.xp : 0);
-export const goalOf = (s: Progress) => GOALS[s.profile?.goal ?? 1];
+export const streakNow = (s: Pick<SyncedProgress, "streak" | "freezes">) => streakOn(s.streak, s.freezes ?? 0, today());
+export const xpToday = (s: Pick<SyncedProgress, "today">) => (s.today.date === today() ? s.today.xp : 0);
+export const goalOf = (s: Pick<SyncedProgress, "profile">) => GOALS[s.profile?.goal ?? 1];

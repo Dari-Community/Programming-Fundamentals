@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { norm, fd } from "./text";
 import { isCorrect } from "./grading";
 import { pathItems, isUnlocked, currentItemId } from "./path";
-import { getCourse } from "../content";
+import { getOutline, loadCourse, peekCourse } from "../content";
 
 describe("answers", () => {
   it("ignores digit script, yeh/kaf forms and spacing", () => {
@@ -18,9 +18,10 @@ describe("answers", () => {
 });
 
 describe("path", () => {
-  it("builds lessons, review and exam for each unit and unlocks in order", () => {
+  it("builds lessons, review and exam for each unit and unlocks in order", async () => {
     for (const id of ["code", "en"] as const) {
-      const c = getCourse(id, "fa");
+      const c = await loadCourse(id, "fa");
+      expect(pathItems(getOutline(id, "fa")).map((x) => x.id)).toEqual(pathItems(c).map((x) => x.id));
       const items = pathItems(c);
       expect(items.length).toBe(c.units.reduce((n, u) => n + u.lessons.length + 2, 0));
       const done = new Set([items[0].id]);
@@ -28,5 +29,16 @@ describe("path", () => {
       expect(isUnlocked(items, items[2].id, (x) => done.has(x))).toBe(false);
       expect(currentItemId(items, (x) => done.has(x))).toBe(items[1].id);
     }
+  });
+});
+
+describe("content loading", () => {
+  it("loads each course and language lazily, once", async () => {
+    expect(peekCourse("dsa", "ps")).toBeUndefined();
+    const [a, b] = await Promise.all([loadCourse("dsa", "ps"), loadCourse("dsa", "ps")]);
+    expect(a).toBe(b);
+    expect(peekCourse("dsa", "ps")).toBe(a);
+    for (const u of a.units) for (const id of u.lessons) expect(a.lessons[id], id).toBeDefined();
+    expect(Object.keys(a.unitFiles).sort()).toEqual(a.units.map((u) => u.id).sort());
   });
 });

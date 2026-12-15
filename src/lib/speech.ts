@@ -1,10 +1,48 @@
-// English words are read aloud with the device's own speech voice (works offline on most phones).
-export function say(text: string, lang = "en-US") {
+// English is read aloud with the device's own speech voice (works offline on most phones),
+// and, where the browser has it, heard back with speech recognition for speaking practice.
+export function say(text: string, lang = "en-US", rate = 0.85) {
   if (typeof window === "undefined" || !("speechSynthesis" in window) || !text) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang; u.rate = 0.85;
+  u.lang = lang; u.rate = rate;
   const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
   if (voice) u.voice = voice;
   speechSynthesis.speak(u);
+}
+
+export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
+
+interface Recognition {
+  lang: string; interimResults: boolean; maxAlternatives: number; continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start(): void; abort(): void;
+}
+type RecognitionCtor = new () => Recognition;
+const Ctor = (): RecognitionCtor | null => {
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+};
+/** Speech recognition needs the browser's support (Chrome, Edge, Safari) and, in most browsers, a connection. */
+export const canRecognize = () => !!Ctor() && (typeof navigator === "undefined" || navigator.onLine !== false);
+
+export type HearProblem = "unsupported" | "denied" | "nothing" | "other";
+/** Listen once and return every alternative heard (best first). `stop()` aborts. */
+export function hear(lang = "en-US"): { result: Promise<string[]>; stop(): void } {
+  const C = Ctor();
+  if (!C) return { result: Promise.reject(new Error("unsupported")), stop() {} };
+  const r = new C();
+  r.lang = lang; r.interimResults = false; r.maxAlternatives = 4; r.continuous = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const result = new Promise<string[]>((resolve, reject) => {
+    let got: string[] = [];
+    r.onresult = (e) => { const first = e.results[0]; got = Array.from({ length: first.length }, (_, i) => first[i].transcript); };
+    r.onerror = (e) => reject(new Error(e.error === "not-allowed" || e.error === "service-not-allowed" ? "denied" : e.error === "no-speech" ? "nothing" : "other"));
+    r.onend = () => { clearTimeout(timer); if (got.length) resolve(got); else reject(new Error("nothing")); };
+    try { r.start(); } catch { reject(new Error("other")); }
+    timer = setTimeout(() => r.abort(), 9000);
+  });
+  return { result, stop: () => { clearTimeout(timer); try { r.abort(); } catch { /* already stopped */ } } };
 }

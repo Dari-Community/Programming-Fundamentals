@@ -1,0 +1,56 @@
+// Combo: answers right in a row. Pure rules, so they can be tested and tuned in one place.
+
+export type ComboTier = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+/** CSS / text names of the tiers: 2x pop, 3x multiplier, 5x glow, 7x strong, 10x special, 15x epic, 20x+ legendary. */
+export const TIER_NAMES = ["", "pop", "multi", "glow", "strong", "special", "epic", "legendary"] as const;
+
+export interface Milestone { at: number; tier: ComboTier; bonus: number }
+/** Bonus XP for reaching each combo. Change the numbers here to tune the game. */
+export const COMBO_MILESTONES: readonly Milestone[] = [
+  { at: 2, tier: 1, bonus: 1 },
+  { at: 3, tier: 2, bonus: 1 },
+  { at: 5, tier: 3, bonus: 2 },
+  { at: 7, tier: 4, bonus: 3 },
+  { at: 10, tier: 5, bonus: 4 },
+  { at: 15, tier: 6, bonus: 5 },
+  { at: 20, tier: 7, bonus: 6 },
+];
+/** After 20, every 5 more in a row is another legendary milestone. */
+export const LEGENDARY_EVERY = 5;
+/** The most combo bonus XP one session can pay (and only on a first completion, see rewards.ts). */
+export const MAX_COMBO_BONUS = 15;
+/** A combo this big wins back one lost heart (once per milestone). */
+export const HEART_BACK_AT = 5;
+
+export interface Combo { count: number; max: number; bonus: number; milestones: number }
+export const startCombo = (): Combo => ({ count: 0, max: 0, bonus: 0, milestones: 0 });
+
+export function milestoneAt(count: number): Milestone | null {
+  const m = COMBO_MILESTONES.find((x) => x.at === count);
+  if (m) return m;
+  const last = COMBO_MILESTONES[COMBO_MILESTONES.length - 1];
+  if (count > last.at && (count - last.at) % LEGENDARY_EVERY === 0) return { at: count, tier: 7, bonus: last.bonus };
+  return null;
+}
+
+export function comboTier(count: number): ComboTier {
+  let tier: ComboTier = 0;
+  for (const m of COMBO_MILESTONES) if (count >= m.at) tier = m.tier;
+  return tier;
+}
+
+/** A right answer: the combo grows; reaching a milestone adds its bonus (the session total is capped). */
+export function comboHit(c: Combo): { combo: Combo; milestone: Milestone | null } {
+  const count = c.count + 1;
+  const milestone = milestoneAt(count);
+  const bonus = milestone ? Math.min(MAX_COMBO_BONUS, c.bonus + milestone.bonus) : c.bonus;
+  return { combo: { count, max: Math.max(c.max, count), bonus, milestones: c.milestones + (milestone ? 1 : 0) }, milestone };
+}
+
+/** A wrong answer breaks the combo; `broke` is how big it was (0 when there was nothing to lose). */
+export function comboMiss(c: Combo): { combo: Combo; broke: number } {
+  return { combo: { ...c, count: 0 }, broke: c.count };
+}
+
+/** True when this right answer should give a lost heart back. */
+export const winsHeart = (count: number, hearts: number, max: number) => hearts < max && count > 0 && count % HEART_BACK_AT === 0;

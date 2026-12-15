@@ -12,7 +12,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["img/*.webp", "img/*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
+      includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
         name: "برفی · Barfi",
         short_name: "برفی",
@@ -31,12 +31,14 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Fonts: woff2 only (every browser that runs a service worker reads woff2).
         globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}"],
+        globIgnores: ["**/*.woff"],
         navigateFallback: "index.html",
       },
     }),
   ],
-  // All lessons are bundled so they work offline (about 150 KB gzipped).
-  build: { chunkSizeWarningLimit: 900 },
-  test: { environment: "node" },
+  // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
+  build: { chunkSizeWarningLimit: 500 },
+  test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 });

@@ -1,0 +1,137 @@
+// Saving, checking and merging copies of the learner's progress (backup files and the cloud).
+// Loaded on demand: it pulls in Zod, which the rest of the app does not need at start-up.
+import { z } from "zod";
+import { GOALS, syncedOf, type SyncedProgress } from "../store";
+import { MAX_MISTAKES } from "./mistakes";
+import { MAX_FREEZES } from "./streak";
+import { THEMES, FRAMES } from "./shop";
+import { mergeDecks, MAX_CARDS, type Deck } from "./srs";
+
+const day = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
+const count = z.number().finite().min(0).transform(Math.floor);
+const small = z.number().int().min(0).max(50);
+const ids = z.array(z.string().max(80)).max(200);
+const freshDaily = () => ({ date: "", quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, perfect: 0, replays: [], practice: 0 });
+const freshWeekly = () => ({ start: "", quests: [], claimed: [], lessons: 0, correct: 0, perfect: 0, combo: 0 });
+const AvatarSchema = z.object({ skin: small, hair: small, hairColor: small, head: small, headColor: small, eyes: small, mouth: small, glasses: small, shirt: small, bg: small, acc: small.optional().catch(undefined) });
+const ProfileSchema = z.object({
+  name: z.string().trim().min(1).max(40),
+  level: z.number().int().min(0).max(10).nullable().catch(null),
+  reason: z.number().int().min(0).max(10).nullable().catch(null),
+  goal: z.number().int().min(0).max(GOALS.length - 1).catch(1),
+  avatar: AvatarSchema.optional().catch(undefined),
+});
+
+/** A progress object from a file or the cloud. Missing fields get safe defaults; wrong shapes are rejected. */
+export const ProgressSchema = z.object({
+  language: z.enum(["fa", "ps"]).nullable().default(null),
+  course: z.enum(["code", "en", "dsa"]).default("code"),
+  completed: z.array(z.string().max(120)).max(5000).default([]),
+  xp: count.default(0),
+  streak: z.object({ count, last: day }).default({ count: 0, last: "" }),
+  profile: ProfileSchema.nullable().default(null),
+  today: z.object({ date: day, xp: count }).default({ date: "", xp: 0 }),
+  bestStreak: count.default(0),
+  mistakes: z.array(z.string().max(160)).default([]).transform((m) => m.slice(-MAX_MISTAKES)),
+  freezes: z.number().int().min(0).max(MAX_FREEZES).catch(1).default(1),
+  gems: z.object({ earned: count, spent: count }).catch({ earned: 0, spent: 0 }).default({ earned: 0, spent: 0 }),
+  bestCombo: count.catch(0).default(0),
+  perfectLessons: count.catch(0).default(0),
+  wordsLearned: count.catch(0).default(0),
+  questsClaimed: count.catch(0).default(0),
+  history: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), count).catch({}).default({})
+    .transform((h) => Object.fromEntries(Object.entries(h).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 400))),
+  shieldDays: z.array(day).max(400).catch([]).default([]),
+  daily: z.object({
+    date: day, quests: ids, claimed: ids, lessons: count, correct: count, words: count, combo: count, code: count, perfect: count,
+    replays: z.array(z.string().max(120)).max(500), practice: count,
+  }).catch(freshDaily).default(freshDaily),
+  weekly: z.object({ start: day, quests: ids, claimed: ids, lessons: count, correct: count, perfect: count, combo: count }).catch(freshWeekly).default(freshWeekly),
+  achievements: ids.catch([]).default([]),
+  owned: ids.catch([]).default([]),
+  heartRefills: z.object({ bought: count, used: count }).catch({ bought: 0, used: 0 }).default({ bought: 0, used: 0 }),
+  equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none") }).catch({ theme: "barfi", frame: "none" }).default({ theme: "barfi", frame: "none" }),
+  srs: z.record(z.string().max(160), z.object({ b: z.number().int().min(0).max(5), due: day, lapses: count, seen: count })).catch({}).default({})
+    .transform((d) => Object.fromEntries(Object.entries(d).slice(0, MAX_CARDS)) as Deck),
+  updatedAt: count.default(0),
+});
+
+export const BACKUP_APP = "barfi";
+export interface Backup { app: typeof BACKUP_APP; version: 1; exportedAt: string; progress: SyncedProgress }
+
+export const makeBackup = (p: SyncedProgress, now = new Date()): Backup => ({ app: BACKUP_APP, version: 1, exportedAt: now.toISOString(), progress: syncedOf(p) });
+
+/** Read progress from cloud data or any object; throws when it is not Barfi progress. */
+export function parseProgress(data: unknown): SyncedProgress {
+  return ProgressSchema.parse(data) as SyncedProgress;
+}
+
+/** Read a backup file (or a raw copy of the saved state); throws a readable error when it is not one. */
+export function parseBackup(text: string): SyncedProgress {
+  let data: unknown;
+  try { data = JSON.parse(text); } catch { throw new Error("not-json"); }
+  if (!data || typeof data !== "object") throw new Error("not-barfi");
+  const o = data as Record<string, unknown>;
+  const inner = o.app === BACKUP_APP ? o.progress : "state" in o ? o.state : o;
+  if (!inner || typeof inner !== "object" || !("completed" in inner || "xp" in inner)) throw new Error("not-barfi");
+  return parseProgress(inner);
+}
+
+const later = (a: string, b: string) => (a > b ? a : b); // YYYY-MM-DD compares as text
+
+/**
+ * Merge two copies of progress so nothing earned is lost: lessons are united, XP and best streak take
+ * the larger, the streak and today's XP follow the later day, and the profile and settings come from
+ * the copy changed most recently (updatedAt).
+ */
+export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgress {
+  const [older, newer] = (b.updatedAt ?? 0) > (a.updatedAt ?? 0) ? [a, b] : [b, a];
+  const streakFrom = a.streak.last !== b.streak.last
+    ? (later(a.streak.last, b.streak.last) === a.streak.last ? a : b)
+    : (a.streak.count !== b.streak.count ? (a.streak.count > b.streak.count ? a : b) : newer);
+  const today = a.today.date === b.today.date
+    ? { date: a.today.date, xp: Math.max(a.today.xp, b.today.xp) }
+    : (later(a.today.date, b.today.date) === a.today.date ? a.today : b.today);
+  const mistakes = [...older.mistakes, ...newer.mistakes].reverse().filter((x, i, all) => all.indexOf(x) === i).reverse().slice(-MAX_MISTAKES);
+  const union = (x: readonly string[], y: readonly string[]) => [...new Set([...x, ...y])];
+  // Daily and weekly counters: the same day keeps the larger of each counter, otherwise the later day wins.
+  const daily = a.daily.date === b.daily.date
+    ? { date: a.daily.date, quests: newer.daily.quests.length ? newer.daily.quests : older.daily.quests, claimed: union(a.daily.claimed, b.daily.claimed),
+        lessons: Math.max(a.daily.lessons, b.daily.lessons), correct: Math.max(a.daily.correct, b.daily.correct), words: Math.max(a.daily.words, b.daily.words),
+        combo: Math.max(a.daily.combo, b.daily.combo), code: Math.max(a.daily.code, b.daily.code), perfect: Math.max(a.daily.perfect, b.daily.perfect),
+        replays: union(a.daily.replays, b.daily.replays), practice: Math.max(a.daily.practice, b.daily.practice) }
+    : (later(a.daily.date, b.daily.date) === a.daily.date ? a.daily : b.daily);
+  const weekly = a.weekly.start === b.weekly.start
+    ? { start: a.weekly.start, quests: newer.weekly.quests.length ? newer.weekly.quests : older.weekly.quests, claimed: union(a.weekly.claimed, b.weekly.claimed),
+        lessons: Math.max(a.weekly.lessons, b.weekly.lessons), correct: Math.max(a.weekly.correct, b.weekly.correct),
+        perfect: Math.max(a.weekly.perfect, b.weekly.perfect), combo: Math.max(a.weekly.combo, b.weekly.combo) }
+    : (later(a.weekly.start, b.weekly.start) === a.weekly.start ? a.weekly : b.weekly);
+  const history: Record<string, number> = { ...a.history };
+  for (const [d, v] of Object.entries(b.history)) history[d] = Math.max(history[d] ?? 0, v);
+  return {
+    gems: { earned: Math.max(a.gems.earned, b.gems.earned), spent: Math.max(a.gems.spent, b.gems.spent) },
+    bestCombo: Math.max(a.bestCombo, b.bestCombo),
+    perfectLessons: Math.max(a.perfectLessons, b.perfectLessons),
+    wordsLearned: Math.max(a.wordsLearned, b.wordsLearned),
+    questsClaimed: Math.max(a.questsClaimed, b.questsClaimed),
+    history,
+    shieldDays: union(a.shieldDays, b.shieldDays).sort().slice(-60),
+    daily, weekly,
+    achievements: union(a.achievements, b.achievements),
+    owned: union(a.owned, b.owned),
+    heartRefills: { bought: Math.max(a.heartRefills.bought, b.heartRefills.bought), used: Math.max(a.heartRefills.used, b.heartRefills.used) },
+    equipped: { ...newer.equipped },
+    srs: mergeDecks(a.srs, b.srs),
+    language: newer.language ?? older.language,
+    course: newer.course ?? older.course,
+    completed: [...new Set([...newer.completed, ...older.completed])],
+    xp: Math.max(a.xp, b.xp),
+    streak: { ...streakFrom.streak },
+    freezes: streakFrom.freezes,
+    bestStreak: Math.max(a.bestStreak, b.bestStreak, a.streak.count, b.streak.count),
+    profile: newer.profile ?? older.profile,
+    today,
+    mistakes,
+    updatedAt: Math.max(a.updatedAt ?? 0, b.updatedAt ?? 0),
+  };
+}

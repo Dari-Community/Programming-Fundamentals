@@ -16,3 +16,21 @@ export function shuffle<T>(a: readonly T[]): T[] {
 export const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 export const today = () => new Date().toLocaleDateString("en-CA");
 export const daysBetween = (a: string, b: string) => Math.round((new Date(b).getTime() - new Date(a).getTime()) / 86400000);
+/** A YYYY-MM-DD date `n` days after `day` (local calendar, no time-zone drift). */
+export function addDays(day: string, n: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const x = new Date(y, m - 1, d + n);
+  return x.toLocaleDateString("en-CA");
+}
+/** The Monday that starts the week of `day` (YYYY-MM-DD, local). */
+export function weekStart(day: string): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const wd = new Date(y, m - 1, d).getDay(); // 0 = Sunday
+  return addDays(day, -((wd + 6) % 7));
+}
+/** A small, stable hash of a string (for picking quests by date without randomness). */
+export function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}

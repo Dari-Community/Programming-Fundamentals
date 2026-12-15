@@ -30,9 +30,15 @@ jobs:
       - name: Content and logic tests
         run: npm test
       - name: Build
-        run: npm run build
+        # Supabase settings come from .env.production; repository secrets of the same name, if set, override them.
+        run: |
+          if [ -n "$SECRET_SUPABASE_URL" ]; then export VITE_SUPABASE_URL="$SECRET_SUPABASE_URL"; fi
+          if [ -n "$SECRET_SUPABASE_ANON_KEY" ]; then export VITE_SUPABASE_ANON_KEY="$SECRET_SUPABASE_ANON_KEY"; fi
+          npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          SECRET_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SECRET_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

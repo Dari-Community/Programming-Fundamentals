@@ -4,6 +4,8 @@ import { useId } from "react";
 export interface AvatarConfig {
   skin: number; hair: number; hairColor: number; head: number; headColor: number;
   eyes: number; mouth: number; glasses: number; shirt: number; bg: number;
+  /** Shop accessory: 0 none, 1 headphones, 2 flower, 3 bow tie, 4 medal. */
+  acc?: number;
 }
 
 export const PALETTE = {
@@ -70,6 +72,11 @@ export function Avatar({ a = DEFAULT_AVATAR, size = 72, className = "" }: { a?: 
           ? <path d="M52 68 Q60 75 68 68" fill="none" stroke="#7a3b35" strokeWidth="3" strokeLinecap="round" />
           : <path d="M50 66 Q60 80 70 66 Z" fill="#fff" stroke="#7a3b35" strokeWidth="2.6" strokeLinejoin="round" />}
         {a.glasses === 1 && <g fill="rgba(255,255,255,.18)" stroke="#2d3a4f" strokeWidth="2.4"><circle cx="50" cy="57" r="8" /><circle cx="70" cy="57" r="8" /><path d="M58 57 H62" /></g>}
+        {/* shop accessories */}
+        {a.acc === 1 && <g><path d="M30 58 C30 22 90 22 90 58" fill="none" stroke="#2d3a4f" strokeWidth="5" strokeLinecap="round" /><rect x="24" y="50" width="12" height="18" rx="5" fill="#c2414b" /><rect x="84" y="50" width="12" height="18" rx="5" fill="#c2414b" /></g>}
+        {a.acc === 2 && <g transform="translate(82 36)">{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-6" rx="4.2" ry="6" fill="#ffd34d" transform={`rotate(${r})`} />)}<circle r="3.6" fill="#e0782a" /></g>}
+        {a.acc === 3 && <g transform="translate(60 89)"><path d="M0 0 L-12 -7 L-12 7 Z M0 0 L12 -7 L12 7 Z" fill="#c2414b" /><circle r="3.2" fill="#9e2f38" /></g>}
+        {a.acc === 4 && <g><path d="M53 86 L60 100 L67 86" fill="none" stroke="#3b78c2" strokeWidth="4" /><circle cx="60" cy="104" r="7.5" fill="#e0a526" stroke="#b88116" strokeWidth="2" /><path d="M60 100.5 l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#fff4cc" /></g>}
       </g>
     </svg>
   );

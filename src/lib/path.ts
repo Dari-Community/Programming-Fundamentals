@@ -1,15 +1,16 @@
-import type { Course } from "../content";
+import type { CourseOutline, Course } from "../content";
 
 // The learning path: every unit is its lessons, then a review, then an exam.
 export type PathItem =
   | { kind: "lesson"; id: string; unit: number; chapter: string; index: number; count: number }
   | { kind: "review" | "exam"; id: string; unit: number; chapter: string };
 
-export function pathItems(course: Course): PathItem[] {
+// Works on an outline too: every unit has a review and an exam (the content tests check the files exist).
+export function pathItems(course: CourseOutline & { unitFiles?: Course["unitFiles"] }): PathItem[] {
   const items: PathItem[] = [];
   course.units.forEach((u, unit) => {
     u.lessons.forEach((id, index) => items.push({ kind: "lesson", id, unit, chapter: u.id, index, count: u.lessons.length }));
-    if (course.unitFiles[u.id]) {
+    if (!course.unitFiles || course.unitFiles[u.id]) {
       items.push({ kind: "review", id: `review-${u.id}`, unit, chapter: u.id });
       items.push({ kind: "exam", id: `exam-${u.id}`, unit, chapter: u.id });
     }
