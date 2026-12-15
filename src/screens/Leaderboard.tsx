@@ -1,7 +1,7 @@
 // Weekly league table from real weekly XP on Supabase. Signed-out learners see a prompt to sign in; no fake rows ever.
 import { useCallback, useEffect, useState } from "react";
 import { useStore, weekXp } from "../store";
-import { useT, mascotImg, Loading } from "../components/ui";
+import { useT, mascotImg, Loading, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { Avatar } from "../components/Avatar";
 import { AccountSheet } from "../components/Account";
@@ -36,9 +36,9 @@ export default function Leaderboard() {
   const daysLeft = Math.max(1, daysBetween(today(), addDays(weekStart(today()), 7)));
   const header = (league?: League) => (
     <div className="league-head">
-      <div className="league-badges" aria-hidden="true">{LEAGUES.map((l) => <span key={l} className={`lg-badge lg-${l} ${l === league ? "current" : ""} ${league && LEAGUES.indexOf(l) > LEAGUES.indexOf(league) ? "locked" : ""}`}>{LEAGUE_ICONS[l]}</span>)}</div>
+      <div className="league-badges" aria-hidden="true">{LEAGUES.map((l) => <span key={l} className={`lg-badge lg-${l} ${l === league ? "current" : ""} ${league && LEAGUES.indexOf(l) > LEAGUES.indexOf(league) ? "locked" : ""}`}><Art name={LEAGUE_ICONS[l]} /></span>)}</div>
       <h1 className="page-title">{league ? t.leagueTitle(t.leagueNames[league]) : t.league}</h1>
-      <p className="page-sub">{t.leagueSub}<br /><b>⏳ {t.weekEndsIn(fd(daysLeft))}</b></p>
+      <p className="page-sub">{t.leagueSub}<br /><b><Art name="hourglass" className="art-lead" />{t.weekEndsIn(fd(daysLeft))}</b></p>
       <p className="week-xp">{t.weekXp}: <b><CountUp value={xp} /></b> XP</p>
     </div>
   );
@@ -52,7 +52,7 @@ export default function Leaderboard() {
         <div className="card empty-state">
           <img src={mascotImg(res.status === "signedout" ? "wave" : "think")} alt="" />
           <p>{msg}</p>
-          {res.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}>☁️ {t.signInOrUp}</button>}
+          {res.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>}
           {(res.status === "error" || res.status === "notready") && <button className="btn ghost" onClick={() => void load()}>{t.refresh}</button>}
         </div>
         {signIn && !user && <AccountSheet onClose={() => setSignIn(false)} />}
@@ -63,7 +63,7 @@ export default function Leaderboard() {
   return (
     <>
       {header(res.league)}
-      {moved > 0 && <p className="rank-moved" role="status">⬆️ {t.rankMoved(fd(moved))}</p>}
+      {moved > 0 && <p className="rank-moved" role="status"><Art name="arrow-up" className="art-lead" />{t.rankMoved(fd(moved))}</p>}
       <ol className="card league-table">
         {res.rows.map((r, i) => {
           const move = moveFor(r.rank, res.rows.length, res.league, r.xp);
@@ -71,8 +71,8 @@ export default function Leaderboard() {
             <li key={r.user_id} className={`lt-row ${r.me ? "me" : ""} move-${move}`} style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
               {i === z.promote && z.promote > 0 && i > 0 && <span className="zone-line up" aria-hidden="true">▲ {t.promoteZone}</span>}
               {z.demote > 0 && i === res.rows.length - z.demote && <span className="zone-line down" aria-hidden="true">▼ {t.demoteZone}</span>}
-              <span className={`lt-rank r${r.rank}`}>{r.rank <= 3 ? ["🥇", "🥈", "🥉"][r.rank - 1] : fd(r.rank)}</span>
-              {r.avatar ? <Avatar a={r.avatar} size={40} /> : <span className="lt-avatar-ph" aria-hidden="true">🐾</span>}
+              <span className={`lt-rank r${r.rank}`}>{r.rank <= 3 ? <Art name={(["medal-gold", "medal-silver", "medal-bronze"] as const)[r.rank - 1]} /> : fd(r.rank)}</span>
+              {r.avatar ? <Avatar a={r.avatar} size={40} /> : <span className="lt-avatar-ph" aria-hidden="true"><Art name="paw" /></span>}
               <span className="lt-name" dir="auto">{r.me ? `${r.name} (${t.you})` : r.name}<small>{t.levelN(fd(r.level))}</small></span>
               <span className="lt-xp">{fd(r.xp)} XP</span>
               {move !== "stay" && <span className={`lt-move ${move}`} aria-label={move === "up" ? t.promoteZone : t.demoteZone}>{move === "up" ? "▲" : "▼"}</span>}

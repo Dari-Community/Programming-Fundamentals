@@ -1,7 +1,7 @@
 // Speaking: say one of the lesson's English phrases. Uses SpeechRecognition where the browser has it;
 // the step is only added when it is supported, and "I can't speak now" always skips it without a penalty.
 import { useEffect, useRef, useState } from "react";
-import { SayButton, Speech, useT } from "../components/ui";
+import { SayButton, Speech, useT, Art } from "../components/ui";
 import { hear } from "../lib/speech";
 import { sameSentence, type Phrase } from "../lib/exercises";
 import { ContinueButton, Feedback, type StepProps } from "./common";
@@ -34,7 +34,7 @@ export function SpeakStep({ phrase, frame, guide, onAnswer, onNext, broke }: Ste
       <Speech image={guide.image}><small>{t.speakHint}</small><strong className="q" dir="ltr"><SayButton text={phrase.text} />{phrase.text}</strong><small dir="auto">{phrase.meaning}</small></Speech>
       <div className="speak-zone">
         <button type="button" className={`mic ${state === "listening" ? "on" : ""}`} disabled={state === "listening" || state === "done" || state === "skipped"} onClick={start} aria-label={t.speakStart}>
-          <span aria-hidden="true">🎙️</span>
+          <Art name="mic" />
         </button>
         <p role="status" aria-live="polite">{state === "listening" ? t.speakListening : heard ? <>{t.speakHeard} <b dir="ltr">“{heard}”</b>{state === "idle" && <> · {t.speakAgain}</>}</> : state === "skipped" ? t.speakNoMic : t.speakStart}</p>
       </div></>,

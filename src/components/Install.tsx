@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useT } from "./ui";
+import { useT, Art } from "./ui";
 
 interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 let deferred: BeforeInstallPromptEvent | null = null;
@@ -29,12 +29,12 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   return (
     <>
       {compact
-        ? <button className="stat install-chip" onClick={go} title={t.install} aria-label={t.install}>📲</button>
-        : <button className="btn primary install-btn" onClick={go}>📲 {t.install}</button>}
+        ? <button className="stat install-chip" onClick={go} title={t.install} aria-label={t.install}><Art name="install" /></button>
+        : <button className="btn primary install-btn" onClick={go}><Art name="install" className="art-lead" />{t.install}</button>}
       {help && (
         <div className="modal" onClick={() => setHelp(false)}>
           <div className="modal-card install-help" onClick={(e) => e.stopPropagation()}>
-            <span className="install-big">📲</span>
+            <span className="install-big"><Art name="install" /></span>
             <h3>{t.installTitle}</h3><p>{t.installSub}</p>
             <ol>
               {ios ? <li>{t.installIos}</li> : <li>{t.installAndroid}</li>}

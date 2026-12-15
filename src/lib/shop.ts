@@ -1,7 +1,8 @@
 // The gem shop. Gems come from quests, achievements and streak milestones, and can also be bought
 // (100 gems for 60 AFN through HesabPay, see lib/pay.ts); this file only spends them.
+import type { ArtName } from "../components/art";
 export type ItemKind = "freeze" | "energy" | "theme" | "accessory" | "frame";
-export interface ShopItem { id: string; kind: ItemKind; price: number; icon: string; /** theme / accessory / frame value */ value?: string | number }
+export interface ShopItem { id: string; kind: ItemKind; price: number; icon: ArtName; /** theme / accessory / frame value */ value?: string | number }
 
 import { MAX_FREEZES } from "./streak";
 export { MAX_FREEZES };
@@ -9,17 +10,17 @@ export { MAX_FREEZES };
 export const MAX_ENERGY_REFILLS = 3;
 
 export const SHOP: readonly ShopItem[] = [
-  { id: "freeze", kind: "freeze", price: 50, icon: "🛡️" },
-  { id: "energy-refill", kind: "energy", price: 40, icon: "⚡" },
-  { id: "theme-sunset", kind: "theme", price: 100, icon: "🌅", value: "sunset" },
-  { id: "theme-night", kind: "theme", price: 100, icon: "🌌", value: "night" },
-  { id: "theme-garden", kind: "theme", price: 100, icon: "🌷", value: "garden" },
-  { id: "acc-flower", kind: "accessory", price: 40, icon: "🌼", value: 2 },
-  { id: "acc-bowtie", kind: "accessory", price: 40, icon: "🎀", value: 3 },
-  { id: "acc-headphones", kind: "accessory", price: 60, icon: "🎧", value: 1 },
-  { id: "acc-medal", kind: "accessory", price: 80, icon: "🏅", value: 4 },
-  { id: "frame-snow", kind: "frame", price: 80, icon: "❄️", value: "snow" },
-  { id: "frame-gold", kind: "frame", price: 120, icon: "🌟", value: "gold" },
+  { id: "freeze", kind: "freeze", price: 50, icon: "shield" },
+  { id: "energy-refill", kind: "energy", price: 40, icon: "bolt" },
+  { id: "theme-sunset", kind: "theme", price: 100, icon: "theme-sunset", value: "sunset" },
+  { id: "theme-night", kind: "theme", price: 100, icon: "theme-night", value: "night" },
+  { id: "theme-garden", kind: "theme", price: 100, icon: "theme-garden", value: "garden" },
+  { id: "acc-flower", kind: "accessory", price: 40, icon: "flower", value: 2 },
+  { id: "acc-bowtie", kind: "accessory", price: 40, icon: "bow", value: 3 },
+  { id: "acc-headphones", kind: "accessory", price: 60, icon: "headphones", value: 1 },
+  { id: "acc-medal", kind: "accessory", price: 80, icon: "medal-gold", value: 4 },
+  { id: "frame-snow", kind: "frame", price: 80, icon: "snowflake", value: "snow" },
+  { id: "frame-gold", kind: "frame", price: 120, icon: "star", value: "gold" },
 ];
 export const itemById = (id: string) => SHOP.find((x) => x.id === id);
 /** Accent themes (the default "barfi" theme is free). */

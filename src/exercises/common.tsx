@@ -1,6 +1,6 @@
 // Shared parts of every exercise: the step types, the Continue button, Enter-to-continue and the feedback footer.
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Icon, useT } from "../components/ui";
+import { Icon, useT, Art } from "../components/ui";
 import { fd, pick } from "../lib/text";
 import type { GuideView } from "../guides";
 import type { Lesson, Question, UnitFile } from "../content/schema";
@@ -61,7 +61,7 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
           {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
           {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
           {!ok && lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
-          {!ok && noticesBreak(broke) && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
+          {!ok && noticesBreak(broke) && <p className="combo-broke"><Art name="flame-out" className="art-lead" /><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
       </div>
       <ContinueButton onClick={onNext} danger={!ok} />

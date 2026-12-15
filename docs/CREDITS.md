@@ -20,3 +20,25 @@ this repository's licence (see `LICENSE.md`). Run `python3 scripts/sfx/gen.py` t
 ## Images
 
 Character and mascot artwork in `public/img/` belongs to the Barfi project.
+
+## Illustrated icons (`src/components/art.ts`)
+
+The 76 game-style icons that replace emoji across the app are original. They were drawn by hand for Barfi as SVG on a
+64×64 grid (soft gradients, a darker base for the "pressed button" look and a white shine), with no third-party icon
+set, font or tracing used. They are dedicated to the public domain under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), so anyone may reuse them. The one-colour UI glyphs
+(navigation, close, check, ...) in `ICONS` in `src/components/ui.tsx` are also original.
+
+| Group | Icons |
+| --- | --- |
+| Game | flame, flame-out, shield, bolt, gem, trophy, crown, sparkles, star, target, hourglass, party |
+| Badges | paw, calendar, calendar-check, laptop, globe, whirl, books, mountain, volcano, gradcap, brain |
+| Leagues and medals | league-bronze … league-diamond, medal-gold, medal-silver, medal-bronze |
+| Shop | theme-sunset, theme-night, theme-garden, flower, bow, headphones, snowflake |
+| Courses and learning | letters, chart, book, notebook, pencil, chat, bug, compass, repeat, flag, cards, diagram, teacher |
+| Choices | seedling, sprout, tree, briefcase, phone, rocket, dice |
+| Settings and system | speaker, speaker-off, mic, turtle, bell, bell-off, vibrate, moon, sun, lock, palette, gear, cloud, install, wifi, arrow-up, arrow-down |
+
+Emoji are still used inside sentences where a picture cannot go: the text of a browser notification, and the iOS
+install hint, which names the system's own share button. Emoji that lesson content brings along, such as a concept's
+emoji, are shown as they are.

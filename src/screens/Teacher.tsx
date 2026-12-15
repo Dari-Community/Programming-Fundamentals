@@ -2,7 +2,7 @@
 // Talks to api/teacher.ts; when that is unavailable the screen says so instead of pretending.
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useStore } from "../store";
-import { Icon, useT, useLang, mascotImg } from "../components/ui";
+import { Icon, useT, useLang, mascotImg, Art } from "../components/ui";
 import { askTeacher, teacherStatus, MAX_MESSAGE, type ChatMessage, type TeacherProblem, type TeacherStatus } from "../lib/teacher";
 import { levelOf } from "../lib/levels";
 import { fd } from "../lib/text";
@@ -73,7 +73,7 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
           {messages.length === 0 && (
             <div className="teacher-chips">
               {t.teacherChips.map(([emoji, label, prompt]) => (
-                <button key={label} className="chip-btn teacher-chip" onClick={() => void send(prompt)}><span aria-hidden="true">{emoji}</span><strong>{label}</strong></button>
+                <button key={label} className="chip-btn teacher-chip" onClick={() => void send(prompt)}><Art name={emoji} /><strong>{label}</strong></button>
               ))}
             </div>
           )}

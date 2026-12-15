@@ -1,7 +1,8 @@
 // Weekly leagues from real weekly XP. Pure rules; the Supabase calls live in leaderboard.ts.
+import type { ArtName } from "../components/art";
 export const LEAGUES = ["bronze", "silver", "gold", "sapphire", "ruby", "diamond"] as const;
 export type League = (typeof LEAGUES)[number];
-export const LEAGUE_ICONS: Record<League, string> = { bronze: "🥉", silver: "🥈", gold: "🥇", sapphire: "🔷", ruby: "♦️", diamond: "💠" };
+export const LEAGUE_ICONS: Record<League, ArtName> = { bronze: "league-bronze", silver: "league-silver", gold: "league-gold", sapphire: "league-sapphire", ruby: "league-ruby", diamond: "league-diamond" };
 /** Weekly XP a learner must earn to be promoted, even from the top of the table. */
 export const MIN_PROMOTE_XP = 50;
 /** The most weekly XP stored; anything above is clamped (also in the database). */

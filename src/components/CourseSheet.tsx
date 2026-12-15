@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useStore } from "../store";
-import { useT, useLang } from "./ui";
+import { useT, useLang, Art, Icon } from "./ui";
 import { fd } from "../lib/text";
 import { COURSE_IDS, getOutline } from "../content";
 import type { CourseId } from "../content/schema";
@@ -16,7 +16,7 @@ export function CoursePick({ className = "" }: { className?: string }) {
       <div className={`course-pick ${className}`} role="group" aria-label={t.courseInfo}>
         {COURSE_IDS.map((k) => (
           <button key={k} className={`course-ic ${current === k ? "active" : ""}`} aria-pressed={current === k} title={t.courses[k][1]} aria-label={t.courses[k][1]} onClick={() => setOpen(k)}>
-            <span aria-hidden="true">{t.courses[k][0]}</span>
+            <Art name={t.courses[k][0]} />
           </button>
         ))}
       </div>
@@ -43,9 +43,9 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
         <span className="sheet-grip" aria-hidden="true" />
         <div className="cs-tabs">
           {COURSE_IDS.map((k) => (
-            <button key={k} className={`course-ic big ${k === id ? "active" : ""}`} aria-pressed={k === id} aria-label={t.courses[k][1]} onClick={() => onPick(k)}><span aria-hidden="true">{t.courses[k][0]}</span></button>
+            <button key={k} className={`course-ic big ${k === id ? "active" : ""}`} aria-pressed={k === id} aria-label={t.courses[k][1]} onClick={() => onPick(k)}><Art name={t.courses[k][0]} /></button>
           ))}
-          <button className="cs-close" onClick={onClose} aria-label={t.close}>✕</button>
+          <button className="cs-close" onClick={onClose} aria-label={t.close}><Icon name="close" /></button>
         </div>
         <header className="cs-head">
           <h2>{t.courses[id][1]}</h2>

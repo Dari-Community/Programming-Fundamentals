@@ -1,6 +1,6 @@
 // The learning calendar: the last five weeks, with days learned, days a shield saved, and today.
 import { useStore, streakNow } from "../store";
-import { useT } from "./ui";
+import { useT, Art } from "./ui";
 import { Flame } from "./motion";
 import { addDays, fd, today, weekStart } from "../lib/text";
 import { MAX_FREEZES } from "../lib/streak";
@@ -16,7 +16,7 @@ export function StreakCalendar({ weeks = 5 }: { weeks?: number }) {
     <div className="card calendar">
       <div className="cal-head">
         <Flame on={streak > 0} size={44} big />
-        <div><strong>{t.streakDays(fd(streak))}</strong><small>{t.freeze}: {fd(s.freezes)}/{fd(MAX_FREEZES)} 🛡️</small></div>
+        <div><strong>{t.streakDays(fd(streak))}</strong><small>{t.freeze}: {fd(s.freezes)}/{fd(MAX_FREEZES)} <Art name="shield" /></small></div>
       </div>
       <div className="cal-grid" role="grid" aria-label={t.calendar}>
         {t.weekdays.map((w, i) => <span key={`h${i}`} className="cal-wd" aria-hidden="true">{w}</span>)}
@@ -26,7 +26,7 @@ export function StreakCalendar({ weeks = 5 }: { weeks?: number }) {
           return (
             <span key={day} role="gridcell" className={`cal-day ${state} ${day === d ? "today" : ""}`} style={{ "--i": i } as React.CSSProperties}
               title={`${day}${xp ? ` · ${xp} XP` : ""}`} aria-label={`${day}: ${state === "active" ? t.calActive : state === "shield" ? t.calShield : ""}`}>
-              {state === "shield" ? "🛡️" : fd(Number(day.slice(8)))}
+              {state === "shield" ? <Art name="shield" /> : fd(Number(day.slice(8)))}
             </span>
           );
         })}

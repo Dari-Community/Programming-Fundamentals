@@ -2,7 +2,7 @@
 // "Buy" (100 gems, Barfi Plus) uses real money through HesabPay and only appears when the server has checkout set up.
 import { useEffect, useRef, useState } from "react";
 import { useStore, gemsOf, energyRefillsOf, avatarOf, plusOf, type Paid } from "../store";
-import { Icon, useT } from "../components/ui";
+import { Icon, useT, Art } from "../components/ui";
 import { CountUp } from "../components/motion";
 import { Avatar, DEFAULT_AVATAR } from "../components/Avatar";
 import { SHOP, MAX_FREEZES, MAX_ENERGY_REFILLS, buyProblem, type ShopItem, type ItemKind, type Theme, type Frame } from "../lib/shop";
@@ -54,7 +54,7 @@ function ShopCard({ it, problem, onNote }: { it: ShopItem; problem: ReturnType<t
     const p = s.buy(it.id);
     if (p) { onNote({ ok: false, text: t.buyProblems[p] }); sfx.wrong(); return; }
     sfx.claim(); haptic.celebrate(); burst(ref.current, 1.2);
-    onNote({ ok: true, text: `${it.icon} ${name} · ${t.bought}` });
+    onNote({ ok: true, text: `${name} · ${t.bought}` });
   };
   const toggle = () => {
     if (it.kind === "theme") s.equip({ theme: (equipped ? "barfi" : it.value) as Theme });
@@ -63,7 +63,7 @@ function ShopCard({ it, problem, onNote }: { it: ShopItem; problem: ReturnType<t
   };
   return (
     <div ref={ref} className={`card shop-item ${owned ? "owned" : ""} ${equipped ? "equipped" : ""} kind-${it.kind}`}>
-      <span className={`shop-ic ${it.kind === "theme" ? `th-${it.value}` : ""}`} aria-hidden="true">{it.icon}</span>
+      <span className={`shop-ic ${it.kind === "theme" ? `th-${it.value}` : ""}`} aria-hidden="true"><Art name={it.icon} /></span>
       <div className="shop-text"><strong>{name}</strong><small>{desc}</small>{stock && <small className="stock">{t.inStock(stock)}</small>}</div>
       {owned
         ? <button className={`btn small ${equipped ? "ghost" : "primary"}`} onClick={toggle}>{equipped ? (it.kind === "accessory" ? t.takeOff : t.equipped) : it.kind === "accessory" ? t.wear : t.equip}</button>

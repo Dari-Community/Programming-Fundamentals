@@ -2,7 +2,7 @@
 // new achievements, then the level-up and streak-milestone moments.
 import { useEffect, useRef, useState } from "react";
 import { useStore, streakNow } from "../store";
-import { GoalRing, Icon, useT, mascotImg } from "../components/ui";
+import { GoalRing, Icon, useT, mascotImg, Art } from "../components/ui";
 import { CountUp, Flame } from "../components/motion";
 import { Character } from "../components/Character";
 import { LevelUp, StreakMilestone } from "../components/Celebrate";
@@ -65,7 +65,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       <h1 className="end-title">{title}</h1>
       {result.kind === "exam" && <p>{t.score(fd(result.correct), fd(result.answered))}</p>}
       {sum.goalHit && <p className="goal-hit"><GoalRing size={28} /> {t.goalDone}</p>}
-      {sum.usedFreeze && <p className="goal-hit">🛡️ {t.freezeUsed}</p>}
+      {sum.usedFreeze && <p className="goal-hit"><Art name="shield" className="art-lead" />{t.freezeUsed}</p>}
 
       <div className="xp-total" ref={xpRef}>
         <span className="xp-plus">+</span><CountUp value={r.total} from={0} delay={350} duration={1100} ticks /><span className="xp-unit">XP</span>
@@ -75,7 +75,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
 
       <div className="end-stats">
         <div className="end-stat green" style={{ "--d": "200ms" } as React.CSSProperties}><span>{t.accuracy}</span><strong><CountUp value={result.accuracy} from={0} delay={400} />٪</strong></div>
-        <div className="end-stat gold" style={{ "--d": "300ms" } as React.CSSProperties}><span>{t.maxCombo}</span><strong>⚡×<CountUp value={result.maxCombo} from={0} delay={500} /></strong></div>
+        <div className="end-stat gold" style={{ "--d": "300ms" } as React.CSSProperties}><span>{t.maxCombo}</span><strong><Art name="bolt" />×<CountUp value={result.maxCombo} from={0} delay={500} /></strong></div>
         <div className="end-stat blue" style={{ "--d": "400ms" } as React.CSSProperties}><span>{t.time}</span><strong>{fd(Math.floor(result.secs / 60))}:{fd(String(result.secs % 60).padStart(2, "0"))}</strong></div>
       </div>
       <div className="end-mini">
@@ -90,14 +90,14 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
           <h2>{t.newAchievements}</h2>
           {sum.achievements.map((id, i) => {
             const a = achievementById(id); const txt = t.achievementTexts[id as keyof typeof t.achievementTexts];
-            return <div key={id} className="ach-card unlock" style={{ "--d": `${900 + i * 250}ms` } as React.CSSProperties}><span className="ach-ic">{a?.icon}</span><div><strong>{txt?.[0]}</strong><small>{txt?.[1]}</small></div><span className="ach-gems">💎 {fd(a?.gems ?? 0)}</span></div>;
+            return <div key={id} className="ach-card unlock" style={{ "--d": `${900 + i * 250}ms` } as React.CSSProperties}><span className="ach-ic">{a && <Art name={a.icon} />}</span><div><strong>{txt?.[0]}</strong><small>{txt?.[1]}</small></div><span className="ach-gems"><Art name="gem" className="art-lead" />{fd(a?.gems ?? 0)}</span></div>;
           })}
         </div>
       )}
-      {sum.milestoneGems > 0 && <p className="reward-pill">💎 {t.gemsReward(fd(sum.milestoneGems))}</p>}
+      {sum.milestoneGems > 0 && <p className="reward-pill"><Art name="gem" className="art-lead" />{t.gemsReward(fd(sum.milestoneGems))}</p>}
 
       <div className="end-actions">
-        {onAskTeacher && <button className="btn ghost wide" onClick={onAskTeacher}>🧑‍🏫 {t.askTeacher}</button>}
+        {onAskTeacher && <button className="btn ghost wide" onClick={onAskTeacher}><Art name="teacher" className="art-lead" />{t.askTeacher}</button>}
         {!passed && <button className="btn ghost wide" onClick={onAgain}>{t.tryAgain}</button>}
         <button className="btn primary wide big-cta" onClick={next}>{t.continue}</button>
       </div>
