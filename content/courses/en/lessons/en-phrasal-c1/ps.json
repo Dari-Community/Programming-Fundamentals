@@ -1,0 +1,112 @@
+{
+  "title": "پرمختللي څو کلیمه‌یي فعلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هغه فعلونه لکه come up with او bring about چې په کار او بحث کې ډېر اورېدل کېږي.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "Come up with",
+      "meaning": "د ... په فکر کې لوېدل"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Bring about",
+      "meaning": "د ... لامل کېدل"
+    },
+    {
+      "emoji": "🔎",
+      "term": "Look into",
+      "meaning": "څېړل"
+    },
+    {
+      "emoji": "📤",
+      "term": "Put forward",
+      "meaning": "وړاندې کول (وړاندیز)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "She came up with a clever idea.",
+          "meaning": "هغه د یوې هوښیارې مفکورې په فکر کې ولوېده."
+        },
+        {
+          "text": "The new law brought about big changes.",
+          "meaning": "نوي قانون د لویو بدلونونو لامل شو."
+        },
+        {
+          "text": "We will look into the problem.",
+          "meaning": "ستونزه به وڅېړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Come up with» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د ... لامل کېدل",
+      "څېړل",
+      "د ... په فکر کې لوېدل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ... لامل کېدل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Look into",
+        "Bring about",
+        "Put forward"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Put forward",
+      "options": [
+        "د ... په فکر کې لوېدل",
+        "د ... لامل کېدل",
+        "وړاندې کول (وړاندیز)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«She came up with a clever idea.» یعنې «نوي قانون د لویو بدلونونو لامل شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She came up with a clever idea.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We will look into the problem.» یعنې «ستونزه به وڅېړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We will look into the problem.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څېړل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "look into"
+      ]
+    }
+  ]
+}

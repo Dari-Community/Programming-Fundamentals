@@ -1,0 +1,112 @@
+{
+  "title": "څېړنه او ساینس",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د څېړنې ژبه: فرضیه، موندنې، لاره او تعصب.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "Hypothesis",
+      "meaning": "فرضیه"
+    },
+    {
+      "emoji": "📑",
+      "term": "Findings",
+      "meaning": "موندنې"
+    },
+    {
+      "emoji": "✅",
+      "term": "Reliable",
+      "meaning": "د باور وړ"
+    },
+    {
+      "emoji": "🧲",
+      "term": "Bias",
+      "meaning": "تعصب"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The findings support our hypothesis.",
+          "meaning": "موندنې زموږ فرضیه تاییدوي."
+        },
+        {
+          "text": "This source is not reliable.",
+          "meaning": "دا سرچینه د باور وړ نه ده."
+        },
+        {
+          "text": "A small sample can create bias.",
+          "meaning": "یوه کوچنۍ نمونه کولای شي تعصب جوړ کړي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Hypothesis» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "موندنې",
+      "د باور وړ",
+      "فرضیه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«موندنې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Reliable",
+        "Findings",
+        "Bias"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Bias",
+      "options": [
+        "فرضیه",
+        "تعصب",
+        "موندنې"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The findings support our hypothesis.» یعنې «دا سرچینه د باور وړ نه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The findings support our hypothesis.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«A small sample can create bias.» یعنې «یوه کوچنۍ نمونه کولای شي تعصب جوړ کړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "A small sample can create bias.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د باور وړ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reliable"
+      ]
+    }
+  ]
+}

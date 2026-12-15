@@ -1,0 +1,112 @@
+{
+  "title": "وارونگی برای تأکید",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در نوشتن رسمی، بعد از Never، Not only و Hardly فعل کمکی جلوتر از فاعل می‌آید.",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "Never have I",
+      "meaning": "هرگز ... نکرده‌ام"
+    },
+    {
+      "emoji": "➕",
+      "term": "Not only",
+      "meaning": "نه تنها"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Under no circumstances",
+      "meaning": "به هیچ وجه"
+    },
+    {
+      "emoji": "🐢",
+      "term": "Seldom",
+      "meaning": "به ندرت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Never have I seen such a view.",
+          "meaning": "هرگز چنین منظره‌ای ندیده‌ام."
+        },
+        {
+          "text": "Not only is it cheap, but it is also fast.",
+          "meaning": "نه تنها ارزان است، بلکه سریع هم هست."
+        },
+        {
+          "text": "Hardly had we arrived when it started to rain.",
+          "meaning": "تازه رسیده بودیم که باران شروع شد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Never have I» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هرگز ... نکرده‌ام",
+      "نه تنها",
+      "به هیچ وجه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه تنها» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Not only",
+        "Under no circumstances",
+        "Seldom"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Seldom",
+      "options": [
+        "هرگز ... نکرده‌ام",
+        "نه تنها",
+        "به ندرت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never have I seen such a view.» یعنی «نه تنها ارزان است، بلکه سریع هم هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Never have I seen such a view.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hardly had we arrived when it started to rain.» یعنی «تازه رسیده بودیم که باران شروع شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Hardly had we arrived when it started to rain.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «به هیچ وجه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "under no circumstances"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "رسانه و خواندن نقادانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "پیش از باور کردن یک خبر بپرس: منبع کیست و آیا معتبر است؟",
+  "concept": [
+    {
+      "emoji": "🗞️",
+      "term": "Headline",
+      "meaning": "تیتر خبر"
+    },
+    {
+      "emoji": "🎭",
+      "term": "Misleading",
+      "meaning": "گمراه‌کننده"
+    },
+    {
+      "emoji": "🏅",
+      "term": "Credible",
+      "meaning": "معتبر و باورپذیر"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Fact-check",
+      "meaning": "راستی‌آزمایی کردن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The headline was misleading.",
+          "meaning": "تیتر خبر گمراه‌کننده بود."
+        },
+        {
+          "text": "Always fact-check before you share.",
+          "meaning": "همیشه پیش از هم‌رسانی، راستی‌آزمایی کن."
+        },
+        {
+          "text": "Is this website a credible source?",
+          "meaning": "آیا این سایت منبع معتبری است؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headline» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گمراه‌کننده",
+      "معتبر و باورپذیر",
+      "تیتر خبر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گمراه‌کننده» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Misleading",
+        "Credible",
+        "Fact-check"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Fact-check",
+      "options": [
+        "تیتر خبر",
+        "گمراه‌کننده",
+        "راستی‌آزمایی کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The headline was misleading.» یعنی «همیشه پیش از هم‌رسانی، راستی‌آزمایی کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The headline was misleading.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is this website a credible source?» یعنی «آیا این سایت منبع معتبری است؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Is this website a credible source?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «معتبر و باورپذیر»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "credible"
+      ]
+    }
+  ]
+}

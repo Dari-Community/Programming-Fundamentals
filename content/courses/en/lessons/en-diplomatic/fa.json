@@ -1,0 +1,112 @@
+{
+  "title": "مؤدب و دیپلوماتیک",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای مخالفت یا خبر بد، کلمه‌ها را نرم کن تا رابطه خراب نشود.",
+  "concept": [
+    {
+      "emoji": "😔",
+      "term": "I'm afraid",
+      "meaning": "متأسفانه"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Would you mind",
+      "meaning": "اشکالی ندارد اگر..."
+    },
+    {
+      "emoji": "🤝",
+      "term": "With respect",
+      "meaning": "با احترام (پیش از مخالفت)"
+    },
+    {
+      "emoji": "🪶",
+      "term": "Slightly",
+      "meaning": "کمی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I'm afraid we can't accept the offer.",
+          "meaning": "متأسفانه نمی‌توانیم پیشنهاد را بپذیریم."
+        },
+        {
+          "text": "Would you mind closing the window?",
+          "meaning": "اشکالی ندارد کلکین را ببندی؟"
+        },
+        {
+          "text": "With respect, I see it differently.",
+          "meaning": "با احترام، من طور دیگری می‌بینم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I'm afraid» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اشکالی ندارد اگر...",
+      "با احترام (پیش از مخالفت)",
+      "متأسفانه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«اشکالی ندارد اگر...» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "With respect",
+        "Would you mind",
+        "Slightly"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Slightly",
+      "options": [
+        "کمی",
+        "متأسفانه",
+        "اشکالی ندارد اگر..."
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'm afraid we can't accept the offer.» یعنی «اشکالی ندارد کلکین را ببندی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I'm afraid we can't accept the offer.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«With respect, I see it differently.» یعنی «با احترام، من طور دیگری می‌بینم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "With respect, I see it differently.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «با احترام (پیش از مخالفت)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "with respect"
+      ]
+    }
+  ]
+}

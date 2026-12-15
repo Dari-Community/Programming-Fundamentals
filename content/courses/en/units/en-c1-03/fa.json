@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: مثل اهل زبان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Make a decision",
+        "تصمیم گرفتن"
+      ],
+      [
+        "The tip of the iceberg",
+        "مشت نمونهٔ خروار"
+      ],
+      [
+        "Come up with",
+        "به فکر ... رسیدن"
+      ],
+      [
+        "Meet a deadline",
+        "کار را سر وقت تمام کردن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «او به فکر یک ایدهٔ هوشمندانه رسید.»",
+    "order": [
+      "She",
+      "came",
+      "up",
+      "with",
+      "a",
+      "clever",
+      "idea."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Meet a deadline» یعنی چه؟",
+      "speak": "Meet a deadline",
+      "options": [
+        "کار را سر وقت تمام کردن",
+        "آگاهی دادن",
+        "در نظر گرفتن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در نظر گرفتن» به انگلیسی کدام است؟",
+      "options": [
+        "Take into account",
+        "Make a decision",
+        "Raise awareness"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«On the same page» یعنی چه؟",
+      "speak": "On the same page",
+      "options": [
+        "هم‌نظر و هماهنگ",
+        "سرسری و ارزان کار کردن",
+        "خیری که در ظاهر شر بود"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خیری که در ظاهر شر بود» به انگلیسی کدام است؟",
+      "options": [
+        "A blessing in disguise",
+        "The tip of the iceberg",
+        "Cut corners"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bring about» یعنی چه؟",
+      "speak": "Bring about",
+      "options": [
+        "باعث ... شدن",
+        "بررسی کردن",
+        "مطرح کردن (پیشنهاد)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مطرح کردن (پیشنهاد)» به انگلیسی کدام است؟",
+      "options": [
+        "Come up with",
+        "Put forward",
+        "Look into"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The new law brought about big changes.» یعنی «قانون تازه باعث تغییرهای بزرگ شد.».",
+      "speak": "The new law brought about big changes.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«We must make a decision today.» یعنی «لطفاً هوا را در نظر بگیر.».",
+      "speak": "We must make a decision today.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مشت نمونهٔ خروار»",
+      "answer": [
+        "the tip of the iceberg"
+      ]
+    }
+  ]
+}

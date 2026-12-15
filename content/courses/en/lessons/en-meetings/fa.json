@@ -1,0 +1,112 @@
+{
+  "title": "جلسه‌های کاری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زبان جلسه: دستور جلسه، صورت‌جلسه، پیگیری و رسیدن به توافق.",
+  "concept": [
+    {
+      "emoji": "📋",
+      "term": "Agenda",
+      "meaning": "دستور جلسه"
+    },
+    {
+      "emoji": "🗒️",
+      "term": "Minutes",
+      "meaning": "صورت‌جلسه"
+    },
+    {
+      "emoji": "📨",
+      "term": "Follow up",
+      "meaning": "پیگیری کردن"
+    },
+    {
+      "emoji": "🤲",
+      "term": "Reach a consensus",
+      "meaning": "به توافق همگانی رسیدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The first item on the agenda is the budget.",
+          "meaning": "اولین مورد دستور جلسه بودجه است."
+        },
+        {
+          "text": "I will follow up with an email tomorrow.",
+          "meaning": "فردا با یک ایمیل پیگیری می‌کنم."
+        },
+        {
+          "text": "After a long talk, we reached a consensus.",
+          "meaning": "بعد از بحثی طولانی، به توافق همگانی رسیدیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Agenda» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "صورت‌جلسه",
+      "دستور جلسه",
+      "پیگیری کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«صورت‌جلسه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Follow up",
+        "Reach a consensus",
+        "Minutes"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Reach a consensus",
+      "options": [
+        "دستور جلسه",
+        "صورت‌جلسه",
+        "به توافق همگانی رسیدن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The first item on the agenda is the budget.» یعنی «فردا با یک ایمیل پیگیری می‌کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The first item on the agenda is the budget.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«After a long talk, we reached a consensus.» یعنی «بعد از بحثی طولانی، به توافق همگانی رسیدیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "After a long talk, we reached a consensus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پیگیری کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "follow up"
+      ]
+    }
+  ]
+}

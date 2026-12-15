@@ -1,0 +1,112 @@
+{
+  "title": "د جملې په جوړښت ټینګار",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په What I need is... او It was ... that د جملې مهمه برخه مخې ته راوړه.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "What I need is",
+      "meaning": "هغه څه چې اړتیا ورته لرم ... دي"
+    },
+    {
+      "emoji": "👉",
+      "term": "It was he who",
+      "meaning": "هغه و چې"
+    },
+    {
+      "emoji": "❗",
+      "term": "The thing is",
+      "meaning": "خبره دا ده چې"
+    },
+    {
+      "emoji": "💯",
+      "term": "Indeed",
+      "meaning": "په رښتیا، په حقیقت کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "What I need is a quiet room.",
+          "meaning": "هغه څه چې اړتیا ورته لرم یوه ارامه کوټه ده."
+        },
+        {
+          "text": "It was Laila who solved the problem.",
+          "meaning": "لیلا وه چې ستونزه یې حل کړه."
+        },
+        {
+          "text": "The thing is, we have no time.",
+          "meaning": "خبره دا ده چې وخت نه لرو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What I need is» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هغه څه چې اړتیا ورته لرم ... دي",
+      "هغه و چې",
+      "خبره دا ده چې"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هغه و چې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "It was he who",
+        "The thing is",
+        "Indeed"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Indeed",
+      "options": [
+        "په رښتیا، په حقیقت کې",
+        "هغه څه چې اړتیا ورته لرم ... دي",
+        "هغه و چې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What I need is a quiet room.» یعنې «لیلا وه چې ستونزه یې حل کړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What I need is a quiet room.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The thing is, we have no time.» یعنې «خبره دا ده چې وخت نه لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The thing is, we have no time.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «خبره دا ده چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "the thing is"
+      ]
+    }
+  ]
+}

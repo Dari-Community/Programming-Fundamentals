@@ -1,0 +1,112 @@
+{
+  "title": "مذاکره",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در مذاکره هر دو طرف چیزی می‌دهند و چیزی می‌گیرند.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "Compromise",
+      "meaning": "مصالحه، کوتاه آمدن از دو طرف"
+    },
+    {
+      "emoji": "↩️",
+      "term": "Counter-offer",
+      "meaning": "پیشنهاد متقابل"
+    },
+    {
+      "emoji": "📜",
+      "term": "Terms",
+      "meaning": "شرایط قرارداد"
+    },
+    {
+      "emoji": "⛔",
+      "term": "Deal-breaker",
+      "meaning": "شرطی که بدون آن توافق نمی‌شود"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We are open to a compromise.",
+          "meaning": "ما آمادهٔ مصالحه هستیم."
+        },
+        {
+          "text": "They made a counter-offer of ten percent.",
+          "meaning": "آن‌ها پیشنهاد متقابل ده درصد دادند."
+        },
+        {
+          "text": "Let's find a win-win solution.",
+          "meaning": "بیا راه‌حلی به سود هر دو طرف پیدا کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Compromise» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیشنهاد متقابل",
+      "شرایط قرارداد",
+      "مصالحه، کوتاه آمدن از دو طرف"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیشنهاد متقابل» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Terms",
+        "Deal-breaker",
+        "Counter-offer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Deal-breaker",
+      "options": [
+        "شرطی که بدون آن توافق نمی‌شود",
+        "مصالحه، کوتاه آمدن از دو طرف",
+        "پیشنهاد متقابل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We are open to a compromise.» یعنی «آن‌ها پیشنهاد متقابل ده درصد دادند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We are open to a compromise.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's find a win-win solution.» یعنی «بیا راه‌حلی به سود هر دو طرف پیدا کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Let's find a win-win solution.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «شرایط قرارداد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "terms"
+      ]
+    }
+  ]
+}

@@ -7,8 +7,10 @@ import hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from en_a1_data import LESSONS as A1_LESSONS
 import en_more_data
-from en_course import SECTIONS
-LESSONS = A1_LESSONS + [l for name in ("A1_EXTRA", "A2", "B1", "B2") for l in getattr(en_more_data, name, [])]
+from en_course import SECTIONS as BASE_SECTIONS
+from en_c1_data import C1, C1_SECTIONS
+SECTIONS = BASE_SECTIONS + C1_SECTIONS
+LESSONS = A1_LESSONS + [l for name in ("A1_EXTRA", "A2", "B1", "B2") for l in getattr(en_more_data, name, [])] + C1
 
 ROOT = "content/courses/en"
 T = {

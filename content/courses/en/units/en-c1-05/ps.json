@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: په کار کې انګلیسي",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Agenda",
+        "د غونډې اجنډا"
+      ],
+      [
+        "Compromise",
+        "جوړجاړی، د دواړو خواوو تېرېدنه"
+      ],
+      [
+        "Draw your attention to",
+        "ستاسې پام ... ته واړوم"
+      ],
+      [
+        "Minutes",
+        "د غونډې یادښت"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «راځئ بلې برخې ته: لګښتونه.»",
+    "order": [
+      "Moving",
+      "on,",
+      "let's",
+      "look",
+      "at",
+      "the",
+      "costs."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Minutes» څه مانا لري؟",
+      "speak": "Minutes",
+      "options": [
+        "تعقیبول",
+        "ګډې هوکړې ته رسېدل",
+        "د غونډې یادښت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګډې هوکړې ته رسېدل» په انګلیسي کوم دی؟",
+      "options": [
+        "Reach a consensus",
+        "Agenda",
+        "Follow up"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Counter-offer» څه مانا لري؟",
+      "speak": "Counter-offer",
+      "options": [
+        "د تړون شرطونه",
+        "هغه شرط چې پرته له هغه هوکړه نه کېږي",
+        "متقابل وړاندیز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هغه شرط چې پرته له هغه هوکړه نه کېږي» په انګلیسي کوم دی؟",
+      "options": [
+        "Compromise",
+        "Deal-breaker",
+        "Terms"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Moving on» څه مانا لري؟",
+      "speak": "Moving on",
+      "options": [
+        "د بیا یادونې لپاره",
+        "راځئ بلې برخې ته",
+        "لکه څنګه چې وینئ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لکه څنګه چې وینئ» په انګلیسي کوم دی؟",
+      "options": [
+        "Draw your attention to",
+        "To recap",
+        "As you can see"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Moving on, let's look at the costs.» یعنې «راځئ بلې برخې ته: لګښتونه.».",
+      "speak": "Moving on, let's look at the costs.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«The first item on the agenda is the budget.» یعنې «له اوږدو خبرو وروسته ګډې هوکړې ته ورسېدو.».",
+      "speak": "The first item on the agenda is the budget.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «جوړجاړی، د دواړو خواوو تېرېدنه»",
+      "answer": [
+        "compromise"
+      ]
+    }
+  ]
+}

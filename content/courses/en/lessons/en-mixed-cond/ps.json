@@ -1,0 +1,112 @@
+{
+  "title": "ګډ شرطي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "تېر وخت له اوس سره وتړه: If I had studied, I would be a doctor now.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "Mixed conditional",
+      "meaning": "ګډ شرطي (تېر او اوس)"
+    },
+    {
+      "emoji": "⏪",
+      "term": "If I had known",
+      "meaning": "که مې له مخکې پوهېدلی وای"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Otherwise",
+      "meaning": "که نه نو"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "By now",
+      "meaning": "تر اوسه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "If I had saved money, I would be rich now.",
+          "meaning": "که مې پیسې سپمولې وای، اوس به شتمن وم."
+        },
+        {
+          "text": "If she were taller, she would have joined the team.",
+          "meaning": "که لوړه وای، ټیم ته به ور ګډه شوې وای."
+        },
+        {
+          "text": "Leave now, otherwise you will miss the bus.",
+          "meaning": "اوس ولاړ شه، که نه نو بس ته به ونه رسېږې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Mixed conditional» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "که مې له مخکې پوهېدلی وای",
+      "ګډ شرطي (تېر او اوس)",
+      "که نه نو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«که مې له مخکې پوهېدلی وای» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Otherwise",
+        "If I had known",
+        "By now"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "By now",
+      "options": [
+        "ګډ شرطي (تېر او اوس)",
+        "تر اوسه",
+        "که مې له مخکې پوهېدلی وای"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I had saved money, I would be rich now.» یعنې «که لوړه وای، ټیم ته به ور ګډه شوې وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If I had saved money, I would be rich now.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leave now, otherwise you will miss the bus.» یعنې «اوس ولاړ شه، که نه نو بس ته به ونه رسېږې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Leave now, otherwise you will miss the bus.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «که نه نو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "otherwise"
+      ]
+    }
+  ]
+}

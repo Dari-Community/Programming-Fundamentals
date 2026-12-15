@@ -1,0 +1,112 @@
+{
+  "title": "وړاندې کول (پریزنټېشن)",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "یو ښه وړاندې کول د لارې نقشه لري: پیل، بلې برخې ته تګ، لنډیز او پوښتنې.",
+  "concept": [
+    {
+      "emoji": "🎤",
+      "term": "Draw your attention to",
+      "meaning": "ستاسې پام ... ته واړوم"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "Moving on",
+      "meaning": "راځئ بلې برخې ته"
+    },
+    {
+      "emoji": "🔁",
+      "term": "To recap",
+      "meaning": "د بیا یادونې لپاره"
+    },
+    {
+      "emoji": "📊",
+      "term": "As you can see",
+      "meaning": "لکه څنګه چې وینئ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I'd like to draw your attention to this chart.",
+          "meaning": "غواړم ستاسې پام دې ګراف ته واړوم."
+        },
+        {
+          "text": "Moving on, let's look at the costs.",
+          "meaning": "راځئ بلې برخې ته: لګښتونه."
+        },
+        {
+          "text": "As you can see, sales doubled.",
+          "meaning": "لکه څنګه چې وینئ، پلور دوه چنده شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Draw your attention to» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ستاسې پام ... ته واړوم",
+      "راځئ بلې برخې ته",
+      "د بیا یادونې لپاره"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«راځئ بلې برخې ته» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "To recap",
+        "Moving on",
+        "As you can see"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "As you can see",
+      "options": [
+        "لکه څنګه چې وینئ",
+        "ستاسې پام ... ته واړوم",
+        "راځئ بلې برخې ته"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I'd like to draw your attention to this chart.» یعنې «راځئ بلې برخې ته: لګښتونه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I'd like to draw your attention to this chart.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«As you can see, sales doubled.» یعنې «لکه څنګه چې وینئ، پلور دوه چنده شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "As you can see, sales doubled.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د بیا یادونې لپاره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "to recap"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "خبرې اترې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په خبرو اترو کې دواړه خواوې یو څه ورکوي او یو څه اخلي.",
+  "concept": [
+    {
+      "emoji": "🤝",
+      "term": "Compromise",
+      "meaning": "جوړجاړی، د دواړو خواوو تېرېدنه"
+    },
+    {
+      "emoji": "↩️",
+      "term": "Counter-offer",
+      "meaning": "متقابل وړاندیز"
+    },
+    {
+      "emoji": "📜",
+      "term": "Terms",
+      "meaning": "د تړون شرطونه"
+    },
+    {
+      "emoji": "⛔",
+      "term": "Deal-breaker",
+      "meaning": "هغه شرط چې پرته له هغه هوکړه نه کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We are open to a compromise.",
+          "meaning": "موږ جوړجاړي ته چمتو یو."
+        },
+        {
+          "text": "They made a counter-offer of ten percent.",
+          "meaning": "هغوی د لسو سلنو متقابل وړاندیز وکړ."
+        },
+        {
+          "text": "Let's find a win-win solution.",
+          "meaning": "راځئ د دواړو خواوو په ګټه حل پیدا کړو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Compromise» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "متقابل وړاندیز",
+      "د تړون شرطونه",
+      "جوړجاړی، د دواړو خواوو تېرېدنه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«متقابل وړاندیز» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Terms",
+        "Deal-breaker",
+        "Counter-offer"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Deal-breaker",
+      "options": [
+        "هغه شرط چې پرته له هغه هوکړه نه کېږي",
+        "جوړجاړی، د دواړو خواوو تېرېدنه",
+        "متقابل وړاندیز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We are open to a compromise.» یعنې «هغوی د لسو سلنو متقابل وړاندیز وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We are open to a compromise.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's find a win-win solution.» یعنې «راځئ د دواړو خواوو په ګټه حل پیدا کړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Let's find a win-win solution.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د تړون شرطونه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "terms"
+      ]
+    }
+  ]
+}

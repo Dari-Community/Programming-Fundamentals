@@ -1,0 +1,112 @@
+{
+  "title": "لنډیز او پایله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د مقالې یا وینا پای باید اصلي خبره لنډه او روښانه راټوله کړي.",
+  "concept": [
+    {
+      "emoji": "🧾",
+      "term": "In summary",
+      "meaning": "په لنډه توګه"
+    },
+    {
+      "emoji": "🧮",
+      "term": "All things considered",
+      "meaning": "د ټولو شیانو په پام کې نیولو سره"
+    },
+    {
+      "emoji": "🌍",
+      "term": "On the whole",
+      "meaning": "په ټولیزه توګه"
+    },
+    {
+      "emoji": "🏁",
+      "term": "To conclude",
+      "meaning": "په پای کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "In summary, the project was a success.",
+          "meaning": "په لنډه توګه، پروژه بریالۍ وه."
+        },
+        {
+          "text": "All things considered, it was a good year.",
+          "meaning": "د ټولو شیانو په پام کې نیولو سره، ښه کال و."
+        },
+        {
+          "text": "To conclude, we need more research.",
+          "meaning": "په پای کې، نورې څېړنې ته اړتیا لرو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«In summary» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "په لنډه توګه",
+      "د ټولو شیانو په پام کې نیولو سره",
+      "په ټولیزه توګه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ټولو شیانو په پام کې نیولو سره» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "On the whole",
+        "All things considered",
+        "To conclude"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "To conclude",
+      "options": [
+        "په لنډه توګه",
+        "په پای کې",
+        "د ټولو شیانو په پام کې نیولو سره"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«In summary, the project was a success.» یعنې «د ټولو شیانو په پام کې نیولو سره، ښه کال و.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "In summary, the project was a success.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«To conclude, we need more research.» یعنې «په پای کې، نورې څېړنې ته اړتیا لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "To conclude, we need more research.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «په ټولیزه توګه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "on the whole"
+      ]
+    }
+  ]
+}

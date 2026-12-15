@@ -1,0 +1,112 @@
+{
+  "title": "حرف زدن با احتیاط",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در انگلیسی پیشرفته، نظر را نرم و با احتیاط می‌گویند: arguably، tend to، to some extent.",
+  "concept": [
+    {
+      "emoji": "🤏",
+      "term": "To some extent",
+      "meaning": "تا اندازه‌ای"
+    },
+    {
+      "emoji": "🧐",
+      "term": "Arguably",
+      "meaning": "می‌شود گفت"
+    },
+    {
+      "emoji": "📈",
+      "term": "Tend to",
+      "meaning": "معمولاً ... کردن، گرایش داشتن"
+    },
+    {
+      "emoji": "🌫️",
+      "term": "It seems that",
+      "meaning": "به نظر می‌رسد که"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "To some extent, I agree with you.",
+          "meaning": "تا اندازه‌ای با تو موافقم."
+        },
+        {
+          "text": "It seems that the plan has failed.",
+          "meaning": "به نظر می‌رسد که طرح شکست خورده است."
+        },
+        {
+          "text": "Young people tend to sleep late.",
+          "meaning": "جوان‌ها معمولاً دیر می‌خوابند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«To some extent» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تا اندازه‌ای",
+      "می‌شود گفت",
+      "معمولاً ... کردن، گرایش داشتن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌شود گفت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Tend to",
+        "Arguably",
+        "It seems that"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "It seems that",
+      "options": [
+        "به نظر می‌رسد که",
+        "تا اندازه‌ای",
+        "می‌شود گفت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«To some extent, I agree with you.» یعنی «به نظر می‌رسد که طرح شکست خورده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "To some extent, I agree with you.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Young people tend to sleep late.» یعنی «جوان‌ها معمولاً دیر می‌خوابند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Young people tend to sleep late.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «معمولاً ... کردن، گرایش داشتن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "tend to"
+      ]
+    }
+  ]
+}

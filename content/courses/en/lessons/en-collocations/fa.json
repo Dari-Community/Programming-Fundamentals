@@ -1,0 +1,112 @@
+{
+  "title": "هم‌آیی‌ها: کلمه‌هایی که با هم می‌آیند",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "انگلیسی‌زبان‌ها می‌گویند make a decision نه do a decision. این جفت‌ها را با هم یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "🗳️",
+      "term": "Make a decision",
+      "meaning": "تصمیم گرفتن"
+    },
+    {
+      "emoji": "⏰",
+      "term": "Meet a deadline",
+      "meaning": "کار را سر وقت تمام کردن"
+    },
+    {
+      "emoji": "📢",
+      "term": "Raise awareness",
+      "meaning": "آگاهی دادن"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "Take into account",
+      "meaning": "در نظر گرفتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We must make a decision today.",
+          "meaning": "باید امروز تصمیم بگیریم."
+        },
+        {
+          "text": "The team worked hard to meet the deadline.",
+          "meaning": "تیم سخت کار کرد تا کار را سر وقت تمام کند."
+        },
+        {
+          "text": "Please take the weather into account.",
+          "meaning": "لطفاً هوا را در نظر بگیر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Make a decision» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "کار را سر وقت تمام کردن",
+      "تصمیم گرفتن",
+      "آگاهی دادن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کار را سر وقت تمام کردن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Raise awareness",
+        "Take into account",
+        "Meet a deadline"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Take into account",
+      "options": [
+        "در نظر گرفتن",
+        "تصمیم گرفتن",
+        "کار را سر وقت تمام کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We must make a decision today.» یعنی «تیم سخت کار کرد تا کار را سر وقت تمام کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We must make a decision today.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Please take the weather into account.» یعنی «لطفاً هوا را در نظر بگیر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Please take the weather into account.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آگاهی دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "raise awareness"
+      ]
+    }
+  ]
+}

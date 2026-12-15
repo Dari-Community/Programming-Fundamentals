@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های چندکلمه‌ای پیشرفته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل‌هایی مثل come up with و bring about که در کار و بحث زیاد شنیده می‌شوند.",
+  "concept": [
+    {
+      "emoji": "💡",
+      "term": "Come up with",
+      "meaning": "به فکر ... رسیدن"
+    },
+    {
+      "emoji": "🔄",
+      "term": "Bring about",
+      "meaning": "باعث ... شدن"
+    },
+    {
+      "emoji": "🔎",
+      "term": "Look into",
+      "meaning": "بررسی کردن"
+    },
+    {
+      "emoji": "📤",
+      "term": "Put forward",
+      "meaning": "مطرح کردن (پیشنهاد)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "She came up with a clever idea.",
+          "meaning": "او به فکر یک ایدهٔ هوشمندانه رسید."
+        },
+        {
+          "text": "The new law brought about big changes.",
+          "meaning": "قانون تازه باعث تغییرهای بزرگ شد."
+        },
+        {
+          "text": "We will look into the problem.",
+          "meaning": "مشکل را بررسی می‌کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Come up with» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "باعث ... شدن",
+      "بررسی کردن",
+      "به فکر ... رسیدن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«باعث ... شدن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Look into",
+        "Bring about",
+        "Put forward"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Put forward",
+      "options": [
+        "به فکر ... رسیدن",
+        "باعث ... شدن",
+        "مطرح کردن (پیشنهاد)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«She came up with a clever idea.» یعنی «قانون تازه باعث تغییرهای بزرگ شد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She came up with a clever idea.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We will look into the problem.» یعنی «مشکل را بررسی می‌کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We will look into the problem.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بررسی کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "look into"
+      ]
+    }
+  ]
+}

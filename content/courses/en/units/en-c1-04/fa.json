@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: نوشتن مقاله",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Furthermore",
+        "افزون بر این"
+      ],
+      [
+        "Proponents argue",
+        "طرفداران استدلال می‌کنند"
+      ],
+      [
+        "In summary",
+        "به طور خلاصه"
+      ],
+      [
+        "Nevertheless",
+        "با این حال"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «به طور خلاصه، پروژه موفق بود.»",
+    "order": [
+      "In",
+      "summary,",
+      "the",
+      "project",
+      "was",
+      "a",
+      "success."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Nevertheless» یعنی چه؟",
+      "speak": "Nevertheless",
+      "options": [
+        "در نتیجه",
+        "با این حال",
+        "در مقابل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در مقابل» به انگلیسی کدام است؟",
+      "options": [
+        "Furthermore",
+        "In contrast",
+        "Consequently"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Critics claim» یعنی چه؟",
+      "speak": "Critics claim",
+      "options": [
+        "شواهد نشان می‌دهد",
+        "منتقدان ادعا می‌کنند",
+        "بسیاری باور دارند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بسیاری باور دارند» به انگلیسی کدام است؟",
+      "options": [
+        "Proponents argue",
+        "It is widely believed",
+        "Evidence suggests"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«All things considered» یعنی چه؟",
+      "speak": "All things considered",
+      "options": [
+        "با در نظر گرفتن همه چیز",
+        "روی هم رفته",
+        "در پایان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در پایان» به انگلیسی کدام است؟",
+      "options": [
+        "To conclude",
+        "In summary",
+        "On the whole"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«All things considered, it was a good year.» یعنی «با در نظر گرفتن همه چیز، سال خوبی بود.».",
+      "speak": "All things considered, it was a good year.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Furthermore, the cost is very low.» یعنی «قیمت‌ها بالا رفت؛ در نتیجه فروش پایین آمد.».",
+      "speak": "Furthermore, the cost is very low.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «طرفداران استدلال می‌کنند»",
+      "answer": [
+        "proponents argue"
+      ]
+    }
+  ]
+}

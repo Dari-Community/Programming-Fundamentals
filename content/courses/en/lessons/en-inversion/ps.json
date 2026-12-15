@@ -1,0 +1,112 @@
+{
+  "title": "د ټینګار لپاره اړول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په رسمي لیکنه کې له Never، Not only او Hardly وروسته مرستندوی فعل له فاعل مخکې راځي.",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "Never have I",
+      "meaning": "هېڅکله مې ... نه دي کړي"
+    },
+    {
+      "emoji": "➕",
+      "term": "Not only",
+      "meaning": "نه یوازې"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Under no circumstances",
+      "meaning": "په هېڅ صورت"
+    },
+    {
+      "emoji": "🐢",
+      "term": "Seldom",
+      "meaning": "ډېر لږ، کله ناکله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Never have I seen such a view.",
+          "meaning": "هېڅکله مې داسې منظره نه ده لیدلې."
+        },
+        {
+          "text": "Not only is it cheap, but it is also fast.",
+          "meaning": "نه یوازې ارزانه ده، بلکې چټکه هم ده."
+        },
+        {
+          "text": "Hardly had we arrived when it started to rain.",
+          "meaning": "لا رسېدلي وو چې باران پیل شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Never have I» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هېڅکله مې ... نه دي کړي",
+      "نه یوازې",
+      "په هېڅ صورت"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه یوازې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Not only",
+        "Under no circumstances",
+        "Seldom"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Seldom",
+      "options": [
+        "هېڅکله مې ... نه دي کړي",
+        "نه یوازې",
+        "ډېر لږ، کله ناکله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never have I seen such a view.» یعنې «نه یوازې ارزانه ده، بلکې چټکه هم ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Never have I seen such a view.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hardly had we arrived when it started to rain.» یعنې «لا رسېدلي وو چې باران پیل شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Hardly had we arrived when it started to rain.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «په هېڅ صورت»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "under no circumstances"
+      ]
+    }
+  ]
+}

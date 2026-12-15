@@ -1,0 +1,112 @@
+{
+  "title": "تأکید با ساختار جمله",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با What I need is... و It was ... that بخش مهم جمله را جلو بیاور.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "What I need is",
+      "meaning": "چیزی که لازم دارم ... است"
+    },
+    {
+      "emoji": "👉",
+      "term": "It was he who",
+      "meaning": "او بود که"
+    },
+    {
+      "emoji": "❗",
+      "term": "The thing is",
+      "meaning": "مسئله این است که"
+    },
+    {
+      "emoji": "💯",
+      "term": "Indeed",
+      "meaning": "در واقع، به راستی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "What I need is a quiet room.",
+          "meaning": "چیزی که لازم دارم یک اتاق آرام است."
+        },
+        {
+          "text": "It was Laila who solved the problem.",
+          "meaning": "لیلا بود که مشکل را حل کرد."
+        },
+        {
+          "text": "The thing is, we have no time.",
+          "meaning": "مسئله این است که وقت نداریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What I need is» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چیزی که لازم دارم ... است",
+      "او بود که",
+      "مسئله این است که"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«او بود که» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "It was he who",
+        "The thing is",
+        "Indeed"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Indeed",
+      "options": [
+        "در واقع، به راستی",
+        "چیزی که لازم دارم ... است",
+        "او بود که"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What I need is a quiet room.» یعنی «لیلا بود که مشکل را حل کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What I need is a quiet room.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The thing is, we have no time.» یعنی «مسئله این است که وقت نداریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The thing is, we have no time.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مسئله این است که»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "the thing is"
+      ]
+    }
+  ]
+}

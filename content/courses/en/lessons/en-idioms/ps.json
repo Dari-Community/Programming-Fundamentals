@@ -1,0 +1,112 @@
+{
+  "title": "اصطلاحات",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "اصطلاح داسې مانا لري چې له یوې یوې کلمې نه څرګندېږي، لکه the tip of the iceberg.",
+  "concept": [
+    {
+      "emoji": "🧊",
+      "term": "The tip of the iceberg",
+      "meaning": "د لوی شي یوه کوچنۍ برخه"
+    },
+    {
+      "emoji": "📄",
+      "term": "On the same page",
+      "meaning": "همفکره او همغږي"
+    },
+    {
+      "emoji": "✂️",
+      "term": "Cut corners",
+      "meaning": "بې‌پروا او ارزانه کار کول"
+    },
+    {
+      "emoji": "🎁",
+      "term": "A blessing in disguise",
+      "meaning": "هغه ښېګڼه چې په ښکاره بده ښکارېده"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "These complaints are just the tip of the iceberg.",
+          "meaning": "دا شکایتونه یوازې د لوی شي یوه کوچنۍ برخه ده."
+        },
+        {
+          "text": "Let's make sure we are on the same page.",
+          "meaning": "راځئ ډاډ ترلاسه کړو چې همفکره یو."
+        },
+        {
+          "text": "Losing that job was a blessing in disguise.",
+          "meaning": "د هغې دندې له لاسه ورکول په حقیقت کې زما په ګټه شو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«The tip of the iceberg» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د لوی شي یوه کوچنۍ برخه",
+      "همفکره او همغږي",
+      "بې‌پروا او ارزانه کار کول"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«همفکره او همغږي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "On the same page",
+        "Cut corners",
+        "A blessing in disguise"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "A blessing in disguise",
+      "options": [
+        "هغه ښېګڼه چې په ښکاره بده ښکارېده",
+        "د لوی شي یوه کوچنۍ برخه",
+        "همفکره او همغږي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«These complaints are just the tip of the iceberg.» یعنې «راځئ ډاډ ترلاسه کړو چې همفکره یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "These complaints are just the tip of the iceberg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Losing that job was a blessing in disguise.» یعنې «د هغې دندې له لاسه ورکول په حقیقت کې زما په ګټه شو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Losing that job was a blessing in disguise.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «بې‌پروا او ارزانه کار کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "cut corners"
+      ]
+    }
+  ]
+}

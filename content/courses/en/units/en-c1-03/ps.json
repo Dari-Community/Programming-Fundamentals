@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: د ژبې د خاوندانو په څېر",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Make a decision",
+        "پرېکړه کول"
+      ],
+      [
+        "The tip of the iceberg",
+        "د لوی شي یوه کوچنۍ برخه"
+      ],
+      [
+        "Come up with",
+        "د ... په فکر کې لوېدل"
+      ],
+      [
+        "Meet a deadline",
+        "کار په ټاکلي وخت بشپړول"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «هغه د یوې هوښیارې مفکورې په فکر کې ولوېده.»",
+    "order": [
+      "She",
+      "came",
+      "up",
+      "with",
+      "a",
+      "clever",
+      "idea."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Meet a deadline» څه مانا لري؟",
+      "speak": "Meet a deadline",
+      "options": [
+        "کار په ټاکلي وخت بشپړول",
+        "پوهاوی لوړول",
+        "په پام کې نیول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په پام کې نیول» په انګلیسي کوم دی؟",
+      "options": [
+        "Take into account",
+        "Make a decision",
+        "Raise awareness"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«On the same page» څه مانا لري؟",
+      "speak": "On the same page",
+      "options": [
+        "همفکره او همغږي",
+        "بې‌پروا او ارزانه کار کول",
+        "هغه ښېګڼه چې په ښکاره بده ښکارېده"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هغه ښېګڼه چې په ښکاره بده ښکارېده» په انګلیسي کوم دی؟",
+      "options": [
+        "A blessing in disguise",
+        "The tip of the iceberg",
+        "Cut corners"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bring about» څه مانا لري؟",
+      "speak": "Bring about",
+      "options": [
+        "د ... لامل کېدل",
+        "څېړل",
+        "وړاندې کول (وړاندیز)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«وړاندې کول (وړاندیز)» په انګلیسي کوم دی؟",
+      "options": [
+        "Come up with",
+        "Put forward",
+        "Look into"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«The new law brought about big changes.» یعنې «نوي قانون د لویو بدلونونو لامل شو.».",
+      "speak": "The new law brought about big changes.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«We must make a decision today.» یعنې «مهرباني وکړه هوا په پام کې ونیسه.».",
+      "speak": "We must make a decision today.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د لوی شي یوه کوچنۍ برخه»",
+      "answer": [
+        "the tip of the iceberg"
+      ]
+    }
+  ]
+}

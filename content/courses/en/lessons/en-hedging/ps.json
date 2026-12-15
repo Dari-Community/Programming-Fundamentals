@@ -1,0 +1,112 @@
+{
+  "title": "په احتیاط خبرې کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په پرمختللې انګلیسي کې نظر نرم او په احتیاط وايي: arguably، tend to، to some extent.",
+  "concept": [
+    {
+      "emoji": "🤏",
+      "term": "To some extent",
+      "meaning": "تر یوه حده"
+    },
+    {
+      "emoji": "🧐",
+      "term": "Arguably",
+      "meaning": "ویلای شو"
+    },
+    {
+      "emoji": "📈",
+      "term": "Tend to",
+      "meaning": "معمولاً ... کول، تمایل لرل"
+    },
+    {
+      "emoji": "🌫️",
+      "term": "It seems that",
+      "meaning": "داسې ښکاري چې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "To some extent, I agree with you.",
+          "meaning": "تر یوه حده درسره موافق یم."
+        },
+        {
+          "text": "It seems that the plan has failed.",
+          "meaning": "داسې ښکاري چې پلان ناکام شوی."
+        },
+        {
+          "text": "Young people tend to sleep late.",
+          "meaning": "ځوانان معمولاً ناوخته ویده کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«To some extent» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تر یوه حده",
+      "ویلای شو",
+      "معمولاً ... کول، تمایل لرل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ویلای شو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Tend to",
+        "Arguably",
+        "It seems that"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "It seems that",
+      "options": [
+        "داسې ښکاري چې",
+        "تر یوه حده",
+        "ویلای شو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«To some extent, I agree with you.» یعنې «داسې ښکاري چې پلان ناکام شوی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "To some extent, I agree with you.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Young people tend to sleep late.» یعنې «ځوانان معمولاً ناوخته ویده کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Young people tend to sleep late.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «معمولاً ... کول، تمایل لرل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "tend to"
+      ]
+    }
+  ]
+}

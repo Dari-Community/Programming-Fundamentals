@@ -1,0 +1,112 @@
+{
+  "title": "جامعه و اخلاق",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌هایی برای بحث دربارهٔ عدالت، مسئولیت و آینده.",
+  "concept": [
+    {
+      "emoji": "⚖️",
+      "term": "Inequality",
+      "meaning": "نابرابری"
+    },
+    {
+      "emoji": "♻️",
+      "term": "Sustainable",
+      "meaning": "پایدار"
+    },
+    {
+      "emoji": "🧭",
+      "term": "Ethical",
+      "meaning": "اخلاقی"
+    },
+    {
+      "emoji": "🧾",
+      "term": "Accountability",
+      "meaning": "پاسخ‌گویی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Inequality between cities and villages is growing.",
+          "meaning": "نابرابری میان شهرها و روستاها بیشتر می‌شود."
+        },
+        {
+          "text": "We need a sustainable way to use water.",
+          "meaning": "به روشی پایدار برای استفاده از آب نیاز داریم."
+        },
+        {
+          "text": "Leaders must accept accountability.",
+          "meaning": "رهبران باید پاسخ‌گو باشند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Inequality» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نابرابری",
+      "پایدار",
+      "اخلاقی"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پایدار» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ethical",
+        "Sustainable",
+        "Accountability"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Accountability",
+      "options": [
+        "نابرابری",
+        "پایدار",
+        "پاسخ‌گویی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Inequality between cities and villages is growing.» یعنی «به روشی پایدار برای استفاده از آب نیاز داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Inequality between cities and villages is growing.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Leaders must accept accountability.» یعنی «رهبران باید پاسخ‌گو باشند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Leaders must accept accountability.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «اخلاقی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ethical"
+      ]
+    }
+  ]
+}

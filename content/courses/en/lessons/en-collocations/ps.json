@@ -1,0 +1,112 @@
+{
+  "title": "همځایي: هغه کلمې چې یو ځای راځي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "انګلیسي ویونکي وايي make a decision نه do a decision. دا جوړې یو ځای زده کړه.",
+  "concept": [
+    {
+      "emoji": "🗳️",
+      "term": "Make a decision",
+      "meaning": "پرېکړه کول"
+    },
+    {
+      "emoji": "⏰",
+      "term": "Meet a deadline",
+      "meaning": "کار په ټاکلي وخت بشپړول"
+    },
+    {
+      "emoji": "📢",
+      "term": "Raise awareness",
+      "meaning": "پوهاوی لوړول"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "Take into account",
+      "meaning": "په پام کې نیول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We must make a decision today.",
+          "meaning": "باید نن پرېکړه وکړو."
+        },
+        {
+          "text": "The team worked hard to meet the deadline.",
+          "meaning": "ټیم ډېر کار وکړ چې کار په ټاکلي وخت بشپړ کړي."
+        },
+        {
+          "text": "Please take the weather into account.",
+          "meaning": "مهرباني وکړه هوا په پام کې ونیسه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Make a decision» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کار په ټاکلي وخت بشپړول",
+      "پرېکړه کول",
+      "پوهاوی لوړول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کار په ټاکلي وخت بشپړول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Raise awareness",
+        "Take into account",
+        "Meet a deadline"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Take into account",
+      "options": [
+        "په پام کې نیول",
+        "پرېکړه کول",
+        "کار په ټاکلي وخت بشپړول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We must make a decision today.» یعنې «ټیم ډېر کار وکړ چې کار په ټاکلي وخت بشپړ کړي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We must make a decision today.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Please take the weather into account.» یعنې «مهرباني وکړه هوا په پام کې ونیسه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Please take the weather into account.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پوهاوی لوړول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "raise awareness"
+      ]
+    }
+  ]
+}
