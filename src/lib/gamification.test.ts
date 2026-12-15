@@ -284,6 +284,29 @@ describe("finishing a run in the store (anti-exploit)", () => {
     useStore.getState().checkAchievements();
     expect(gemsOf(useStore.getState())).toBe(g);
   });
+  it("counts a data science lesson toward the daily lesson quests and the data science quest", () => {
+    useStore.setState({ course: "ds" });
+    useStore.getState().finishRun(run({ sessionId: "ds1", itemId: "ds-what", course: "ds" }));
+    const d = dailyOf(useStore.getState());
+    expect(d.lessons).toBe(1);
+    expect(d.ds).toBe(1);
+    expect(d.code).toBe(0);
+    expect(d.quests.every((id) => !questById(id)?.only || questById(id)!.only!.includes("ds"))).toBe(true);
+  });
+  it("swaps a quest for another course after a course switch, but keeps claimed ones", () => {
+    useStore.getState().ensureQuests();
+    const d = dailyOf(useStore.getState());
+    useStore.setState({ daily: { ...d, quests: ["d-code1", "d-xp50", "d-combo5"] } });
+    useStore.getState().setCourse("ds");
+    const q = dailyOf(useStore.getState()).quests;
+    expect(q).toHaveLength(3);
+    expect(q).not.toContain("d-code1");
+    expect(q).toContain("d-xp50");
+    expect(new Set(q.map((id) => questById(id)!.metric)).size).toBe(3);
+    useStore.setState({ daily: { ...dailyOf(useStore.getState()), quests: ["d-code1", "d-xp50", "d-combo5"], claimed: ["d-code1"] } });
+    useStore.getState().setCourse("en");
+    expect(dailyOf(useStore.getState()).quests).toContain("d-code1");
+  });
   it("claims a quest once and only when it is done", () => {
     useStore.getState().ensureQuests();
     const ids = dailyOf(useStore.getState()).quests;

@@ -2,7 +2,7 @@
 import type { CourseId } from "../content/schema";
 import { hash } from "./text";
 
-export type Metric = "lessons" | "xp" | "correct" | "words" | "combo" | "code" | "perfect" | "days";
+export type Metric = "lessons" | "xp" | "correct" | "words" | "combo" | "code" | "ds" | "perfect" | "days";
 export interface Quest { id: string; metric: Metric; target: number; xp: number; gems: number; only?: CourseId[] }
 
 export const DAILY_POOL: readonly Quest[] = [
@@ -16,6 +16,8 @@ export const DAILY_POOL: readonly Quest[] = [
   { id: "d-combo5", metric: "combo", target: 5, xp: 10, gems: 6 },
   { id: "d-combo10", metric: "combo", target: 10, xp: 15, gems: 10 },
   { id: "d-code1", metric: "code", target: 1, xp: 10, gems: 5, only: ["code"] },
+  { id: "d-ds1", metric: "ds", target: 1, xp: 10, gems: 5, only: ["ds"] },
+  { id: "d-ds2", metric: "ds", target: 2, xp: 15, gems: 8, only: ["ds"] },
   { id: "d-perfect1", metric: "perfect", target: 1, xp: 10, gems: 6 },
 ];
 export const WEEKLY_POOL: readonly Quest[] = [
@@ -36,6 +38,17 @@ export function pickQuests(pool: readonly Quest[], key: string, course: CourseId
   const out: Quest[] = [];
   for (const q of ranked) if (out.length < n && !out.some((x) => x.metric === q.metric)) out.push(q);
   return out.map((q) => q.id);
+}
+
+/** Today's quests fit for this course: a quest only for another course (picked before the learner switched)
+ *  is swapped for a fitting one, unless it was already claimed. */
+export function fitQuests(pool: readonly Quest[], ids: readonly string[], claimed: readonly string[], key: string, course: CourseId, n: number): string[] {
+  const wrong = (id: string) => { const q = questById(id); return !!q?.only && !q.only.includes(course) && !claimed.includes(id); };
+  if (!ids.some(wrong)) return [...ids];
+  const keep = ids.filter((id) => !wrong(id));
+  const metrics = new Set(keep.map((id) => questById(id)?.metric));
+  const fresh = pickQuests(pool.filter((q) => !metrics.has(q.metric) && !keep.includes(q.id)), key, course, n - keep.length);
+  return [...keep, ...fresh];
 }
 
 export const questById = (id: string) => DAILY_POOL.find((q) => q.id === id) ?? WEEKLY_POOL.find((q) => q.id === id);

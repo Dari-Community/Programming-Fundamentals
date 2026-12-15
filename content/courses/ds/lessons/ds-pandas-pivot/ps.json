@@ -1,0 +1,84 @@
+{
+  "title": "محوري جدول: pivot_table",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "pivot_table یو اوږد جدول په داسې لنډ جدول اړوي چې کرښه یې یوه ډله او ستن یې بله ډله وي.",
+  "concept": [
+    {
+      "emoji": "🧭",
+      "term": "pivot_table",
+      "meaning": "لنډ جدول چې یوه ډله په کرښو او بله ډله په ستنو کې وي"
+    },
+    {
+      "emoji": "🧾",
+      "term": "aggfunc",
+      "meaning": "هغه فنکشن چې د جدول خونې ډکوي، لکه sum یا mean"
+    },
+    {
+      "emoji": "✖️",
+      "term": "crosstab",
+      "meaning": "د دوو ډلییزو ستنو د ګډون شمېرل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د ښار او میاشتې له مخې پلور",
+      "text": "یو جدول لرې چې ښار، میاشت او پلور ستنې لري. په pivot_table هر ښار یوه کرښه او هره میاشت یوه ستن کېږي او په هره خونه کې د پلور مجموعه کښېني.",
+      "exampleTitle": "ګامونه",
+      "steps": [
+        "د کرښو ستن وټاکه: index",
+        "د ستنو ستن وټاکه: columns",
+        "د ارزښت ستن وټاکه: values",
+        "د لنډیز فنکشن کېږده: aggfunc"
+      ]
+    },
+    {
+      "title": "کوډ",
+      "text": "crosstab د pivot_table په څېر دی، خو یوازې شمېري: لکه په هر ټولګي کې څو هلکان او څو نجونې دي.",
+      "exampleTitle": "دوه بېلګې",
+      "steps": [
+        "df.pivot_table(index=\"city\", columns=\"month\", values=\"sales\", aggfunc=\"sum\")",
+        "pd.crosstab(df[\"class\"], df[\"gender\"])"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په pivot_table کې کوم پارامټر وايي چې خونې په جمع ډکې شي که په اوسط؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "aggfunc",
+      "index",
+      "columns"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "crosstab د دوو ډلییزو ستنو د هر ګډون شمېر شمېري.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "غواړو هر ښار یوه کرښه وي. د ښار نوم کوم پارامټر ته ورکوو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "values",
+        "aggfunc",
+        "index"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "pivot_table اصلي ډېټا پاکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}
