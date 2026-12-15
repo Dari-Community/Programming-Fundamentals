@@ -1,0 +1,112 @@
+{
+  "title": "غواړم او واخله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په ادب سره یو شی وغواړه، ورکړه یې او واخله یې.",
+  "concept": [
+    {
+      "emoji": "🙏",
+      "term": "I would like",
+      "meaning": "غواړم (په ادب)"
+    },
+    {
+      "emoji": "🎁",
+      "term": "Give",
+      "meaning": "ورکول"
+    },
+    {
+      "emoji": "✋",
+      "term": "Take",
+      "meaning": "اخیستل"
+    },
+    {
+      "emoji": "🤲",
+      "term": "Here you are",
+      "meaning": "دا واخله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I would like some water.",
+          "meaning": "لږې اوبه غواړم."
+        },
+        {
+          "text": "Give me the pen, please.",
+          "meaning": "مهرباني وکړه قلم راکړه."
+        },
+        {
+          "text": "Here you are.",
+          "meaning": "دا واخله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I would like» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ورکول",
+      "اخیستل",
+      "غواړم (په ادب)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ورکول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Take",
+        "Give",
+        "Here you are"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Here you are",
+      "options": [
+        "دا واخله",
+        "غواړم (په ادب)",
+        "ورکول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I would like some water.» یعنې «مهرباني وکړه قلم راکړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I would like some water.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Here you are.» یعنې «دا واخله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Here you are.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «اخیستل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "take"
+      ]
+    }
+  ]
+}

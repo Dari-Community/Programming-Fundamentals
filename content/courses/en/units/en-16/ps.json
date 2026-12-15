@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: زه یم، ته یې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "I",
+        "زه"
+      ],
+      [
+        "Am",
+        "یم"
+      ],
+      [
+        "Are you",
+        "ایا ته یې"
+      ],
+      [
+        "An apple",
+        "یوه مڼه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زه یوه هګۍ خورم.»",
+    "order": [
+      "I",
+      "eat",
+      "an",
+      "egg."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«You» څه مانا لري؟",
+      "speak": "You",
+      "options": [
+        "هغه (نارینه)",
+        "هغه (ښځینه)",
+        "ته"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هغه (ښځینه)» په انګلیسي کوم دی؟",
+      "options": [
+        "She",
+        "I",
+        "He"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Is» څه مانا لري؟",
+      "speak": "Is",
+      "options": [
+        "یاست",
+        "موږ",
+        "دی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Not» څه مانا لري؟",
+      "speak": "Not",
+      "options": [
+        "نه، نه دی",
+        "هغوی",
+        "سم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«سم» په انګلیسي کوم دی؟",
+      "options": [
+        "Are you",
+        "Right",
+        "They"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«A cat» څه مانا لري؟",
+      "speak": "A cat",
+      "options": [
+        "یوه پیشو",
+        "هماغه (ټاکلی)",
+        "یوه هګۍ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is a cat.» یعنې «دا یوه پیشو ده.».",
+      "speak": "This is a cat.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is my brother.» یعنې «ته زما ملګری یې.».",
+      "speak": "He is my brother.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ایا ته یې»",
+      "answer": [
+        "are you"
+      ]
+    }
+  ]
+}

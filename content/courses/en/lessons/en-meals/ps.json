@@ -1,0 +1,112 @@
+{
+  "title": "سهارنی، غرمه، ماښامنی",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ورځې ډوډۍ او د خوندور خوراک لپاره یوه کلمه.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "Breakfast",
+      "meaning": "سهارنی"
+    },
+    {
+      "emoji": "🍛",
+      "term": "Lunch",
+      "meaning": "د غرمې ډوډۍ"
+    },
+    {
+      "emoji": "🍲",
+      "term": "Dinner",
+      "meaning": "د ماښام ډوډۍ"
+    },
+    {
+      "emoji": "😋",
+      "term": "Delicious",
+      "meaning": "خوندور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We eat breakfast at seven.",
+          "meaning": "موږ په اوو بجو سهارنی خورو."
+        },
+        {
+          "text": "Lunch is ready.",
+          "meaning": "د غرمې ډوډۍ چمتو ده."
+        },
+        {
+          "text": "This rice is delicious.",
+          "meaning": "دا وریجې خوندورې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Breakfast» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سهارنی",
+      "د غرمې ډوډۍ",
+      "د ماښام ډوډۍ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د غرمې ډوډۍ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Dinner",
+        "Lunch",
+        "Delicious"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Delicious",
+      "options": [
+        "سهارنی",
+        "د غرمې ډوډۍ",
+        "خوندور"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«We eat breakfast at seven.» یعنې «د غرمې ډوډۍ چمتو ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We eat breakfast at seven.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This rice is delicious.» یعنې «دا وریجې خوندورې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "This rice is delicious.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د ماښام ډوډۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "dinner"
+      ]
+    }
+  ]
+}

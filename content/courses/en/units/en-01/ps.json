@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "د ۱ برخې بیاکتنه",
+    "title": "بیاکتنه: سلام او پېژندنه",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
         "Hello",
         "سلام"
-      ],
-      [
-        "Good morning",
-        "سهار مو پخیر"
       ],
       [
         "I am",
@@ -18,14 +14,18 @@
       [
         "How are you?",
         "څنګه یې؟"
+      ],
+      [
+        "Afghanistan",
+        "افغانستان"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زما نوم ګلناز دی.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه له افغانستانه یم.»",
     "order": [
-      "My",
-      "name",
-      "is",
-      "Gulnaz."
+      "I",
+      "am",
+      "from",
+      "Afghanistan."
     ]
   },
   "exam": [
@@ -34,21 +34,21 @@
       "prompt": "«Good morning» څه مانا لري؟",
       "speak": "Good morning",
       "options": [
-        "سهار مو پخیر",
         "مننه",
+        "سهار مو پخیر",
         "په مخه دې ښه"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«په مخه دې ښه» په انګلیسي کوم دی؟",
       "options": [
-        "Good morning",
-        "Goodbye",
-        "Thank you"
+        "Hello",
+        "Thank you",
+        "Goodbye"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -56,18 +56,8 @@
       "speak": "My name is",
       "options": [
         "زه د … یم",
-        "زما نوم … دی",
-        "ستا په لیدو خوښ شوم"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«ستا په لیدو خوښ شوم» په انګلیسي کوم دی؟",
-      "options": [
-        "My name is",
-        "I am from",
-        "Nice to meet you"
+        "ستا په لیدو خوښ شوم",
+        "زما نوم … دی"
       ],
       "answer": 2
     },
@@ -86,17 +76,34 @@
       "type": "mcq",
       "prompt": "«ستړی» په انګلیسي کوم دی؟",
       "options": [
+        "How are you?",
         "Tired",
-        "I am fine",
         "Good"
       ],
-      "answer": 0
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Country» څه مانا لري؟",
+      "speak": "Country",
+      "options": [
+        "ښار",
+        "ژبه",
+        "هېواد"
+      ],
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«Nice to meet you, Aryan.» یعنې «ستا په لیدو خوښ شوم، آرین.».",
-      "speak": "Nice to meet you, Aryan.",
+      "prompt": "«Where are you from?» یعنې «ته له کومه ځایه یې؟».",
+      "speak": "Where are you from?",
       "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hello, Ali!» یعنې «ډېره مننه.».",
+      "speak": "Hello, Ali!",
+      "answer": false
     },
     {
       "type": "fill",

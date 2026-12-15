@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "مرور بخش ۱۰",
+    "title": "مرور: کار و شغل",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
         "Engineer",
         "انجنیر"
-      ],
-      [
-        "Farmer",
-        "دهقان"
       ],
       [
         "Work",
@@ -18,14 +14,19 @@
       [
         "Meeting",
         "جلسه"
+      ],
+      [
+        "Farmer",
+        "دهقان"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من هر روز کار می‌کنم.»",
+    "orderTitle": "این جمله را بساز: «جلسه ساعت ده است.»",
     "order": [
-      "I",
-      "work",
-      "every",
-      "day."
+      "The",
+      "meeting",
+      "is",
+      "at",
+      "ten."
     ]
   },
   "exam": [
@@ -44,11 +45,11 @@
       "type": "mcq",
       "prompt": "«آشپز» به انگلیسی کدام است؟",
       "options": [
-        "Farmer",
-        "Cook",
-        "Driver"
+        "Engineer",
+        "Driver",
+        "Cook"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -65,44 +66,50 @@
       "type": "mcq",
       "prompt": "«شروع کردن» به انگلیسی کدام است؟",
       "options": [
-        "Help",
-        "Make",
-        "Start"
+        "Start",
+        "Work",
+        "Make"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Email» یعنی چه؟",
       "speak": "Email",
       "options": [
+        "ایمیل",
         "تیلفون",
-        "وظیفه",
-        "ایمیل"
+        "وظیفه"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«وظیفه» به انگلیسی کدام است؟",
       "options": [
         "Job",
-        "Email",
+        "Meeting",
         "Phone"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«We start at eight.» یعنی «ما ساعت هشت شروع می‌کنیم.».",
-      "speak": "We start at eight.",
+      "prompt": "«Send me an email.» یعنی «برایم ایمیل بفرست.».",
+      "speak": "Send me an email.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«My father is a farmer.» یعنی «دریور این‌جاست.».",
+      "speak": "My father is a farmer.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «جلسه»",
+      "prompt": "به انگلیسی بنویس: «کار کردن»",
       "answer": [
-        "meeting"
+        "work"
       ]
     }
   ]

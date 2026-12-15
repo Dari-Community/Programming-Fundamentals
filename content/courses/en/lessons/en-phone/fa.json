@@ -1,0 +1,112 @@
+{
+  "title": "تلفن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "زنگ زدن، پیام، عکس و ویدیو.",
+  "concept": [
+    {
+      "emoji": "📞",
+      "term": "Call",
+      "meaning": "زنگ زدن"
+    },
+    {
+      "emoji": "✉️",
+      "term": "Message",
+      "meaning": "پیام"
+    },
+    {
+      "emoji": "📷",
+      "term": "Photo",
+      "meaning": "عکس"
+    },
+    {
+      "emoji": "🎬",
+      "term": "Video",
+      "meaning": "ویدیو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Call me tonight.",
+          "meaning": "امشب به من زنگ بزن."
+        },
+        {
+          "text": "I sent you a message.",
+          "meaning": "برایت یک پیام فرستادم."
+        },
+        {
+          "text": "Look at this photo.",
+          "meaning": "به این عکس نگاه کن."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Call» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پیام",
+      "زنگ زدن",
+      "عکس"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پیام» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Photo",
+        "Message",
+        "Video"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Video",
+      "options": [
+        "زنگ زدن",
+        "پیام",
+        "ویدیو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Call me tonight.» یعنی «برایت یک پیام فرستادم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Call me tonight.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Look at this photo.» یعنی «به این عکس نگاه کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Look at this photo.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «عکس»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "photo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "ساده حال",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "تل‌پاتې کارونه: I live، she speaks؛ د he او she لپاره یو s ورزیات کړه.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "Live",
+      "meaning": "اوسېدل"
+    },
+    {
+      "emoji": "💬",
+      "term": "Speak",
+      "meaning": "خبرې کول"
+    },
+    {
+      "emoji": "📖",
+      "term": "Study",
+      "meaning": "زده کړه کول"
+    },
+    {
+      "emoji": "💚",
+      "term": "Like",
+      "meaning": "خوښول"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I live in Kabul.",
+          "meaning": "زه په کابل کې اوسېږم."
+        },
+        {
+          "text": "She speaks Pashto.",
+          "meaning": "هغه پښتو خبرې کوي."
+        },
+        {
+          "text": "He studies English.",
+          "meaning": "هغه انګلیسي زده کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Live» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خبرې کول",
+      "زده کړه کول",
+      "اوسېدل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خبرې کول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Study",
+        "Speak",
+        "Like"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Like",
+      "options": [
+        "خوښول",
+        "اوسېدل",
+        "خبرې کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I live in Kabul.» یعنې «هغه پښتو خبرې کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I live in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He studies English.» یعنې «هغه انګلیسي زده کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "He studies English.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «زده کړه کول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "study"
+      ]
+    }
+  ]
+}

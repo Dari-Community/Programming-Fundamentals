@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۱۱ برخې بیاکتنه",
+    "title": "بیاکتنه: څاروي او طبیعت",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,8 +8,8 @@
         "پیشو"
       ],
       [
-        "Dog",
-        "سپی"
+        "Sheep",
+        "پسه"
       ],
       [
         "Mountain",
@@ -18,15 +18,18 @@
       [
         "Big",
         "لوی"
+      ],
+      [
+        "Long",
+        "اوږد"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «برفي په غرونو کې اوسېږي.»",
+    "orderTitle": "دا جمله جوړه کړه: «د هغې ویښتان اوږده دي.»",
     "order": [
-      "Barfi",
-      "lives",
-      "in",
-      "the",
-      "mountains."
+      "Her",
+      "hair",
+      "is",
+      "long."
     ]
   },
   "exam": [
@@ -45,11 +48,22 @@
       "type": "mcq",
       "prompt": "«مرغه» په انګلیسي کوم دی؟",
       "options": [
-        "Dog",
         "Bird",
+        "Cat",
         "Horse"
       ],
-      "answer": 1
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Cow» څه مانا لري؟",
+      "speak": "Cow",
+      "options": [
+        "غوا",
+        "چرګه",
+        "وزه"
+      ],
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -57,16 +71,16 @@
       "speak": "River",
       "options": [
         "ونه",
-        "سیند",
-        "ګل"
+        "ګل",
+        "سیند"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«ګل» په انګلیسي کوم دی؟",
       "options": [
-        "River",
+        "Mountain",
         "Tree",
         "Flower"
       ],
@@ -78,32 +92,49 @@
       "speak": "Small",
       "options": [
         "چټک",
-        "پیاوړی",
-        "کوچنی"
+        "کوچنی",
+        "پیاوړی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Short» څه مانا لري؟",
+      "speak": "Short",
+      "options": [
+        "خلاص",
+        "لنډ",
+        "بند"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«بند» په انګلیسي کوم دی؟",
+      "options": [
+        "Long",
+        "Open",
+        "Closed"
       ],
       "answer": 2
     },
     {
-      "type": "mcq",
-      "prompt": "«پیاوړی» په انګلیسي کوم دی؟",
-      "options": [
-        "Strong",
-        "Small",
-        "Fast"
-      ],
-      "answer": 0
-    },
-    {
       "type": "tf",
-      "prompt": "«This flower is beautiful.» یعنې «دا ګل ښکلی دی.».",
-      "speak": "This flower is beautiful.",
+      "prompt": "«The shop is closed.» یعنې «دوکان بند دی.».",
+      "speak": "The shop is closed.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«The cat is sleeping.» یعنې «آسونه چټک منډې وهي.».",
+      "speak": "The cat is sleeping.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «لوی»",
+      "prompt": "په انګلیسي یې ولیکه: «غر»",
       "answer": [
-        "big"
+        "mountain"
       ]
     }
   ]

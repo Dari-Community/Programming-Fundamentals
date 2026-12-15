@@ -1,0 +1,112 @@
+{
+  "title": "There is و There are",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو در یک جا چه چیزی هست.",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "There is",
+      "meaning": "هست (یکی)"
+    },
+    {
+      "emoji": "📚",
+      "term": "There are",
+      "meaning": "هستند (چندتا)"
+    },
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "چوکی"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Table",
+      "meaning": "میز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "There is a chair in the room.",
+          "meaning": "در اتاق یک چوکی هست."
+        },
+        {
+          "text": "There are three books.",
+          "meaning": "سه کتاب هست."
+        },
+        {
+          "text": "The cat is on the table.",
+          "meaning": "پشک روی میز است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«There is» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هستند (چندتا)",
+      "هست (یکی)",
+      "چوکی"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هستند (چندتا)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Chair",
+        "There are",
+        "Table"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Table",
+      "options": [
+        "میز",
+        "هست (یکی)",
+        "هستند (چندتا)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«There is a chair in the room.» یعنی «سه کتاب هست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "There is a chair in the room.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is on the table.» یعنی «پشک روی میز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The cat is on the table.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چوکی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "chair"
+      ]
+    }
+  ]
+}

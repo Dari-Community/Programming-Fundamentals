@@ -1,0 +1,112 @@
+{
+  "title": "نه کوم، تل، هېڅکله",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له don't او doesn't سره منفي جوړه کړه او ووایه چې یو کار څومره کوې.",
+  "concept": [
+    {
+      "emoji": "🚫",
+      "term": "Don't",
+      "meaning": "نه کوم"
+    },
+    {
+      "emoji": "⛔",
+      "term": "Doesn't",
+      "meaning": "نه کوي"
+    },
+    {
+      "emoji": "♾️",
+      "term": "Always",
+      "meaning": "تل"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "Never",
+      "meaning": "هېڅکله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I don't like coffee.",
+          "meaning": "زه قهوه نه خوښوم."
+        },
+        {
+          "text": "She doesn't eat meat.",
+          "meaning": "هغه غوښه نه خوري."
+        },
+        {
+          "text": "I always drink tea.",
+          "meaning": "زه تل چای څښم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Don't» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نه کوم",
+      "نه کوي",
+      "تل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نه کوي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Doesn't",
+        "Always",
+        "Never"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Never",
+      "options": [
+        "هېڅکله",
+        "نه کوم",
+        "نه کوي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't like coffee.» یعنې «هغه غوښه نه خوري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I don't like coffee.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I always drink tea.» یعنې «زه تل چای څښم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I always drink tea.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "always"
+      ]
+    }
+  ]
+}

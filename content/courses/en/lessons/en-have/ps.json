@@ -1,0 +1,112 @@
+{
+  "title": "لرم او لري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له have او has سره ووایه چې څوک څه لري.",
+  "concept": [
+    {
+      "emoji": "🤲",
+      "term": "Have",
+      "meaning": "لرل"
+    },
+    {
+      "emoji": "☝️",
+      "term": "Has",
+      "meaning": "لري"
+    },
+    {
+      "emoji": "👨",
+      "term": "Uncle",
+      "meaning": "تره"
+    },
+    {
+      "emoji": "👩",
+      "term": "Aunt",
+      "meaning": "ترور"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have a sister.",
+          "meaning": "زه یوه خور لرم."
+        },
+        {
+          "text": "He has a new bag.",
+          "meaning": "هغه یو نوی بکس لري."
+        },
+        {
+          "text": "My uncle has a car.",
+          "meaning": "تره مې موټر لري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Have» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لرل",
+      "لري",
+      "تره"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لري» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Has",
+        "Uncle",
+        "Aunt"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Aunt",
+      "options": [
+        "لرل",
+        "ترور",
+        "لري"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a sister.» یعنې «هغه یو نوی بکس لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have a sister.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My uncle has a car.» یعنې «تره مې موټر لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My uncle has a car.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تره»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "uncle"
+      ]
+    }
+  ]
+}

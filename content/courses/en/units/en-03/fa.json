@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۳",
+    "title": "مرور: خانواده و خانه",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,24 +8,31 @@
         "مادر"
       ],
       [
-        "Father",
-        "پدر"
+        "Have",
+        "داشتن"
       ],
       [
         "House",
         "خانه"
       ],
       [
-        "This",
-        "این"
+        "Kitchen",
+        "آشپزخانه"
+      ],
+      [
+        "There is",
+        "هست (یکی)"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «لطفاً دروازه را باز کن.»",
+    "orderTitle": "این جمله را بساز: «در اتاق یک چوکی هست.»",
     "order": [
-      "Open",
+      "There",
+      "is",
+      "a",
+      "chair",
+      "in",
       "the",
-      "door,",
-      "please."
+      "room."
     ]
   },
   "exam": [
@@ -44,7 +51,7 @@
       "type": "mcq",
       "prompt": "«خواهر» به انگلیسی کدام است؟",
       "options": [
-        "Father",
+        "Mother",
         "Sister",
         "Brother"
       ],
@@ -52,20 +59,31 @@
     },
     {
       "type": "mcq",
+      "prompt": "«Has» یعنی چه؟",
+      "speak": "Has",
+      "options": [
+        "دارد",
+        "کاکا",
+        "خاله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
       "prompt": "«Door» یعنی چه؟",
       "speak": "Door",
       "options": [
         "کلکین",
-        "دروازه",
-        "بستر"
+        "بستر",
+        "دروازه"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«بستر» به انگلیسی کدام است؟",
       "options": [
-        "Door",
+        "House",
         "Window",
         "Bed"
       ],
@@ -73,36 +91,53 @@
     },
     {
       "type": "mcq",
-      "prompt": "«That» یعنی چه؟",
-      "speak": "That",
+      "prompt": "«Bathroom» یعنی چه؟",
+      "speak": "Bathroom",
       "options": [
-        "بله",
-        "نه",
-        "آن"
+        "اتاق خواب",
+        "باغچه",
+        "تشناب"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«نه» به انگلیسی کدام است؟",
+      "prompt": "«There are» یعنی چه؟",
+      "speak": "There are",
       "options": [
-        "No",
-        "That",
-        "Yes"
+        "چوکی",
+        "هستند (چندتا)",
+        "میز"
       ],
-      "answer": 0
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«میز» به انگلیسی کدام است؟",
+      "options": [
+        "There is",
+        "Chair",
+        "Table"
+      ],
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«The window is open.» یعنی «کلکین باز است.».",
-      "speak": "The window is open.",
+      "prompt": "«There are three books.» یعنی «سه کتاب هست.».",
+      "speak": "There are three books.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«This is my mother.» یعنی «خواهرم معلم است.».",
+      "speak": "This is my mother.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «این»",
+      "prompt": "به انگلیسی بنویس: «خانه»",
       "answer": [
-        "this"
+        "house"
       ]
     }
   ]

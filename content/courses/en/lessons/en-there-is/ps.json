@@ -1,0 +1,112 @@
+{
+  "title": "There is او There are",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې په یو ځای کې څه شته.",
+  "concept": [
+    {
+      "emoji": "📍",
+      "term": "There is",
+      "meaning": "شته (یو)"
+    },
+    {
+      "emoji": "📚",
+      "term": "There are",
+      "meaning": "شته (څو)"
+    },
+    {
+      "emoji": "🪑",
+      "term": "Chair",
+      "meaning": "څوکۍ"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Table",
+      "meaning": "مېز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "There is a chair in the room.",
+          "meaning": "په کوټه کې یوه څوکۍ شته."
+        },
+        {
+          "text": "There are three books.",
+          "meaning": "درې کتابونه شته."
+        },
+        {
+          "text": "The cat is on the table.",
+          "meaning": "پیشو پر مېز ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«There is» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "شته (څو)",
+      "شته (یو)",
+      "څوکۍ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شته (څو)» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Chair",
+        "There are",
+        "Table"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Table",
+      "options": [
+        "مېز",
+        "شته (یو)",
+        "شته (څو)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«There is a chair in the room.» یعنې «درې کتابونه شته.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "There is a chair in the room.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is on the table.» یعنې «پیشو پر مېز ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The cat is on the table.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «څوکۍ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "chair"
+      ]
+    }
+  ]
+}

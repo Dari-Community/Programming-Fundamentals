@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۴ برخې بیاکتنه",
+    "title": "بیاکتنه: خواړه او بازار",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,23 +8,32 @@
         "ډوډۍ"
       ],
       [
-        "Water",
-        "اوبه"
+        "Milk",
+        "شیدې"
       ],
       [
         "Apple",
         "مڼه"
       ],
       [
+        "Potato",
+        "کچالو"
+      ],
+      [
+        "Breakfast",
+        "سهارنی"
+      ],
+      [
         "Money",
         "پیسې"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «انګور خواږه دي.»",
+    "orderTitle": "دا جمله جوړه کړه: «دا په څو دی؟»",
     "order": [
-      "Grapes",
-      "are",
-      "sweet."
+      "How",
+      "much",
+      "is",
+      "this?"
     ]
   },
   "exam": [
@@ -33,19 +42,30 @@
       "prompt": "«Water» څه مانا لري؟",
       "speak": "Water",
       "options": [
-        "اوبه",
         "چای",
-        "وریجې"
+        "وریجې",
+        "اوبه"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«وریجې» په انګلیسي کوم دی؟",
       "options": [
-        "Water",
-        "Rice",
-        "Tea"
+        "Bread",
+        "Tea",
+        "Rice"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Juice» څه مانا لري؟",
+      "speak": "Juice",
+      "options": [
+        "قهوه",
+        "د مېوو اوبه",
+        "بوره"
       ],
       "answer": 1
     },
@@ -55,53 +75,81 @@
       "speak": "Grapes",
       "options": [
         "هندوانه",
-        "انګور",
-        "کېله"
+        "کېله",
+        "انګور"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«کېله» په انګلیسي کوم دی؟",
       "options": [
-        "Grapes",
-        "Watermelon",
-        "Banana"
+        "Apple",
+        "Banana",
+        "Watermelon"
       ],
-      "answer": 2
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Tomato» څه مانا لري؟",
+      "speak": "Tomato",
+      "options": [
+        "رومي بانجان",
+        "پیاز",
+        "ګازره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Lunch» څه مانا لري؟",
+      "speak": "Lunch",
+      "options": [
+        "د غرمې ډوډۍ",
+        "د ماښام ډوډۍ",
+        "خوندور"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوندور» په انګلیسي کوم دی؟",
+      "options": [
+        "Breakfast",
+        "Delicious",
+        "Dinner"
+      ],
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«How much?» څه مانا لري؟",
       "speak": "How much?",
       "options": [
+        "څومره؟",
         "اخیستل",
-        "دوکان",
-        "څومره؟"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«دوکان» په انګلیسي کوم دی؟",
-      "options": [
-        "Shop",
-        "How much?",
-        "Buy"
+        "دوکان"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Two bananas, please.» یعنې «دوه کېلې، مهرباني.».",
-      "speak": "Two bananas, please.",
+      "prompt": "«I want to buy bread.» یعنې «غواړم ډوډۍ واخلم.».",
+      "speak": "I want to buy bread.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I want water, please.» یعنې «ډوډۍ ګرمه ده.».",
+      "speak": "I want water, please.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «پیسې»",
+      "prompt": "په انګلیسي یې ولیکه: «کچالو»",
       "answer": [
-        "money"
+        "potato"
       ]
     }
   ]

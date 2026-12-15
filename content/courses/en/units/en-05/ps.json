@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۵ برخې بیاکتنه",
+    "title": "بیاکتنه: ورځ او وخت",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,24 +8,25 @@
         "نن"
       ],
       [
-        "Tomorrow",
-        "سبا"
-      ],
-      [
-        "Eat",
-        "خوړل"
+        "Month",
+        "میاشت"
       ],
       [
         "Time",
         "وخت"
+      ],
+      [
+        "Get up",
+        "پاڅېدل"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه کتاب لولم.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه په شپږو بجو پاڅېږم.»",
     "order": [
       "I",
-      "read",
-      "a",
-      "book."
+      "get",
+      "up",
+      "at",
+      "six."
     ]
   },
   "exam": [
@@ -34,40 +35,30 @@
       "prompt": "«Tomorrow» څه مانا لري؟",
       "speak": "Tomorrow",
       "options": [
-        "سبا",
         "پرون",
-        "جمعه"
+        "جمعه",
+        "سبا"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«جمعه» په انګلیسي کوم دی؟",
       "options": [
-        "Tomorrow",
-        "Friday",
-        "Yesterday"
+        "Today",
+        "Yesterday",
+        "Friday"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«Go» څه مانا لري؟",
-      "speak": "Go",
+      "prompt": "«January» څه مانا لري؟",
+      "speak": "January",
       "options": [
-        "لوستل",
-        "تلل",
-        "لیکل"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«لیکل» په انګلیسي کوم دی؟",
-      "options": [
-        "Go",
-        "Read",
-        "Write"
+        "د زوکړې ورځ",
+        "کال",
+        "جنوري"
       ],
       "answer": 2
     },
@@ -76,27 +67,44 @@
       "prompt": "«Morning» څه مانا لري؟",
       "speak": "Morning",
       "options": [
+        "سهار",
         "شپه",
-        "بجې",
-        "سهار"
+        "بجې"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«بجې» په انګلیسي کوم دی؟",
       "options": [
         "O'clock",
-        "Morning",
+        "Time",
         "Night"
       ],
       "answer": 0
     },
     {
+      "type": "mcq",
+      "prompt": "«Wash» څه مانا لري؟",
+      "speak": "Wash",
+      "options": [
+        "ویده کېدل",
+        "مینځل",
+        "هره ورځ"
+      ],
+      "answer": 1
+    },
+    {
       "type": "tf",
-      "prompt": "«She writes code.» یعنې «هغه کوډ لیکي.».",
-      "speak": "She writes code.",
+      "prompt": "«I wash my face.» یعنې «زه خپل مخ مینځم.».",
+      "speak": "I wash my face.",
       "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Today is Friday.» یعنې «پرون سړه وه.».",
+      "speak": "Today is Friday.",
+      "answer": false
     },
     {
       "type": "fill",

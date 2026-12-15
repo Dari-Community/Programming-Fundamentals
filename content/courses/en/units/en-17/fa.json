@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: حال ساده",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Eat",
+        "خوردن"
+      ],
+      [
+        "Live",
+        "زندگی کردن"
+      ],
+      [
+        "Don't",
+        "نمی‌کنم"
+      ],
+      [
+        "Do you",
+        "آیا تو... می‌کنی"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «آیا سیب را دوست داری؟»",
+    "order": [
+      "Do",
+      "you",
+      "like",
+      "apples?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Go» یعنی چه؟",
+      "speak": "Go",
+      "options": [
+        "خواندن",
+        "نوشتن",
+        "رفتن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نوشتن» به انگلیسی کدام است؟",
+      "options": [
+        "Eat",
+        "Write",
+        "Read"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Speak» یعنی چه؟",
+      "speak": "Speak",
+      "options": [
+        "درس خواندن",
+        "دوست داشتن",
+        "گپ زدن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Doesn't» یعنی چه؟",
+      "speak": "Doesn't",
+      "options": [
+        "نمی‌کند",
+        "همیشه",
+        "هیچ‌وقت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هیچ‌وقت» به انگلیسی کدام است؟",
+      "options": [
+        "Never",
+        "Don't",
+        "Always"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Does she» یعنی چه؟",
+      "speak": "Does she",
+      "options": [
+        "آیا او... می‌کند",
+        "معمولاً",
+        "گاهی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yes, I do.» یعنی «بله، دوست دارم.».",
+      "speak": "Yes, I do.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I read a book.» یعنی «او کد می‌نویسد.».",
+      "speak": "I read a book.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «نمی‌کنم»",
+      "answer": [
+        "don't"
+      ]
+    }
+  ]
+}

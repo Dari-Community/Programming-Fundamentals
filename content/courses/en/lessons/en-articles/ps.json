@@ -1,0 +1,112 @@
+{
+  "title": "a، an او the",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "a د بې‌غږه غږ مخکې، an د a e i o u مخکې، او the د ټاکلي شي لپاره.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "An apple",
+      "meaning": "یوه مڼه"
+    },
+    {
+      "emoji": "🐱",
+      "term": "A cat",
+      "meaning": "یوه پیشو"
+    },
+    {
+      "emoji": "👆",
+      "term": "The",
+      "meaning": "هماغه (ټاکلی)"
+    },
+    {
+      "emoji": "🥚",
+      "term": "An egg",
+      "meaning": "یوه هګۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I eat an egg.",
+          "meaning": "زه یوه هګۍ خورم."
+        },
+        {
+          "text": "This is a cat.",
+          "meaning": "دا یوه پیشو ده."
+        },
+        {
+          "text": "The cat is black.",
+          "meaning": "پیشو تور ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«An apple» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یوه پیشو",
+      "یوه مڼه",
+      "هماغه (ټاکلی)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یوه پیشو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "The",
+        "An egg",
+        "A cat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "An egg",
+      "options": [
+        "یوه هګۍ",
+        "یوه مڼه",
+        "یوه پیشو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I eat an egg.» یعنې «دا یوه پیشو ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I eat an egg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is black.» یعنې «پیشو تور ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The cat is black.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «هماغه (ټاکلی)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "the"
+      ]
+    }
+  ]
+}

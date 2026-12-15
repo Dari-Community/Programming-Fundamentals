@@ -1,0 +1,112 @@
+{
+  "title": "چند ساله هستی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سن خودت و دیگران را بپرس و بگو.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "How old",
+      "meaning": "چند ساله"
+    },
+    {
+      "emoji": "🎂",
+      "term": "Years old",
+      "meaning": "ساله"
+    },
+    {
+      "emoji": "👶",
+      "term": "Young",
+      "meaning": "جوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "Old",
+      "meaning": "پیر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "How old are you?",
+          "meaning": "چند ساله هستی؟"
+        },
+        {
+          "text": "I am eleven years old.",
+          "meaning": "من یازده ساله هستم."
+        },
+        {
+          "text": "My grandfather is old.",
+          "meaning": "پدرکلانم پیر است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«How old» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "چند ساله",
+      "ساله",
+      "جوان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ساله» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Young",
+        "Old",
+        "Years old"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Old",
+      "options": [
+        "چند ساله",
+        "پیر",
+        "ساله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«How old are you?» یعنی «من یازده ساله هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "How old are you?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My grandfather is old.» یعنی «پدرکلانم پیر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My grandfather is old.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «جوان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "young"
+      ]
+    }
+  ]
+}

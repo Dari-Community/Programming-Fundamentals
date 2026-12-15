@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "د ۶ برخې بیاکتنه",
+    "title": "بیاکتنه: بدن او احساس",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
         "Head",
         "سر"
-      ],
-      [
-        "Hand",
-        "لاس"
       ],
       [
         "Happy",
@@ -18,14 +14,17 @@
       [
         "Doctor",
         "ډاکټر"
+      ],
+      [
+        "Hand",
+        "لاس"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه ډېر خوشحاله یم.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه ناروغ یم.»",
     "order": [
       "I",
       "am",
-      "very",
-      "happy."
+      "sick."
     ]
   },
   "exam": [
@@ -44,11 +43,11 @@
       "type": "mcq",
       "prompt": "«پښه» په انګلیسي کوم دی؟",
       "options": [
-        "Hand",
         "Foot",
+        "Head",
         "Eye"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -56,53 +55,59 @@
       "speak": "Sad",
       "options": [
         "وږی",
-        "خفه",
-        "تږی"
+        "تږی",
+        "خفه"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«تږی» په انګلیسي کوم دی؟",
       "options": [
-        "Sad",
-        "Hungry",
-        "Thirsty"
+        "Thirsty",
+        "Happy",
+        "Hungry"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Sick» څه مانا لري؟",
       "speak": "Sick",
       "options": [
+        "ناروغ",
         "درمل",
-        "روغتون",
-        "ناروغ"
+        "روغتون"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«روغتون» په انګلیسي کوم دی؟",
       "options": [
-        "Hospital",
-        "Sick",
-        "Medicine"
+        "Doctor",
+        "Medicine",
+        "Hospital"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«He is sad today.» یعنې «هغه نن خفه دی.».",
-      "speak": "He is sad today.",
+      "prompt": "«Take this medicine.» یعنې «دا درمل وخوره.».",
+      "speak": "Take this medicine.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Wash your hands.» یعنې «برفي شنې سترګې لري.».",
+      "speak": "Wash your hands.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «ډاکټر»",
+      "prompt": "په انګلیسي یې ولیکه: «خوشحاله»",
       "answer": [
-        "doctor"
+        "happy"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "د ۲ برخې بیاکتنه",
+    "title": "بیاکتنه: شمېرې او رنګونه",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
@@ -8,25 +8,28 @@
         "یو"
       ],
       [
-        "Two",
-        "دوه"
-      ],
-      [
         "Six",
         "شپږ"
+      ],
+      [
+        "Eleven",
+        "یوولس"
+      ],
+      [
+        "How old",
+        "څو کلن"
       ],
       [
         "Red",
         "سور"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه لس کلن یم.»",
+    "orderTitle": "دا جمله جوړه کړه: «اسمان شین دی.»",
     "order": [
-      "I",
-      "am",
-      "ten",
-      "years",
-      "old."
+      "The",
+      "sky",
+      "is",
+      "blue."
     ]
   },
   "exam": [
@@ -35,17 +38,17 @@
       "prompt": "«Two» څه مانا لري؟",
       "speak": "Two",
       "options": [
-        "دوه",
         "درې",
+        "دوه",
         "پنځه"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«پنځه» په انګلیسي کوم دی؟",
       "options": [
-        "Two",
+        "One",
         "Five",
         "Three"
       ],
@@ -56,21 +59,43 @@
       "prompt": "«Seven» څه مانا لري؟",
       "speak": "Seven",
       "options": [
-        "لس",
         "اووه",
+        "لس",
         "عدد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Twelve» څه مانا لري؟",
+      "speak": "Twelve",
+      "options": [
+        "دولس",
+        "پنځلس",
+        "شل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«شل» په انګلیسي کوم دی؟",
+      "options": [
+        "Eleven",
+        "Twenty",
+        "Fifteen"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«عدد» په انګلیسي کوم دی؟",
+      "prompt": "«Years old» څه مانا لري؟",
+      "speak": "Years old",
       "options": [
-        "Seven",
-        "Ten",
-        "Number"
+        "کلن",
+        "ځوان",
+        "زوړ"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -78,32 +103,38 @@
       "speak": "Blue",
       "options": [
         "زرغون",
-        "سپین",
-        "شین"
+        "شین",
+        "سپین"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«سپین» په انګلیسي کوم دی؟",
       "options": [
         "White",
-        "Blue",
+        "Red",
         "Green"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«My number is six.» یعنې «زما عدد شپږ دی.».",
-      "speak": "My number is six.",
+      "prompt": "«Barfi is white.» یعنې «برفي سپین دی.».",
+      "speak": "Barfi is white.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I have two books.» یعنې «یو، دوه، درې، ځه!».",
+      "speak": "I have two books.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «سور»",
+      "prompt": "په انګلیسي یې ولیکه: «یوولس»",
       "answer": [
-        "red"
+        "eleven"
       ]
     }
   ]

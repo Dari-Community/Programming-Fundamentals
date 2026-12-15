@@ -1,0 +1,112 @@
+{
+  "title": "شمېرې له ۱۱ تر ۲۰",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "له یوولسو تر شلو پورې وشمېره.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "Eleven",
+      "meaning": "یوولس"
+    },
+    {
+      "emoji": "🔢",
+      "term": "Twelve",
+      "meaning": "دولس"
+    },
+    {
+      "emoji": "⭐",
+      "term": "Fifteen",
+      "meaning": "پنځلس"
+    },
+    {
+      "emoji": "🎯",
+      "term": "Twenty",
+      "meaning": "شل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have twelve pens.",
+          "meaning": "زه دولس قلمونه لرم."
+        },
+        {
+          "text": "There are twenty students.",
+          "meaning": "شل زده‌کوونکي دي."
+        },
+        {
+          "text": "My sister is fifteen.",
+          "meaning": "خور مې پنځلس کلنه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Eleven» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "یوولس",
+      "دولس",
+      "پنځلس"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دولس» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Fifteen",
+        "Twenty",
+        "Twelve"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Twenty",
+      "options": [
+        "یوولس",
+        "دولس",
+        "شل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have twelve pens.» یعنې «شل زده‌کوونکي دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have twelve pens.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My sister is fifteen.» یعنې «خور مې پنځلس کلنه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My sister is fifteen.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پنځلس»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "fifteen"
+      ]
+    }
+  ]
+}

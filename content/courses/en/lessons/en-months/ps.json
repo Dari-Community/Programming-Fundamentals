@@ -1,0 +1,112 @@
+{
+  "title": "میاشت او کال",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "میاشتې، کال او د زوکړې ورځ.",
+  "concept": [
+    {
+      "emoji": "📅",
+      "term": "Month",
+      "meaning": "میاشت"
+    },
+    {
+      "emoji": "❄️",
+      "term": "January",
+      "meaning": "جنوري"
+    },
+    {
+      "emoji": "🎉",
+      "term": "Birthday",
+      "meaning": "د زوکړې ورځ"
+    },
+    {
+      "emoji": "🗓️",
+      "term": "Year",
+      "meaning": "کال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "My birthday is in May.",
+          "meaning": "زما د زوکړې ورځ په می کې ده."
+        },
+        {
+          "text": "A year has twelve months.",
+          "meaning": "یو کال دولس میاشتې لري."
+        },
+        {
+          "text": "January is cold.",
+          "meaning": "جنوري سړه ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Month» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جنوري",
+      "میاشت",
+      "د زوکړې ورځ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جنوري» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "January",
+        "Birthday",
+        "Year"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Year",
+      "options": [
+        "کال",
+        "میاشت",
+        "جنوري"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My birthday is in May.» یعنې «یو کال دولس میاشتې لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My birthday is in May.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«January is cold.» یعنې «جنوري سړه ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "January is cold.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د زوکړې ورځ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "birthday"
+      ]
+    }
+  ]
+}

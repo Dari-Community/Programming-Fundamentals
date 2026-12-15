@@ -1,0 +1,112 @@
+{
+  "title": "خوښوم، نه یې خوښوم",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې څه دې خوښېږي او کوم یې تر ټولو ډېر.",
+  "concept": [
+    {
+      "emoji": "❤️",
+      "term": "Love",
+      "meaning": "ډېر خوښول"
+    },
+    {
+      "emoji": "💔",
+      "term": "Hate",
+      "meaning": "کرکه لرل"
+    },
+    {
+      "emoji": "🏆",
+      "term": "Favorite",
+      "meaning": "تر ټولو خوښ"
+    },
+    {
+      "emoji": "👍",
+      "term": "Enjoy",
+      "meaning": "خوند اخیستل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I love my family.",
+          "meaning": "زه خپله کورنۍ ډېره خوښوم."
+        },
+        {
+          "text": "Blue is my favorite color.",
+          "meaning": "شین رنګ زما تر ټولو خوښ رنګ دی."
+        },
+        {
+          "text": "I enjoy reading books.",
+          "meaning": "زه د کتابونو له لوستلو خوند اخلم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Love» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کرکه لرل",
+      "ډېر خوښول",
+      "تر ټولو خوښ"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کرکه لرل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Favorite",
+        "Enjoy",
+        "Hate"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Enjoy",
+      "options": [
+        "ډېر خوښول",
+        "کرکه لرل",
+        "خوند اخیستل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I love my family.» یعنې «شین رنګ زما تر ټولو خوښ رنګ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I love my family.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I enjoy reading books.» یعنې «زه د کتابونو له لوستلو خوند اخلم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I enjoy reading books.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تر ټولو خوښ»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "favorite"
+      ]
+    }
+  ]
+}

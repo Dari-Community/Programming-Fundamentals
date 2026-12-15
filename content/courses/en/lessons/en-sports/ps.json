@@ -1,0 +1,112 @@
+{
+  "title": "لوبې او ورزش",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "لامبو، منډه، والیبال او کرکټ.",
+  "concept": [
+    {
+      "emoji": "🏊",
+      "term": "Swim",
+      "meaning": "لامبو وهل"
+    },
+    {
+      "emoji": "🏃",
+      "term": "Run",
+      "meaning": "منډې وهل"
+    },
+    {
+      "emoji": "🏐",
+      "term": "Volleyball",
+      "meaning": "والیبال"
+    },
+    {
+      "emoji": "🏏",
+      "term": "Cricket",
+      "meaning": "کرکټ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We play cricket on Friday.",
+          "meaning": "موږ د جمعې په ورځ کرکټ کوو."
+        },
+        {
+          "text": "I run every morning.",
+          "meaning": "زه هر سهار منډې وهم."
+        },
+        {
+          "text": "Can you swim?",
+          "meaning": "ایا لامبو وهلای شې؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Swim» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "منډې وهل",
+      "والیبال",
+      "لامبو وهل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«منډې وهل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Volleyball",
+        "Run",
+        "Cricket"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cricket",
+      "options": [
+        "کرکټ",
+        "لامبو وهل",
+        "منډې وهل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We play cricket on Friday.» یعنې «زه هر سهار منډې وهم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We play cricket on Friday.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you swim?» یعنې «ایا لامبو وهلای شې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Can you swim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «والیبال»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "volleyball"
+      ]
+    }
+  ]
+}

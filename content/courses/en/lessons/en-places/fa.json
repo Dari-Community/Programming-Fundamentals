@@ -1,0 +1,112 @@
+{
+  "title": "جاهای شهر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کتابخانه، رستورانت، بازار و دواخانه.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "Library",
+      "meaning": "کتابخانه"
+    },
+    {
+      "emoji": "🍽️",
+      "term": "Restaurant",
+      "meaning": "رستورانت"
+    },
+    {
+      "emoji": "🛒",
+      "term": "Market",
+      "meaning": "بازار"
+    },
+    {
+      "emoji": "💊",
+      "term": "Pharmacy",
+      "meaning": "دواخانه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The library is quiet.",
+          "meaning": "کتابخانه آرام است."
+        },
+        {
+          "text": "Let's eat at a restaurant.",
+          "meaning": "بیا در رستورانت غذا بخوریم."
+        },
+        {
+          "text": "Where is the pharmacy?",
+          "meaning": "دواخانه کجاست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Library» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "رستورانت",
+      "کتابخانه",
+      "بازار"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رستورانت» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Market",
+        "Pharmacy",
+        "Restaurant"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Pharmacy",
+      "options": [
+        "دواخانه",
+        "کتابخانه",
+        "رستورانت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The library is quiet.» یعنی «بیا در رستورانت غذا بخوریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The library is quiet.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Where is the pharmacy?» یعنی «دواخانه کجاست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Where is the pharmacy?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بازار»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "market"
+      ]
+    }
+  ]
+}

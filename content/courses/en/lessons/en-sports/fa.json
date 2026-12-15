@@ -1,0 +1,112 @@
+{
+  "title": "ورزش",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شنا، دویدن، والیبال و کرکت.",
+  "concept": [
+    {
+      "emoji": "🏊",
+      "term": "Swim",
+      "meaning": "شنا کردن"
+    },
+    {
+      "emoji": "🏃",
+      "term": "Run",
+      "meaning": "دویدن"
+    },
+    {
+      "emoji": "🏐",
+      "term": "Volleyball",
+      "meaning": "والیبال"
+    },
+    {
+      "emoji": "🏏",
+      "term": "Cricket",
+      "meaning": "کرکت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We play cricket on Friday.",
+          "meaning": "ما جمعه کرکت بازی می‌کنیم."
+        },
+        {
+          "text": "I run every morning.",
+          "meaning": "من هر صبح می‌دوم."
+        },
+        {
+          "text": "Can you swim?",
+          "meaning": "آیا شنا می‌توانی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Swim» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دویدن",
+      "والیبال",
+      "شنا کردن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دویدن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Volleyball",
+        "Run",
+        "Cricket"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cricket",
+      "options": [
+        "کرکت",
+        "شنا کردن",
+        "دویدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We play cricket on Friday.» یعنی «من هر صبح می‌دوم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We play cricket on Friday.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you swim?» یعنی «آیا شنا می‌توانی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Can you swim?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «والیبال»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "volleyball"
+      ]
+    }
+  ]
+}

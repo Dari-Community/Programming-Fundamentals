@@ -1,0 +1,112 @@
+{
+  "title": "یکی و چندتا",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جمع ساختن: book به books، و کلمه‌های خاص مثل children.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Boy",
+      "meaning": "پسر"
+    },
+    {
+      "emoji": "👧",
+      "term": "Girl",
+      "meaning": "دختر"
+    },
+    {
+      "emoji": "🧒",
+      "term": "Children",
+      "meaning": "کودکان"
+    },
+    {
+      "emoji": "👥",
+      "term": "People",
+      "meaning": "مردم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Two boys play football.",
+          "meaning": "دو پسر فوتبال بازی می‌کنند."
+        },
+        {
+          "text": "The children are happy.",
+          "meaning": "کودکان خوشحال هستند."
+        },
+        {
+          "text": "Many people are here.",
+          "meaning": "مردم زیادی این‌جا هستند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Boy» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پسر",
+      "دختر",
+      "کودکان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دختر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Girl",
+        "Children",
+        "People"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "People",
+      "options": [
+        "پسر",
+        "دختر",
+        "مردم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two boys play football.» یعنی «کودکان خوشحال هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Two boys play football.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Many people are here.» یعنی «مردم زیادی این‌جا هستند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Many people are here.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کودکان»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "children"
+      ]
+    }
+  ]
+}

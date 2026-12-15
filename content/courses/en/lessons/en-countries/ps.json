@@ -1,0 +1,112 @@
+{
+  "title": "له کومه ځایه یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خپل هېواد، ښار او ژبه په انګلیسي ووایه.",
+  "concept": [
+    {
+      "emoji": "🇦🇫",
+      "term": "Afghanistan",
+      "meaning": "افغانستان"
+    },
+    {
+      "emoji": "🌍",
+      "term": "Country",
+      "meaning": "هېواد"
+    },
+    {
+      "emoji": "🏙️",
+      "term": "City",
+      "meaning": "ښار"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Language",
+      "meaning": "ژبه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am from Afghanistan.",
+          "meaning": "زه له افغانستانه یم."
+        },
+        {
+          "text": "Where are you from?",
+          "meaning": "ته له کومه ځایه یې؟"
+        },
+        {
+          "text": "I speak two languages.",
+          "meaning": "زه په دوو ژبو خبرې کوم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Afghanistan» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "افغانستان",
+      "هېواد",
+      "ښار"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هېواد» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "City",
+        "Country",
+        "Language"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Language",
+      "options": [
+        "افغانستان",
+        "هېواد",
+        "ژبه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am from Afghanistan.» یعنې «ته له کومه ځایه یې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am from Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I speak two languages.» یعنې «زه په دوو ژبو خبرې کوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I speak two languages.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ښار»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "city"
+      ]
+    }
+  ]
+}

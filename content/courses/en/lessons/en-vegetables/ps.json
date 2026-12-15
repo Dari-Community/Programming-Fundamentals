@@ -1,0 +1,112 @@
+{
+  "title": "سابه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کچالو، رومي بانجان، پیاز او ګازره.",
+  "concept": [
+    {
+      "emoji": "🥔",
+      "term": "Potato",
+      "meaning": "کچالو"
+    },
+    {
+      "emoji": "🍅",
+      "term": "Tomato",
+      "meaning": "رومي بانجان"
+    },
+    {
+      "emoji": "🧅",
+      "term": "Onion",
+      "meaning": "پیاز"
+    },
+    {
+      "emoji": "🥕",
+      "term": "Carrot",
+      "meaning": "ګازره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I like potatoes.",
+          "meaning": "زه کچالو خوښوم."
+        },
+        {
+          "text": "The tomato is red.",
+          "meaning": "رومي بانجان سور دی."
+        },
+        {
+          "text": "Buy two onions, please.",
+          "meaning": "مهرباني وکړه دوه پیازونه واخله."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Potato» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "رومي بانجان",
+      "کچالو",
+      "پیاز"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«رومي بانجان» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Onion",
+        "Tomato",
+        "Carrot"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Carrot",
+      "options": [
+        "ګازره",
+        "کچالو",
+        "رومي بانجان"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like potatoes.» یعنې «رومي بانجان سور دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I like potatoes.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Buy two onions, please.» یعنې «مهرباني وکړه دوه پیازونه واخله.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Buy two onions, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «پیاز»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "onion"
+      ]
+    }
+  ]
+}

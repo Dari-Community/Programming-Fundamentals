@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "مرور بخش ۱",
+    "title": "مرور: سلام و آشنایی",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
         "Hello",
         "سلام"
-      ],
-      [
-        "Good morning",
-        "صبح بخیر"
       ],
       [
         "I am",
@@ -18,14 +14,18 @@
       [
         "How are you?",
         "چطور هستی؟"
+      ],
+      [
+        "Afghanistan",
+        "افغانستان"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «نام من گلناز است.»",
+    "orderTitle": "این جمله را بساز: «من از افغانستان هستم.»",
     "order": [
-      "My",
-      "name",
-      "is",
-      "Gulnaz."
+      "I",
+      "am",
+      "from",
+      "Afghanistan."
     ]
   },
   "exam": [
@@ -34,21 +34,21 @@
       "prompt": "«Good morning» یعنی چه؟",
       "speak": "Good morning",
       "options": [
-        "صبح بخیر",
         "تشکر",
+        "صبح بخیر",
         "خداحافظ"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«خداحافظ» به انگلیسی کدام است؟",
       "options": [
-        "Good morning",
-        "Goodbye",
-        "Thank you"
+        "Hello",
+        "Thank you",
+        "Goodbye"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -56,18 +56,8 @@
       "speak": "My name is",
       "options": [
         "من از … هستم",
-        "نام من … است",
-        "از دیدنت خوشحالم"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«از دیدنت خوشحالم» به انگلیسی کدام است؟",
-      "options": [
-        "My name is",
-        "I am from",
-        "Nice to meet you"
+        "از دیدنت خوشحالم",
+        "نام من … است"
       ],
       "answer": 2
     },
@@ -86,17 +76,34 @@
       "type": "mcq",
       "prompt": "«خسته» به انگلیسی کدام است؟",
       "options": [
+        "How are you?",
         "Tired",
-        "I am fine",
         "Good"
       ],
-      "answer": 0
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Country» یعنی چه؟",
+      "speak": "Country",
+      "options": [
+        "شهر",
+        "زبان",
+        "کشور"
+      ],
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«Nice to meet you, Aryan.» یعنی «از دیدنت خوشحالم، آرین.».",
-      "speak": "Nice to meet you, Aryan.",
+      "prompt": "«Where are you from?» یعنی «تو از کجا هستی؟».",
+      "speak": "Where are you from?",
       "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Hello, Ali!» یعنی «بسیار تشکر.».",
+      "speak": "Hello, Ali!",
+      "answer": false
     },
     {
       "type": "fill",

@@ -1,53 +1,58 @@
 {
   "review": {
-    "title": "مرور بخش ۱۴",
+    "title": "مرور: سرگرمی و آخر هفته",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
-        "Will",
-        "خواهم (آینده)"
-      ],
-      [
-        "Plan",
-        "برنامه"
+        "Love",
+        "خیلی دوست داشتن"
       ],
       [
         "Play",
         "بازی کردن"
       ],
       [
+        "Swim",
+        "شنا کردن"
+      ],
+      [
         "Visit",
         "دیدن کردن"
+      ],
+      [
+        "Will",
+        "خواهم (آینده)"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من فوتبال بازی می‌کنم.»",
+    "orderTitle": "این جمله را بساز: «به تو زنگ خواهم زد.»",
     "order": [
       "I",
-      "play",
-      "football."
+      "will",
+      "call",
+      "you."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Plan» یعنی چه؟",
-      "speak": "Plan",
+      "prompt": "«Hate» یعنی چه؟",
+      "speak": "Hate",
       "options": [
-        "برنامه",
-        "هفتهٔ آینده",
-        "به‌زودی"
+        "نفرت داشتن",
+        "محبوب‌ترین",
+        "لذت بردن"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«به‌زودی» به انگلیسی کدام است؟",
+      "prompt": "«لذت بردن» به انگلیسی کدام است؟",
       "options": [
-        "Plan",
-        "Soon",
-        "Next week"
+        "Enjoy",
+        "Love",
+        "Favorite"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -55,20 +60,31 @@
       "speak": "Football",
       "options": [
         "موسیقی",
-        "فوتبال",
-        "نقاشی کردن"
+        "نقاشی کردن",
+        "فوتبال"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«نقاشی کردن» به انگلیسی کدام است؟",
+      "prompt": "«Run» یعنی چه؟",
+      "speak": "Run",
       "options": [
-        "Football",
-        "Music",
-        "Draw"
+        "دویدن",
+        "والیبال",
+        "کرکت"
       ],
-      "answer": 2
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کرکت» به انگلیسی کدام است؟",
+      "options": [
+        "Swim",
+        "Cricket",
+        "Volleyball"
+      ],
+      "answer": 1
     },
     {
       "type": "mcq",
@@ -76,32 +92,49 @@
       "speak": "Friend",
       "options": [
         "میله",
-        "استراحت",
-        "دوست"
+        "دوست",
+        "استراحت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plan» یعنی چه؟",
+      "speak": "Plan",
+      "options": [
+        "هفتهٔ آینده",
+        "به‌زودی",
+        "برنامه"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«استراحت» به انگلیسی کدام است؟",
+      "prompt": "«به‌زودی» به انگلیسی کدام است؟",
       "options": [
-        "Rest",
-        "Friend",
-        "Picnic"
+        "Soon",
+        "Will",
+        "Next week"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Ali can draw.» یعنی «علی می‌تواند نقاشی کند.».",
-      "speak": "Ali can draw.",
+      "prompt": "«See you soon.» یعنی «به‌زودی می‌بینمت.».",
+      "speak": "See you soon.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I love my family.» یعنی «من از خواندن کتاب لذت می‌برم.».",
+      "speak": "I love my family.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «دیدن کردن»",
+      "prompt": "به انگلیسی بنویس: «شنا کردن»",
       "answer": [
-        "visit"
+        "swim"
       ]
     }
   ]

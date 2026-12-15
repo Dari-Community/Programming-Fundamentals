@@ -1,0 +1,112 @@
+{
+  "title": "د فارم څاروي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "پسه، غوا، چرګه او وزه.",
+  "concept": [
+    {
+      "emoji": "🐑",
+      "term": "Sheep",
+      "meaning": "پسه"
+    },
+    {
+      "emoji": "🐄",
+      "term": "Cow",
+      "meaning": "غوا"
+    },
+    {
+      "emoji": "🐔",
+      "term": "Chicken",
+      "meaning": "چرګه"
+    },
+    {
+      "emoji": "🐐",
+      "term": "Goat",
+      "meaning": "وزه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "The cow gives milk.",
+          "meaning": "غوا شیدې ورکوي."
+        },
+        {
+          "text": "We have ten sheep.",
+          "meaning": "موږ لس پسونه لرو."
+        },
+        {
+          "text": "The chicken is in the garden.",
+          "meaning": "چرګه په باغچه کې ده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Sheep» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "غوا",
+      "پسه",
+      "چرګه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«غوا» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Cow",
+        "Chicken",
+        "Goat"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Goat",
+      "options": [
+        "وزه",
+        "پسه",
+        "غوا"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cow gives milk.» یعنې «موږ لس پسونه لرو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The cow gives milk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The chicken is in the garden.» یعنې «چرګه په باغچه کې ده.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The chicken is in the garden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «چرګه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "chicken"
+      ]
+    }
+  ]
+}

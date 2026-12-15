@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۷",
+    "title": "مرور: لباس و هوا",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,8 +8,8 @@
         "پیراهن"
       ],
       [
-        "Shoes",
-        "بوت"
+        "Dress",
+        "پیراهن زنانه"
       ],
       [
         "Hot",
@@ -20,12 +20,12 @@
         "بهار"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «امروز هوا سرد است.»",
+    "orderTitle": "این جمله را بساز: «نوروز در بهار است.»",
     "order": [
-      "It",
+      "Nowruz",
       "is",
-      "cold",
-      "today."
+      "in",
+      "spring."
     ]
   },
   "exam": [
@@ -34,21 +34,32 @@
       "prompt": "«Shoes» یعنی چه؟",
       "speak": "Shoes",
       "options": [
-        "بوت",
         "کلاه",
-        "کرتی"
+        "کرتی",
+        "بوت"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«کرتی» به انگلیسی کدام است؟",
       "options": [
-        "Shoes",
-        "Coat",
-        "Hat"
+        "Shirt",
+        "Hat",
+        "Coat"
       ],
-      "answer": 1
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Scarf» یعنی چه؟",
+      "speak": "Scarf",
+      "options": [
+        "جوراب",
+        "پوشیدن",
+        "شال"
+      ],
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -65,11 +76,11 @@
       "type": "mcq",
       "prompt": "«برف» به انگلیسی کدام است؟",
       "options": [
-        "Cold",
-        "Rain",
-        "Snow"
+        "Snow",
+        "Hot",
+        "Rain"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -77,32 +88,28 @@
       "speak": "Summer",
       "options": [
         "خزان",
-        "زمستان",
-        "تابستان"
+        "تابستان",
+        "زمستان"
       ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«زمستان» به انگلیسی کدام است؟",
-      "options": [
-        "Winter",
-        "Summer",
-        "Autumn"
-      ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«It is raining.» یعنی «باران می‌بارد.».",
-      "speak": "It is raining.",
+      "prompt": "«Summer is hot.» یعنی «تابستان گرم است.».",
+      "speak": "Summer is hot.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Put on your coat.» یعنی «این کلاه را دوست دارم.».",
+      "speak": "Put on your coat.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «بهار»",
+      "prompt": "به انگلیسی بنویس: «گرم»",
       "answer": [
-        "spring"
+        "hot"
       ]
     }
   ]

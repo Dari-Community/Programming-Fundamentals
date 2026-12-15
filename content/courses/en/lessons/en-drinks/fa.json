@@ -1,0 +1,112 @@
+{
+  "title": "نوشیدنی‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "شیر، آب میوه، قهوه و بوره.",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "Milk",
+      "meaning": "شیر"
+    },
+    {
+      "emoji": "🧃",
+      "term": "Juice",
+      "meaning": "آب میوه"
+    },
+    {
+      "emoji": "☕",
+      "term": "Coffee",
+      "meaning": "قهوه"
+    },
+    {
+      "emoji": "🍬",
+      "term": "Sugar",
+      "meaning": "بوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I drink milk.",
+          "meaning": "من شیر می‌نوشم."
+        },
+        {
+          "text": "Tea with sugar, please.",
+          "meaning": "چای با بوره، لطفاً."
+        },
+        {
+          "text": "The juice is cold.",
+          "meaning": "آب میوه سرد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Milk» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آب میوه",
+      "شیر",
+      "قهوه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«آب میوه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Juice",
+        "Coffee",
+        "Sugar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Sugar",
+      "options": [
+        "بوره",
+        "شیر",
+        "آب میوه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I drink milk.» یعنی «چای با بوره، لطفاً.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I drink milk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The juice is cold.» یعنی «آب میوه سرد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The juice is cold.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «قهوه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "coffee"
+      ]
+    }
+  ]
+}

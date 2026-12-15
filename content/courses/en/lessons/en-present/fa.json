@@ -1,0 +1,112 @@
+{
+  "title": "حال ساده",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کارهای همیشگی: I live، she speaks؛ برای he و she یک s اضافه کن.",
+  "concept": [
+    {
+      "emoji": "🏠",
+      "term": "Live",
+      "meaning": "زندگی کردن"
+    },
+    {
+      "emoji": "💬",
+      "term": "Speak",
+      "meaning": "گپ زدن"
+    },
+    {
+      "emoji": "📖",
+      "term": "Study",
+      "meaning": "درس خواندن"
+    },
+    {
+      "emoji": "💚",
+      "term": "Like",
+      "meaning": "دوست داشتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I live in Kabul.",
+          "meaning": "من در کابل زندگی می‌کنم."
+        },
+        {
+          "text": "She speaks Pashto.",
+          "meaning": "او پښتو گپ می‌زند."
+        },
+        {
+          "text": "He studies English.",
+          "meaning": "او انگلیسی می‌خواند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Live» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "گپ زدن",
+      "درس خواندن",
+      "زندگی کردن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«گپ زدن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Study",
+        "Speak",
+        "Like"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Like",
+      "options": [
+        "دوست داشتن",
+        "زندگی کردن",
+        "گپ زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I live in Kabul.» یعنی «او پښتو گپ می‌زند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I live in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He studies English.» یعنی «او انگلیسی می‌خواند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "He studies English.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «درس خواندن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "study"
+      ]
+    }
+  ]
+}

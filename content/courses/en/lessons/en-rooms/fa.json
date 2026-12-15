@@ -1,0 +1,112 @@
+{
+  "title": "اتاق‌های خانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آشپزخانه، تشناب، اتاق خواب و باغچه.",
+  "concept": [
+    {
+      "emoji": "🍳",
+      "term": "Kitchen",
+      "meaning": "آشپزخانه"
+    },
+    {
+      "emoji": "🛁",
+      "term": "Bathroom",
+      "meaning": "تشناب"
+    },
+    {
+      "emoji": "🛏️",
+      "term": "Bedroom",
+      "meaning": "اتاق خواب"
+    },
+    {
+      "emoji": "🌳",
+      "term": "Garden",
+      "meaning": "باغچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Mother is in the kitchen.",
+          "meaning": "مادر در آشپزخانه است."
+        },
+        {
+          "text": "My bedroom is small.",
+          "meaning": "اتاق خوابم کوچک است."
+        },
+        {
+          "text": "We have a garden.",
+          "meaning": "ما یک باغچه داریم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Kitchen» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آشپزخانه",
+      "تشناب",
+      "اتاق خواب"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تشناب» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Bathroom",
+        "Bedroom",
+        "Garden"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Garden",
+      "options": [
+        "باغچه",
+        "آشپزخانه",
+        "تشناب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Mother is in the kitchen.» یعنی «اتاق خوابم کوچک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Mother is in the kitchen.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We have a garden.» یعنی «ما یک باغچه داریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We have a garden.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «اتاق خواب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bedroom"
+      ]
+    }
+  ]
+}

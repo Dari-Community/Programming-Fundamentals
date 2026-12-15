@@ -1,0 +1,112 @@
+{
+  "title": "am، is، are",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با am، is و are جمله بساز: من هستم، او هست، ما هستیم.",
+  "concept": [
+    {
+      "emoji": "🙋",
+      "term": "Am",
+      "meaning": "هستم"
+    },
+    {
+      "emoji": "👉",
+      "term": "Is",
+      "meaning": "هست"
+    },
+    {
+      "emoji": "👥",
+      "term": "Are",
+      "meaning": "هستید"
+    },
+    {
+      "emoji": "🤝",
+      "term": "We",
+      "meaning": "ما"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am a student.",
+          "meaning": "من شاگرد هستم."
+        },
+        {
+          "text": "She is a doctor.",
+          "meaning": "او داکتر است."
+        },
+        {
+          "text": "We are friends.",
+          "meaning": "ما دوست هستیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Am» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هست",
+      "هستم",
+      "هستید"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هست» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Are",
+        "We",
+        "Is"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We",
+      "options": [
+        "هستم",
+        "هست",
+        "ما"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am a student.» یعنی «او داکتر است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am a student.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We are friends.» یعنی «ما دوست هستیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We are friends.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «هستید»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "are"
+      ]
+    }
+  ]
+}

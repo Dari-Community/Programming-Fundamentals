@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: من هستم، تو هستی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "I",
+        "من"
+      ],
+      [
+        "Am",
+        "هستم"
+      ],
+      [
+        "Are you",
+        "آیا تو هستی"
+      ],
+      [
+        "An apple",
+        "یک سیب"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من یک تخم می‌خورم.»",
+    "order": [
+      "I",
+      "eat",
+      "an",
+      "egg."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«You» یعنی چه؟",
+      "speak": "You",
+      "options": [
+        "او (مرد)",
+        "او (زن)",
+        "تو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«او (زن)» به انگلیسی کدام است؟",
+      "options": [
+        "She",
+        "I",
+        "He"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Is» یعنی چه؟",
+      "speak": "Is",
+      "options": [
+        "هستید",
+        "ما",
+        "هست"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Not» یعنی چه؟",
+      "speak": "Not",
+      "options": [
+        "نه، نیست",
+        "آن‌ها",
+        "درست"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درست» به انگلیسی کدام است؟",
+      "options": [
+        "Are you",
+        "Right",
+        "They"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«A cat» یعنی چه؟",
+      "speak": "A cat",
+      "options": [
+        "یک پشک",
+        "همان (معین)",
+        "یک تخم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is a cat.» یعنی «این یک پشک است.».",
+      "speak": "This is a cat.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is my brother.» یعنی «تو دوست من هستی.».",
+      "speak": "He is my brother.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آیا تو هستی»",
+      "answer": [
+        "are you"
+      ]
+    }
+  ]
+}

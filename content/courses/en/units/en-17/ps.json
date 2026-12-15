@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: ساده حال",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Eat",
+        "خوړل"
+      ],
+      [
+        "Live",
+        "اوسېدل"
+      ],
+      [
+        "Don't",
+        "نه کوم"
+      ],
+      [
+        "Do you",
+        "ایا ته... کوې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ایا ته مڼې خوښوې؟»",
+    "order": [
+      "Do",
+      "you",
+      "like",
+      "apples?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Go» څه مانا لري؟",
+      "speak": "Go",
+      "options": [
+        "لوستل",
+        "لیکل",
+        "تلل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«لیکل» په انګلیسي کوم دی؟",
+      "options": [
+        "Eat",
+        "Write",
+        "Read"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Speak» څه مانا لري؟",
+      "speak": "Speak",
+      "options": [
+        "زده کړه کول",
+        "خوښول",
+        "خبرې کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Doesn't» څه مانا لري؟",
+      "speak": "Doesn't",
+      "options": [
+        "نه کوي",
+        "تل",
+        "هېڅکله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هېڅکله» په انګلیسي کوم دی؟",
+      "options": [
+        "Never",
+        "Don't",
+        "Always"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Does she» څه مانا لري؟",
+      "speak": "Does she",
+      "options": [
+        "ایا هغه... کوي",
+        "معمولاً",
+        "کله کله"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Yes, I do.» یعنې «هو، خوښوم یې.».",
+      "speak": "Yes, I do.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I read a book.» یعنې «هغه کوډ لیکي.».",
+      "speak": "I read a book.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «نه کوم»",
+      "answer": [
+        "don't"
+      ]
+    }
+  ]
+}

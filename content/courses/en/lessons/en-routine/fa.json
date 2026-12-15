@@ -1,0 +1,112 @@
+{
+  "title": "روز من",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کارهای هر روزت را از صبح تا شب بگو.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "Get up",
+      "meaning": "بیدار شدن"
+    },
+    {
+      "emoji": "🧼",
+      "term": "Wash",
+      "meaning": "شستن"
+    },
+    {
+      "emoji": "😴",
+      "term": "Sleep",
+      "meaning": "خوابیدن"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Every day",
+      "meaning": "هر روز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I get up at six.",
+          "meaning": "من ساعت شش بیدار می‌شوم."
+        },
+        {
+          "text": "I wash my face.",
+          "meaning": "من رویم را می‌شویم."
+        },
+        {
+          "text": "I sleep at ten.",
+          "meaning": "من ساعت ده می‌خوابم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Get up» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "شستن",
+      "خوابیدن",
+      "بیدار شدن"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«شستن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Wash",
+        "Sleep",
+        "Every day"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Every day",
+      "options": [
+        "بیدار شدن",
+        "شستن",
+        "هر روز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I get up at six.» یعنی «من رویم را می‌شویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I get up at six.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I sleep at ten.» یعنی «من ساعت ده می‌خوابم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I sleep at ten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «خوابیدن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sleep"
+      ]
+    }
+  ]
+}

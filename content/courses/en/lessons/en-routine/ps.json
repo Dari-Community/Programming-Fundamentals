@@ -1,0 +1,112 @@
+{
+  "title": "زما ورځ",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د سهار نه تر شپې د هرې ورځې کارونه دې ووایه.",
+  "concept": [
+    {
+      "emoji": "⏰",
+      "term": "Get up",
+      "meaning": "پاڅېدل"
+    },
+    {
+      "emoji": "🧼",
+      "term": "Wash",
+      "meaning": "مینځل"
+    },
+    {
+      "emoji": "😴",
+      "term": "Sleep",
+      "meaning": "ویده کېدل"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Every day",
+      "meaning": "هره ورځ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I get up at six.",
+          "meaning": "زه په شپږو بجو پاڅېږم."
+        },
+        {
+          "text": "I wash my face.",
+          "meaning": "زه خپل مخ مینځم."
+        },
+        {
+          "text": "I sleep at ten.",
+          "meaning": "زه په لسو بجو ویده کېږم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Get up» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "مینځل",
+      "ویده کېدل",
+      "پاڅېدل"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مینځل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Wash",
+        "Sleep",
+        "Every day"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Every day",
+      "options": [
+        "پاڅېدل",
+        "مینځل",
+        "هره ورځ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I get up at six.» یعنې «زه خپل مخ مینځم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I get up at six.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I sleep at ten.» یعنې «زه په لسو بجو ویده کېږم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I sleep at ten.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ویده کېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "sleep"
+      ]
+    }
+  ]
+}

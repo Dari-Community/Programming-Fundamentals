@@ -1,0 +1,112 @@
+{
+  "title": "څښاک",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "شیدې، د مېوو اوبه، قهوه او بوره.",
+  "concept": [
+    {
+      "emoji": "🥛",
+      "term": "Milk",
+      "meaning": "شیدې"
+    },
+    {
+      "emoji": "🧃",
+      "term": "Juice",
+      "meaning": "د مېوو اوبه"
+    },
+    {
+      "emoji": "☕",
+      "term": "Coffee",
+      "meaning": "قهوه"
+    },
+    {
+      "emoji": "🍬",
+      "term": "Sugar",
+      "meaning": "بوره"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I drink milk.",
+          "meaning": "زه شیدې څښم."
+        },
+        {
+          "text": "Tea with sugar, please.",
+          "meaning": "چای له بورې سره، مهرباني."
+        },
+        {
+          "text": "The juice is cold.",
+          "meaning": "د مېوو اوبه سړې دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Milk» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د مېوو اوبه",
+      "شیدې",
+      "قهوه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د مېوو اوبه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Juice",
+        "Coffee",
+        "Sugar"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Sugar",
+      "options": [
+        "بوره",
+        "شیدې",
+        "د مېوو اوبه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I drink milk.» یعنې «چای له بورې سره، مهرباني.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I drink milk.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The juice is cold.» یعنې «د مېوو اوبه سړې دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The juice is cold.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «قهوه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "coffee"
+      ]
+    }
+  ]
+}

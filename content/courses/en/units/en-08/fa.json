@@ -1,6 +1,6 @@
 {
   "review": {
-    "title": "مرور بخش ۸",
+    "title": "مرور: مکتب",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
@@ -8,8 +8,12 @@
         "کتاب"
       ],
       [
-        "Pen",
-        "قلم"
+        "Boy",
+        "پسر"
+      ],
+      [
+        "This",
+        "این"
       ],
       [
         "Math",
@@ -20,11 +24,12 @@
         "چه"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «ریاضی را دوست دارم.»",
+    "orderTitle": "این جمله را بساز: «نامت چیست؟»",
     "order": [
-      "I",
-      "like",
-      "math."
+      "What",
+      "is",
+      "your",
+      "name?"
     ]
   },
   "exam": [
@@ -33,21 +38,53 @@
       "prompt": "«Pen» یعنی چه؟",
       "speak": "Pen",
       "options": [
-        "قلم",
         "معلم",
+        "قلم",
         "شاگرد"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
       "prompt": "«شاگرد» به انگلیسی کدام است؟",
       "options": [
-        "Pen",
-        "Student",
-        "Teacher"
+        "Book",
+        "Teacher",
+        "Student"
       ],
-      "answer": 1
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Girl» یعنی چه؟",
+      "speak": "Girl",
+      "options": [
+        "کودکان",
+        "مردم",
+        "دختر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«That» یعنی چه؟",
+      "speak": "That",
+      "options": [
+        "آن",
+        "بله",
+        "نه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«نه» به انگلیسی کدام است؟",
+      "options": [
+        "This",
+        "Yes",
+        "No"
+      ],
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -55,18 +92,8 @@
       "speak": "Computer",
       "options": [
         "کارخانگی",
-        "کمپیوتر",
-        "درس"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«درس» به انگلیسی کدام است؟",
-      "options": [
-        "Computer",
-        "Homework",
-        "Lesson"
+        "درس",
+        "کمپیوتر"
       ],
       "answer": 2
     },
@@ -75,33 +102,39 @@
       "prompt": "«Where» یعنی چه؟",
       "speak": "Where",
       "options": [
+        "کجا",
         "کی",
-        "چرا",
-        "کجا"
+        "چرا"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«چرا» به انگلیسی کدام است؟",
       "options": [
-        "Why",
-        "Where",
-        "Who"
+        "What",
+        "Who",
+        "Why"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«This lesson is easy.» یعنی «این درس آسان است.».",
-      "speak": "This lesson is easy.",
+      "prompt": "«Where is the school?» یعنی «مکتب کجاست؟».",
+      "speak": "Where is the school?",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Open your book.» یعنی «او شاگرد خوبی است.».",
+      "speak": "Open your book.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «چه»",
+      "prompt": "به انگلیسی بنویس: «این»",
       "answer": [
-        "what"
+        "this"
       ]
     }
   ]

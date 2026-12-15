@@ -1,0 +1,112 @@
+{
+  "title": "څو کلن یې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د خپل او د نورو عمر وپوښته او ووایه.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "How old",
+      "meaning": "څو کلن"
+    },
+    {
+      "emoji": "🎂",
+      "term": "Years old",
+      "meaning": "کلن"
+    },
+    {
+      "emoji": "👶",
+      "term": "Young",
+      "meaning": "ځوان"
+    },
+    {
+      "emoji": "👴",
+      "term": "Old",
+      "meaning": "زوړ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "How old are you?",
+          "meaning": "ته څو کلن یې؟"
+        },
+        {
+          "text": "I am eleven years old.",
+          "meaning": "زه یوولس کلن یم."
+        },
+        {
+          "text": "My grandfather is old.",
+          "meaning": "نیکه مې زوړ دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«How old» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "څو کلن",
+      "کلن",
+      "ځوان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کلن» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Young",
+        "Old",
+        "Years old"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Old",
+      "options": [
+        "څو کلن",
+        "زوړ",
+        "کلن"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«How old are you?» یعنې «زه یوولس کلن یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "How old are you?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My grandfather is old.» یعنې «نیکه مې زوړ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My grandfather is old.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ځوان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "young"
+      ]
+    }
+  ]
+}

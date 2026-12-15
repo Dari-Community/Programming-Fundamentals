@@ -1,0 +1,112 @@
+{
+  "title": "a، an و the",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "a پیش از صدای بی‌صدا، an پیش از a e i o u، و the برای چیز معین.",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "An apple",
+      "meaning": "یک سیب"
+    },
+    {
+      "emoji": "🐱",
+      "term": "A cat",
+      "meaning": "یک پشک"
+    },
+    {
+      "emoji": "👆",
+      "term": "The",
+      "meaning": "همان (معین)"
+    },
+    {
+      "emoji": "🥚",
+      "term": "An egg",
+      "meaning": "یک تخم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I eat an egg.",
+          "meaning": "من یک تخم می‌خورم."
+        },
+        {
+          "text": "This is a cat.",
+          "meaning": "این یک پشک است."
+        },
+        {
+          "text": "The cat is black.",
+          "meaning": "پشک سیاه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«An apple» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "یک پشک",
+      "یک سیب",
+      "همان (معین)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«یک پشک» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "The",
+        "An egg",
+        "A cat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "An egg",
+      "options": [
+        "یک تخم",
+        "یک سیب",
+        "یک پشک"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I eat an egg.» یعنی «این یک پشک است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I eat an egg.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The cat is black.» یعنی «پشک سیاه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The cat is black.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «همان (معین)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "the"
+      ]
+    }
+  ]
+}

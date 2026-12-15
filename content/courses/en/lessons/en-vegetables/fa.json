@@ -1,0 +1,112 @@
+{
+  "title": "سبزی‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کچالو، بادنجان رومی، پیاز و زردک.",
+  "concept": [
+    {
+      "emoji": "🥔",
+      "term": "Potato",
+      "meaning": "کچالو"
+    },
+    {
+      "emoji": "🍅",
+      "term": "Tomato",
+      "meaning": "بادنجان رومی"
+    },
+    {
+      "emoji": "🧅",
+      "term": "Onion",
+      "meaning": "پیاز"
+    },
+    {
+      "emoji": "🥕",
+      "term": "Carrot",
+      "meaning": "زردک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I like potatoes.",
+          "meaning": "من کچالو را دوست دارم."
+        },
+        {
+          "text": "The tomato is red.",
+          "meaning": "بادنجان رومی سرخ است."
+        },
+        {
+          "text": "Buy two onions, please.",
+          "meaning": "لطفاً دو پیاز بخر."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Potato» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بادنجان رومی",
+      "کچالو",
+      "پیاز"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بادنجان رومی» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Onion",
+        "Tomato",
+        "Carrot"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Carrot",
+      "options": [
+        "زردک",
+        "کچالو",
+        "بادنجان رومی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I like potatoes.» یعنی «بادنجان رومی سرخ است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I like potatoes.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Buy two onions, please.» یعنی «لطفاً دو پیاز بخر.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Buy two onions, please.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «پیاز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "onion"
+      ]
+    }
+  ]
+}

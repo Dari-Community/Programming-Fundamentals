@@ -1,0 +1,112 @@
+{
+  "title": "وسایل سفر",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "ریل، طیاره، بایسکل و پیاده رفتن.",
+  "concept": [
+    {
+      "emoji": "🚆",
+      "term": "Train",
+      "meaning": "ریل"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Plane",
+      "meaning": "طیاره"
+    },
+    {
+      "emoji": "🚲",
+      "term": "Bicycle",
+      "meaning": "بایسکل"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Walk",
+      "meaning": "پیاده رفتن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I go to school by bicycle.",
+          "meaning": "من با بایسکل به مکتب می‌روم."
+        },
+        {
+          "text": "The plane is fast.",
+          "meaning": "طیاره تیز است."
+        },
+        {
+          "text": "We walk to the park.",
+          "meaning": "ما پیاده به پارک می‌رویم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Train» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "ریل",
+      "طیاره",
+      "بایسکل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«طیاره» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Plane",
+        "Bicycle",
+        "Walk"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Walk",
+      "options": [
+        "پیاده رفتن",
+        "ریل",
+        "طیاره"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I go to school by bicycle.» یعنی «طیاره تیز است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I go to school by bicycle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We walk to the park.» یعنی «ما پیاده به پارک می‌رویم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We walk to the park.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بایسکل»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "bicycle"
+      ]
+    }
+  ]
+}

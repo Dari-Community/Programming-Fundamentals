@@ -1,0 +1,112 @@
+{
+  "title": "دراز و کوتاه، باز و بسته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "کلمه‌های متضاد را با هم یاد بگیر.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "Long",
+      "meaning": "دراز"
+    },
+    {
+      "emoji": "✂️",
+      "term": "Short",
+      "meaning": "کوتاه"
+    },
+    {
+      "emoji": "🔓",
+      "term": "Open",
+      "meaning": "باز"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Closed",
+      "meaning": "بسته"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Her hair is long.",
+          "meaning": "مویش دراز است."
+        },
+        {
+          "text": "The shop is closed.",
+          "meaning": "دکان بسته است."
+        },
+        {
+          "text": "This road is short.",
+          "meaning": "این راه کوتاه است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Long» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دراز",
+      "کوتاه",
+      "باز"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«کوتاه» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Short",
+        "Open",
+        "Closed"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Closed",
+      "options": [
+        "دراز",
+        "بسته",
+        "کوتاه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Her hair is long.» یعنی «دکان بسته است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Her hair is long.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This road is short.» یعنی «این راه کوتاه است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This road is short.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «باز»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "open"
+      ]
+    }
+  ]
+}

@@ -1,53 +1,58 @@
 {
   "review": {
-    "title": "د ۱۴ برخې بیاکتنه",
+    "title": "بیاکتنه: سرګرمۍ او د اونۍ پای",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
-        "Will",
-        "به (راتلونکی)"
-      ],
-      [
-        "Plan",
-        "پلان"
+        "Love",
+        "ډېر خوښول"
       ],
       [
         "Play",
         "لوبه کول"
       ],
       [
+        "Swim",
+        "لامبو وهل"
+      ],
+      [
         "Visit",
         "لیدنه کول"
+      ],
+      [
+        "Will",
+        "به (راتلونکی)"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «زه فوټبال کوم.»",
+    "orderTitle": "دا جمله جوړه کړه: «زه به تاته زنګ ووهم.»",
     "order": [
       "I",
-      "play",
-      "football."
+      "will",
+      "call",
+      "you."
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«Plan» څه مانا لري؟",
-      "speak": "Plan",
+      "prompt": "«Hate» څه مانا لري؟",
+      "speak": "Hate",
       "options": [
-        "پلان",
-        "راتلونکې اونۍ",
-        "ژر"
+        "کرکه لرل",
+        "تر ټولو خوښ",
+        "خوند اخیستل"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "«ژر» په انګلیسي کوم دی؟",
+      "prompt": "«خوند اخیستل» په انګلیسي کوم دی؟",
       "options": [
-        "Plan",
-        "Soon",
-        "Next week"
+        "Enjoy",
+        "Love",
+        "Favorite"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -55,20 +60,31 @@
       "speak": "Football",
       "options": [
         "موسیقي",
-        "فوټبال",
-        "انځورول"
+        "انځورول",
+        "فوټبال"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«انځورول» په انګلیسي کوم دی؟",
+      "prompt": "«Run» څه مانا لري؟",
+      "speak": "Run",
       "options": [
-        "Football",
-        "Music",
-        "Draw"
+        "منډې وهل",
+        "والیبال",
+        "کرکټ"
       ],
-      "answer": 2
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«کرکټ» په انګلیسي کوم دی؟",
+      "options": [
+        "Swim",
+        "Cricket",
+        "Volleyball"
+      ],
+      "answer": 1
     },
     {
       "type": "mcq",
@@ -76,32 +92,49 @@
       "speak": "Friend",
       "options": [
         "مېله",
-        "دمه",
-        "ملګری"
+        "ملګری",
+        "دمه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Plan» څه مانا لري؟",
+      "speak": "Plan",
+      "options": [
+        "راتلونکې اونۍ",
+        "ژر",
+        "پلان"
       ],
       "answer": 2
     },
     {
       "type": "mcq",
-      "prompt": "«دمه» په انګلیسي کوم دی؟",
+      "prompt": "«ژر» په انګلیسي کوم دی؟",
       "options": [
-        "Rest",
-        "Friend",
-        "Picnic"
+        "Soon",
+        "Will",
+        "Next week"
       ],
       "answer": 0
     },
     {
       "type": "tf",
-      "prompt": "«Ali can draw.» یعنې «علي انځور کولای شي.».",
-      "speak": "Ali can draw.",
+      "prompt": "«See you soon.» یعنې «ژر به دې وینم.».",
+      "speak": "See you soon.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«I love my family.» یعنې «زه د کتابونو له لوستلو خوند اخلم.».",
+      "speak": "I love my family.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «لیدنه کول»",
+      "prompt": "په انګلیسي یې ولیکه: «لامبو وهل»",
       "answer": [
-        "visit"
+        "swim"
       ]
     }
   ]

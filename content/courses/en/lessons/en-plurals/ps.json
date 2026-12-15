@@ -1,0 +1,112 @@
+{
+  "title": "یو او څو",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "جمع جوړول: book په books، او ځانګړې کلمې لکه children.",
+  "concept": [
+    {
+      "emoji": "👦",
+      "term": "Boy",
+      "meaning": "هلک"
+    },
+    {
+      "emoji": "👧",
+      "term": "Girl",
+      "meaning": "نجلۍ"
+    },
+    {
+      "emoji": "🧒",
+      "term": "Children",
+      "meaning": "ماشومان"
+    },
+    {
+      "emoji": "👥",
+      "term": "People",
+      "meaning": "خلک"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Two boys play football.",
+          "meaning": "دوه هلکان فوټبال کوي."
+        },
+        {
+          "text": "The children are happy.",
+          "meaning": "ماشومان خوښ دي."
+        },
+        {
+          "text": "Many people are here.",
+          "meaning": "ډېر خلک دلته دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Boy» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هلک",
+      "نجلۍ",
+      "ماشومان"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نجلۍ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Girl",
+        "Children",
+        "People"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "People",
+      "options": [
+        "هلک",
+        "نجلۍ",
+        "خلک"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Two boys play football.» یعنې «ماشومان خوښ دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Two boys play football.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Many people are here.» یعنې «ډېر خلک دلته دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Many people are here.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ماشومان»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "children"
+      ]
+    }
+  ]
+}

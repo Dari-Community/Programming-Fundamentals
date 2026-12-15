@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "د ۷ برخې بیاکتنه",
+    "title": "بیاکتنه: جامې او هوا",
     "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
     "pairs": [
       [
         "Shirt",
         "کمیس"
-      ],
-      [
-        "Shoes",
-        "بوټان"
       ],
       [
         "Hot",
@@ -18,14 +14,18 @@
       [
         "Spring",
         "پسرلی"
+      ],
+      [
+        "Shoes",
+        "بوټان"
       ]
     ],
-    "orderTitle": "دا جمله جوړه کړه: «نن هوا سړه ده.»",
+    "orderTitle": "دا جمله جوړه کړه: «نوروز په پسرلي کې دی.»",
     "order": [
-      "It",
+      "Nowruz",
       "is",
-      "cold",
-      "today."
+      "in",
+      "spring."
     ]
   },
   "exam": [
@@ -34,21 +34,32 @@
       "prompt": "«Shoes» څه مانا لري؟",
       "speak": "Shoes",
       "options": [
-        "بوټان",
         "خولۍ",
-        "کورتۍ"
+        "کورتۍ",
+        "بوټان"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«کورتۍ» په انګلیسي کوم دی؟",
       "options": [
-        "Shoes",
-        "Coat",
-        "Hat"
+        "Shirt",
+        "Hat",
+        "Coat"
       ],
-      "answer": 1
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Scarf» څه مانا لري؟",
+      "speak": "Scarf",
+      "options": [
+        "جورابې",
+        "اغوستل",
+        "شال"
+      ],
+      "answer": 2
     },
     {
       "type": "mcq",
@@ -65,11 +76,11 @@
       "type": "mcq",
       "prompt": "«واوره» په انګلیسي کوم دی؟",
       "options": [
-        "Cold",
-        "Rain",
-        "Snow"
+        "Snow",
+        "Hot",
+        "Rain"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -77,32 +88,28 @@
       "speak": "Summer",
       "options": [
         "منی",
-        "ژمی",
-        "اوړی"
+        "اوړی",
+        "ژمی"
       ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«ژمی» په انګلیسي کوم دی؟",
-      "options": [
-        "Winter",
-        "Summer",
-        "Autumn"
-      ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "tf",
-      "prompt": "«It is raining.» یعنې «باران اوري.».",
-      "speak": "It is raining.",
+      "prompt": "«Summer is hot.» یعنې «اوړی ګرم دی.».",
+      "speak": "Summer is hot.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Put on your coat.» یعنې «دا خولۍ مې خوښه ده.».",
+      "speak": "Put on your coat.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "په انګلیسي یې ولیکه: «پسرلی»",
+      "prompt": "په انګلیسي یې ولیکه: «ګرم»",
       "answer": [
-        "spring"
+        "hot"
       ]
     }
   ]

@@ -1,15 +1,11 @@
 {
   "review": {
-    "title": "مرور بخش ۶",
+    "title": "مرور: بدن و احساس",
     "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
     "pairs": [
       [
         "Head",
         "سر"
-      ],
-      [
-        "Hand",
-        "دست"
       ],
       [
         "Happy",
@@ -18,14 +14,17 @@
       [
         "Doctor",
         "داکتر"
+      ],
+      [
+        "Hand",
+        "دست"
       ]
     ],
-    "orderTitle": "این جمله را بساز: «من خیلی خوشحالم.»",
+    "orderTitle": "این جمله را بساز: «من مریض هستم.»",
     "order": [
       "I",
       "am",
-      "very",
-      "happy."
+      "sick."
     ]
   },
   "exam": [
@@ -44,11 +43,11 @@
       "type": "mcq",
       "prompt": "«پا» به انگلیسی کدام است؟",
       "options": [
-        "Hand",
         "Foot",
+        "Head",
         "Eye"
       ],
-      "answer": 1
+      "answer": 0
     },
     {
       "type": "mcq",
@@ -56,53 +55,59 @@
       "speak": "Sad",
       "options": [
         "گرسنه",
-        "غمگین",
-        "تشنه"
+        "تشنه",
+        "غمگین"
       ],
-      "answer": 1
+      "answer": 2
     },
     {
       "type": "mcq",
       "prompt": "«تشنه» به انگلیسی کدام است؟",
       "options": [
-        "Sad",
-        "Hungry",
-        "Thirsty"
+        "Thirsty",
+        "Happy",
+        "Hungry"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«Sick» یعنی چه؟",
       "speak": "Sick",
       "options": [
+        "مریض",
         "دوا",
-        "شفاخانه",
-        "مریض"
+        "شفاخانه"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
       "prompt": "«شفاخانه» به انگلیسی کدام است؟",
       "options": [
-        "Hospital",
-        "Sick",
-        "Medicine"
+        "Doctor",
+        "Medicine",
+        "Hospital"
       ],
-      "answer": 0
+      "answer": 2
     },
     {
       "type": "tf",
-      "prompt": "«He is sad today.» یعنی «او امروز غمگین است.».",
-      "speak": "He is sad today.",
+      "prompt": "«Take this medicine.» یعنی «این دوا را بخور.».",
+      "speak": "Take this medicine.",
       "answer": true
     },
     {
+      "type": "tf",
+      "prompt": "«Wash your hands.» یعنی «برفی چشم‌های آبی دارد.».",
+      "speak": "Wash your hands.",
+      "answer": false
+    },
+    {
       "type": "fill",
-      "prompt": "به انگلیسی بنویس: «داکتر»",
+      "prompt": "به انگلیسی بنویس: «خوشحال»",
       "answer": [
-        "doctor"
+        "happy"
       ]
     }
   ]
