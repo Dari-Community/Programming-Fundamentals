@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useT } from "./ui";
+import { useT, Art, Icon } from "./ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 
@@ -18,14 +18,14 @@ export function AccountSection() {
       <div className="card account-card">
         {user ? (
           <>
-            <p className="account-who"><span aria-hidden="true">☁️ </span>{t.signedInAs(user.email)}</p>
+            <p className="account-who"><Art name="cloud" className="art-lead" />{t.signedInAs(user.email)}</p>
             {t.syncStatus[status] && <p className={`account-status ${status}`} role="status">{t.syncStatus[status]}</p>}
             <button className="btn ghost small" disabled={busy} onClick={async () => { setBusy(true); try { await (await sync()).signOut(); } finally { setBusy(false); } }}>{t.signOut}</button>
           </>
         ) : (
           <>
             <p>{t.accountHint}</p>
-            <button className="btn primary small" onClick={() => setOpen(true)}><span aria-hidden="true">☁️ </span>{t.signInOrUp}</button>
+            <button className="btn primary small" onClick={() => setOpen(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>
           </>
         )}
       </div>
@@ -79,8 +79,8 @@ export function AccountSheet({ initial = "signIn", onClose, required = false }: 
   return (
     <div className={required ? "modal sign-in-gate" : "modal"} onClick={required ? undefined : onClose}>
       <form className="modal-card account-sheet" role="dialog" aria-modal="true" aria-labelledby="account-title" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
-        {!required && <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}>✕</button>}
-        <h3 id="account-title">☁️ {title}</h3>
+        {!required && <button type="button" className="icon-btn sheet-close" aria-label={t.close} onClick={onClose}><Icon name="close" /></button>}
+        <h3 id="account-title"><Art name="cloud" className="art-lead" />{title}</h3>
         {mode === "signIn" || mode === "signUp" ? <>
           <p>{required ? t.signInRequired : t.accountHint}</p>
           <button type="button" className="btn google-btn" disabled={busy} onClick={async () => {

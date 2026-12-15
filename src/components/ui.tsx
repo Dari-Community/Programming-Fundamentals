@@ -4,6 +4,8 @@ import { UI } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
 import { Character } from "./Character";
+import { artUrl, isArt } from "./art";
+export type { ArtName } from "./art";
 
 const ICONS = {
   star: '<path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/>',
@@ -30,6 +32,15 @@ export type IconName = keyof typeof ICONS;
 export const Icon = ({ name }: { name: IconName }) => (
   <span className="icon" aria-hidden="true"><svg viewBox="0 0 24 24" dangerouslySetInnerHTML={{ __html: ICONS[name] }} /></span>
 );
+
+/**
+ * An illustrated icon from components/art.ts (gradient, game style). Any other text (an emoji that lesson content
+ * brings along) is shown as it is, so callers can pass content values straight through.
+ */
+export function Art({ name, className = "" }: { name: string; className?: string }) {
+  if (!isArt(name)) return <span className={`art art-text ${className}`} aria-hidden="true">{name}</span>;
+  return <img className={`art ${className}`} src={artUrl(name)} alt="" aria-hidden="true" draggable={false} />;
+}
 
 export function GoalRing({ size = 44 }: { size?: number }) {
   const s = useStore();
@@ -95,7 +106,7 @@ export const mascotImg = (k: keyof typeof mascot.images) => img(mascot.images[k]
 
 export function SayButton({ text, big = false }: { text: string; big?: boolean }) {
   const t = useT();
-  return <button type="button" className={`say ${big ? "big" : ""}`} aria-label={t.listen} onClick={(e) => { e.stopPropagation(); say(text); }}>🔊</button>;
+  return <button type="button" className={`say ${big ? "big" : ""}`} aria-label={t.listen} onClick={(e) => { e.stopPropagation(); say(text); }}><Art name="speaker" /></button>;
 }
 
 export const Speech = ({ image, children, className = "" }: { image: string; children: ReactNode; className?: string }) => (
@@ -105,7 +116,7 @@ export const Speech = ({ image, children, className = "" }: { image: string; chi
 export function Option({ selected, emoji, title, sub, onClick }: { selected: boolean; emoji: string; title: string; sub?: string; onClick(): void }) {
   return (
     <button className={`choice opt ${selected ? "selected" : ""}`} aria-pressed={selected} onClick={onClick}>
-      <span className="opt-emoji" aria-hidden="true">{emoji}</span>
+      <span className="opt-emoji" aria-hidden="true"><Art name={emoji} /></span>
       <span><strong>{title}</strong>{sub ? <small>{sub}</small> : null}</span>
     </button>
   );

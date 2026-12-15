@@ -1,0 +1,17 @@
+/* Illustrated icons (components/art.ts) that replaced emoji. They size with the text around them (1.2em),
+   so containers that used to set an emoji's font-size keep working. */
+.art { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.22em; flex: none; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.art-text { width: auto; height: auto; vertical-align: baseline; }
+.art-lead { margin-inline-end: .3em; }
+.art-trail { margin-inline-start: .25em; }
+/* Big tiles: the picture fills the box the emoji used to sit in. */
+.opt-emoji .art, .pc-emoji .art, .cp-emoji .art, .badge-ic .art, .ach-ic .art, .ti-ic .art, .install-big .art { width: 1.15em; height: 1.15em; vertical-align: middle; }
+.shop-ic .art { width: 1.1em; height: 1.1em; vertical-align: middle; }
+.course-ic .art { width: 1.35em; height: 1.35em; }
+.say .art { width: 1.35em; height: 1.35em; vertical-align: middle; }
+.lg-badge .art { width: 1.25em; height: 1.25em; vertical-align: middle; }
+.lt-rank .art { width: 1.6em; height: 1.6em; vertical-align: middle; }
+.freeze-dot .art { width: .95em; height: .95em; }
+.diagram-heading .diagram-art { width: 1.6rem; height: 1.6rem; }
+/* Locked / not yet earned items stay recognisable but quiet. */
+.badge:not(.earned) .badge-ic .art { filter: grayscale(1) opacity(.55); }

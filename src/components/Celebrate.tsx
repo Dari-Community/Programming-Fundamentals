@@ -1,7 +1,7 @@
 // Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, energy back).
 import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
-import { useT, mascotImg } from "./ui";
+import { useT, mascotImg, Art } from "./ui";
 import { Flame, AnimatedBar } from "./motion";
 import { confetti, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
@@ -39,7 +39,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
         <Flame on big size={big ? 140 : 110} />
         <h2 id="streak-title">{t.streakMilestone(fd(days))}</h2>
         <p>{t.streakMilestoneSub}</p>
-        {gems > 0 && <p className="reward-pill">💎 {t.gemsReward(fd(gems))}</p>}
+        {gems > 0 && <p className="reward-pill"><Art name="gem" className="art-lead" />{t.gemsReward(fd(gems))}</p>}
         <button className="btn primary wide big-cta" autoFocus onClick={onDone}>{t.continue}</button>
       </div>
     </div>
@@ -68,10 +68,10 @@ function ToastItem({ toast }: { toast: Toast }) {
   if (toast.kind === "achievement") {
     const a = achievementById(toast.achievement);
     const [name] = t.achievementTexts[toast.achievement as keyof typeof t.achievementTexts] ?? [toast.achievement];
-    return <div className="toast-item ach" ref={ref}><span className="ti-ic">{a?.icon}</span><div><small>{t.achievementUnlocked}</small><strong>{name}</strong></div>{a && <span className="ti-gems">💎 {fd(a.gems)}</span>}</div>;
+    return <div className="toast-item ach" ref={ref}><span className="ti-ic">{a && <Art name={a.icon} />}</span><div><small>{t.achievementUnlocked}</small><strong>{name}</strong></div>{a && <span className="ti-gems"><Art name="gem" className="art-lead" />{fd(a.gems)}</span>}</div>;
   }
-  if (toast.kind === "quest") return <div className="toast-item quest"><span className="ti-ic">🎯</span><div><strong>{t.questReady}</strong></div></div>;
-  return <div className="toast-item"><span className="ti-ic">{toast.icon}</span><div><strong>{toast.text}</strong></div></div>;
+  if (toast.kind === "quest") return <div className="toast-item quest"><span className="ti-ic"><Art name="target" /></span><div><strong>{t.questReady}</strong></div></div>;
+  return <div className="toast-item"><span className="ti-ic"><Art name={toast.icon} /></span><div><strong>{toast.text}</strong></div></div>;
 }
 
 export function Toasts() {

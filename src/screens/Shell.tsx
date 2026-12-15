@@ -1,7 +1,7 @@
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf, energyOf, plusOf } from "../store";
 import { MAX_ENERGY, msToNext, formatCountdown } from "../lib/energy";
-import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
+import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName, Art } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { freezeCovering } from "../lib/streak";
 import { levelOf } from "../lib/levels";
@@ -102,7 +102,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
     <div className={`stats ${className}`}>
       <CoursePick />
       <button className={`stat fire ${streak ? "on" : ""}`} onClick={() => go("profile")} title={`${t.streak} · ${s.freezes > 0 ? t.freezeReady : t.freezeEmpty}`}>
-        <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" aria-label={t.freezeReady}>🛡️</span>}
+        <Flame on={streak > 0} size={26} /><span className="sr-only">{t.streak}: </span><CountUp value={streak} />{s.freezes > 0 && <span className="freeze-dot" role="img" aria-label={t.freezeReady}><Art name="shield" /></span>}
       </button>
       <EnergyStat go={go} />
       <button className="stat gem" onClick={() => go("shop")} title={t.gems}><Icon name="gem" /><span className="sr-only">{t.gems}: </span><CountUp value={gemsOf(s)} /></button>
@@ -176,10 +176,10 @@ function PremiumSoon() {
   const t = useT();
   return (
     <div className="premium-soon">
-      <div className="ps-art"><img src={mascotImg("think")} alt="" /><span className="ps-tag">✨ {t.premiumBadge}</span></div>
+      <div className="ps-art"><img src={mascotImg("think")} alt="" /><span className="ps-tag"><Art name="sparkles" className="art-lead" />{t.premiumBadge}</span></div>
       <h1>{t.premiumTitle}</h1>
       <p>{t.premiumBody}</p>
-      <span className="ps-soon">⏳ {t.premiumSoon}</span>
+      <span className="ps-soon"><Art name="hourglass" className="art-lead" />{t.premiumSoon}</span>
     </div>
   );
 }
@@ -234,7 +234,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
   return (
     <>
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
-        {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
+        {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
       <div className="mobile-widget"><StreakWidget onOpen={onStreak} /></div>
       <QuestPeek onQuests={onQuests} />
       {course.sections.map((sec, si) => {

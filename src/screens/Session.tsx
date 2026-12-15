@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
-import { Icon, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
+import { Icon, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg, Art } from "../components/ui";
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
@@ -195,7 +195,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
 
   if (!steps.length) return (
     <section className="end-screen">
-      <img className="end-mascot" src={mascotImg("think")} alt="" /><h1>{t.nothingDue}</h1>
+      <img className="end-mascot" src={mascotImg("think")} alt="" /><h1>{t.nothingDue} <Art name="party" /></h1>
       <div className="end-actions"><button className="btn primary wide" onClick={onExit}>{t.backHome}</button></div>
     </section>
   );
@@ -312,7 +312,7 @@ export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; o
   const price = itemById("energy-refill")!.price;
   const gems = gemsOf(store);
   const showPlus = preview ? preview.configured : configured === true;
-  const refilled = () => { sfx.energy(); toast({ kind: "text", icon: "⚡", text: t.refillUsed }); onResume(); };
+  const refilled = () => { sfx.energy(); toast({ kind: "text", icon: "bolt", text: t.refillUsed }); onResume(); };
   return (
     <section className="end-screen energy-empty">
       <img className="end-mascot" src={mascotImg("think")} alt="" />
@@ -325,7 +325,7 @@ export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; o
       {problem && <p className="backup-note bad" role="status">{problem === "gems" ? t.buyProblems.gems : t.payProblems[problem]}</p>}
       <div className="end-actions">
         {ready && <button className="btn primary wide" onClick={onResume}>{t.continue}</button>}
-        {!ready && refills > 0 && <button className="btn primary wide" onClick={() => { if (store.useEnergyRefill()) refilled(); }}>⚡ {t.useRefill(fd(refills))}</button>}
+        {!ready && refills > 0 && <button className="btn primary wide" onClick={() => { if (store.useEnergyRefill()) refilled(); }}><Art name="bolt" className="art-lead" />{t.useRefill(fd(refills))}</button>}
         {!ready && refills === 0 && <button className="btn primary wide buy-refill" onClick={() => {
           const p = store.buyEnergyRefill();
           if (p === "gems") { setProblem("gems"); sfx.wrong(); return; }

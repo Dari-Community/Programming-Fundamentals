@@ -19,7 +19,7 @@
 :root[data-theme="dark"] .try-it .diagram-node, :root[data-theme="dark"] .try-it .diagram-box, :root[data-theme="dark"] .try-it .diagram-condition, :root[data-theme="dark"] .try-it .diagram-array,
 :root[data-theme="dark"] .try-it input, :root[data-theme="dark"] .try-it select, :root[data-theme="dark"] .try-it .demo-buttons button { background: var(--card); border-color: var(--line); color: var(--ink); }
 :root[data-theme="dark"] .bar, :root[data-theme="dark"] .progress { background: var(--line); }
-:root[data-theme="dark"] .welcome h1 span, :root[data-theme="dark"] .stat, :root[data-theme="dark"] .foot-hint { color: var(--faint); }
+:root[data-theme="dark"] .welcome h1 span, :root[data-theme="dark"] .stat:not(.gem):not(.on):not(.energy-stat), :root[data-theme="dark"] .foot-hint { color: var(--faint); }
 
 /* ---------- accent themes (bought in the shop) ---------- */
 :root[data-accent="sunset"] { --green: #e0663d; --green-d: #b84a25; --gold: #d6457a; --gold-d: #a8325e; --blue: #ef8a3c; --blue-d: #c0631c; }

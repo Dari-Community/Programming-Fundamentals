@@ -7,9 +7,10 @@ import "./styles.css";
 import "./interactive.css";
 import "./game.css";
 import "./energy.css";
+import "./art.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
-import { useT } from "./components/ui";
+import { useT, Art } from "./components/ui";
 import { cloudEnabled, useCloud } from "./lib/supabase";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
@@ -23,7 +24,7 @@ function OfflineToast() {
   const t = useT();
   const [show, setShow] = useState(false);
   useEffect(() => { notifyOffline = () => { setShow(true); setTimeout(() => setShow(false), 4000); }; }, []);
-  return show ? <div className="toast" role="status">📶 {t.offlineReady}</div> : null;
+  return show ? <div className="toast" role="status"><Art name="wifi" className="art-lead" />{t.offlineReady}</div> : null;
 }
 
 createRoot(document.getElementById("app")!).render(

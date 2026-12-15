@@ -2,7 +2,7 @@
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
 import { useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
-import { Icon, useT, useLang, useOutline, mascot, type IconName } from "../components/ui";
+import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
 import { fd, today } from "../lib/text";
 import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
@@ -62,7 +62,7 @@ function ProfileMain({ go }: { go: Go }) {
     <>
       <div className="card profile-hero">
         <button className={`avatar-edit frame-${s.equipped?.frame ?? "none"}`} onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
-          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true">✏️</span>
+          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true"><Art name="pencil" /></span>
         </button>
         <div className="profile-info">
           {nameEdit === null
@@ -71,12 +71,12 @@ function ProfileMain({ go }: { go: Go }) {
                 <input className="answer-input" aria-label={t.yourName} value={nameEdit} maxLength={24} dir="auto" autoFocus onChange={(e) => setNameEdit(e.target.value)} />
                 <button className="btn primary small">{t.saveCharacter}</button>
               </form>}
-          <span>{reason[0]} {reason[1]}</span>
+          <span><Art name={reason[0]} className="art-lead" />{reason[1]}</span>
           <div className="hero-level"><span className="lvl-badge">{fd(lvl.level)}</span><AnimatedBar pct={lvl.pct} className="level-bar light" label={t.xpToNext(fd(lvl.into), fd(lvl.need))} /></div>
           <small className="hero-sub">{t.xpToNext(fd(lvl.into), fd(lvl.need))}</small>
           <div className="hero-actions">
-            <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}>🎨 {t.editCharacter}</button>
-            <button className="btn white small" onClick={() => go("shop")}>💎 {t.shop} ({fd(gemsOf(s))})</button>
+            <button className="btn white small" onClick={() => { setDraft(avatarOf(s)); setEditing(true); }}><Art name="palette" className="art-lead" />{t.editCharacter}</button>
+            <button className="btn white small" onClick={() => go("shop")}><Art name="gem" className="art-lead" />{t.shop} ({fd(gemsOf(s))})</button>
           </div>
         </div>
       </div>
@@ -96,7 +96,7 @@ function ProfileMain({ go }: { go: Go }) {
       <div className="card course-progress">
         {courses.map((c) => (
           <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>
-            <span className="cp-emoji" aria-hidden="true">{t.courses[c.id][0]}</span>
+            <span className="cp-emoji" aria-hidden="true"><Art name={t.courses[c.id][0]} /></span>
             <span className="cp-main"><strong>{t.courses[c.id][1]}</strong><small>{t.lessonsDoneOf(fd(c.done), fd(c.total))}</small>
               <AnimatedBar pct={c.done / c.total} label={t.lessonsDoneOf(fd(c.done), fd(c.total))} /></span>
           </button>
@@ -104,7 +104,7 @@ function ProfileMain({ go }: { go: Go }) {
       </div>
 
       <button className="card link-card badges-link" onClick={() => go("badges")}>
-        <span className="bl-icons" aria-hidden="true">{[...earned, ...ACHIEVEMENTS.filter((x) => !unlocked.has(x.id))].slice(0, 4).map((a) => <span key={a.id} className={unlocked.has(a.id) ? "on" : ""}>{a.icon}</span>)}</span>
+        <span className="bl-icons" aria-hidden="true">{[...earned, ...ACHIEVEMENTS.filter((x) => !unlocked.has(x.id))].slice(0, 4).map((a) => <span key={a.id} className={unlocked.has(a.id) ? "on" : ""}><Art name={a.icon} /></span>)}</span>
         <span className="lc-main"><strong>{t.achievements}</strong><small>{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
 
@@ -114,7 +114,7 @@ function ProfileMain({ go }: { go: Go }) {
       </button>
 
       <button className="card link-card settings-link" onClick={() => go("settings")}>
-        <span className="lc-ic" aria-hidden="true">⚙️</span>
+        <span className="lc-ic" aria-hidden="true"><Art name="gear" /></span>
         <span className="lc-main"><strong>{t.settings}</strong><small>{t.settingsSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
     </>
@@ -135,8 +135,8 @@ function Badges({ onBack }: { onBack(): void }) {
           const on = unlocked.has(a.id), p = a.progress(stats);
           return (
             <div key={a.id} className={`badge ${on ? "earned" : ""}`} title={how} style={{ "--d": `${i * 35}ms` } as React.CSSProperties}>
-              <span className="badge-ic">{a.icon}</span><strong>{name}</strong><small>{how}</small>
-              {on ? <span className="badge-reward">💎 {fd(a.gems)}</span> : <AnimatedBar pct={p} className="badge-bar" label={`${name} ${Math.round(p * 100)}%`} />}
+              <span className="badge-ic"><Art name={a.icon} /></span><strong>{name}</strong><small>{how}</small>
+              {on ? <span className="badge-reward"><Art name="gem" className="art-lead" />{fd(a.gems)}</span> : <AnimatedBar pct={p} className="badge-bar" label={`${name} ${Math.round(p * 100)}%`} />}
             </div>
           );
         })}
@@ -174,25 +174,25 @@ function Settings({ onBack }: { onBack(): void }) {
 
       <h3 className="sub-title">{t.appearance}</h3>
       <div className="goal-chips three">{(["system", "light", "dark"] as ThemeMode[]).map((m) => (
-        <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => s.setThemeMode(m)}><strong>{m === "dark" ? "🌙" : m === "light" ? "☀️" : "📱"} {t.themeModes[m]}</strong></button>
+        <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => s.setThemeMode(m)}><strong><Art name={m === "dark" ? "moon" : m === "light" ? "sun" : "phone"} className="art-lead" />{t.themeModes[m]}</strong></button>
       ))}</div>
       <h3 className="sub-title">{t.accentTheme}</h3>
       <div className="theme-swatches">{THEMES.map((th) => {
         const owned = th === "barfi" || (s.owned ?? []).includes(`theme-${th}`);
         return <button key={th} className={`theme-swatch th-${th} ${s.equipped?.theme === th ? "active" : ""}`} aria-pressed={s.equipped?.theme === th} disabled={!owned}
-          onClick={() => s.equip({ theme: th })} title={owned ? t.themes[th] : `${t.themes[th]} · ${t.shop}`}><span />{t.themes[th]}{!owned && " 🔒"}</button>;
+          onClick={() => s.equip({ theme: th })} title={owned ? t.themes[th] : `${t.themes[th]} · ${t.shop}`}><span />{t.themes[th]}{!owned && <Art name="lock" className="art-trail" />}</button>;
       })}</div>
 
       <h3 className="sub-title">{t.sound}</h3>
       <div className="goal-chips two">
-        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong>🔊 {t.soundOn}</strong></button>
-        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong>🔇 {t.soundOff}</strong></button>
+        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong><Art name="speaker" className="art-lead" />{t.soundOn}</strong></button>
+        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong><Art name="speaker-off" className="art-lead" />{t.soundOff}</strong></button>
       </div>
       {typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && <>
         <h3 className="sub-title">{t.haptics}</h3>
         <div className="goal-chips two">
-          <button className={`chip-btn ${s.haptics ? "active" : ""}`} aria-pressed={s.haptics} onClick={() => s.setHaptics(true)}><strong>📳 {t.on}</strong></button>
-          <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => s.setHaptics(false)}><strong>🔕 {t.off}</strong></button>
+          <button className={`chip-btn ${s.haptics ? "active" : ""}`} aria-pressed={s.haptics} onClick={() => s.setHaptics(true)}><strong><Art name="vibrate" className="art-lead" />{t.on}</strong></button>
+          <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => s.setHaptics(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
         </div>
       </>}
       {notificationsSupported() && <>
@@ -200,8 +200,8 @@ function Settings({ onBack }: { onBack(): void }) {
         <div className="card reminder-card">
           <p>{t.remindersHint}</p>
           <div className="goal-chips two">
-            <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => toggleReminders(true)}><strong>🔔 {t.on}</strong></button>
-            <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => toggleReminders(false)}><strong>🔕 {t.off}</strong></button>
+            <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => toggleReminders(true)}><strong><Art name="bell" className="art-lead" />{t.on}</strong></button>
+            <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => toggleReminders(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
           </div>
           {remNote && <p className="backup-note bad" role="status">{remNote}</p>}
         </div>
@@ -272,8 +272,8 @@ function Backup() {
       <div className="card backup-card">
         <p>{t.backupHint}</p>
         <div className="goal-chips two">
-          <button className="chip-btn" onClick={exportFile}><strong><span aria-hidden="true">⬇️ </span>{t.exportProgress}</strong></button>
-          <button className="chip-btn" onClick={() => file.current?.click()}><strong><span aria-hidden="true">⬆️ </span>{t.importProgress}</strong></button>
+          <button className="chip-btn" onClick={exportFile}><strong><Art name="arrow-down" className="art-lead" />{t.exportProgress}</strong></button>
+          <button className="chip-btn" onClick={() => file.current?.click()}><strong><Art name="arrow-up" className="art-lead" />{t.importProgress}</strong></button>
         </div>
         <input ref={file} type="file" accept="application/json,.json" hidden aria-label={t.importProgress} onChange={(e) => importFile(e.target.files?.[0])} />
         {note && <p className={`backup-note ${note.ok ? "ok" : "bad"}`} role="status">{note.text}</p>}

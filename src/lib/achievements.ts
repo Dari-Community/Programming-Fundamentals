@@ -1,4 +1,5 @@
 // Achievements: each has a condition on real progress and a gem reward. Unlocked ids are stored, so each pays once.
+import type { ArtName } from "../components/art";
 import { addDays, weekStart } from "./text";
 
 export interface AchStats {
@@ -6,31 +7,31 @@ export interface AchStats {
   examsPassed: number; coursesTouched: number; coursesComplete: number; words: number;
   codeLessons: number; codeCoursesComplete: number; perfectWeek: boolean; questsClaimed: number;
 }
-export interface Achievement { id: string; icon: string; gems: number; check(s: AchStats): boolean; /** progress 0..1 for the gallery */ progress(s: AchStats): number }
+export interface Achievement { id: string; icon: ArtName; gems: number; check(s: AchStats): boolean; /** progress 0..1 for the gallery */ progress(s: AchStats): number }
 
 const at = (v: number, n: number) => Math.min(1, v / n);
-const a = (id: string, icon: string, gems: number, value: (s: AchStats) => number, target: number): Achievement =>
+const a = (id: string, icon: ArtName, gems: number, value: (s: AchStats) => number, target: number): Achievement =>
   ({ id, icon, gems, check: (s) => value(s) >= target, progress: (s) => at(value(s), target) });
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
-  a("first-lesson", "🐾", 5, (s) => s.lessons, 1),
-  a("first-perfect", "✨", 5, (s) => s.perfectLessons, 1),
-  a("three-days", "🔥", 5, (s) => s.bestStreak, 3),
-  a("xp100", "💎", 10, (s) => s.xp, 100),
-  a("unit-champion", "🏆", 10, (s) => s.examsPassed, 1),
-  a("combo-starter", "⚡", 5, (s) => s.bestCombo, 5),
-  a("streak7", "📅", 15, (s) => s.bestStreak, 7),
-  a("code-beginner", "💻", 10, (s) => s.codeLessons, 5),
-  a("explorer", "🌍", 15, (s) => s.coursesTouched, 3),
-  a("xp1000", "👑", 25, (s) => s.xp, 1000),
-  a("combo-master", "🌪️", 20, (s) => s.bestCombo, 15),
-  a("vocab-explorer", "📚", 15, (s) => s.words, 50),
-  a("perfect-week", "🗓️", 20, (s) => (s.perfectWeek ? 1 : 0), 1),
-  a("quest-hunter", "🎯", 15, (s) => s.questsClaimed, 10),
-  a("level10", "🏔️", 20, (s) => s.level, 10),
-  a("streak30", "🌋", 40, (s) => s.bestStreak, 30),
-  a("graduate", "🎓", 50, (s) => s.coursesComplete, 1),
-  a("code-expert", "🧠", 40, (s) => s.codeCoursesComplete, 1),
+  a("first-lesson", "paw", 5, (s) => s.lessons, 1),
+  a("first-perfect", "sparkles", 5, (s) => s.perfectLessons, 1),
+  a("three-days", "flame", 5, (s) => s.bestStreak, 3),
+  a("xp100", "gem", 10, (s) => s.xp, 100),
+  a("unit-champion", "trophy", 10, (s) => s.examsPassed, 1),
+  a("combo-starter", "bolt", 5, (s) => s.bestCombo, 5),
+  a("streak7", "calendar", 15, (s) => s.bestStreak, 7),
+  a("code-beginner", "laptop", 10, (s) => s.codeLessons, 5),
+  a("explorer", "globe", 15, (s) => s.coursesTouched, 3),
+  a("xp1000", "crown", 25, (s) => s.xp, 1000),
+  a("combo-master", "whirl", 20, (s) => s.bestCombo, 15),
+  a("vocab-explorer", "books", 15, (s) => s.words, 50),
+  a("perfect-week", "calendar-check", 20, (s) => (s.perfectWeek ? 1 : 0), 1),
+  a("quest-hunter", "target", 15, (s) => s.questsClaimed, 10),
+  a("level10", "mountain", 20, (s) => s.level, 10),
+  a("streak30", "volcano", 40, (s) => s.bestStreak, 30),
+  a("graduate", "gradcap", 50, (s) => s.coursesComplete, 1),
+  a("code-expert", "brain", 40, (s) => s.codeCoursesComplete, 1),
 ];
 export const achievementById = (id: string) => ACHIEVEMENTS.find((x) => x.id === id);
 

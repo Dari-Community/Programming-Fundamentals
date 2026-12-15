@@ -1,6 +1,6 @@
 // Listening: the device voice reads one of the lesson's English phrases; type what you heard.
 import { useEffect, useState } from "react";
-import { Speech, useT } from "../components/ui";
+import { Speech, useT, Art } from "../components/ui";
 import { say } from "../lib/speech";
 import { sameSentence, type Phrase } from "../lib/exercises";
 import { Feedback, useEnter, type StepProps } from "./common";
@@ -16,8 +16,8 @@ export function ListenStep({ phrase, frame, guide, onAnswer, onNext, broke }: St
     <><p className="kicker">{t.listenTitle}</p>
       <Speech image={guide.image}>
         <div className="listen-row">
-          <button type="button" className="say big" aria-label={t.listen} onClick={() => say(phrase.text)}>🔊</button>
-          <button type="button" className="say big slow" aria-label={t.slower} onClick={() => say(phrase.text, "en-US", 0.55)}>🐢</button>
+          <button type="button" className="say big" aria-label={t.listen} onClick={() => say(phrase.text)}><Art name="speaker" /></button>
+          <button type="button" className="say big slow" aria-label={t.slower} onClick={() => say(phrase.text, "en-US", 0.55)}><Art name="turtle" /></button>
         </div>
         {res && <small dir="auto">{phrase.meaning}</small>}
       </Speech>

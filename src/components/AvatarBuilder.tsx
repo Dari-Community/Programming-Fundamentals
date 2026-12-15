@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Avatar, COUNTS, PALETTE, randomAvatar, type AvatarConfig } from "./Avatar";
-import { useT } from "./ui";
+import { useT, Art } from "./ui";
 import { sfx } from "../lib/sound";
 import { fd } from "../lib/text";
 import { useStore } from "../store";
@@ -23,7 +23,7 @@ export function AvatarBuilder({ value, onChange }: { value: AvatarConfig; onChan
     <div className="builder">
       <div className="builder-preview">
         <Avatar a={value} size={150} />
-        <button type="button" className="btn ghost small" onClick={() => { sfx.select(); onChange({ ...randomAvatar(), acc: value.acc }); }}>{t.randomize}</button>
+        <button type="button" className="btn ghost small" onClick={() => { sfx.select(); onChange({ ...randomAvatar(), acc: value.acc }); }}><Art name="dice" className="art-lead" />{t.randomize}</button>
       </div>
       <div className="builder-tabs" role="tablist">
         {parts.map((p) => <button key={p} type="button" role="tab" aria-selected={tab === p} className={tab === p ? "active" : ""} onClick={() => setTab(p)}>{t.avatarParts[p]}</button>)}
