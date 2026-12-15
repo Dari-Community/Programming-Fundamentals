@@ -148,7 +148,11 @@ img { max-width: 100%; }
 /* The guide sits beside the node furthest out, on the free side of the curve: a zero-height slot right
    before that node, as wide as the path, so it never pushes nodes apart or lands on top of one. */
 .mascot-slot { position: relative; align-self: stretch; height: 0; margin-bottom: calc(-1 * var(--path-gap)); pointer-events: none; }
-.path-mascot { position: absolute; top: -24px; width: 120px; pointer-events: none; }
+/* The guide stands beside a node row on the empty side. Busts are cut flat at the bottom, so the bottom fades out
+   instead of ending in a hard edge; the mask sits on the still wrapper, so the breathing Character inside stays faded. */
+.path-mascot { position: absolute; z-index: 0; top: -24px; width: 120px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
+.path-mascot .char { width: 100%; }
 .path-mascot.left { left: 2%; }
 .path-mascot.right { right: 2%; }
 @media (max-width: 480px) { .path-mascot { width: 84px; top: -8px; } .path-mascot.left { left: 0; } .path-mascot.right { right: 0; } }
