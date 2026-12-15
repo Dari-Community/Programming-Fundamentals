@@ -38,7 +38,7 @@ export default defineConfig({
       },
     }),
   ],
-  // All lessons are bundled so they work offline (about 150 KB gzipped).
-  build: { chunkSizeWarningLimit: 900 },
+  // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
+  build: { chunkSizeWarningLimit: 500 },
   test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 });

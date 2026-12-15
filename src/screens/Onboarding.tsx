@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useStore, GOALS } from "../store";
 import { UI } from "../i18n/ui";
 import { Option, Speech, useT, useLang, mascot, mascotImg } from "../components/ui";
-import { characters, img, getCourse, COURSE_IDS } from "../content";
+import { characters, img, getOutline, COURSE_IDS } from "../content";
 import type { CourseId } from "../content/schema";
 import { fd } from "../lib/text";
 import { pathItems } from "../lib/path";
@@ -53,7 +53,7 @@ export function Onboarding() {
   function next() {
     if (key !== "done") return set({ step: o.step + 1 });
     const skip = o.start === 1 && o.level === 2 && o.course === "code"
-      ? pathItems(getCourse("code", lang)).filter((it) => it.unit === 0).map((it) => it.id) : [];
+      ? pathItems(getOutline("code", lang)).filter((it) => it.unit === 0).map((it) => it.id) : [];
     store.finishOnboarding({ name: o.name.trim(), level: o.level, reason: o.reason, goal: o.goal, avatar: o.avatar }, o.course, skip);
   }
   function back() {

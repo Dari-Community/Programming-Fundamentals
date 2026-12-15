@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useStore, streakNow, xpToday, goalOf, GOALS, XP, avatarOf } from "../store";
-import { Icon, GoalRing, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
+import { Icon, GoalRing, Loading, useT, useCourse, useOutline, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd } from "../lib/text";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
-import { COURSE_IDS, characters, img, getCourse } from "../content";
+import { COURSE_IDS, characters, img, getOutline, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { InstallButton } from "../components/Install";
@@ -14,8 +14,7 @@ const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d
 const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
 const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
 
-function usePath() {
-  const course = useCourse();
+function usePath(course: Course) {
   const completed = useStore((s) => s.completed);
   const done = useMemo(() => { const set = new Set(completed); return (id: string) => set.has(id); }, [completed]);
   const items = useMemo(() => pathItems(course), [course]);
@@ -38,7 +37,7 @@ export function Shell({ tab, setTab, onStart }: { tab: Tab; setTab(t: Tab): void
       </nav>
       <main className="main">
         <Stats className="mobile-only" onLang={() => go("profile")} />
-        <div className="content">{tab === "learn" ? <PathView onStart={onStart} /> : tab === "friends" ? <Friends /> : <Profile />}</div>
+        <div className="content">{tab === "learn" ? <Learn onStart={onStart} /> : tab === "friends" ? <Friends /> : <Profile />}</div>
       </main>
       <aside className="rail">
         <Stats onLang={() => go("profile")} />
@@ -71,8 +70,13 @@ function GoalCard() {
 }
 
 function RailCard({ onStart }: { onStart(id: string): void }) {
+  const { course } = useCourse();
+  return course ? <RailCardFor course={course} onStart={onStart} /> : null;
+}
+
+function RailCardFor({ course, onStart }: { course: Course; onStart(id: string): void }) {
   const t = useT(), lang = useLang();
-  const { course, items, current } = usePath();
+  const { items, current } = usePath(course);
   const cur = items.find((it) => it.id === current);
   if (!cur) return <div className="card rail-card done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>;
   const unit = course.units[cur.unit];
@@ -86,9 +90,29 @@ function RailCard({ onStart }: { onStart(id: string): void }) {
   );
 }
 
-function PathView({ onStart }: { onStart(id: string): void }) {
+function CourseSwitch() {
+  const t = useT(), s = useStore();
+  return (
+    <div className="course-switch" role="tablist">
+      {COURSE_IDS.map((k) => (
+        <button key={k} role="tab" aria-selected={s.course === k} className={s.course === k ? "active" : ""} onClick={() => { s.setCourse(k); window.scrollTo({ top: 0 }); }}>
+          <span aria-hidden="true">{t.courses[k][0]}</span>{t.courses[k][1]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// The course's lessons load on demand; show Barfi thinking until they arrive.
+function Learn({ onStart }: { onStart(id: string): void }) {
+  const { course, failed, retry } = useCourse();
+  if (!course) return <><CourseSwitch /><Loading failed={failed} onRetry={retry} /></>;
+  return <PathView course={course} onStart={onStart} />;
+}
+
+function PathView({ course, onStart }: { course: Course; onStart(id: string): void }) {
   const t = useT(), lang = useLang(), s = useStore();
-  const { course, items, done, current } = usePath();
+  const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect } | null>(null);
 
   useEffect(() => { requestAnimationFrame(() => document.querySelector(".node.current")?.scrollIntoView({ block: "center", behavior: "smooth" })); }, [course.id]);
@@ -105,13 +129,7 @@ function PathView({ onStart }: { onStart(id: string): void }) {
   const g = goalOf(s);
   return (
     <>
-      <div className="course-switch" role="tablist">
-        {COURSE_IDS.map((k) => (
-          <button key={k} role="tab" aria-selected={s.course === k} className={s.course === k ? "active" : ""} onClick={() => { s.setCourse(k); window.scrollTo({ top: 0 }); }}>
-            <span>{t.courses[k][0]}</span>{t.courses[k][1]}
-          </button>
-        ))}
-      </div>
+      <CourseSwitch />
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</div></div>
       {course.units.map((unit, u) => {
         const guide = guideFor(course, unit.id, lang);
@@ -161,7 +179,7 @@ function Popover({ it, rect, title, sub, locked, isDone, color, onStart }: { it:
 }
 
 function Friends() {
-  const t = useT(), lang = useLang(), course = useCourse();
+  const t = useT(), lang = useLang(), course = useOutline();
   return (
     <>
       <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
@@ -190,8 +208,8 @@ function Profile() {
   const reason = t.onb.reasons[s.profile?.reason ?? 3];
   const done = new Set(s.completed);
   const courses = COURSE_IDS.map((id) => {
-    const c = getCourse(id, lang);
-    const ids = Object.keys(c.lessons);
+    const c = getOutline(id, lang);
+    const ids = c.units.flatMap((u) => u.lessons);
     const items = pathItems(c);
     return { id, total: ids.length, done: ids.filter((x) => done.has(x)).length, complete: items.every((it) => done.has(it.id)) };
   });

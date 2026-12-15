@@ -397,3 +397,8 @@ img { max-width: 100%; }
 .course-switch button { font-size: .85rem; flex-direction: column; gap: .1rem; line-height: 1.4; }
 @media (min-width: 560px) { .course-switch button { flex-direction: row; font-size: 1rem; } }
 .goal-chips.two { grid-template-columns: 1fr 1fr !important; }
+
+/* v0.4: loading state while a course's lessons arrive */
+.loading { display: grid; justify-items: center; gap: .5rem; padding: 3rem 1rem; text-align: center; color: var(--muted); font-weight: 700; }
+.loading img { width: 120px; animation: bob 1.6s ease-in-out infinite; }
+.loading p { margin: 0; line-height: 1.8; }

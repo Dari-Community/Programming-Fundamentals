@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, MAX_HEARTS, XP } from "../store";
 import { PASS_PERCENT } from "../i18n/ui";
-import { Icon, GoalRing, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
+import { Icon, GoalRing, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg } from "../components/ui";
 import { fd, pick, shuffle } from "../lib/text";
 import { isCorrect } from "../lib/grading";
 import { say } from "../lib/speech";
@@ -35,8 +35,14 @@ function buildSteps(course: Course, it: PathItem, lang: Lang): Step[] {
 
 interface Props { itemId: string; onExit(): void; onRestart(id: string): void }
 
-export function Session({ itemId, onExit, onRestart }: Props) {
-  const t = useT(), lang = useLang(), course = useCourse();
+export function Session(props: Props) {
+  const { course, failed, retry } = useCourse();
+  if (!course) return <Loading failed={failed} onRetry={retry} />;
+  return <SessionFor {...props} course={course} />;
+}
+
+function SessionFor({ itemId, onExit, onRestart, course }: Props & { course: Course }) {
+  const t = useT(), lang = useLang();
   const store = useStore();
   const items = useMemo(() => pathItems(course), [course]);
   const it = items.find((x) => x.id === itemId)!;

@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useStore, goalOf, xpToday } from "../store";
 import { UI } from "../i18n/ui";
-import { getCourse, characters, img } from "../content";
+import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
 
 const ICONS = {
@@ -37,9 +37,35 @@ export function GoalRing({ size = 44 }: { size?: number }) {
 
 export function useLang() { return useStore((s) => s.language) ?? "fa"; }
 export function useT() { return UI[useLang()]; }
-export function useCourse() {
+/** The current course, or null while its lessons are still loading (with an error flag and a retry). */
+export function useCourse(): { course: Course | null; failed: boolean; retry(): void } {
   const lang = useLang(), id = useStore((s) => s.course);
-  return getCourse(id, lang);
+  const [state, setState] = useState({ key: "", failed: false, tries: 0 });
+  const course = peekCourse(id, lang) ?? null;
+  const key = `${id}:${lang}`;
+  useEffect(() => {
+    if (course) return;
+    let live = true;
+    loadCourse(id, lang).then(() => live && setState((s) => ({ ...s, key, failed: false })), () => live && setState((s) => ({ ...s, key, failed: true })));
+    return () => { live = false; };
+  }, [course, id, lang, key, state.tries]);
+  return { course, failed: !course && state.key === key && state.failed, retry: () => setState((s) => ({ ...s, failed: false, tries: s.tries + 1 })) };
+}
+/** Unit titles and lesson ids of the current course; always available, no loading. */
+export function useOutline() {
+  const lang = useLang(), id = useStore((s) => s.course);
+  return getOutline(id, lang);
+}
+
+export function Loading({ failed = false, onRetry }: { failed?: boolean; onRetry?(): void }) {
+  const t = useT();
+  return (
+    <div className="loading" role="status" aria-live="polite">
+      <img src={img(characters.mascot.images.think)} alt="" />
+      <p>{failed ? t.loadFailed : t.loading}</p>
+      {failed && onRetry && <button className="btn primary small" onClick={onRetry}>{t.tryAgain}</button>}
+    </div>
+  );
 }
 
 export const mascot = characters.mascot;
