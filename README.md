@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="README.md">دری</a> | <a href="README.ps.md">پښتو</a>
+</p>
+
 <div align="center">
 <img src="public/img/barfi-wave.webp" width="180" alt="برفی">
 
