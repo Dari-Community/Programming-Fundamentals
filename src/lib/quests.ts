@@ -15,7 +15,7 @@ export const DAILY_POOL: readonly Quest[] = [
   { id: "d-words10", metric: "words", target: 10, xp: 10, gems: 6, only: ["en"] },
   { id: "d-combo5", metric: "combo", target: 5, xp: 10, gems: 6 },
   { id: "d-combo10", metric: "combo", target: 10, xp: 15, gems: 10 },
-  { id: "d-code1", metric: "code", target: 1, xp: 10, gems: 5, only: ["code", "dsa"] },
+  { id: "d-code1", metric: "code", target: 1, xp: 10, gems: 5, only: ["code"] },
   { id: "d-perfect1", metric: "perfect", target: 1, xp: 10, gems: 6 },
 ];
 export const WEEKLY_POOL: readonly Quest[] = [

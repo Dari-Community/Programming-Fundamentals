@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { CourseSchema, LessonSchema, UnitFileSchema, CharactersSchema, LANGS } from "./schema";
 
-// Content checks: every file matches its schema, and every lesson and unit exists in Dari and Pashto.
+// Content checks: every file matches its schema, and every lesson and unit exists in Persian and Pashto.
 const root = join(__dirname, "../../content");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 const courses = readdirSync(join(root, "courses"));

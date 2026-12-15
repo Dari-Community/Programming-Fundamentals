@@ -8,7 +8,7 @@ import { canRecognize, canSpeak } from "../lib/speech";
 import { pathItems } from "../lib/path";
 import { fd, today } from "../lib/text";
 import { PRACTICE_SESSIONS_PER_DAY } from "../lib/rewards";
-import type { Course } from "../content";
+import { groupOf, type Course } from "../content";
 
 export default function Practice({ onPractice, onStart }: { onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const { course, failed, retry } = useCourse();
@@ -50,7 +50,7 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
           {done.slice().reverse().slice(0, 12).map((it) => (
             <button key={it.id} className="cp-row" onClick={() => onStart(it.id)}>
               <span className="cp-emoji" aria-hidden="true">{course.lessons[it.id]?.concept[0]?.emoji ?? "📖"}</span>
-              <span className="cp-main"><strong>{course.lessons[it.id]?.title}</strong><small>{t.unit} {fd(it.unit + 1)} · {course.units[it.unit].title}</small></span>
+              <span className="cp-main"><strong>{course.lessons[it.id]?.title}</strong><small>{t.unit} {fd(groupOf(course, it.unit) + 1)} · {course.units[it.unit].title}</small></span>
             </button>
           ))}
         </div>

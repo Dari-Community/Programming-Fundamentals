@@ -25,7 +25,7 @@ function limited(ip: string): boolean {
   return false;
 }
 
-const LANG_NAME = { fa: "Dari (Afghan Persian, use Afghan words such as «تشکر», «مکتب», «انترنت»)", ps: "Pashto" } as const;
+const LANG_NAME = { fa: "Persian (Afghan Persian, use Afghan words such as «تشکر», «مکتب», «انترنت»)", ps: "Pashto" } as const;
 const COURSE_NAME: Record<string, string> = { en: "English", code: "programming fundamentals", dsa: "data structures and algorithms" };
 
 function systemPrompt(ctx: { lang: "fa" | "ps"; course: string; lessonsDone: number; level: number; recentMistakes: string[] }) {

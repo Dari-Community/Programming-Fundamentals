@@ -10,7 +10,9 @@ const courseFiles = import.meta.glob<CourseMeta>("../../content/courses/*/course
 const packFiles = import.meta.glob<Pack>("./packs/*-*.ts", { import: "default" });
 
 export interface Unit { id: string; title: string; description: string; lessons: string[] }
-export interface CourseOutline { id: CourseId; name: string; speech?: string; units: Unit[] }
+/** One big unit on the path: one or more chapters (units) shown together. */
+export interface UnitGroup { id: string; title: string; description: string; units: number[] }
+export interface CourseOutline { id: CourseId; name: string; speech?: string; units: Unit[]; groups: UnitGroup[] }
 export interface Course extends CourseOutline {
   lessons: Record<string, Lesson>;
   unitFiles: Record<string, UnitFile>;
@@ -26,6 +28,9 @@ export function getOutline(id: CourseId, lang: Lang): CourseOutline {
     outlines.set(k, {
       id: meta.id, name: meta.name[lang], speech: meta.speech,
       units: meta.units.map((u) => ({ id: u.id, title: u.title[lang], description: u.description[lang], lessons: u.lessons })),
+      groups: meta.groups
+        ? meta.groups.map((g) => ({ id: g.id, title: g.title[lang], description: g.description[lang], units: g.units.map((id) => meta.units.findIndex((u) => u.id === id)) }))
+        : meta.units.map((u, i) => ({ id: u.id, title: u.title[lang], description: u.description[lang], units: [i] })),
     });
   }
   return outlines.get(k)!;
@@ -53,7 +58,9 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   return pending.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en", "dsa"];
+export const COURSE_IDS: CourseId[] = ["code", "en"];
+/** The big unit (group) a chapter belongs to. */
+export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
 export const characters = charactersJson as Characters;
 export const demoStrings = demoStringsJson as Record<Lang, Record<string, string>>;
 export const img = (file: string) => `${import.meta.env.BASE_URL}img/${file}`;

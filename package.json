@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.4.0",
   "type": "module",
-  "description": "Barfi: learn programming and English in Dari and Pashto, one short lesson at a time.",
+  "description": "Barfi: learn programming and English in Persian and Pashto, one short lesson at a time.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

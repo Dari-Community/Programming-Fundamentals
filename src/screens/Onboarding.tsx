@@ -30,7 +30,7 @@ export function Onboarding() {
         <p className="welcome-sub">{UI.fa.helloSub}</p>
         <h2>{UI.fa.chooseLang} <span lang="ps">· {UI.ps.chooseLang}</span></h2>
         <div className="lang-choices">
-          <button className="lang-card" onClick={() => { store.setLanguage("fa"); set({ step: 1 }); }}><span className="lang-big">دری</span><small>Dari</small></button>
+          <button className="lang-card" onClick={() => { store.setLanguage("fa"); set({ step: 1 }); }}><span className="lang-big">فارسی</span><small>Persian</small></button>
           <button className="lang-card" lang="ps" onClick={() => { store.setLanguage("ps"); set({ step: 1 }); }}><span className="lang-big">پښتو</span><small>Pashto</small></button>
         </div>
         <Friends />

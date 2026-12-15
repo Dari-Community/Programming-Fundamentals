@@ -6,7 +6,7 @@ import { buildPractice, practiceCounts, courseQuestions, dueQuestionIds } from "
 import { recordInDeck } from "./srs";
 
 describe("derived exercises over every real lesson", () => {
-  for (const id of ["en", "code", "dsa"] as const) for (const lang of ["fa", "ps"] as const) {
+  for (const id of ["en", "code"] as const) for (const lang of ["fa", "ps"] as const) {
     it(`${id}/${lang}: pairs are unique and English steps come from the lesson's phrases`, async () => {
       const c = await loadCourse(id, lang);
       for (const [lessonId, lesson] of Object.entries(c.lessons)) {

@@ -2,9 +2,8 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
-// GitHub Pages serves the app from /barfi/. Vercel (and Netlify) serve it from the root.
-// BASE_PATH overrides both.
-const base = process.env.BASE_PATH ?? (process.env.VERCEL || process.env.NETLIFY ? "/" : "/barfi/");
+// The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
+const base = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
   base,
@@ -16,7 +15,7 @@ export default defineConfig({
       manifest: {
         name: "برفی · Barfi",
         short_name: "برفی",
-        description: "برنامه‌نویسی و زبان انگلیسی را به دری و پښتو یاد بگیر. Learn programming and English in Dari and Pashto.",
+        description: "برنامه‌نویسی و زبان انگلیسی را به فارسی و پښتو یاد بگیر. Learn programming and English in Persian and Pashto.",
         lang: "fa",
         dir: "rtl",
         start_url: base,

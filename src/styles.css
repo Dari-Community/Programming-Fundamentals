@@ -117,7 +117,8 @@ img { max-width: 100%; }
 .unit-banner h2 { margin: .1rem 0; font-size: 1.3rem; font-weight: 900; }
 .unit-banner p { margin: 0; opacity: .92; font-size: .9rem; line-height: 1.7; }
 .unit-banner img { width: 64px; height: 64px; flex: none; object-fit: cover; object-position: top; border-radius: 50%; background: rgba(255,255,255,.25); border: 3px solid rgba(255,255,255,.6); }
-.unit-path { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding: 2.5rem 0 1rem; }
+.unit-path { --path-gap: 2.1rem; position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--path-gap); padding: 2.75rem 0 1.5rem; }
+@media (min-width: 640px) { .unit-path { --path-gap: 1.9rem; } }
 .node-row:has(.start-bubble) { margin-bottom: 3rem; }
 .node-row { position: relative; transform: translateX(var(--x)); }
 .node {
@@ -144,10 +145,18 @@ img { max-width: 100%; }
 .start-bubble::before { content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -10px; border: 10px solid transparent; border-bottom-color: var(--line); }
 .start-bubble::after { content: ""; position: absolute; bottom: calc(100% - 3px); left: 50%; margin-left: -8px; border: 8px solid transparent; border-bottom-color: var(--card); }
 @keyframes hop { 50% { transform: translate(-50%, 5px); } }
-.path-mascot { position: absolute; top: 38%; width: 120px; pointer-events: none; }
+/* The guide sits beside the node furthest out, on the free side of the curve: a zero-height slot right
+   before that node, as wide as the path, so it never pushes nodes apart or lands on top of one. */
+.mascot-slot { position: relative; align-self: stretch; height: 0; margin-bottom: calc(-1 * var(--path-gap)); pointer-events: none; }
+.path-mascot { position: absolute; top: -24px; width: 120px; pointer-events: none; }
 .path-mascot.left { left: 2%; }
 .path-mascot.right { right: 2%; }
-@media (max-width: 420px) { .path-mascot { width: 88px; } }
+@media (max-width: 480px) { .path-mascot { width: 84px; top: -8px; } .path-mascot.left { left: 0; } .path-mascot.right { right: 0; } }
+/* A chapter's name between its part of the path and the one before it. */
+.chapter-divider { position: relative; z-index: 1; align-self: stretch; display: flex; align-items: center; gap: .75rem; margin: .5rem 0 -.25rem; color: var(--muted); font-weight: 800; font-size: .9rem; }
+.chapter-divider::before, .chapter-divider::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+.chapter-divider span { max-width: 70%; text-align: center; line-height: 1.7; background: var(--bg); padding: .2rem .8rem; border: 2px solid var(--line); border-radius: 999px; }
+.unit-path > .chapter-divider:first-of-type { margin-top: -1rem; }
 .course-done { text-align: center; font-weight: 800; font-size: 1.15rem; }
 .course-done img { width: 200px; }
 
@@ -332,7 +341,7 @@ img { max-width: 100%; }
 .chip-btn.active { border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); }
 
 /* ---------- course switch & listening ---------- */
-.course-switch { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; padding: .3rem; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; margin-bottom: 1rem; }
+.course-switch { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; padding: .3rem; background: var(--soft); border: 2px solid var(--line); border-radius: 16px; margin-bottom: 1rem; }
 .course-switch button { border: 0; background: transparent; border-radius: 12px; padding: .6rem .5rem; font: inherit; font-weight: 800; color: var(--muted); display: flex; align-items: center; justify-content: center; gap: .4rem; cursor: pointer; }
 .course-switch button.active { background: var(--card); color: var(--green-d); box-shadow: 0 2px 0 var(--line-d); }
 .say { border: 2px solid var(--line); border-bottom-width: 3px; background: var(--card); border-radius: 10px; font-size: .9rem; line-height: 1; padding: .25rem .35rem; margin-inline: .35rem; cursor: pointer; vertical-align: middle; }

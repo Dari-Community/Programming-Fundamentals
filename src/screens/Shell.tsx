@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useStore, streakNow, xpToday, goalOf, XP, avatarOf, gemsOf, dailyOf } from "../store";
 import { Icon, GoalRing, Loading, useT, useCourse, useLang, mascot, mascotImg, type IconName } from "../components/ui";
 import { fd, today } from "../lib/text";
@@ -6,7 +6,7 @@ import { freezeCovering } from "../lib/streak";
 import { levelOf } from "../lib/levels";
 import { pathItems, currentItemId, isUnlocked, type PathItem } from "../lib/path";
 import { guideFor, reviewGuide } from "../guides";
-import { COURSE_IDS, type Course } from "../content";
+import { COURSE_IDS, groupOf, type Course } from "../content";
 import { Avatar } from "../components/Avatar";
 import { InstallButton } from "../components/Install";
 import { AnimatedBar, CountUp, Flame } from "../components/motion";
@@ -30,6 +30,7 @@ const parentOf = (v: View): Tab => (v === "shop" || v === "friends" ? "profile" 
 const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
 const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
 const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
+const MAX_OFFSET = 70;
 
 function usePath(course: Course) {
   const completed = useStore((s) => s.completed);
@@ -133,10 +134,11 @@ function RailCardFor({ course, onStart }: { course: Course; onStart(id: string):
   if (!cur) return <div className="card rail-card done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>;
   const unit = course.units[cur.unit];
   const g = cur.kind === "review" ? reviewGuide(lang) : guideFor(course, unit.id, lang);
+  const groupNo = groupOf(course, cur.unit) + 1;
   return (
     <div className="card rail-card">
       <img src={g.image} alt={g.name} loading="lazy" />
-      <div><small>{t.unit} {fd(cur.unit + 1)} · {g.name}، {g.home}</small><strong>{unit.title}</strong></div>
+      <div><small>{t.unit} {fd(groupNo)} · {g.name}، {g.home}</small><strong>{unit.title}</strong></div>
       <button className="btn primary" onClick={() => onStart(cur.id)}>{t.start}</button>
     </div>
   );
@@ -207,37 +209,58 @@ function PathView({ course, onStart, onQuests }: { course: Course; onStart(id: s
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
         {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note">🛡️ {t.freezeCovering}</small>}</div></div>
       <QuestPeek onQuests={onQuests} />
-      {course.units.map((unit, u) => {
-        const guide = guideFor(course, unit.id, lang);
-        const unitItems = items.filter((it) => it.unit === u);
-        const doneCount = unitItems.filter((it) => done(it.id)).length;
+      {course.groups.map((group, g) => {
+        const first = course.units[group.units[0]];
+        const groupItems = items.filter((it) => group.units.includes(it.unit));
+        const doneCount = groupItems.filter((it) => done(it.id)).length;
+        // Odd units curve the other way, so the side beside the curve stays free for the guide.
+        const dir = g % 2 === 0 ? 1 : -1;
+        let i = -1;
         return (
-          <section key={unit.id} className={`unit ${doneCount === unitItems.length ? "complete" : ""}`} style={{ "--unit": UNIT_COLORS[u % 8], "--unit-shade": UNIT_SHADES[u % 8] } as React.CSSProperties}>
+          <section key={group.id} className={`unit ${doneCount === groupItems.length ? "complete" : ""}`} style={{ "--unit": UNIT_COLORS[g % 8], "--unit-shade": UNIT_SHADES[g % 8] } as React.CSSProperties}>
             <header className="unit-banner">
-              <div><small>{t.unit} {fd(u + 1)} <span className="unit-count">{t.unitProgress(fd(doneCount), fd(unitItems.length))}</span></small><h2>{unit.title}</h2><p>{unit.description}</p>
-                <AnimatedBar pct={doneCount / unitItems.length} className="unit-bar" label={t.unitProgress(fd(doneCount), fd(unitItems.length))} /></div>
-              <img src={guide.image} alt={guide.name} title={`${guide.name} · ${guide.home}`} loading="lazy" />
+              <div><small>{t.unit} {fd(g + 1)} <span className="unit-count">{t.unitProgress(fd(doneCount), fd(groupItems.length))}</span></small><h2>{group.title}</h2><p>{group.description}</p>
+                <AnimatedBar pct={doneCount / groupItems.length} className="unit-bar" label={t.unitProgress(fd(doneCount), fd(groupItems.length))} /></div>
+              {(() => { const guide = guideFor(course, first.id, lang); return <img src={guide.image} alt={guide.name} title={`${guide.name} · ${guide.home}`} loading="lazy" />; })()}
             </header>
-            <UnitPath sig={unitItems.map((it) => (done(it.id) ? "d" : it.id === current ? "c" : "l")).join("")}>
-              {unitItems.map((it, i) => {
-                const status = done(it.id) ? "done" : it.id === current ? "current" : "locked";
-                const ic: IconName = status === "locked" ? (it.kind === "exam" ? "trophy" : "lock") : status === "done" && it.kind === "lesson" ? "check" : it.kind === "exam" ? "trophy" : it.kind === "review" ? "dumbbell" : "star";
-                const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? "legendary" : "";
+            <UnitPath sig={groupItems.map((it) => (done(it.id) ? "d" : it.id === current ? "c" : "l")).join("")}>
+              {group.units.map((u) => {
+                const chapter = course.units[u];
+                const guide = guideFor(course, chapter.id, lang);
+                const chapterItems = groupItems.filter((it) => it.unit === u);
+                let mascotPlaced = false;
                 return (
-                  <div key={it.id} className="node-row" style={{ "--x": `${OFFSETS[i % 8]}px` } as React.CSSProperties}>
-                    {status === "current" && <span className="start-bubble">{t.start}</span>}
-                    <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}
-                      onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect() }); }}><Icon name={ic} /></button>
-                  </div>
+                  <Fragment key={chapter.id}>
+                    {group.units.length > 1 && <div className="chapter-divider"><span>{chapter.title}</span></div>}
+                    {chapterItems.map((it) => {
+                      i++;
+                      const x = OFFSETS[i % 8] * dir;
+                      const status = done(it.id) ? "done" : it.id === current ? "current" : "locked";
+                      const ic: IconName = status === "locked" ? (it.kind === "exam" ? "trophy" : "lock") : status === "done" && it.kind === "lesson" ? "check" : it.kind === "exam" ? "trophy" : it.kind === "review" ? "dumbbell" : "star";
+                      const kindClass = it.kind === "review" ? "special" : it.kind === "exam" ? "legendary" : "";
+                      // The chapter's guide stands beside the node furthest out, on the opposite side, so it never covers a node.
+                      const showMascot = !mascotPlaced && Math.abs(x) === MAX_OFFSET;
+                      if (showMascot) mascotPlaced = true;
+                      return (
+                        <Fragment key={it.id}>
+                          {showMascot && <div className="mascot-slot" aria-hidden="true"><img className={`path-mascot ${x > 0 ? "left" : "right"}`} src={u === 0 ? mascotImg("wave") : guide.image} alt="" loading="lazy" /></div>}
+                          <div className="node-row" style={{ "--x": `${x}px` } as React.CSSProperties}>
+                            {status === "current" && <span className="start-bubble">{t.start}</span>}
+                            <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}
+                              onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect() }); }}><Icon name={ic} /></button>
+                          </div>
+                        </Fragment>
+                      );
+                    })}
+                  </Fragment>
                 );
               })}
-              <img className={`path-mascot ${u % 2 === 0 ? "left" : "right"}`} src={u === 0 ? mascotImg("wave") : guide.image} alt="" aria-hidden="true" loading="lazy" />
             </UnitPath>
           </section>
         );
       })}
       {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
-      {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[pop.it.unit % 8]}
+      {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[groupOf(course, pop.it.unit) % 8]}
         sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
     </>
   );

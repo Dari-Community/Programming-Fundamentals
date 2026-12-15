@@ -34,10 +34,10 @@ describe("path", () => {
 
 describe("content loading", () => {
   it("loads each course and language lazily, once", async () => {
-    expect(peekCourse("dsa", "ps")).toBeUndefined();
-    const [a, b] = await Promise.all([loadCourse("dsa", "ps"), loadCourse("dsa", "ps")]);
+    expect(peekCourse("code", "ps")).toBeUndefined();
+    const [a, b] = await Promise.all([loadCourse("code", "ps"), loadCourse("code", "ps")]);
     expect(a).toBe(b);
-    expect(peekCourse("dsa", "ps")).toBe(a);
+    expect(peekCourse("code", "ps")).toBe(a);
     for (const u of a.units) for (const id of u.lessons) expect(a.lessons[id], id).toBeDefined();
     expect(Object.keys(a.unitFiles).sort()).toEqual(a.units.map((u) => u.id).sort());
   });
