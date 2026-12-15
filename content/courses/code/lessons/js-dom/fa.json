@@ -1,0 +1,84 @@
+{
+  "title": "DOM: دست بردن در صفحه",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "مرورگر صفحه را به درختی از عنصرها تبدیل می‌کند به نام DOM. JavaScript می‌تواند هر عنصر را پیدا و عوض کند.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "DOM",
+      "meaning": "مدل درختی صفحه که JavaScript با آن کار می‌کند"
+    },
+    {
+      "emoji": "🔎",
+      "term": "querySelector()",
+      "meaning": "پیدا کردن اولین عنصری که با یک انتخاب‌گر CSS جور است"
+    },
+    {
+      "emoji": "📝",
+      "term": "textContent",
+      "meaning": "متن داخل یک عنصر که می‌شود خواند یا عوض کرد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پیدا کن و عوض کن",
+      "text": "همان انتخاب‌گرهای CSS اینجا هم کار می‌کنند: نام تگ، .کلاس و #id.",
+      "exampleTitle": "کد",
+      "steps": [
+        "const title = document.querySelector(\"h1\");",
+        "title.textContent = \"Salam!\";",
+        "document.querySelector(\".note\").style.color = \"red\";"
+      ]
+    },
+    {
+      "title": "ساختن عنصر تازه",
+      "text": "می‌توانی عنصری بسازی، متنش را بدهی و به صفحه اضافه‌اش کنی.",
+      "exampleTitle": "قدم‌ها",
+      "steps": [
+        "عنصر را با createElement بساز.",
+        "متنش را با textContent بده.",
+        "با append به صفحه اضافه‌اش کن."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام کد عنصری با id برابر price را پیدا می‌کند؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "document.querySelector(\".price\")",
+      "document.querySelector(\"#price\")",
+      "document.price()"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "با textContent می‌شود متن داخل یک عنصر را عوض کرد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "DOM چیست؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "یک زبان برنامه‌نویسی تازه",
+        "مدل درختی صفحه در مرورگر",
+        "یک نوع سرور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "querySelector همهٔ عنصرهای جور را با هم برمی‌گرداند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

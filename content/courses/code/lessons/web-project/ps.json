@@ -1,0 +1,90 @@
+{
+  "title": "پروژه: د ورځنیو کارونو لړلیک",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "ټول یو ځای وکاروه: HTML د ننوت د خونې او لړلیک لپاره، CSS د بڼې لپاره او JavaScript د نوي کار د ورزیاتولو لپاره.",
+  "concept": [
+    {
+      "emoji": "🧱",
+      "term": "جوړښت",
+      "meaning": "د HTML برخه: input، تڼۍ او ul"
+    },
+    {
+      "emoji": "🎨",
+      "term": "بڼه",
+      "meaning": "د CSS برخه: واټن، رنګ او ترتیب"
+    },
+    {
+      "emoji": "⚡",
+      "term": "چلند",
+      "meaning": "د JavaScript برخه: په کلیک یو نوی li جوړ کړه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د جوړولو ګامونه",
+      "text": "یو کوچنی پروګرام تل له اسکلېټ پیل کړه او بیا ورو ورو بڼه او چلند ور زیات کړه.",
+      "exampleTitle": "د کار ترتیب",
+      "steps": [
+        "HTML: input، تڼۍ او تش لړلیک جوړ کړه.",
+        "CSS: واټن او رنګ ورکړه.",
+        "JavaScript: د تڼۍ کلیک ته غوږ ونیسه.",
+        "په کلیک د input له متن سره نوی li جوړ کړه.",
+        "د ننوت خونه تشه کړه."
+      ]
+    },
+    {
+      "title": "د JavaScript کوډ",
+      "text": "که د ننوت خونه تشه وي، هېڅ مه ور زیاتوه؛ دا تر ټولو کوچنی اعتبار ازموینه ده.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "add.addEventListener(\"click\", () => {",
+        "  if (box.value === \"\") return;",
+        "  const li = document.createElement(\"li\");",
+        "  li.textContent = box.value;",
+        "  list.append(li);",
+        "  box.value = \"\";",
+        "});"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "په دې پروژه کې کومه کرښه د تش کار د ورزیاتېدو مخه نیسي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "if (box.value === \"\") return;",
+      "list.append(li);",
+      "box.value = \"\";"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په دې پروژه کې هر نوی کار د لړلیک دننه یو li عنصر کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "د لړلیک رنګ او واټن د کومې ژبې کار دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "ښه دا ده چې لومړی ټول JavaScript ولیکو او په پای کې HTML.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

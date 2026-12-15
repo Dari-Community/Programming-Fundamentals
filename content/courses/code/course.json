@@ -48,6 +48,27 @@
       ]
     },
     {
+      "id": "web",
+      "level": {
+        "fa": "مقدماتی",
+        "ps": "لومړنی"
+      },
+      "title": {
+        "fa": "ساختن صفحهٔ وب",
+        "ps": "د وېب پاڼې جوړول"
+      },
+      "description": {
+        "fa": "HTML برای محتوا، CSS برای ظاهر و JavaScript برای رفتار؛ با یک پروژهٔ کوچک.",
+        "ps": "HTML د منځپانګې لپاره، CSS د بڼې لپاره او JavaScript د چلند لپاره؛ له یوې کوچنۍ پروژې سره."
+      },
+      "units": [
+        "web-01",
+        "web-02",
+        "web-03",
+        "web-04"
+      ]
+    },
+    {
       "id": "python",
       "level": {
         "fa": "متوسط",
@@ -263,6 +284,70 @@
         "decomposition",
         "pseudocode",
         "flowcharts"
+      ]
+    },
+    {
+      "id": "web-01",
+      "title": {
+        "fa": "HTML: اسکلت صفحه",
+        "ps": "HTML: د پاڼې اسکلېټ"
+      },
+      "description": {
+        "fa": "وب چطور کار می‌کند، تگ‌ها و ویژگی‌ها، و ساختار صفحه.",
+        "ps": "وېب څنګه کار کوي، ټګونه او ځانګړنې، او د پاڼې جوړښت."
+      },
+      "lessons": [
+        "web-how",
+        "web-html-tags",
+        "web-html-page"
+      ]
+    },
+    {
+      "id": "web-02",
+      "title": {
+        "fa": "CSS: ظاهر صفحه",
+        "ps": "CSS: د پاڼې بڼه"
+      },
+      "description": {
+        "fa": "قانون و انتخاب‌گر، مدل جعبه، و flexbox و موبایل.",
+        "ps": "قاعده او ټاکونکی، د بکس ماډل، او flexbox او موبایل."
+      },
+      "lessons": [
+        "css-rules",
+        "css-box",
+        "css-flex"
+      ]
+    },
+    {
+      "id": "web-03",
+      "title": {
+        "fa": "JavaScript: پایه‌ها",
+        "ps": "JavaScript: بنسټونه"
+      },
+      "description": {
+        "fa": "متغیر، تابع و شرط، و آرایه و حلقه.",
+        "ps": "متغیر، فنکشن او شرط، او ارې او حلقه."
+      },
+      "lessons": [
+        "js-values",
+        "js-functions",
+        "js-arrays"
+      ]
+    },
+    {
+      "id": "web-04",
+      "title": {
+        "fa": "JavaScript در صفحه",
+        "ps": "JavaScript په پاڼه کې"
+      },
+      "description": {
+        "fa": "DOM، رویدادها و یک پروژهٔ کوچک.",
+        "ps": "DOM، پېښې او یوه کوچنۍ پروژه."
+      },
+      "lessons": [
+        "js-dom",
+        "js-events",
+        "web-project"
       ]
     },
     {

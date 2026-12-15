@@ -1,0 +1,87 @@
+{
+  "title": "په flexbox ترتیب او د موبایل پاڼه",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "flexbox عنصرونه په یوه کتار یا ستن کې ږدي او media query پاڼه د موبایل لپاره برابروي.",
+  "concept": [
+    {
+      "emoji": "📐",
+      "term": "display: flex",
+      "meaning": "د یوه بکس ماشومان په یوه کتار کې یو د بل تر څنګ ږدي"
+    },
+    {
+      "emoji": "↕️",
+      "term": "flex-direction",
+      "meaning": "ټاکي چې ترتیب کتاري وي که ستني"
+    },
+    {
+      "emoji": "📱",
+      "term": "media query",
+      "meaning": "هغه قاعده چې یوازې د پاڼې په ټاکلې اندازه کې اجرا کېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "درې کارتونه په یوه کتار کې",
+      "text": "په بهرني بکس د display: flex په لګولو، کارتونه یو د بل تر څنګ راځي. gap د هغوی تر منځ واټن دی او justify-content په کتار کې د هغوی ځای.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        ".cards {",
+        "  display: flex; gap: 12px; justify-content: center;",
+        "}"
+      ]
+    },
+    {
+      "title": "لومړی موبایل",
+      "text": "ډېری خلک په ټیلیفون سایټ ته ننوځي. لومړی پاڼه د کوچنۍ پردې لپاره جوړه کړه، بیا په media query د لویې پردې لپاره کتار کړه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        ".cards { display: flex; flex-direction: column; }",
+        "@media (min-width: 700px) {",
+        "  .cards { flex-direction: row; }",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه قاعده د یوه بکس ماشومان په یوه کتار کې یو د بل تر څنګ ږدي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "color: flex",
+      "display: flex",
+      "margin: row"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "د @media (min-width: 700px) دننه قاعدې یوازې پر هغو پردو اغېز کوي چې له ۷۰۰ پیکسلو پلنې وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "د flexbox کومه ځانګړنه د ماشومانو تر منځ واټن ټاکي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "gap"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "د دې لپاره چې کارتونه یو د بل لاندې (ستني) کېښودل شي څه لیکو؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "flex-direction: column",
+        "flex-direction: row",
+        "display: none"
+      ],
+      "answer": 0
+    }
+  ]
+}

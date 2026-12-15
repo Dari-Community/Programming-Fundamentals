@@ -7,12 +7,13 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from lesson_kit import build_course, read, write, lesson_json, LANGS
 import code_more_data as data
+import code_web_data as web
 
 ROOT = "content/courses/code"
 old = read(f"{ROOT}/course.json")
 old_units = {u["id"]: u for u in old["units"]}
-specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])]
-new_units = getattr(data, "UNITS", {})  # unit id -> (title, description, lessons) for new chapters
+specs = [s for name in ("BASICS", "PYTHON") for s in getattr(data, name, [])] + web.WEB
+new_units = {**getattr(data, "UNITS", {}), **web.WEB_UNITS}  # unit id -> (title, description, lessons) for new chapters
 
 
 def chapter(uid, lessons=None):
@@ -30,7 +31,7 @@ SECTIONS = [
   ("basics-2", BEGIN, ("داده، متن و اشکال‌یابی", "ډېټا، متن او د تېروتنو موندل"),
    ("آرایه، رشتهٔ متنی، ورودی و خروجی، خطاها و طراحی راه‌حل.", "ارې، متني سلسله، ننوت او وتنه، تېروتنې او د حل ډیزاین."),
    [chapter("chapter-05"), chapter("chapter-06"), chapter("chapter-07"), chapter("chapter-08")]),
-] + getattr(data, "PYTHON_SECTIONS", []) + [
+] + web.WEB_SECTIONS + getattr(data, "PYTHON_SECTIONS", []) + [
   ("dsa-1", MID, ("ساختار داده: پایه‌ها", "ډېټا جوړښت: بنسټونه"),
    ("Big O، فهرست پیوندی، پشته و صف، جست‌وجو و مرتب‌سازی، درخت و گراف.", "Big O، تړلی لړلیک، ستک او کتار، لټون او ترتیب، ونه او ګراف."),
    [chapter(f"dsa-{i:02d}") for i in range(1, 7)]),

@@ -1,0 +1,84 @@
+{
+  "title": "په JavaScript کې فنکشن او شرط",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "فنکشن یو کار بسته کوي چې ډېر ځله یې وغواړې. شرط پرېکړه کوي چې کوم کوډ اجرا شي.",
+  "concept": [
+    {
+      "emoji": "🧩",
+      "term": "function",
+      "meaning": "د نوم او ننوت لرونکي فنکشن د جوړولو کلیمه"
+    },
+    {
+      "emoji": "↩️",
+      "term": "return",
+      "meaning": "هغه ځواب چې فنکشن غوښتونکي ته بېرته ورکوي"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "===",
+      "meaning": "دقیقه پرتله: هم ارزښت او هم ډول باید یو وي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یو کوچنی فنکشن",
+      "text": "دا فنکشن نمره اخلي او وايي چې بریالی دی که نه.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "function result(score) {",
+        "  if (score >= 50) {",
+        "    return \"pass\";",
+        "  }",
+        "  return \"try again\";",
+        "}"
+      ]
+    },
+    {
+      "title": "== که ===؟",
+      "text": "په JavaScript کې == تر پرتلې مخکې ډولونه بدلوي او ښايي ګډوډي راولي. تل === غوره وګڼه.",
+      "exampleTitle": "پایله",
+      "steps": [
+        "5 == \"5\"    // true",
+        "5 === \"5\"   // false",
+        "5 === 5     // true"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د دې درس له فنکشن سره result(70) څه ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "\"try again\"",
+      "70",
+      "\"pass\""
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په JavaScript کې 5 === \"5\" د false پایله ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه د فنکشن ځواب بېرته ورکوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "return"
+      ]
+    },
+    {
+      "type": "tf",
+      "prompt": "د return تر اجرا وروسته د هماغه فنکشن نورې کرښې هم اجرا کېږي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

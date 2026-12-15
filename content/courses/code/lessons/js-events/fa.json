@@ -1,0 +1,86 @@
+{
+  "title": "رویدادها: کلیک و تایپ",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "وقتی کاربر کلیک یا تایپ می‌کند، مرورگر یک رویداد می‌سازد. با addEventListener به آن جواب می‌دهی.",
+  "concept": [
+    {
+      "emoji": "👂",
+      "term": "addEventListener()",
+      "meaning": "گوش دادن به یک رویداد روی یک عنصر"
+    },
+    {
+      "emoji": "🖱️",
+      "term": "click",
+      "meaning": "رویدادی که با فشار دادن عنصر رخ می‌دهد"
+    },
+    {
+      "emoji": "⌨️",
+      "term": "input",
+      "meaning": "رویدادی که با هر تغییر متن یک خانهٔ ورودی رخ می‌دهد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "یک دکمهٔ شمارنده",
+      "text": "هر بار که دکمه زده شود، تابع اجرا می‌شود و عدد یکی بالا می‌رود.",
+      "exampleTitle": "کد",
+      "steps": [
+        "const btn = document.querySelector(\"#add\");",
+        "let count = 0;",
+        "btn.addEventListener(\"click\", () => {",
+        "  count += 1;",
+        "  btn.textContent = count;",
+        "});"
+      ]
+    },
+    {
+      "title": "خواندن متن کاربر",
+      "text": "مقدار یک خانهٔ ورودی در value است. با رویداد input می‌توانی همزمان با تایپ کاربر جواب بدهی.",
+      "exampleTitle": "کد",
+      "steps": [
+        "const box = document.querySelector(\"input\");",
+        "box.addEventListener(\"input\", () => {",
+        "  console.log(box.value);",
+        "});"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "برای اجرای کد با هر کلیک روی دکمه، به کدام رویداد گوش می‌دهیم؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "\"click\"",
+      "\"input\"",
+      "\"load\""
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "متن تایپ‌شده در یک خانهٔ ورودی در ویژگی value است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کدام تابع یک عنصر را به گوش دادن به رویداد وادار می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "addEventListener",
+        "addEventListener()"
+      ]
+    },
+    {
+      "type": "tf",
+      "prompt": "تابع داخل addEventListener همان لحظهٔ نوشتن اجرا می‌شود، نه با کلیک.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

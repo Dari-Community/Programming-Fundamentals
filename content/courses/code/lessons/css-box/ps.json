@@ -1,0 +1,88 @@
+{
+  "title": "د بکس ماډل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په CSS کې هر عنصر یو بکس دی: منځپانګه، شاوخوا یې padding، بیا پوله (border) او له ټولو بهر margin.",
+  "concept": [
+    {
+      "emoji": "🧸",
+      "term": "padding",
+      "meaning": "د بکس دننه واټن، د منځپانګې او پولې تر منځ"
+    },
+    {
+      "emoji": "🔲",
+      "term": "border",
+      "meaning": "د بکس شاوخوا کرښه"
+    },
+    {
+      "emoji": "↔️",
+      "term": "margin",
+      "meaning": "له بکس بهر تر نورو عنصرونو واټن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له دننه بهر ته",
+      "text": "بکس د یوه چوکاټ شوي انځور په څېر تصور کړه: پخپله انځور منځپانګه ده، شاوخوا سپین کاغذ padding، چوکاټ border، او په دېوال کې تر بل چوکاټ واټن margin.",
+      "exampleTitle": "د پوړونو ترتیب",
+      "steps": [
+        "منځپانګه",
+        "padding",
+        "border",
+        "margin"
+      ]
+    },
+    {
+      "title": "یو ساده کارت",
+      "text": "په دې درېیو ځانګړنو یو پاک کارت جوړوې. box-sizing: border-box کوي چې د کارت پلنوالی له padding او border سره لوی نه شي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        ".card {",
+        "  padding: 16px;",
+        "  border: 2px solid teal;",
+        "  margin: 12px;",
+        "  box-sizing: border-box;",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "د یوې تڼۍ د متن او د هغې د څنډې تر منځ واټن په کومې ځانګړنې برابرېږي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "margin",
+      "padding",
+      "color"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "margin د عنصر له پولې بهر واټن دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه ځانګړنه د یوه عنصر شاوخوا کرښه کاږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "padding",
+        "border",
+        "margin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "padding له border بهر پروت دی.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

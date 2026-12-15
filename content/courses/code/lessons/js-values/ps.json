@@ -1,0 +1,88 @@
+{
+  "title": "JavaScript: متغیر او د ډېټا ډول",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "JavaScript د پاڼې د چلند ژبه ده. په let او const ارزښت ساتې او په console.log پایله وینې.",
+  "concept": [
+    {
+      "emoji": "📌",
+      "term": "const",
+      "meaning": "هغه متغیر چې له ارزښت ورکولو وروسته نه بدلېږي"
+    },
+    {
+      "emoji": "✏️",
+      "term": "let",
+      "meaning": "هغه متغیر چې ارزښت یې وروسته بدلولای شو"
+    },
+    {
+      "emoji": "🧾",
+      "term": "console.log()",
+      "meaning": "د براوزر په کنسول کې د یوه ارزښت ښودل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "د متغیر جوړول",
+      "text": "که ارزښت بدلېدونکی وي let ولیکه، که نه const. اصلي ډولونه: شمېره، د کوټېشن دننه متن، او true یا false.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "const name = \"Laila\";",
+        "let score = 0;",
+        "score = score + 10;",
+        "console.log(name, score);   // Laila 10"
+      ]
+    },
+    {
+      "title": "د متن کالب",
+      "text": "د ` (بک‌ټیک) نښې او ${} په مرسته متغیر د متن په منځ کې ایښودلای شې.",
+      "exampleTitle": "بېلګه",
+      "steps": [
+        "const city = \"Herat\";",
+        "console.log(`I live in ${city}`);",
+        "// I live in Herat"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم متغیر ته وروسته بیا ارزښت نشو ورکولای؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "let",
+      "const",
+      "var"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په JavaScript کې \"5\" له کوټېشن سره متن دی، نه شمېره.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه لارښوونه یو ارزښت د براوزر په کنسول کې ښيي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "console.log",
+        "console.log()"
+      ]
+    },
+    {
+      "type": "mcq",
+      "prompt": "که let n = 2; n = n * 3; وي، n څو دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "2",
+        "6",
+        "5"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "DOM: په پاڼه کې لاس وهل",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "براوزر پاڼه د عنصرونو په یوې ونې اړوي چې DOM نومېږي. JavaScript کولای شي هر عنصر پیدا او بدل کړي.",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "DOM",
+      "meaning": "د پاڼې ونه‌یي ماډل چې JavaScript ورسره کار کوي"
+    },
+    {
+      "emoji": "🔎",
+      "term": "querySelector()",
+      "meaning": "د هغه لومړي عنصر موندل چې له یوه CSS ټاکونکي سره سمون لري"
+    },
+    {
+      "emoji": "📝",
+      "term": "textContent",
+      "meaning": "د یوه عنصر دننه متن چې لوستل یا بدلېدای شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پیدا یې کړه او بدل یې کړه",
+      "text": "هماغه د CSS ټاکونکي دلته هم کار کوي: د ټګ نوم، .کلاس او #id.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "const title = document.querySelector(\"h1\");",
+        "title.textContent = \"Salam!\";",
+        "document.querySelector(\".note\").style.color = \"red\";"
+      ]
+    },
+    {
+      "title": "د نوي عنصر جوړول",
+      "text": "کولای شې یو عنصر جوړ کړې، متن یې ورکړې او پاڼې ته یې ور زیات کړې.",
+      "exampleTitle": "ګامونه",
+      "steps": [
+        "عنصر په createElement جوړ کړه.",
+        "متن یې په textContent ورکړه.",
+        "په append یې پاڼې ته ور زیات کړه."
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم کوډ هغه عنصر پیدا کوي چې id یې price دی؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "document.querySelector(\".price\")",
+      "document.querySelector(\"#price\")",
+      "document.price()"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "په textContent د یوه عنصر دننه متن بدلېدای شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "DOM څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "یوه نوې پروګرامي ژبه",
+        "په براوزر کې د پاڼې ونه‌یي ماډل",
+        "د سرور یو ډول"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "querySelector ټول سمون لرونکي عنصرونه یو ځای ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

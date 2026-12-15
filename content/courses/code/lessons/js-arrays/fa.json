@@ -1,0 +1,90 @@
+{
+  "title": "آرایه و حلقه در JavaScript",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "آرایه چند مقدار را به ترتیب نگه می‌دارد. با for...of روی همه می‌گردی و با push چیزی اضافه می‌کنی.",
+  "concept": [
+    {
+      "emoji": "📚",
+      "term": "آرایه",
+      "meaning": "فهرست مرتب داخل []، اندیس از صفر"
+    },
+    {
+      "emoji": "📥",
+      "term": "push()",
+      "meaning": "اضافه کردن یک مقدار به آخر آرایه"
+    },
+    {
+      "emoji": "🔁",
+      "term": "for...of",
+      "meaning": "حلقه‌ای که یکی‌یکی روی مقدارهای آرایه می‌گردد"
+    }
+  ],
+  "sections": [
+    {
+      "title": "کار با آرایه",
+      "text": "length تعداد خانه‌ها را می‌دهد. days[0] اولین خانه است و آخرین خانه همیشه در اندیس length منهای یک است.",
+      "exampleTitle": "کد",
+      "steps": [
+        "const days = [\"Sat\", \"Sun\", \"Mon\"];",
+        "days.push(\"Tue\");",
+        "days.length      // 4"
+      ]
+    },
+    {
+      "title": "جمع با حلقه",
+      "text": "یک متغیر صفر بساز، روی آرایه بگرد و هر عدد را به آن اضافه کن.",
+      "exampleTitle": "مجموع",
+      "steps": [
+        "const prices = [20, 35, 15];",
+        "let total = 0;",
+        "for (const p of prices) {",
+        "  total += p;",
+        "}",
+        "console.log(total);   // 70"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "اگر const a = [3, 8, 1]; باشد، a[2] چیست؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "8",
+      "1",
+      "3"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "fill",
+      "prompt": "کدام تابع یک مقدار به آخر آرایه اضافه می‌کند؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": [
+        "push",
+        "push()"
+      ]
+    },
+    {
+      "type": "tf",
+      "prompt": "اندیس اولین خانهٔ آرایه در JavaScript یک است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "آرایه‌ای با ۵ مقدار، length آن چند است؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "5",
+        "4",
+        "6"
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "مدل جعبه",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "در CSS هر عنصر یک جعبه است: محتوا، دورش padding، بعد حاشیه (border) و بیرون از همه margin.",
+  "concept": [
+    {
+      "emoji": "🧸",
+      "term": "padding",
+      "meaning": "فاصلهٔ داخل جعبه، بین محتوا و حاشیه"
+    },
+    {
+      "emoji": "🔲",
+      "term": "border",
+      "meaning": "خط دور جعبه"
+    },
+    {
+      "emoji": "↔️",
+      "term": "margin",
+      "meaning": "فاصلهٔ بیرون جعبه تا عنصرهای دیگر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "از داخل به بیرون",
+      "text": "جعبه را مثل یک عکس قاب‌شده تصور کن: خود عکس محتواست، کاغذ سفید دورش padding، قاب border، و فاصلهٔ قاب تا قاب بعدی روی دیوار margin.",
+      "exampleTitle": "ترتیب لایه‌ها",
+      "steps": [
+        "محتوا",
+        "padding",
+        "border",
+        "margin"
+      ]
+    },
+    {
+      "title": "یک کارت ساده",
+      "text": "با این سه ویژگی یک کارت تمیز می‌سازی. box-sizing: border-box باعث می‌شود عرض کارت با padding و border بزرگ‌تر نشود.",
+      "exampleTitle": "کد",
+      "steps": [
+        ".card {",
+        "  padding: 16px;",
+        "  border: 2px solid teal;",
+        "  margin: 12px;",
+        "  box-sizing: border-box;",
+        "}"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "فاصلهٔ بین متن یک دکمه و لبهٔ آن با کدام ویژگی تنظیم می‌شود؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "margin",
+      "padding",
+      "color"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "margin فاصلهٔ بیرون از حاشیهٔ عنصر است.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام ویژگی دور یک عنصر خط می‌کشد؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "padding",
+        "border",
+        "margin"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "padding بیرون از border قرار دارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}
