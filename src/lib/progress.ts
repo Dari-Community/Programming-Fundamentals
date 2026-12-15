@@ -12,7 +12,7 @@ const day = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
 const count = z.number().finite().min(0).transform(Math.floor);
 const small = z.number().int().min(0).max(50);
 const ids = z.array(z.string().max(80)).max(200);
-const freshDaily = () => ({ date: "", quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, perfect: 0, replays: [], practice: 0 });
+const freshDaily = () => ({ date: "", quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, ds: 0, perfect: 0, replays: [], practice: 0 });
 const freshWeekly = () => ({ start: "", quests: [], claimed: [], lessons: 0, correct: 0, perfect: 0, combo: 0 });
 const AvatarSchema = z.object({ skin: small, hair: small, hairColor: small, head: small, headColor: small, eyes: small, mouth: small, glasses: small, shirt: small, bg: small, acc: small.optional().catch(undefined) });
 const ProfileSchema = z.object({
@@ -45,7 +45,7 @@ export const ProgressSchema = z.object({
     .transform((h) => Object.fromEntries(Object.entries(h).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 400))),
   shieldDays: z.array(day).max(400).catch([]).default([]),
   daily: z.object({
-    date: day, quests: ids, claimed: ids, lessons: count, correct: count, words: count, combo: count, code: count, perfect: count,
+    date: day, quests: ids, claimed: ids, lessons: count, correct: count, words: count, combo: count, code: count, ds: count.catch(0).default(0), perfect: count,
     replays: z.array(z.string().max(120)).max(500), practice: count,
   }).catch(freshDaily).default(freshDaily),
   weekly: z.object({ start: day, quests: ids, claimed: ids, lessons: count, correct: count, perfect: count, combo: count }).catch(freshWeekly).default(freshWeekly),
@@ -108,7 +108,7 @@ export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgr
   const daily = a.daily.date === b.daily.date
     ? { date: a.daily.date, quests: newer.daily.quests.length ? newer.daily.quests : older.daily.quests, claimed: union(a.daily.claimed, b.daily.claimed),
         lessons: Math.max(a.daily.lessons, b.daily.lessons), correct: Math.max(a.daily.correct, b.daily.correct), words: Math.max(a.daily.words, b.daily.words),
-        combo: Math.max(a.daily.combo, b.daily.combo), code: Math.max(a.daily.code, b.daily.code), perfect: Math.max(a.daily.perfect, b.daily.perfect),
+        combo: Math.max(a.daily.combo, b.daily.combo), code: Math.max(a.daily.code, b.daily.code), ds: Math.max(a.daily.ds ?? 0, b.daily.ds ?? 0), perfect: Math.max(a.daily.perfect, b.daily.perfect),
         replays: union(a.daily.replays, b.daily.replays), practice: Math.max(a.daily.practice, b.daily.practice) }
     : (later(a.daily.date, b.daily.date) === a.daily.date ? a.daily : b.daily);
   const weekly = a.weekly.start === b.weekly.start

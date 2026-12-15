@@ -1,0 +1,84 @@
+{
+  "title": "جدول محوری: pivot_table",
+  "duration": "۴ تا ۶ دقیقه",
+  "lead": "pivot_table یک جدول بلند را به جدول خلاصه‌ای تبدیل می‌کند که سطرش یک دسته و ستونش دستهٔ دیگر است.",
+  "concept": [
+    {
+      "emoji": "🧭",
+      "term": "pivot_table",
+      "meaning": "جدول خلاصه با یک دسته در سطرها و دستهٔ دیگر در ستون‌ها"
+    },
+    {
+      "emoji": "🧾",
+      "term": "aggfunc",
+      "meaning": "تابعی که خانه‌های جدول را پر می‌کند، مثل sum یا mean"
+    },
+    {
+      "emoji": "✖️",
+      "term": "crosstab",
+      "meaning": "شمردن ترکیب دو ستون دسته‌ای"
+    }
+  ],
+  "sections": [
+    {
+      "title": "فروش بر اساس شهر و ماه",
+      "text": "جدولی با ستون‌های شهر، ماه و فروش داری. با pivot_table، هر شهر یک سطر و هر ماه یک ستون می‌شود و در هر خانه جمع فروش می‌نشیند.",
+      "exampleTitle": "قدم‌ها",
+      "steps": [
+        "ستون سطرها را انتخاب کن: index",
+        "ستون ستون‌ها را انتخاب کن: columns",
+        "ستون مقدار را انتخاب کن: values",
+        "تابع خلاصه را بگذار: aggfunc"
+      ]
+    },
+    {
+      "title": "کد",
+      "text": "crosstab شبیه pivot_table است، اما فقط می‌شمارد: مثلاً چند پسر و چند دختر در هر صنف هستند.",
+      "exampleTitle": "دو مثال",
+      "steps": [
+        "df.pivot_table(index=\"city\", columns=\"month\", values=\"sales\", aggfunc=\"sum\")",
+        "pd.crosstab(df[\"class\"], df[\"gender\"])"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "در pivot_table کدام پارامتر می‌گوید خانه‌ها با جمع پر شوند یا میانگین؟",
+    "success": "درست است!",
+    "retry": "یک بار دیگر درس را مرور کن.",
+    "options": [
+      "aggfunc",
+      "index",
+      "columns"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "crosstab تعداد هر ترکیب دو ستون دسته‌ای را می‌شمارد.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "می‌خواهیم هر شهر یک سطر باشد. نام شهر را به کدام پارامتر می‌دهیم؟",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "options": [
+        "values",
+        "aggfunc",
+        "index"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "pivot_table داده‌های اصلی را پاک می‌کند.",
+      "success": "درست است!",
+      "retry": "یک بار دیگر درس را مرور کن.",
+      "answer": false
+    }
+  ]
+}

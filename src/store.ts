@@ -11,7 +11,7 @@ import { XP } from "./lib/config";
 import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
 import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
-import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, pickQuests, questById, type Counters } from "./lib/quests";
+import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, fitQuests, pickQuests, questById, type Counters } from "./lib/quests";
 import { achievementById, newlyUnlocked } from "./lib/achievements";
 import { recordInDeck, type Deck } from "./lib/srs";
 import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
@@ -27,7 +27,7 @@ export const START_FREEZES = 1;
 export interface Profile { name: string; level: number | null; reason: number | null; goal: number; avatar?: AvatarConfig }
 export interface Daily {
   date: string; quests: string[]; claimed: string[];
-  lessons: number; correct: number; words: number; combo: number; code: number; perfect: number;
+  lessons: number; correct: number; words: number; combo: number; code: number; ds?: number; perfect: number;
   /** Items whose replay already paid XP today, and practice sessions that paid. */
   replays: string[]; practice: number;
 }
@@ -160,7 +160,7 @@ interface Actions {
   reset(): void;
 }
 
-const freshDaily = (date = ""): Daily => ({ date, quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, perfect: 0, replays: [], practice: 0 });
+const freshDaily = (date = ""): Daily => ({ date, quests: [], claimed: [], lessons: 0, correct: 0, words: 0, combo: 0, code: 0, ds: 0, perfect: 0, replays: [], practice: 0 });
 const freshWeekly = (start = ""): Weekly => ({ start, quests: [], claimed: [], lessons: 0, correct: 0, perfect: 0, combo: 0 });
 export const freshProgress = (): SyncedProgress => ({
   language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 },
@@ -239,7 +239,7 @@ export const activeDaysInWeek = (s: Pick<SyncedProgress, "history">, d = today()
 };
 export function dailyCounters(s: SyncedProgress, d = today()): Counters {
   const x = dailyOf(s, d);
-  return { lessons: x.lessons, xp: s.history?.[d] ?? 0, correct: x.correct, words: x.words, combo: x.combo, code: x.code, perfect: x.perfect };
+  return { lessons: x.lessons, xp: s.history?.[d] ?? 0, correct: x.correct, words: x.words, combo: x.combo, code: x.code, ds: x.ds ?? 0, perfect: x.perfect };
 }
 export function weeklyCounters(s: SyncedProgress, d = today()): Counters {
   const w = weeklyOf(s, d);
@@ -276,7 +276,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
   return {
     ...fresh(),
     setLanguage: (language) => set({ language, ...touch() }),
-    setCourse: (course) => set({ course, ...touch() }),
+    setCourse: (course) => { set({ course, ...touch() }); get().ensureQuests(); },
     setName: (name) => set((s) => ({ profile: s.profile ? { ...s.profile, name } : s.profile, ...touch() })),
     setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile, ...touch() })),
     setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
@@ -335,6 +335,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         words: daily.words + words,
         combo: Math.max(daily.combo, r.maxCombo),
         code: daily.code + (r.passed && lessonLike && isCode ? 1 : 0),
+        ds: (daily.ds ?? 0) + (r.passed && lessonLike && r.course === "ds" ? 1 : 0),
         perfect: daily.perfect + perfect,
         replays: r.passed && !firstTime && r.itemId && rewards.base > 0 ? [...daily.replays, r.itemId] : daily.replays,
         practice: daily.practice + (r.kind === "practice" && rewards.base > 0 ? 1 : 0),
@@ -379,6 +380,11 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const daily = dailyOf(s, d), weekly = weeklyOf(s, d);
       const patch: Partial<SyncedProgress> = {};
       if (s.daily?.date !== d || !daily.quests.length) patch.daily = { ...daily, quests: pickQuests(DAILY_POOL, d, s.course, DAILY_COUNT) };
+      else {
+        // After a course switch, a quest only for the old course (like "finish a programming lesson") gets a fitting replacement.
+        const fit = fitQuests(DAILY_POOL, daily.quests, daily.claimed, d, s.course, DAILY_COUNT);
+        if (fit.join() !== daily.quests.join()) patch.daily = { ...daily, quests: fit };
+      }
       if (s.weekly?.start !== w || !weekly.quests.length) patch.weekly = { ...weekly, quests: pickQuests(WEEKLY_POOL, w, s.course, WEEKLY_COUNT) };
       if (patch.daily || patch.weekly) set({ ...patch, ...touch() });
     },
