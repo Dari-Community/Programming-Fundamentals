@@ -3,6 +3,7 @@ import { useStore, goalOf, xpToday } from "../store";
 import { UI } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
+import { Character } from "./Character";
 
 const ICONS = {
   star: '<path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/>',
@@ -85,7 +86,7 @@ export function SayButton({ text, big = false }: { text: string; big?: boolean }
 }
 
 export const Speech = ({ image, children, className = "" }: { image: string; children: ReactNode; className?: string }) => (
-  <div className={`speech ${className}`}><img src={image} alt="" /><div className="bubble">{children}</div></div>
+  <div className={`speech ${className}`}><Character src={image} /><div className="bubble">{children}</div></div>
 );
 
 export function Option({ selected, emoji, title, sub, onClick }: { selected: boolean; emoji: string; title: string; sub?: string; onClick(): void }) {

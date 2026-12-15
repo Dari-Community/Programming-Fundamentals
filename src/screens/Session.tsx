@@ -8,13 +8,14 @@ import { haptic } from "../lib/haptics";
 import { pathItems, type PathItem } from "../lib/path";
 import { outOfHearts, recordAnswer, regainHeart, sessionOutcome, startStats } from "../lib/session";
 import { questionId, reviewQuestions } from "../lib/mistakes";
-import { comboHit, comboMiss, startCombo, winsHeart, EXTRA_HEARTS_CAP, type Combo } from "../lib/combo";
+import { comboHit, comboMiss, startCombo, winsHeart, celebrates, celebrationLevel, noticesBreak, EXTRA_HEARTS_CAP, type Combo } from "../lib/combo";
 import { deriveExercises, arrangementCorrect } from "../lib/exercises";
 import { buildPractice, type PracticeMode } from "../lib/practice";
 import { heartsFor } from "../lib/config";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
-import { ComboAnnouncement, ComboMeter, type Announce } from "../components/Combo";
+import { ComboBlast, ComboMeter, HEART_LANDS_MS, type Blast } from "../components/Combo";
+import { reducedMotion } from "../lib/fx";
 import { useToasts } from "../components/Celebrate";
 import { ContinueButton, HeartLost, type Step, type StepProps } from "../exercises/common";
 import { QuestionStep } from "../exercises/Question";
@@ -85,7 +86,9 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const combo = useRef<Combo>(startCombo());
   const [comboCount, setComboCount] = useState(0);
   const [broke, setBroke] = useState(0);
-  const [announce, setAnnounce] = useState<Announce | null>(null);
+  const [blast, setBlast] = useState<Blast | null>(null);
+  const heartTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(heartTimer.current), []);
   const [hearts, setHearts] = useState(maxHearts);
   const [lostHeart, setLostHeart] = useState(false);
   const [phase, setPhase] = useState<"play" | "dead" | "end">("play");
@@ -103,31 +106,31 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const answer = (ok: boolean, step?: Step) => {
     if (step?.kind === "flash") { store.reviewed(step.id, ok); return; }
     const isQuestion = step?.kind === "question";
+    const heartsBefore = stats.current.hearts;
     const r = recordAnswer(stats.current, ok, { question: isQuestion && !practice, exam: (isQuestion && step.exam) || practice });
     stats.current = r.stats;
+    let heartLater = false;
     if (ok) {
       const before = combo.current.bonus;
-      const { combo: c, milestone } = comboHit(combo.current);
+      const { combo: c } = comboHit(combo.current);
       combo.current = c;
       sfx.correct();
-      if (milestone) {
-        setTimeout(() => sfx.milestone(milestone.tier), 160);
-        haptic.combo(milestone.tier);
-        setAnnounce({ key: Date.now(), count: c.count, tier: milestone.tier, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
-      } else { if (c.count >= 2) setTimeout(() => sfx.comboUp(c.count), 140); haptic.correct(); }
-      if (!practice && winsHeart(c.count, stats.current.hearts, maxHearts)) {
-        const extra = stats.current.hearts >= maxHearts;
-        stats.current = regainHeart(stats.current, maxHearts + EXTRA_HEARTS_CAP);
-        setTimeout(() => sfx.heart(), 420);
-        toast({ kind: "text", icon: "❤️", text: extra ? t.heartExtra(c.count) : t.heartBack });
-      }
+      // Combos stay quiet until 5 in a row; every 5 (5, 10, 15, ...) gets the full-screen celebration.
+      if (celebrates(c.count)) {
+        const heart = !practice && winsHeart(c.count, stats.current.hearts, maxHearts);
+        if (heart) { stats.current = regainHeart(stats.current, maxHearts + EXTRA_HEARTS_CAP); heartLater = !reducedMotion(); }
+        setTimeout(() => sfx.combo(c.count), 120);
+        if (heart) setTimeout(() => sfx.heart(), HEART_LANDS_MS - 120);
+        haptic.combo(3 + celebrationLevel(c.count));
+        setBlast({ key: Date.now(), count: c.count, heart, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
+      } else haptic.correct();
       setBroke(0);
     } else {
       const { combo: c, broke: b } = comboMiss(combo.current);
       combo.current = c;
       setBroke(b);
       sfx.wrong(); haptic.wrong();
-      if (b >= 2) setTimeout(() => sfx.comboBreak(), 200);
+      if (noticesBreak(b)) setTimeout(() => sfx.comboBreak(), 260);
       if (isQuestion) {
         const q = step.q;
         const ans = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.answer[0];
@@ -135,8 +138,11 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       }
     }
     setComboCount(combo.current.count);
-    setLostHeart(stats.current.hearts < hearts);
-    setHearts(stats.current.hearts);
+    setLostHeart(stats.current.hearts < heartsBefore);
+    clearTimeout(heartTimer.current);
+    // A heart won by a combo shows on the counter when the flying heart lands there.
+    if (heartLater) { setHearts(heartsBefore); heartTimer.current = setTimeout(() => setHearts(stats.current.hearts), HEART_LANDS_MS); }
+    else setHearts(stats.current.hearts);
     if (isQuestion && step.id) store.answered(step.id, ok, !step.retry);
     if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
@@ -207,17 +213,16 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const step = steps[pos];
   const exam = it?.kind === "exam";
   const frame = (body: ReactNode, footer: ReactNode, opts?: { mood?: "good" | "bad" }) => (
-    <div className={`session ${it?.kind ?? "practice"}`}>
+    <div className={`session ${it?.kind ?? "practice"} ${opts?.mood ? `mood-${opts.mood}` : ""}`}>
       <header className="session-top">
         <button className="icon-btn" aria-label={t.quit} onClick={() => setQuitting(true)}><Icon name="close" /></button>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={pos}>
           <span style={{ transform: `scaleX(${Math.max(0.02, pos / steps.length)})` }} className={comboCount >= 5 ? "hot" : ""} />
         </div>
-        <ComboMeter count={comboCount} broke={broke} announce={announce} />
+        <ComboMeter count={comboCount} broke={broke} />
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
           : practice ? null : <HeartCount hearts={hearts} label={t.heartsLabel} />}
       </header>
-      <ComboAnnouncement a={announce} />
       <div key={`${pos}-${round}`} className="session-body step-in">{body}</div>
       <footer className={`session-foot ${opts?.mood ?? ""}`}><HeartLost.Provider value={lostHeart}>{footer}</HeartLost.Provider></footer>
       {quitting && (
@@ -234,6 +239,9 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const cont = <ContinueButton onClick={advance} disabled={quitting} />;
   const common: StepProps = { frame, guide, speech, quitting, broke, onAnswer: (ok) => answer(ok, step), onNext: advance };
 
+  // The celebration sits outside the step, so moving to the next step never replays or cuts it.
+  return <>{stepView()}<ComboBlast blast={blast} /></>;
+  function stepView() {
   switch (step.kind) {
     case "intro":
       return frame(<><p className="kicker">{t.intro}</p><h1 className="step-title">{step.lesson.title}</h1>
@@ -267,6 +275,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "flash": return <FlashStep key={`${pos}-${round}`} {...common} front={step.front} back={step.back} english={step.english} />;
+  }
   }
 }
 

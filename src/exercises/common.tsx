@@ -5,6 +5,7 @@ import { fd, pick } from "../lib/text";
 import type { GuideView } from "../guides";
 import type { Lesson, Question, UnitFile } from "../content/schema";
 import type { Phrase } from "../lib/exercises";
+import { noticesBreak } from "../lib/combo";
 
 export type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
@@ -60,7 +61,7 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
           {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
           {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
           {!ok && lost && <p className="heart-lost"><span aria-hidden="true">❤️ −۱  </span>{t.heartLost} {t.heartRegainHint}</p>}
-          {!ok && broke >= 2 && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
+          {!ok && noticesBreak(broke) && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
       </div>
       <ContinueButton onClick={onNext} danger={!ok} />
