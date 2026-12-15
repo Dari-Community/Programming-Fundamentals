@@ -7,6 +7,10 @@ export function say(text: string, lang = "en-US", rate = 0.85) {
   u.lang = lang; u.rate = rate;
   const voice = speechSynthesis.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
   if (voice) u.voice = voice;
+  // While the voice speaks, the character beside the prompt talks (see .tts-speaking in game.css).
+  const root = typeof document !== "undefined" ? document.documentElement : null;
+  u.onstart = () => root?.classList.add("tts-speaking");
+  u.onend = u.onerror = () => root?.classList.remove("tts-speaking");
   speechSynthesis.speak(u);
 }
 

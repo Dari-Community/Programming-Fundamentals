@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useStore, streakNow } from "../store";
 import { GoalRing, Icon, useT, mascotImg } from "../components/ui";
 import { CountUp, Flame } from "../components/motion";
+import { Character } from "../components/Character";
 import { LevelUp, StreakMilestone } from "../components/Celebrate";
 import { useEnter } from "../exercises/common";
 import { confetti, burst, reducedMotion } from "../lib/fx";
@@ -58,7 +59,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
 
   return (
     <section className={`end-screen tier-${tier} ${passed ? "win" : ""}`}>
-      <img className={`end-mascot ${passed ? "bounce" : ""}`} src={mascotImg(passed ? "celebrate" : "think")} alt="" />
+      <Character className={`end-mascot ${passed ? "dance" : "sad"}`} src={mascotImg(passed ? "celebrate" : "think")} />
       <h1 className="end-title">{title}</h1>
       {result.kind === "exam" && <p>{t.score(fd(result.correct), fd(result.answered))}</p>}
       {sum.goalHit && <p className="goal-hit"><GoalRing size={28} /> {t.goalDone}</p>}

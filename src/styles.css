@@ -214,7 +214,7 @@ img { max-width: 100%; }
 .step-title { font-size: 1.6rem; font-weight: 900; margin: 0 0 1.25rem; line-height: 1.6; }
 
 .speech { display: flex; align-items: flex-end; gap: .75rem; margin: 1rem 0 1.5rem; }
-.speech img { width: 96px; flex: none; }
+.speech .char { width: 96px; flex: none; }
 .bubble {
   position: relative; border: 2px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem;
   line-height: 2; font-size: 1.05rem; background: var(--card);
@@ -275,7 +275,6 @@ img { max-width: 100%; }
 /* ---------- end screens & modal ---------- */
 .end-screen { position: relative; max-width: 520px; margin: 0 auto; min-height: 100vh; padding: 3rem 1.25rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; overflow: hidden; }
 .end-mascot { width: 220px; }
-.end-mascot.bounce { animation: hop2 1s ease-in-out infinite; }
 @keyframes hop2 { 50% { transform: translateY(-14px); } }
 .end-screen h1 { font-size: 2rem; font-weight: 900; color: var(--gold-d); margin: 1rem 0 .25rem; }
 .end-screen:not(.win) h1 { color: var(--ink); }
@@ -299,10 +298,10 @@ img { max-width: 100%; }
 /* ---------- onboarding & daily goal ---------- */
 .onb .session-body { padding-top: 1.5rem; }
 .icon-btn.back { font-size: 1.6rem; font-weight: 900; width: 36px; color: var(--line-d); }
-.speech.big img { width: 130px; }
+.speech.big .char { width: 130px; }
 .speech.big .bubble strong.q { font-size: 1.25rem; line-height: 1.9; }
 .speech.done { flex-direction: column; align-items: center; text-align: center; }
-.speech.done img { width: 200px; animation: hop2 1.2s ease-in-out infinite; }
+.speech.done .char { width: 200px; }
 .speech.done .bubble::before { display: none; }
 .onb-sub { text-align: center; color: var(--muted); line-height: 1.9; }
 .opt { gap: 1rem; }

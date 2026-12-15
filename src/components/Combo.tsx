@@ -1,62 +1,104 @@
-// The combo meter in the session header and the milestone announcement.
+// The combo meter in the session header (only from 5 in a row) and the full-screen combo celebration (every 5).
 import { useEffect, useRef, useState } from "react";
-import { useT } from "./ui";
-import { TIER_NAMES, comboTier } from "../lib/combo";
-import { burst, shake } from "../lib/fx";
+import { Icon, useT, mascotImg } from "./ui";
+import { celebrationLevel, noticesBreak, showsMeter } from "../lib/combo";
+import { burst, confetti, reducedMotion, shake } from "../lib/fx";
 import { fd } from "../lib/text";
 
-const TIER_COLORS: Record<number, string[]> = {
-  3: ["#ffd34d", "#4f93db", "#ffffff"],
-  4: ["#ff9f43", "#ffd34d", "#ffffff"],
-  5: ["#ef7d7f", "#ffd34d", "#7a4fb3"],
-  6: ["#7a4fb3", "#ef7d7f", "#ffd34d", "#4f93db"],
-  7: ["#ffd34d", "#ff6b6b", "#7a4fb3", "#2f9c95", "#ffffff"],
+const LEVEL_COLORS: Record<number, string[]> = {
+  1: ["#ffd34d", "#ffb020", "#ffffff", "#4f93db"],
+  2: ["#ff9f43", "#ffd34d", "#ff6b4a", "#ffffff"],
+  3: ["#b07cff", "#ef7d7f", "#ffd34d", "#4f93db", "#ffffff"],
+  4: ["#ffd34d", "#ff6b6b", "#b07cff", "#2fc6b8", "#4f93db", "#ffffff"],
 };
+/** Combo words for the levels: 5 → comboTiers[3], 10 → [5], 15 → [6], 20+ → [7]. */
+const WORD_TIER = [0, 3, 5, 6, 7] as const;
+/** When the flying heart lands on the hearts counter (ms); the counter updates then. */
+export const HEART_LANDS_MS = 1150;
+/** How long the celebration stays on screen (ms). Calm (reduced motion) is shorter. */
+export const BLAST_MS = [0, 1600, 1750, 1900, 2050] as const;
 
-export interface Announce { key: number; count: number; tier: number; bonus: number | null }
+export interface Blast { key: number; count: number; heart: boolean; bonus: number | null }
 
-export function ComboMeter({ count, broke, announce }: { count: number; broke: number; announce: Announce | null }) {
+/** A small, still counter that appears only once the combo reaches 5. */
+export function ComboMeter({ count, broke }: { count: number; broke: number }) {
   const t = useT();
-  const tier = comboTier(count);
-  const ref = useRef<HTMLDivElement>(null);
-  const [bump, setBump] = useState(0);
   const [cracked, setCracked] = useState(false);
-  useEffect(() => { if (count > 0) setBump((n) => n + 1); }, [count]);
   useEffect(() => {
-    if (broke < 2) return;
+    if (!noticesBreak(broke)) return;
     setCracked(true);
     const id = setTimeout(() => setCracked(false), 700);
     return () => clearTimeout(id);
   }, [broke]);
-  useEffect(() => {
-    if (!announce || announce.tier < 3) return;
-    burst(ref.current, announce.tier - 2, TIER_COLORS[announce.tier] ?? TIER_COLORS[3]);
-    if (announce.tier >= 5) shake(document.querySelector(".session"));
-  }, [announce]);
-  if (count < 2 && !cracked) return <div className="combo idle" aria-hidden="true" />;
+  if (!showsMeter(count) && !cracked) return <div className="combo idle" aria-hidden="true" />;
+  const lvl = celebrationLevel(cracked ? broke : count);
   return (
-    <div ref={ref} className={`combo tier-${tier} ${TIER_NAMES[tier]} ${cracked ? "cracked" : ""}`} title={t.combo}>
-      <span key={bump} className="combo-num"><small>×</small>{fd(cracked ? broke : count)}</span>
+    <div className={`combo lvl-${lvl} ${cracked ? "cracked" : ""}`} title={t.combo}>
+      <span key={cracked ? "x" : lvl} className="combo-num"><Icon name="bolt" />{fd(cracked ? broke : count)}</span>
       <span className="sr-only">{t.combo} {fd(count)}</span>
     </div>
   );
 }
 
-export function ComboAnnouncement({ a }: { a: Announce | null }) {
+/** Full-screen, tap-through celebration at 5, 10, 15, 20, ... in a row. It never blocks answering and is gone in about 2 s. */
+export function ComboBlast({ blast }: { blast: Blast | null }) {
   const t = useT();
-  const [show, setShow] = useState<Announce | null>(null);
+  const [show, setShow] = useState<Blast | null>(null);
+  const heartRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!a) return;
-    setShow(a);
-    const id = setTimeout(() => setShow(null), a.tier >= 6 ? 1800 : 1300);
-    return () => clearTimeout(id);
-  }, [a]);
+    if (!blast) return;
+    setShow(blast);
+    const lvl = celebrationLevel(blast.count);
+    const calm = reducedMotion();
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    if (!calm) {
+      const colors = LEVEL_COLORS[lvl];
+      const centre = { x: innerWidth / 2, y: innerHeight * 0.4 };
+      timers.push(setTimeout(() => burst(centre, 1 + lvl * 0.8, colors), 120));
+      if (lvl >= 2) timers.push(setTimeout(() => burst({ x: innerWidth * 0.2, y: innerHeight * 0.3 }, lvl, colors), 320), setTimeout(() => burst({ x: innerWidth * 0.8, y: innerHeight * 0.3 }, lvl, colors), 420));
+      if (lvl >= 3) timers.push(setTimeout(() => confetti(40 + lvl * 25, colors), 200));
+      shake(document.querySelector(".session"));
+      if (lvl >= 3) timers.push(setTimeout(() => shake(document.querySelector(".session")), 450));
+    }
+    if (blast.heart) {
+      // The "+1 heart" flies to the hearts counter in the header, which pops when it lands.
+      const target = document.querySelector(".session-top .hearts");
+      const h = heartRef.current;
+      if (target && h) {
+        const r = target.getBoundingClientRect();
+        h.style.setProperty("--tx", `${r.left + r.width / 2 - innerWidth / 2}px`);
+        h.style.setProperty("--ty", `${r.top + r.height / 2 - innerHeight * 0.66}px`);
+      }
+    }
+    timers.push(setTimeout(() => setShow(null), calm ? 1300 : BLAST_MS[lvl]));
+    return () => timers.forEach(clearTimeout);
+  }, [blast]);
   if (!show) return null;
+  const lvl = celebrationLevel(show.count);
   return (
-    <div key={show.key} className={`combo-announce tier-${show.tier} ${TIER_NAMES[show.tier]}`} role="status" aria-live="polite">
-      <strong>{t.comboTiers[show.tier]}</strong>
-      <span className="ca-count">{t.combo} ×{fd(show.count)}</span>
-      {show.bonus ? <span className="ca-bonus">{t.comboBonus(fd(show.bonus))}</span> : null}
-    </div>
+    <>
+      <div className="sr-only" role="status" aria-live="polite">
+        {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.heart ? (t.heartExtra(show.count)) : ""}
+      </div>
+      <div key={show.key} className={`cb lvl-${lvl}`} style={{ "--cb-ms": `${BLAST_MS[lvl]}ms` } as React.CSSProperties} aria-hidden="true">
+        <div className="cb-bg" />
+        <div className="cb-flash" />
+        <div className="cb-rays" />
+        <div className="cb-ring" />
+        {lvl >= 3 && <div className="cb-ring two" />}
+        {lvl >= 2 && (
+          <div className="cb-flames">
+            {Array.from({ length: 5 + lvl * 2 }, (_, i) => <span key={i} style={{ "--i": i, "--n": 5 + lvl * 2 } as React.CSSProperties} />)}
+          </div>
+        )}
+        <div className="cb-center">
+          <div className="cb-num" dir="ltr">{fd(show.count)}<span className="cb-x">x</span></div>
+          <div className="cb-word">{t.comboTiers[WORD_TIER[lvl]]}</div>
+          {show.bonus ? <div className="cb-bonus">{t.comboBonus(fd(show.bonus))}</div> : null}
+        </div>
+        <img className="cb-mascot" src={mascotImg("celebrate")} alt="" />
+        {show.heart && <div ref={heartRef} className="cb-heart"><span dir="ltr">+{fd(1)}</span><Icon name="heart" /></div>}
+      </div>
+    </>
   );
 }

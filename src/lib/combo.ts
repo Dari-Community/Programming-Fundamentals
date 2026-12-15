@@ -54,5 +54,16 @@ export function comboMiss(c: Combo): { combo: Combo; broke: number } {
   return { combo: { ...c, count: 0 }, broke: c.count };
 }
 
+/** The combo is shown and celebrated only from 5 in a row: smaller combos still count (and pay XP) but stay quiet. */
+export const CELEBRATE_EVERY = 5;
+/** True at 5, 10, 15, 20, ...: the moments that get the full-screen celebration. */
+export const celebrates = (count: number) => count > 0 && count % CELEBRATE_EVERY === 0;
+/** How big the celebration is: 1 at 5, 2 at 10, 3 at 15, 4 at 20 and beyond. */
+export const celebrationLevel = (count: number): 0 | 1 | 2 | 3 | 4 => Math.min(4, Math.floor(Math.max(0, count) / CELEBRATE_EVERY)) as 0 | 1 | 2 | 3 | 4;
+/** The combo meter in the header appears only once the combo reaches this. */
+export const showsMeter = (count: number) => count >= CELEBRATE_EVERY;
+/** A wrong answer mentions the lost combo only when it was worth celebrating. */
+export const noticesBreak = (broke: number) => broke >= CELEBRATE_EVERY;
+
 /** True when this right answer earns a heart: every multiple of 5 in a row, up to the extra-heart cap. */
 export const winsHeart = (count: number, hearts: number, max: number) => hearts < max + EXTRA_HEARTS_CAP && count > 0 && count % HEART_BACK_AT === 0;

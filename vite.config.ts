@@ -32,7 +32,7 @@ export default defineConfig({
       },
       workbox: {
         // Fonts: woff2 only (every browser that runs a service worker reads woff2).
-        globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}"],
+        globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg,mp3}"],
         globIgnores: ["**/*.woff"],
         navigateFallback: "index.html",
       },

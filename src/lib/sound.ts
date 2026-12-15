@@ -1,9 +1,23 @@
-// Small game sounds made with the Web Audio API: no audio files to download, works offline.
+// Game sounds: small recorded-quality files in public/sfx (made by scripts/sfx/gen.py: rubab, bells, brass and
+// zirbaghali drum, synthesized from scratch, see docs/CREDITS.md). The service worker precaches them, so they work offline.
+// They play through Web Audio (low latency, can overlap). Until a file is decoded, a soft synthesized tone stands in.
 let ctx: AudioContext | null = null;
 let enabled = true;
 /** Browsers (and good manners) want no sound before the learner has touched the page. */
 let unlocked = false;
 export const setSoundEnabled = (on: boolean) => { enabled = on; };
+
+export const SOUND_FILES = [
+  "tap", "select", "tick", "correct", "wrong", "match", "combo1", "combo2", "combo3", "combo4",
+  "heart", "win", "levelup", "lose", "goal", "achievement", "claim", "streak", "break",
+] as const;
+export type SoundName = (typeof SOUND_FILES)[number];
+
+/** Per-sound loudness, so a tap stays quiet and a fanfare can be proud. */
+const GAIN: Partial<Record<SoundName, number>> = { tap: 0.35, select: 0.45, tick: 0.3, wrong: 0.6, correct: 0.8, match: 0.7, break: 0.6, lose: 0.75 };
+
+const buffers = new Map<SoundName, AudioBuffer>();
+let loading = false;
 
 function ac() {
   if (typeof window === "undefined") return null;
@@ -14,55 +28,73 @@ function ac() {
   return ctx;
 }
 
-function tone(freq: number, start: number, dur: number, type: OscillatorType = "sine", vol = 0.18, slideTo?: number) {
-  if (!unlocked) return;
+const base = () => (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+
+function loadAll() {
+  if (loading || typeof fetch === "undefined") return;
+  const c = ac(); if (!c) return;
+  loading = true;
+  for (const name of SOUND_FILES) {
+    fetch(`${base()}sfx/${name}.mp3`)
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => c.decodeAudioData(data))
+      .then((b) => { buffers.set(name, b); })
+      .catch(() => { /* offline before first cache, or an old browser: the fallback tone plays */ });
+  }
+}
+
+/** A soft stand-in tone, used only until the sound files are decoded. */
+function tone(freq: number, start: number, dur: number, vol = 0.12) {
   const c = ac(); if (!c) return;
   const t = c.currentTime + start;
   const o = c.createOscillator(), g = c.createGain();
-  o.type = type; o.frequency.setValueAtTime(freq, t);
-  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(c.destination);
   o.start(t); o.stop(t + dur + 0.02);
 }
 
+function play(name: SoundName, fallback: [number, number, number][] = [], delay = 0) {
+  if (!enabled || !unlocked) return;
+  const c = ac(); if (!c) return;
+  const b = buffers.get(name);
+  if (!b) { loadAll(); fallback.forEach(([f, s, d]) => tone(f, s + delay, d)); return; }
+  const src = c.createBufferSource(), g = c.createGain();
+  src.buffer = b; g.gain.value = GAIN[name] ?? 0.9;
+  src.connect(g).connect(c.destination);
+  src.start(c.currentTime + delay);
+}
+
+/** Which of the four milestone sounds a combo of `count` plays: 5, 10, 15, 20 and beyond. */
+export const comboSound = (count: number): SoundName => `combo${Math.max(1, Math.min(4, Math.floor(count / 5)))}` as SoundName;
+
 export const sfx = {
-  click() { if (enabled) tone(620, 0, 0.05, "triangle", 0.07); },
-  select() { if (enabled) tone(880, 0, 0.06, "triangle", 0.08); },
-  correct() { if (!enabled) return; tone(660, 0, 0.12, "sine", 0.2); tone(990, 0.1, 0.22, "sine", 0.2); },
-  wrong() { if (!enabled) return; tone(220, 0, 0.18, "square", 0.08, 160); tone(160, 0.14, 0.24, "square", 0.07, 120); },
-  match() { if (enabled) tone(1046, 0, 0.1, "sine", 0.15); },
-  win() {
-    if (!enabled) return;
-    [523, 659, 784, 1046].forEach((f, i) => tone(f, i * 0.11, 0.2, "triangle", 0.18));
-    tone(1318, 0.46, 0.45, "sine", 0.16);
-  },
-  lose() { if (!enabled) return; [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.24, "triangle", 0.14)); },
-  goal() { if (!enabled) return; [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.7 + i * 0.08, 0.16, "sine", 0.12)); },
-  /** The combo grew: a short blip that climbs with the combo. */
-  comboUp(count: number) { if (!enabled) return; const f = 520 * Math.pow(2, Math.min(count, 24) / 24); tone(f, 0, 0.07, "triangle", 0.09); },
-  /** A combo milestone: a chord that gets bigger with the tier (1 to 7). */
-  milestone(tier: number) {
-    if (!enabled) return;
-    const notes = [523, 659, 784, 988, 1175, 1319, 1568].slice(0, Math.min(7, 2 + tier));
-    notes.forEach((f, i) => tone(f, i * 0.05, 0.18 + tier * 0.02, i % 2 ? "sine" : "triangle", 0.11));
-    if (tier >= 6) tone(2093, notes.length * 0.05, 0.4, "sine", 0.08);
-  },
-  comboBreak() { if (!enabled) return; tone(392, 0, 0.12, "sawtooth", 0.05, 196); },
+  click() { play("tap"); },
+  select() { play("select"); },
+  correct() { play("correct", [[660, 0, 0.12], [990, 0.09, 0.2]]); },
+  wrong() { play("wrong", [[220, 0, 0.2], [200, 0.16, 0.25]]); },
+  match() { play("match", [[1046, 0, 0.12]]); },
+  win() { play("win", [[523, 0, 0.2], [659, 0.11, 0.2], [784, 0.22, 0.2], [1046, 0.33, 0.4]]); },
+  lose() { play("lose", [[392, 0, 0.24], [330, 0.16, 0.24], [262, 0.32, 0.4]]); },
+  goal() { play("goal", [[784, 0, 0.15], [1175, 0.1, 0.2]], 0.7); },
+  /** A combo milestone (every 5 in a row): the sound grows at 10, 15 and 20+. */
+  combo(count: number) { play(comboSound(count), [[523, 0, 0.15], [659, 0.06, 0.15], [784, 0.12, 0.3]]); },
+  /** The combo (5 or more) broke. */
+  comboBreak() { play("break", [[392, 0, 0.12]]); },
   /** One tick of a counting number (kept very quiet). */
-  tick() { if (enabled) tone(1400, 0, 0.025, "square", 0.025); },
-  achievement() { if (!enabled) return; [659, 880, 1319].forEach((f, i) => tone(f, i * 0.09, 0.22, "triangle", 0.14)); tone(1760, 0.3, 0.5, "sine", 0.08); },
-  levelUp() { if (!enabled) return; [392, 523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.08, 0.24, "triangle", 0.15)); tone(1568, 0.55, 0.6, "sine", 0.12); },
-  streak() { if (!enabled) return; [440, 554, 659, 880].forEach((f, i) => tone(f, i * 0.1, 0.26, "sawtooth", 0.05)); tone(1108, 0.42, 0.5, "sine", 0.12); },
-  heart() { if (enabled) { tone(784, 0, 0.1, "sine", 0.14); tone(1175, 0.08, 0.18, "sine", 0.12); } },
-  claim() { if (!enabled) return; [988, 1319, 1760].forEach((f, i) => tone(f, i * 0.06, 0.14, "triangle", 0.12)); },
+  tick() { play("tick"); },
+  achievement() { play("achievement", [[659, 0, 0.2], [880, 0.09, 0.2], [1319, 0.18, 0.4]]); },
+  levelUp() { play("levelup", [[392, 0, 0.2], [523, 0.08, 0.2], [784, 0.16, 0.2], [1046, 0.24, 0.5]]); },
+  streak() { play("streak", [[440, 0, 0.2], [659, 0.1, 0.2], [880, 0.2, 0.5]]); },
+  heart() { play("heart", [[784, 0, 0.1], [1175, 0.08, 0.18]]); },
+  claim() { play("claim", [[988, 0, 0.12], [1319, 0.06, 0.12], [1760, 0.12, 0.2]]); },
 };
 
-// A soft tick on every button press. The first touch or key press also unlocks audio.
+// A soft tap on every button press. The first touch or key press also unlocks audio and loads the sounds.
 if (typeof document !== "undefined") {
-  const unlock = () => { unlocked = true; };
+  const unlock = () => { if (!unlocked) { unlocked = true; loadAll(); } };
   document.addEventListener("keydown", unlock, { passive: true });
   document.addEventListener("pointerdown", (e) => {
     unlock();

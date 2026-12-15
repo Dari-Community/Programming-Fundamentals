@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { comboHit, comboMiss, comboTier, milestoneAt, startCombo, winsHeart, MAX_COMBO_BONUS, COMBO_MILESTONES, type Combo } from "./combo";
+import { comboHit, comboMiss, comboTier, milestoneAt, startCombo, winsHeart, celebrates, celebrationLevel, showsMeter, noticesBreak, MAX_COMBO_BONUS, COMBO_MILESTONES, type Combo } from "./combo";
 import { levelOf, xpAtLevel, xpForLevel, MAX_LEVEL } from "./levels";
 import { computeRewards, BONUS, PRACTICE_SESSIONS_PER_DAY } from "./rewards";
 import { XP } from "./config";
@@ -34,6 +34,16 @@ describe("combo", () => {
     expect(milestoneAt(25)?.tier).toBe(7);
     expect(milestoneAt(30)?.tier).toBe(7);
     expect([0, 1, 2, 3, 4, 5, 9, 10, 14, 15, 19, 20, 50].map(comboTier)).toEqual([0, 0, 1, 2, 2, 3, 4, 5, 5, 6, 6, 7, 7]);
+  });
+  it("celebrates only every 5 in a row, and grows at 10, 15, 20+", () => {
+    expect([1, 2, 3, 4, 6, 7, 9, 11, 14].some(celebrates)).toBe(false);
+    expect([5, 10, 15, 20, 25, 100].every(celebrates)).toBe(true);
+    expect(celebrates(0)).toBe(false);
+    expect([5, 10, 15, 20, 25, 50].map(celebrationLevel)).toEqual([1, 2, 3, 4, 4, 4]);
+    expect([0, 2, 3, 4].some(showsMeter)).toBe(false);
+    expect(showsMeter(5) && showsMeter(6)).toBe(true);
+    expect(noticesBreak(4)).toBe(false);
+    expect(noticesBreak(5)).toBe(true);
   });
   it("adds milestone bonus but never more than the cap per session", () => {
     expect(hits(2).bonus).toBe(1);
