@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: نښلول او نقل",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Moreover",
+        "سربېره پر دې"
+      ],
+      [
+        "Said that",
+        "وویل چې"
+      ],
+      [
+        "Give up",
+        "لاس اخیستل"
+      ],
+      [
+        "Therefore",
+        "له دې امله"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «له خپلو هیلو لاس مه اخله.»",
+    "order": [
+      "Don't",
+      "give",
+      "up",
+      "on",
+      "your",
+      "dreams."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Therefore» څه مانا لري؟",
+      "speak": "Therefore",
+      "options": [
+        "سره له دې",
+        "په داسې حال کې چې (پرتله)",
+        "له دې امله"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په داسې حال کې چې (پرتله)» په انګلیسي کوم دی؟",
+      "options": [
+        "Whereas",
+        "Moreover",
+        "Despite"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Told me» څه مانا لري؟",
+      "speak": "Told me",
+      "options": [
+        "وپوښتل چې ایا",
+        "تشریح یې کړه",
+        "ماته یې وویل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تشریح یې کړه» په انګلیسي کوم دی؟",
+      "options": [
+        "Said that",
+        "Explained",
+        "Asked if"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Find out» څه مانا لري؟",
+      "speak": "Find out",
+      "options": [
+        "پوهېدل، موندل",
+        "دوام ورکول",
+        "د ... تمه او لېوالتیا لرل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«د ... تمه او لېوالتیا لرل» په انګلیسي کوم دی؟",
+      "options": [
+        "Look forward to",
+        "Give up",
+        "Carry on"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to find out the truth.» یعنې «غواړم په حقیقت پوه شم.».",
+      "speak": "I want to find out the truth.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«The plan is cheap. Moreover, it is fast.» یعنې «هغه ریاضي خوښوي، په داسې حال کې چې زه هنر غوره ګڼم.».",
+      "speak": "The plan is cheap. Moreover, it is fast.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وویل چې»",
+      "answer": [
+        "said that"
+      ]
+    }
+  ]
+}

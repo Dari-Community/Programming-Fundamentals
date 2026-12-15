@@ -1,0 +1,112 @@
+{
+  "title": "خبر و منبع",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "خبر را بخوان، منبعش را بسنج و آن را با زبان خودت بگو.",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "Headline",
+      "meaning": "عنوان خبر"
+    },
+    {
+      "emoji": "📚",
+      "term": "Source",
+      "meaning": "منبع"
+    },
+    {
+      "emoji": "📊",
+      "term": "According to",
+      "meaning": "به گفتهٔ"
+    },
+    {
+      "emoji": "❌",
+      "term": "Fake news",
+      "meaning": "خبر جعلی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "According to the report, prices are rising.",
+          "meaning": "به گفتهٔ گزارش، قیمت‌ها بالا می‌روند."
+        },
+        {
+          "text": "Always check the source.",
+          "meaning": "همیشه منبع را بررسی کن."
+        },
+        {
+          "text": "That headline is misleading.",
+          "meaning": "آن عنوان گمراه‌کننده است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headline» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "عنوان خبر",
+      "منبع",
+      "به گفتهٔ"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«منبع» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "According to",
+        "Source",
+        "Fake news"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Fake news",
+      "options": [
+        "خبر جعلی",
+        "عنوان خبر",
+        "منبع"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«According to the report, prices are rising.» یعنی «همیشه منبع را بررسی کن.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "According to the report, prices are rising.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«That headline is misleading.» یعنی «آن عنوان گمراه‌کننده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "That headline is misleading.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «به گفتهٔ»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "according to"
+      ]
+    }
+  ]
+}

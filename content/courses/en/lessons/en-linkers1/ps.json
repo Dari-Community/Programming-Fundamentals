@@ -1,0 +1,112 @@
+{
+  "title": "لامل او پایله: because، so، but",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "جملې په because (ځکه)، so (نو) او although (که څه هم) سره ونښلوه.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "Because",
+      "meaning": "ځکه چې"
+    },
+    {
+      "emoji": "➡️",
+      "term": "So",
+      "meaning": "نو"
+    },
+    {
+      "emoji": "🤔",
+      "term": "Although",
+      "meaning": "که څه هم"
+    },
+    {
+      "emoji": "↔️",
+      "term": "However",
+      "meaning": "خو، سره له دې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I stayed home because I was sick.",
+          "meaning": "په کور پاتې شوم ځکه چې ناروغ وم."
+        },
+        {
+          "text": "It was late, so we took a taxi.",
+          "meaning": "ناوخته وه، نو ټکسي مو ونیوه."
+        },
+        {
+          "text": "Although it was cold, we went out.",
+          "meaning": "که څه هم یخ و، موږ بهر ووتو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Because» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "نو",
+      "که څه هم",
+      "ځکه چې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Although",
+        "So",
+        "However"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "However",
+      "options": [
+        "ځکه چې",
+        "نو",
+        "خو، سره له دې"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I stayed home because I was sick.» یعنې «ناوخته وه، نو ټکسي مو ونیوه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I stayed home because I was sick.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Although it was cold, we went out.» یعنې «که څه هم یخ و، موږ بهر ووتو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Although it was cold, we went out.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «که څه هم»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "although"
+      ]
+    }
+  ]
+}

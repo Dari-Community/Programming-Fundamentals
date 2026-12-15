@@ -1,0 +1,112 @@
+{
+  "title": "محیط زیست",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "دربارهٔ آلودگی، تغییر اقلیم و بازیافت بحث کن.",
+  "concept": [
+    {
+      "emoji": "🏭",
+      "term": "Pollution",
+      "meaning": "آلودگی"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "Climate change",
+      "meaning": "تغییر اقلیم"
+    },
+    {
+      "emoji": "♻️",
+      "term": "Recycle",
+      "meaning": "بازیافت کردن"
+    },
+    {
+      "emoji": "💧",
+      "term": "Drought",
+      "meaning": "خشک‌سالی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Air pollution is a big problem in Kabul.",
+          "meaning": "آلودگی هوا در کابل مشکل بزرگی است."
+        },
+        {
+          "text": "Climate change causes more droughts.",
+          "meaning": "تغییر اقلیم خشک‌سالی بیشتری می‌آورد."
+        },
+        {
+          "text": "We should recycle plastic bottles.",
+          "meaning": "باید بوتل‌های پلاستیکی را بازیافت کنیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Pollution» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "آلودگی",
+      "تغییر اقلیم",
+      "بازیافت کردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تغییر اقلیم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Climate change",
+        "Recycle",
+        "Drought"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Drought",
+      "options": [
+        "آلودگی",
+        "تغییر اقلیم",
+        "خشک‌سالی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Air pollution is a big problem in Kabul.» یعنی «تغییر اقلیم خشک‌سالی بیشتری می‌آورد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Air pollution is a big problem in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We should recycle plastic bottles.» یعنی «باید بوتل‌های پلاستیکی را بازیافت کنیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We should recycle plastic bottles.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بازیافت کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "recycle"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "که باران وشي...: if + will",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په راتلونکي کې د شونې پېښې لپاره: If + ساده حال، will + فعل.",
+  "concept": [
+    {
+      "emoji": "☔",
+      "term": "If it rains",
+      "meaning": "که باران وشي"
+    },
+    {
+      "emoji": "🔮",
+      "term": "Will",
+      "meaning": "به (راتلونکی)"
+    },
+    {
+      "emoji": "🚧",
+      "term": "Unless",
+      "meaning": "مګر دا چې"
+    },
+    {
+      "emoji": "🤏",
+      "term": "Probably",
+      "meaning": "ښایي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "If it rains, we will stay at home.",
+          "meaning": "که باران وشي، په کور کې به پاتې شو."
+        },
+        {
+          "text": "You will be late unless you hurry.",
+          "meaning": "که بېړه ونه کړې، ناوخته به ورسېږې."
+        },
+        {
+          "text": "I will probably call you tonight.",
+          "meaning": "ښایي نن شپه تاته زنګ ووهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«If it rains» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "به (راتلونکی)",
+      "مګر دا چې",
+      "که باران وشي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به (راتلونکی)» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Will",
+        "Unless",
+        "Probably"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Probably",
+      "options": [
+        "که باران وشي",
+        "ښایي",
+        "به (راتلونکی)"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«If it rains, we will stay at home.» یعنې «که بېړه ونه کړې، ناوخته به ورسېږې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If it rains, we will stay at home.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I will probably call you tonight.» یعنې «ښایي نن شپه تاته زنګ ووهم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I will probably call you tonight.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مګر دا چې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "unless"
+      ]
+    }
+  ]
+}

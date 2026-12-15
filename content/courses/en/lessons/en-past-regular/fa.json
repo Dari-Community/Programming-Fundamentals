@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های گذشتهٔ با ed",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بیشتر فعل‌ها در گذشته ed می‌گیرند: work → worked.",
+  "concept": [
+    {
+      "emoji": "💼",
+      "term": "Worked",
+      "meaning": "کار کردم"
+    },
+    {
+      "emoji": "⚽",
+      "term": "Played",
+      "meaning": "بازی کردم"
+    },
+    {
+      "emoji": "🏡",
+      "term": "Visited",
+      "meaning": "دیدن کردم"
+    },
+    {
+      "emoji": "📚",
+      "term": "Studied",
+      "meaning": "درس خواندم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I worked in a shop last year.",
+          "meaning": "پارسال در یک دکان کار کردم."
+        },
+        {
+          "text": "We visited our grandmother.",
+          "meaning": "ما به دیدن مادرکلان رفتیم."
+        },
+        {
+          "text": "They played football after school.",
+          "meaning": "آن‌ها بعد از مکتب فوتبال بازی کردند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Worked» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بازی کردم",
+      "کار کردم",
+      "دیدن کردم"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بازی کردم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Played",
+        "Visited",
+        "Studied"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Studied",
+      "options": [
+        "کار کردم",
+        "درس خواندم",
+        "بازی کردم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I worked in a shop last year.» یعنی «ما به دیدن مادرکلان رفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I worked in a shop last year.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They played football after school.» یعنی «آن‌ها بعد از مکتب فوتبال بازی کردند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "They played football after school.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دیدن کردم»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "visited"
+      ]
+    }
+  ]
+}

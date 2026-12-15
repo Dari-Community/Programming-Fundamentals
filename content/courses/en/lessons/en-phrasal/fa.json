@@ -1,0 +1,112 @@
+{
+  "title": "فعل‌های چندکلمه‌ای",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "فعل‌هایی مثل give up و find out که معنی‌شان از کلمه‌ها جداست.",
+  "concept": [
+    {
+      "emoji": "🏳️",
+      "term": "Give up",
+      "meaning": "دست کشیدن"
+    },
+    {
+      "emoji": "🔍",
+      "term": "Find out",
+      "meaning": "فهمیدن، پی بردن"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Carry on",
+      "meaning": "ادامه دادن"
+    },
+    {
+      "emoji": "🙂",
+      "term": "Look forward to",
+      "meaning": "مشتاق ... بودن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Don't give up on your dreams.",
+          "meaning": "از رؤیاهایت دست نکش."
+        },
+        {
+          "text": "I want to find out the truth.",
+          "meaning": "می‌خواهم حقیقت را بفهمم."
+        },
+        {
+          "text": "I look forward to meeting you.",
+          "meaning": "مشتاق دیدارت هستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Give up» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فهمیدن، پی بردن",
+      "دست کشیدن",
+      "ادامه دادن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«فهمیدن، پی بردن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Find out",
+        "Carry on",
+        "Look forward to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Look forward to",
+      "options": [
+        "دست کشیدن",
+        "فهمیدن، پی بردن",
+        "مشتاق ... بودن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Don't give up on your dreams.» یعنی «می‌خواهم حقیقت را بفهمم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Don't give up on your dreams.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I look forward to meeting you.» یعنی «مشتاق دیدارت هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I look forward to meeting you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ادامه دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "carry on"
+      ]
+    }
+  ]
+}

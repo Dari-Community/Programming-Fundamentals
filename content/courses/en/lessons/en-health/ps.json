@@ -1,0 +1,112 @@
+{
+  "title": "ناروغي او درملتون",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې چېرته دې درد کوي او له درملتونه درمل وغواړه.",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "Headache",
+      "meaning": "سر درد"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "Fever",
+      "meaning": "تبه"
+    },
+    {
+      "emoji": "💊",
+      "term": "Pharmacy",
+      "meaning": "درملتون"
+    },
+    {
+      "emoji": "🤧",
+      "term": "Cold",
+      "meaning": "زکام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have a bad headache.",
+          "meaning": "سر مې ډېر درد کوي."
+        },
+        {
+          "text": "My son has a fever.",
+          "meaning": "زوی مې تبه لري."
+        },
+        {
+          "text": "Is there a pharmacy near here?",
+          "meaning": "دلته نږدې درملتون شته؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headache» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "تبه",
+      "سر درد",
+      "درملتون"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تبه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Fever",
+        "Pharmacy",
+        "Cold"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Cold",
+      "options": [
+        "زکام",
+        "سر درد",
+        "تبه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a bad headache.» یعنې «زوی مې تبه لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have a bad headache.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is there a pharmacy near here?» یعنې «دلته نږدې درملتون شته؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Is there a pharmacy near here?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درملتون»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "pharmacy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: پېرل او خواړه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Price",
+        "بیه"
+      ],
+      [
+        "Some",
+        "یو څه"
+      ],
+      [
+        "Menu",
+        "د خوړو لړلیک"
+      ],
+      [
+        "Change",
+        "پاتې پیسې"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «مهرباني وکړئ، د خوړو لړلیک وګورم؟»",
+    "order": [
+      "Can",
+      "I",
+      "see",
+      "the",
+      "menu,",
+      "please?"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Change» څه مانا لري؟",
+      "speak": "Change",
+      "options": [
+        "رعایت",
+        "پاتې پیسې",
+        "ګران"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګران» په انګلیسي کوم دی؟",
+      "options": [
+        "Expensive",
+        "Price",
+        "Discount"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Any» څه مانا لري؟",
+      "speak": "Any",
+      "options": [
+        "هېڅ، اصلاً",
+        "ډېر (نه شمېرل کېدونکی)",
+        "ډېر (د شمېرلو وړ)"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ډېر (د شمېرلو وړ)» په انګلیسي کوم دی؟",
+      "options": [
+        "Some",
+        "Many",
+        "Much"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Bill» څه مانا لري؟",
+      "speak": "Bill",
+      "options": [
+        "غوښتل",
+        "حساب",
+        "خوندور"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوندور» په انګلیسي کوم دی؟",
+      "options": [
+        "Menu",
+        "Delicious",
+        "Order"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I would like to order kabuli palaw.» یعنې «غواړم قابلي پلو وغواړم.».",
+      "speak": "I would like to order kabuli palaw.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«What is the price of this bag?» یعنې «دا دې پاتې پیسې.».",
+      "speak": "What is the price of this bag?",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «یو څه»",
+      "answer": [
+        "some"
+      ]
+    }
+  ]
+}

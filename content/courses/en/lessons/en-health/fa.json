@@ -1,0 +1,112 @@
+{
+  "title": "مریضی و دواخانه",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو کجایت درد می‌کند و از دواخانه دوا بخواه.",
+  "concept": [
+    {
+      "emoji": "🤕",
+      "term": "Headache",
+      "meaning": "سردرد"
+    },
+    {
+      "emoji": "🌡️",
+      "term": "Fever",
+      "meaning": "تب"
+    },
+    {
+      "emoji": "💊",
+      "term": "Pharmacy",
+      "meaning": "دواخانه"
+    },
+    {
+      "emoji": "🤧",
+      "term": "Cold",
+      "meaning": "زکام"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have a bad headache.",
+          "meaning": "سرم بسیار درد می‌کند."
+        },
+        {
+          "text": "My son has a fever.",
+          "meaning": "پسرم تب دارد."
+        },
+        {
+          "text": "Is there a pharmacy near here?",
+          "meaning": "نزدیک این‌جا دواخانه هست؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headache» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "تب",
+      "سردرد",
+      "دواخانه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«تب» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Fever",
+        "Pharmacy",
+        "Cold"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Cold",
+      "options": [
+        "زکام",
+        "سردرد",
+        "تب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a bad headache.» یعنی «پسرم تب دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have a bad headache.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Is there a pharmacy near here?» یعنی «نزدیک این‌جا دواخانه هست؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Is there a pharmacy near here?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دواخانه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "pharmacy"
+      ]
+    }
+  ]
+}

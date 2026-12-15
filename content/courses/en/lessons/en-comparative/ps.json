@@ -1,0 +1,112 @@
+{
+  "title": "پرتله: لوی، ارزانه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د دوو شیانو د پرتلې لپاره: er + than یا more + than.",
+  "concept": [
+    {
+      "emoji": "🐘",
+      "term": "Bigger",
+      "meaning": "لوی‌تر"
+    },
+    {
+      "emoji": "🏷️",
+      "term": "Cheaper",
+      "meaning": "ارزانه‌تر"
+    },
+    {
+      "emoji": "👍",
+      "term": "Better",
+      "meaning": "ښه‌تر"
+    },
+    {
+      "emoji": "💎",
+      "term": "More expensive",
+      "meaning": "ګران‌تر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Kabul is bigger than Herat.",
+          "meaning": "کابل له هرات نه لوی دی."
+        },
+        {
+          "text": "This phone is cheaper.",
+          "meaning": "دا ټیلیفون ارزانه دی."
+        },
+        {
+          "text": "Gold is more expensive than silver.",
+          "meaning": "سره زر له سپینو زرو ګران دي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Bigger» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ارزانه‌تر",
+      "ښه‌تر",
+      "لوی‌تر"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ارزانه‌تر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Better",
+        "More expensive",
+        "Cheaper"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "More expensive",
+      "options": [
+        "ګران‌تر",
+        "لوی‌تر",
+        "ارزانه‌تر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul is bigger than Herat.» یعنې «دا ټیلیفون ارزانه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kabul is bigger than Herat.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Gold is more expensive than silver.» یعنې «سره زر له سپینو زرو ګران دي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Gold is more expensive than silver.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ښه‌تر»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "better"
+      ]
+    }
+  ]
+}

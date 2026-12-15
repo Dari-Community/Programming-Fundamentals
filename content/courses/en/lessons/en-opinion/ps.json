@@ -1,0 +1,112 @@
+{
+  "title": "نظر ورکول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خپل نظر ووایه او ووایه چې له چا سره موافق یې که نه.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "I think",
+      "meaning": "فکر کوم"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "In my opinion",
+      "meaning": "زما په نظر"
+    },
+    {
+      "emoji": "👍",
+      "term": "Agree",
+      "meaning": "موافق کېدل"
+    },
+    {
+      "emoji": "👎",
+      "term": "Disagree",
+      "meaning": "مخالف کېدل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I think learning English is important.",
+          "meaning": "فکر کوم د انګلیسي زده کړه مهمه ده."
+        },
+        {
+          "text": "In my opinion, the city is too crowded.",
+          "meaning": "زما په نظر ښار ډېر ګڼ دی."
+        },
+        {
+          "text": "I don't agree with you.",
+          "meaning": "زه له تا سره موافق نه یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I think» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "فکر کوم",
+      "زما په نظر",
+      "موافق کېدل"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«زما په نظر» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Agree",
+        "Disagree",
+        "In my opinion"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Disagree",
+      "options": [
+        "مخالف کېدل",
+        "فکر کوم",
+        "زما په نظر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I think learning English is important.» یعنې «زما په نظر ښار ډېر ګڼ دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I think learning English is important.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't agree with you.» یعنې «زه له تا سره موافق نه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I don't agree with you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «موافق کېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "agree"
+      ]
+    }
+  ]
+}

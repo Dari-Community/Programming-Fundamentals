@@ -1,0 +1,112 @@
+{
+  "title": "چه کار می‌کنی؟",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با What are you doing? بپرس و با منفی بگو چه کاری را نمی‌کنی.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "What are you doing?",
+      "meaning": "چه کار می‌کنی؟"
+    },
+    {
+      "emoji": "📱",
+      "term": "Waiting",
+      "meaning": "در انتظار"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Not working",
+      "meaning": "کار نمی‌کند"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Walking",
+      "meaning": "در حال قدم زدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "What are you doing here?",
+          "meaning": "این‌جا چه کار می‌کنی؟"
+        },
+        {
+          "text": "I am waiting for the bus.",
+          "meaning": "منتظر بس هستم."
+        },
+        {
+          "text": "He is not working today.",
+          "meaning": "او امروز کار نمی‌کند."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What are you doing?» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در انتظار",
+      "کار نمی‌کند",
+      "چه کار می‌کنی؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در انتظار» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Waiting",
+        "Not working",
+        "Walking"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Walking",
+      "options": [
+        "در حال قدم زدن",
+        "چه کار می‌کنی؟",
+        "در انتظار"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What are you doing here?» یعنی «منتظر بس هستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What are you doing here?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is not working today.» یعنی «او امروز کار نمی‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "He is not working today.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «کار نمی‌کند»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "not working"
+      ]
+    }
+  ]
+}

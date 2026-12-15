@@ -1,0 +1,112 @@
+{
+  "title": "for، since، already، yet",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "for د مودې لپاره، since د پیل د ټکي لپاره؛ already یعنې مخکې او yet په پوښتنه او منفي کې یعنې لا.",
+  "concept": [
+    {
+      "emoji": "⏱️",
+      "term": "For",
+      "meaning": "د ... لپاره (موده)"
+    },
+    {
+      "emoji": "📍",
+      "term": "Since",
+      "meaning": "له (وخت) راهیسې"
+    },
+    {
+      "emoji": "✔️",
+      "term": "Already",
+      "meaning": "مخکې له مخکې"
+    },
+    {
+      "emoji": "⌛",
+      "term": "Yet",
+      "meaning": "لا تر اوسه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I have lived here for ten years.",
+          "meaning": "لس کاله کېږي چې دلته اوسېږم."
+        },
+        {
+          "text": "She has worked here since 2020.",
+          "meaning": "هغه له ۲۰۲۰ راهیسې دلته کار کوي."
+        },
+        {
+          "text": "Have you finished your homework yet?",
+          "meaning": "کورنی کار دې لا تر اوسه بشپړ کړی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«For» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "له (وخت) راهیسې",
+      "مخکې له مخکې",
+      "د ... لپاره (موده)"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«له (وخت) راهیسې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Since",
+        "Already",
+        "Yet"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yet",
+      "options": [
+        "د ... لپاره (موده)",
+        "له (وخت) راهیسې",
+        "لا تر اوسه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have lived here for ten years.» یعنې «هغه له ۲۰۲۰ راهیسې دلته کار کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I have lived here for ten years.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you finished your homework yet?» یعنې «کورنی کار دې لا تر اوسه بشپړ کړی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Have you finished your homework yet?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «مخکې له مخکې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "already"
+      ]
+    }
+  ]
+}

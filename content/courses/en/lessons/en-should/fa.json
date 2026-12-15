@@ -1,0 +1,112 @@
+{
+  "title": "باید و نباید: should",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با should نصیحت کن و با shouldn't بگو چه کاری خوب نیست.",
+  "concept": [
+    {
+      "emoji": "👉",
+      "term": "Should",
+      "meaning": "بهتر است، باید"
+    },
+    {
+      "emoji": "✋",
+      "term": "Shouldn't",
+      "meaning": "نباید"
+    },
+    {
+      "emoji": "🛌",
+      "term": "Rest",
+      "meaning": "استراحت کردن"
+    },
+    {
+      "emoji": "💡",
+      "term": "Advice",
+      "meaning": "نصیحت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "You should drink more water.",
+          "meaning": "باید آب بیشتر بنوشی."
+        },
+        {
+          "text": "You shouldn't eat too much sugar.",
+          "meaning": "نباید شکر زیاد بخوری."
+        },
+        {
+          "text": "Can you give me some advice?",
+          "meaning": "می‌توانی نصیحتم کنی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Should» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نباید",
+      "استراحت کردن",
+      "بهتر است، باید"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نباید» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Shouldn't",
+        "Rest",
+        "Advice"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Advice",
+      "options": [
+        "نصیحت",
+        "بهتر است، باید",
+        "نباید"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«You should drink more water.» یعنی «نباید شکر زیاد بخوری.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "You should drink more water.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Can you give me some advice?» یعنی «می‌توانی نصیحتم کنی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Can you give me some advice?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «استراحت کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "rest"
+      ]
+    }
+  ]
+}

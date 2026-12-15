@@ -1,0 +1,112 @@
+{
+  "title": "روان وم چې...",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "استمراري تېر وخت د هغه کار لپاره چې روان و کله چې بل څه پېښ شول.",
+  "concept": [
+    {
+      "emoji": "🚶",
+      "term": "Was walking",
+      "meaning": "ګرځېدم"
+    },
+    {
+      "emoji": "⏸️",
+      "term": "While",
+      "meaning": "په داسې حال کې چې"
+    },
+    {
+      "emoji": "⚡",
+      "term": "Suddenly",
+      "meaning": "ناڅاپه"
+    },
+    {
+      "emoji": "📞",
+      "term": "Rang",
+      "meaning": "زنګ یې وواهه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I was walking home when it started to rain.",
+          "meaning": "کور ته روان وم چې باران پیل شو."
+        },
+        {
+          "text": "Suddenly, the lights went out.",
+          "meaning": "ناڅاپه څراغونه مړه شول."
+        },
+        {
+          "text": "The phone rang while I was cooking.",
+          "meaning": "په داسې حال کې چې ما پخلی کاوه، ټیلیفون زنګ وواهه."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was walking» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ګرځېدم",
+      "په داسې حال کې چې",
+      "ناڅاپه"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«په داسې حال کې چې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Suddenly",
+        "While",
+        "Rang"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Rang",
+      "options": [
+        "زنګ یې وواهه",
+        "ګرځېدم",
+        "په داسې حال کې چې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was walking home when it started to rain.» یعنې «ناڅاپه څراغونه مړه شول.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I was walking home when it started to rain.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The phone rang while I was cooking.» یعنې «په داسې حال کې چې ما پخلی کاوه، ټیلیفون زنګ وواهه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "The phone rang while I was cooking.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ناڅاپه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "suddenly"
+      ]
+    }
+  ]
+}

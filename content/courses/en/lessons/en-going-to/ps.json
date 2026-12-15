@@ -1,0 +1,112 @@
+{
+  "title": "پلان په going to",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه پلان لپاره چې مخکې دې پرېکړه کړې: am / is / are going to.",
+  "concept": [
+    {
+      "emoji": "🗓️",
+      "term": "Going to",
+      "meaning": "غواړم، اراده لرم"
+    },
+    {
+      "emoji": "✈️",
+      "term": "Travel",
+      "meaning": "سفر کول"
+    },
+    {
+      "emoji": "🎓",
+      "term": "Graduate",
+      "meaning": "فارغېدل"
+    },
+    {
+      "emoji": "🌅",
+      "term": "Tomorrow morning",
+      "meaning": "سبا سهار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am going to visit my uncle.",
+          "meaning": "غواړم تره ته ورشم."
+        },
+        {
+          "text": "We are going to travel to Mazar.",
+          "meaning": "موږ اراده لرو مزار ته سفر وکړو."
+        },
+        {
+          "text": "She is going to graduate next year.",
+          "meaning": "هغه راتلونکی کال فارغېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Going to» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "سفر کول",
+      "فارغېدل",
+      "غواړم، اراده لرم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سفر کول» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Graduate",
+        "Travel",
+        "Tomorrow morning"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Tomorrow morning",
+      "options": [
+        "سبا سهار",
+        "غواړم، اراده لرم",
+        "سفر کول"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am going to visit my uncle.» یعنې «موږ اراده لرو مزار ته سفر وکړو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am going to visit my uncle.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She is going to graduate next year.» یعنې «هغه راتلونکی کال فارغېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She is going to graduate next year.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «فارغېدل»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "graduate"
+      ]
+    }
+  ]
+}

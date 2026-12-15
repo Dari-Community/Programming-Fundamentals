@@ -1,0 +1,112 @@
+{
+  "title": "بزرگ‌ترین، بهترین",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای یکی از میان همه: the + est یا the most.",
+  "concept": [
+    {
+      "emoji": "🏔️",
+      "term": "The highest",
+      "meaning": "بلندترین"
+    },
+    {
+      "emoji": "🥇",
+      "term": "The best",
+      "meaning": "بهترین"
+    },
+    {
+      "emoji": "👎",
+      "term": "Worst",
+      "meaning": "بدترین"
+    },
+    {
+      "emoji": "🌟",
+      "term": "The most beautiful",
+      "meaning": "زیباترین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Noshaq is the highest mountain in Afghanistan.",
+          "meaning": "نوشاخ بلندترین کوه افغانستان است."
+        },
+        {
+          "text": "She is the best student in our class.",
+          "meaning": "او بهترین شاگرد صنف ماست."
+        },
+        {
+          "text": "This is the worst day of my life!",
+          "meaning": "این بدترین روز زندگی من است!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«The highest» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بهترین",
+      "بلندترین",
+      "بدترین"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بهترین» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "The best",
+        "Worst",
+        "The most beautiful"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The most beautiful",
+      "options": [
+        "بلندترین",
+        "زیباترین",
+        "بهترین"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Noshaq is the highest mountain in Afghanistan.» یعنی «او بهترین شاگرد صنف ماست.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Noshaq is the highest mountain in Afghanistan.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«This is the worst day of my life!» یعنی «این بدترین روز زندگی من است!».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "This is the worst day of my life!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بدترین»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "worst"
+      ]
+    }
+  ]
+}

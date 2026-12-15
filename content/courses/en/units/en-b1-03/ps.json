@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "بیاکتنه: کار او موخه",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Experience",
+        "تجربه"
+      ],
+      [
+        "Dear",
+        "درنه / درانه"
+      ],
+      [
+        "Goal",
+        "موخه"
+      ],
+      [
+        "Skills",
+        "مهارتونه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «زما موخه نرسه کېدل دي.»",
+    "order": [
+      "My",
+      "goal",
+      "is",
+      "to",
+      "become",
+      "a",
+      "nurse."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Skills» څه مانا لري؟",
+      "speak": "Skills",
+      "options": [
+        "غوښتنلیک ورکول",
+        "مرکه",
+        "مهارتونه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مرکه» په انګلیسي کوم دی؟",
+      "options": [
+        "Experience",
+        "Apply",
+        "Interview"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Attached» څه مانا لري؟",
+      "speak": "Attached",
+      "options": [
+        "ضمیمه شوی",
+        "ځواب ورکول",
+        "په درنښت"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په درنښت» په انګلیسي کوم دی؟",
+      "options": [
+        "Dear",
+        "Kind regards",
+        "Reply"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Improve» څه مانا لري؟",
+      "speak": "Improve",
+      "options": [
+        "ترلاسه کول",
+        "پرمختګ",
+        "ښه کول"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرمختګ» په انګلیسي کوم دی؟",
+      "options": [
+        "Goal",
+        "Achieve",
+        "Progress"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to improve my English.» یعنې «غواړم خپله انګلیسي ښه کړم.».",
+      "speak": "I want to improve my English.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have three years of experience.» یعنې «زما د کمپیوټر مهارتونه ښه دي.».",
+      "speak": "I have three years of experience.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درنه / درانه»",
+      "answer": [
+        "dear"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "تجربه‌ها: have been، have seen",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "حال کامل برای تجربه‌های زندگی، بدون گفتن زمان دقیق: have + فعل سوم.",
+  "concept": [
+    {
+      "emoji": "🌍",
+      "term": "Have been",
+      "meaning": "رفته‌ام، بوده‌ام"
+    },
+    {
+      "emoji": "👀",
+      "term": "Have seen",
+      "meaning": "دیده‌ام"
+    },
+    {
+      "emoji": "❓",
+      "term": "Ever",
+      "meaning": "تا به حال"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Never",
+      "meaning": "هیچ وقت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Have you ever been to Bamyan?",
+          "meaning": "تا به حال به بامیان رفته‌ای؟"
+        },
+        {
+          "text": "I have seen that film twice.",
+          "meaning": "آن فیلم را دو بار دیده‌ام."
+        },
+        {
+          "text": "She has never eaten fish.",
+          "meaning": "او هیچ وقت ماهی نخورده است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Have been» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "دیده‌ام",
+      "رفته‌ام، بوده‌ام",
+      "تا به حال"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«دیده‌ام» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Ever",
+        "Have seen",
+        "Never"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Never",
+      "options": [
+        "رفته‌ام، بوده‌ام",
+        "هیچ وقت",
+        "دیده‌ام"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you ever been to Bamyan?» یعنی «آن فیلم را دو بار دیده‌ام.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Have you ever been to Bamyan?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She has never eaten fish.» یعنی «او هیچ وقت ماهی نخورده است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She has never eaten fish.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تا به حال»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "ever"
+      ]
+    }
+  ]
+}

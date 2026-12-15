@@ -1,0 +1,112 @@
+{
+  "title": "تجربې: have been، have seen",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "بشپړ حال د ژوند د تجربو لپاره، پرته له دقیق وخت: have + درېیم فعل.",
+  "concept": [
+    {
+      "emoji": "🌍",
+      "term": "Have been",
+      "meaning": "تللی یم، وم"
+    },
+    {
+      "emoji": "👀",
+      "term": "Have seen",
+      "meaning": "لیدلی مې دی"
+    },
+    {
+      "emoji": "❓",
+      "term": "Ever",
+      "meaning": "تر اوسه"
+    },
+    {
+      "emoji": "🔒",
+      "term": "Never",
+      "meaning": "هېڅ وخت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Have you ever been to Bamyan?",
+          "meaning": "تر اوسه بامیان ته تللی یې؟"
+        },
+        {
+          "text": "I have seen that film twice.",
+          "meaning": "هغه فلم مې دوه ځله لیدلی دی."
+        },
+        {
+          "text": "She has never eaten fish.",
+          "meaning": "هغې هېڅ وخت کب نه دی خوړلی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Have been» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "لیدلی مې دی",
+      "تللی یم، وم",
+      "تر اوسه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«لیدلی مې دی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Ever",
+        "Have seen",
+        "Never"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Never",
+      "options": [
+        "تللی یم، وم",
+        "هېڅ وخت",
+        "لیدلی مې دی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you ever been to Bamyan?» یعنې «هغه فلم مې دوه ځله لیدلی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Have you ever been to Bamyan?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She has never eaten fish.» یعنې «هغې هېڅ وخت کب نه دی خوړلی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She has never eaten fish.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تر اوسه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "ever"
+      ]
+    }
+  ]
+}

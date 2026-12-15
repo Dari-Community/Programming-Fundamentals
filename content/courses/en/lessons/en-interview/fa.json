@@ -1,0 +1,112 @@
+{
+  "title": "مصاحبهٔ کاری",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "از تجربه و مهارت‌هایت در یک مصاحبهٔ کاری بگو.",
+  "concept": [
+    {
+      "emoji": "🗂️",
+      "term": "Experience",
+      "meaning": "تجربه"
+    },
+    {
+      "emoji": "🛠️",
+      "term": "Skills",
+      "meaning": "مهارت‌ها"
+    },
+    {
+      "emoji": "📨",
+      "term": "Apply",
+      "meaning": "درخواست دادن"
+    },
+    {
+      "emoji": "🤝",
+      "term": "Interview",
+      "meaning": "مصاحبه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have three years of experience.",
+          "meaning": "سه سال تجربه دارم."
+        },
+        {
+          "text": "I want to apply for this job.",
+          "meaning": "می‌خواهم برای این وظیفه درخواست بدهم."
+        },
+        {
+          "text": "My computer skills are good.",
+          "meaning": "مهارت‌های کمپیوتری‌ام خوب است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Experience» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "مهارت‌ها",
+      "درخواست دادن",
+      "تجربه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«مهارت‌ها» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Apply",
+        "Interview",
+        "Skills"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Interview",
+      "options": [
+        "مصاحبه",
+        "تجربه",
+        "مهارت‌ها"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have three years of experience.» یعنی «می‌خواهم برای این وظیفه درخواست بدهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have three years of experience.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«My computer skills are good.» یعنی «مهارت‌های کمپیوتری‌ام خوب است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My computer skills are good.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «درخواست دادن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "apply"
+      ]
+    }
+  ]
+}

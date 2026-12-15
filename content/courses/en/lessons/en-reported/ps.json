@@ -1,0 +1,112 @@
+{
+  "title": "نامستقیم نقل قول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د نورو خبرې نقل کړه: said that، told me، asked if.",
+  "concept": [
+    {
+      "emoji": "🗨️",
+      "term": "Said that",
+      "meaning": "وویل چې"
+    },
+    {
+      "emoji": "👂",
+      "term": "Told me",
+      "meaning": "ماته یې وویل"
+    },
+    {
+      "emoji": "❓",
+      "term": "Asked if",
+      "meaning": "وپوښتل چې ایا"
+    },
+    {
+      "emoji": "📖",
+      "term": "Explained",
+      "meaning": "تشریح یې کړه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "She said that she was tired.",
+          "meaning": "هغې وویل چې ستړې ده."
+        },
+        {
+          "text": "He told me to wait.",
+          "meaning": "هغه ماته وویل چې انتظار وباسم."
+        },
+        {
+          "text": "They asked if we were ready.",
+          "meaning": "هغوی وپوښتل چې ایا موږ چمتو یو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Said that» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ماته یې وویل",
+      "وپوښتل چې ایا",
+      "وویل چې"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ماته یې وویل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Told me",
+        "Asked if",
+        "Explained"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Explained",
+      "options": [
+        "تشریح یې کړه",
+        "وویل چې",
+        "ماته یې وویل"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She said that she was tired.» یعنې «هغه ماته وویل چې انتظار وباسم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "She said that she was tired.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«They asked if we were ready.» یعنې «هغوی وپوښتل چې ایا موږ چمتو یو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "They asked if we were ready.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وپوښتل چې ایا»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "asked if"
+      ]
+    }
+  ]
+}

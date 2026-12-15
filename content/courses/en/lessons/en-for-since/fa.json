@@ -1,0 +1,112 @@
+{
+  "title": "for، since، already، yet",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "for برای مدت، since برای نقطهٔ شروع؛ already یعنی قبلاً و yet در سؤال و منفی یعنی هنوز.",
+  "concept": [
+    {
+      "emoji": "⏱️",
+      "term": "For",
+      "meaning": "به مدت"
+    },
+    {
+      "emoji": "📍",
+      "term": "Since",
+      "meaning": "از (زمان)"
+    },
+    {
+      "emoji": "✔️",
+      "term": "Already",
+      "meaning": "قبلاً"
+    },
+    {
+      "emoji": "⌛",
+      "term": "Yet",
+      "meaning": "هنوز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have lived here for ten years.",
+          "meaning": "ده سال است که این‌جا زندگی می‌کنم."
+        },
+        {
+          "text": "She has worked here since 2020.",
+          "meaning": "او از سال ۲۰۲۰ این‌جا کار می‌کند."
+        },
+        {
+          "text": "Have you finished your homework yet?",
+          "meaning": "کارخانگی‌ات را تمام کرده‌ای؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«For» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "از (زمان)",
+      "قبلاً",
+      "به مدت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«از (زمان)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Since",
+        "Already",
+        "Yet"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yet",
+      "options": [
+        "به مدت",
+        "از (زمان)",
+        "هنوز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have lived here for ten years.» یعنی «او از سال ۲۰۲۰ این‌جا کار می‌کند.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have lived here for ten years.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Have you finished your homework yet?» یعنی «کارخانگی‌ات را تمام کرده‌ای؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Have you finished your homework yet?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «قبلاً»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "already"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "بیاکتنه: پرتله او بیانول",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Bigger",
+        "لوی‌تر"
+      ],
+      [
+        "The highest",
+        "تر ټولو لوړ"
+      ],
+      [
+        "Tall",
+        "لوړ قد"
+      ],
+      [
+        "Cheaper",
+        "ارزانه‌تر"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «ورور مې لوړ قد او ډنګر دی.»",
+    "order": [
+      "My",
+      "brother",
+      "is",
+      "tall",
+      "and",
+      "thin."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Cheaper» څه مانا لري؟",
+      "speak": "Cheaper",
+      "options": [
+        "ښه‌تر",
+        "ارزانه‌تر",
+        "ګران‌تر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«ګران‌تر» په انګلیسي کوم دی؟",
+      "options": [
+        "Bigger",
+        "More expensive",
+        "Better"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«The best» څه مانا لري؟",
+      "speak": "The best",
+      "options": [
+        "تر ټولو بد",
+        "تر ټولو ښه",
+        "تر ټولو ښکلی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«تر ټولو ښکلی» په انګلیسي کوم دی؟",
+      "options": [
+        "The most beautiful",
+        "The highest",
+        "Worst"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Friendly» څه مانا لري؟",
+      "speak": "Friendly",
+      "options": [
+        "خوش اخلاقه",
+        "تاو شوي",
+        "غلی او کم‌خبری"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«غلی او کم‌خبری» په انګلیسي کوم دی؟",
+      "options": [
+        "Quiet",
+        "Tall",
+        "Curly"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«She has curly black hair.» یعنې «هغه تور او تاو شوي ویښتان لري.».",
+      "speak": "She has curly black hair.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Kabul is bigger than Herat.» یعنې «سره زر له سپینو زرو ګران دي.».",
+      "speak": "Kabul is bigger than Herat.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تر ټولو لوړ»",
+      "answer": [
+        "the highest"
+      ]
+    }
+  ]
+}

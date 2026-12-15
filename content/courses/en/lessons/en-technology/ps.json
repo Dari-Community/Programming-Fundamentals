@@ -1,0 +1,112 @@
+{
+  "title": "ټکنالوژي او آنلاین خوندیتوب",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ټکنالوژۍ د ګټو او خطرونو او د شخصي حریم د ساتنې په اړه خبرې وکړه.",
+  "concept": [
+    {
+      "emoji": "🔐",
+      "term": "Privacy",
+      "meaning": "شخصي حریم"
+    },
+    {
+      "emoji": "🛡️",
+      "term": "Secure",
+      "meaning": "خوندي"
+    },
+    {
+      "emoji": "🎣",
+      "term": "Scam",
+      "meaning": "درغلي"
+    },
+    {
+      "emoji": "📲",
+      "term": "Device",
+      "meaning": "وسیله"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Never share your password with anyone.",
+          "meaning": "خپل پټنوم هېڅکله له چا سره مه شریکوه."
+        },
+        {
+          "text": "This message looks like a scam.",
+          "meaning": "دا پیغام درغلۍ ته ورته ښکاري."
+        },
+        {
+          "text": "Keep your device secure.",
+          "meaning": "خپله وسیله خوندي وساته."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Privacy» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خوندي",
+      "درغلي",
+      "شخصي حریم"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوندي» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Scam",
+        "Device",
+        "Secure"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Device",
+      "options": [
+        "وسیله",
+        "شخصي حریم",
+        "خوندي"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Never share your password with anyone.» یعنې «دا پیغام درغلۍ ته ورته ښکاري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Never share your password with anyone.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Keep your device secure.» یعنې «خپله وسیله خوندي وساته.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Keep your device secure.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «درغلي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "scam"
+      ]
+    }
+  ]
+}

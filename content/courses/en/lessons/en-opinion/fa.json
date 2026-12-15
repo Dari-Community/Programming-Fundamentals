@@ -1,0 +1,112 @@
+{
+  "title": "نظر دادن",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "نظرت را بگو و بگو با کسی موافقی یا نه.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "I think",
+      "meaning": "فکر می‌کنم"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "In my opinion",
+      "meaning": "به نظر من"
+    },
+    {
+      "emoji": "👍",
+      "term": "Agree",
+      "meaning": "موافق بودن"
+    },
+    {
+      "emoji": "👎",
+      "term": "Disagree",
+      "meaning": "مخالف بودن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I think learning English is important.",
+          "meaning": "فکر می‌کنم یاد گرفتن انگلیسی مهم است."
+        },
+        {
+          "text": "In my opinion, the city is too crowded.",
+          "meaning": "به نظر من شهر خیلی پرازدحام است."
+        },
+        {
+          "text": "I don't agree with you.",
+          "meaning": "با تو موافق نیستم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I think» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "فکر می‌کنم",
+      "به نظر من",
+      "موافق بودن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«به نظر من» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Agree",
+        "Disagree",
+        "In my opinion"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Disagree",
+      "options": [
+        "مخالف بودن",
+        "فکر می‌کنم",
+        "به نظر من"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I think learning English is important.» یعنی «به نظر من شهر خیلی پرازدحام است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I think learning English is important.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I don't agree with you.» یعنی «با تو موافق نیستم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I don't agree with you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «موافق بودن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "agree"
+      ]
+    }
+  ]
+}

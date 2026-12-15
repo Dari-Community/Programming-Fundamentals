@@ -1,0 +1,112 @@
+{
+  "title": "some، any، much، many",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "چیزهای شمردنی با many و نشمردنی با much؛ some در جملهٔ مثبت و any در سؤال و منفی.",
+  "concept": [
+    {
+      "emoji": "🍚",
+      "term": "Some",
+      "meaning": "مقداری"
+    },
+    {
+      "emoji": "❔",
+      "term": "Any",
+      "meaning": "هیچ، اصلاً"
+    },
+    {
+      "emoji": "🥛",
+      "term": "Much",
+      "meaning": "زیاد (نشمردنی)"
+    },
+    {
+      "emoji": "🍎",
+      "term": "Many",
+      "meaning": "زیاد (شمردنی)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "We need some rice.",
+          "meaning": "ما کمی برنج لازم داریم."
+        },
+        {
+          "text": "Do you have any eggs?",
+          "meaning": "تخم مرغ داری؟"
+        },
+        {
+          "text": "There isn't much milk.",
+          "meaning": "شیر زیادی نمانده."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Some» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هیچ، اصلاً",
+      "مقداری",
+      "زیاد (نشمردنی)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هیچ، اصلاً» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Much",
+        "Many",
+        "Any"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Many",
+      "options": [
+        "مقداری",
+        "زیاد (شمردنی)",
+        "هیچ، اصلاً"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«We need some rice.» یعنی «تخم مرغ داری؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "We need some rice.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«There isn't much milk.» یعنی «شیر زیادی نمانده.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "There isn't much milk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «زیاد (نشمردنی)»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "much"
+      ]
+    }
+  ]
+}

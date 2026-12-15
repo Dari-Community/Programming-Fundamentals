@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: کار و هدف",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Experience",
+        "تجربه"
+      ],
+      [
+        "Dear",
+        "محترم"
+      ],
+      [
+        "Goal",
+        "هدف"
+      ],
+      [
+        "Skills",
+        "مهارت‌ها"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «هدف من نرس شدن است.»",
+    "order": [
+      "My",
+      "goal",
+      "is",
+      "to",
+      "become",
+      "a",
+      "nurse."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Skills» یعنی چه؟",
+      "speak": "Skills",
+      "options": [
+        "درخواست دادن",
+        "مصاحبه",
+        "مهارت‌ها"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مصاحبه» به انگلیسی کدام است؟",
+      "options": [
+        "Experience",
+        "Apply",
+        "Interview"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Attached» یعنی چه؟",
+      "speak": "Attached",
+      "options": [
+        "ضمیمه",
+        "جواب دادن",
+        "با احترام"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«با احترام» به انگلیسی کدام است؟",
+      "options": [
+        "Dear",
+        "Kind regards",
+        "Reply"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Improve» یعنی چه؟",
+      "speak": "Improve",
+      "options": [
+        "به دست آوردن",
+        "پیشرفت",
+        "بهتر کردن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پیشرفت» به انگلیسی کدام است؟",
+      "options": [
+        "Goal",
+        "Achieve",
+        "Progress"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to improve my English.» یعنی «می‌خواهم انگلیسی‌ام را بهتر کنم.».",
+      "speak": "I want to improve my English.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have three years of experience.» یعنی «مهارت‌های کمپیوتری‌ام خوب است.».",
+      "speak": "I have three years of experience.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «محترم»",
+      "answer": [
+        "dear"
+      ]
+    }
+  ]
+}

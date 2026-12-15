@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: اگرهای خیالی",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "If I were",
+        "اگر من بودم"
+      ],
+      [
+        "I wish",
+        "ای کاش"
+      ],
+      [
+        "Had known",
+        "می‌دانستم (گذشتهٔ دور)"
+      ],
+      [
+        "Would",
+        "می‌کردم (شرطی)"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «یک دقیقه دیر رسیدیم و بس رفت.»",
+    "order": [
+      "We",
+      "missed",
+      "the",
+      "bus",
+      "by",
+      "one",
+      "minute."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Would» یعنی چه؟",
+      "speak": "Would",
+      "options": [
+        "می‌کردم (شرطی)",
+        "تصور کردن",
+        "می‌توانستم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«می‌توانستم» به انگلیسی کدام است؟",
+      "options": [
+        "If I were",
+        "Imagine",
+        "Could"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Regret» یعنی چه؟",
+      "speak": "Regret",
+      "options": [
+        "باید ... می‌کردم",
+        "فقط اگر",
+        "پشیمانی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«فقط اگر» به انگلیسی کدام است؟",
+      "options": [
+        "If only",
+        "I wish",
+        "Should have"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Would have» یعنی چه؟",
+      "speak": "Would have",
+      "options": [
+        "از دست دادم",
+        "خوشبختانه",
+        "می‌کردم (در گذشته)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خوشبختانه» به انگلیسی کدام است؟",
+      "options": [
+        "Luckily",
+        "Had known",
+        "Missed"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We missed the bus by one minute.» یعنی «یک دقیقه دیر رسیدیم و بس رفت.».",
+      "speak": "We missed the bus by one minute.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I were rich, I would build a school.» یعنی «تو جای من بودی چه می‌کردی؟».",
+      "speak": "If I were rich, I would build a school.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «ای کاش»",
+      "answer": [
+        "i wish"
+      ]
+    }
+  ]
+}

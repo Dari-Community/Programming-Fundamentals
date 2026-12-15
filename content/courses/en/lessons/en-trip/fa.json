@@ -1,0 +1,112 @@
+{
+  "title": "سفر و هوتل",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در سفر بلیط، اتاق هوتل و بکس سفری را مدیریت کن.",
+  "concept": [
+    {
+      "emoji": "🛂",
+      "term": "Passport",
+      "meaning": "پاسپورت"
+    },
+    {
+      "emoji": "🧳",
+      "term": "Luggage",
+      "meaning": "بار و بکس سفر"
+    },
+    {
+      "emoji": "🏨",
+      "term": "Reservation",
+      "meaning": "رزرو"
+    },
+    {
+      "emoji": "🗺️",
+      "term": "Journey",
+      "meaning": "سفر (راه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I have a reservation for two nights.",
+          "meaning": "برای دو شب رزرو دارم."
+        },
+        {
+          "text": "Where can I leave my luggage?",
+          "meaning": "بار و بکسم را کجا بگذارم؟"
+        },
+        {
+          "text": "The journey took six hours.",
+          "meaning": "سفر شش ساعت طول کشید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Passport» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "بار و بکس سفر",
+      "رزرو",
+      "پاسپورت"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بار و بکس سفر» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Reservation",
+        "Journey",
+        "Luggage"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Journey",
+      "options": [
+        "پاسپورت",
+        "سفر (راه)",
+        "بار و بکس سفر"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I have a reservation for two nights.» یعنی «بار و بکسم را کجا بگذارم؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I have a reservation for two nights.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«The journey took six hours.» یعنی «سفر شش ساعت طول کشید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The journey took six hours.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «رزرو»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "reservation"
+      ]
+    }
+  ]
+}

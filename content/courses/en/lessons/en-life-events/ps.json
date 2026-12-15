@@ -1,0 +1,112 @@
+{
+  "title": "د ژوند پېښې",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د ژوند د مهمو پېښو په اړه خبرې وکړه: زېږېدل، واده، کډه کول.",
+  "concept": [
+    {
+      "emoji": "👶",
+      "term": "Was born",
+      "meaning": "وزېږېد"
+    },
+    {
+      "emoji": "💍",
+      "term": "Got married",
+      "meaning": "واده یې وکړ"
+    },
+    {
+      "emoji": "🚚",
+      "term": "Moved",
+      "meaning": "کډه شو"
+    },
+    {
+      "emoji": "🎓",
+      "term": "Graduated",
+      "meaning": "فارغ شو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I was born in Kandahar.",
+          "meaning": "زه په کندهار کې زېږېدلی یم."
+        },
+        {
+          "text": "My sister got married last spring.",
+          "meaning": "خور مې تېر پسرلی واده وکړ."
+        },
+        {
+          "text": "We moved to a new house.",
+          "meaning": "موږ یوه نوي کور ته کډه شوو."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Was born» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "واده یې وکړ",
+      "وزېږېد",
+      "کډه شو"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«واده یې وکړ» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Moved",
+        "Got married",
+        "Graduated"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Graduated",
+      "options": [
+        "وزېږېد",
+        "فارغ شو",
+        "واده یې وکړ"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«I was born in Kandahar.» یعنې «خور مې تېر پسرلی واده وکړ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I was born in Kandahar.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«We moved to a new house.» یعنې «موږ یوه نوي کور ته کډه شوو.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We moved to a new house.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کډه شو»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "moved"
+      ]
+    }
+  ]
+}

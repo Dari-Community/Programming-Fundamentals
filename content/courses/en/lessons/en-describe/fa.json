@@ -1,0 +1,112 @@
+{
+  "title": "توصیف آدم‌ها",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو یک نفر چه شکلی است و چه اخلاقی دارد.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "Tall",
+      "meaning": "قدبلند"
+    },
+    {
+      "emoji": "😊",
+      "term": "Friendly",
+      "meaning": "خوش‌برخورد"
+    },
+    {
+      "emoji": "🧑‍🦱",
+      "term": "Curly",
+      "meaning": "مجعد"
+    },
+    {
+      "emoji": "🤫",
+      "term": "Quiet",
+      "meaning": "آرام و کم‌حرف"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "My brother is tall and thin.",
+          "meaning": "برادرم قدبلند و لاغر است."
+        },
+        {
+          "text": "She has curly black hair.",
+          "meaning": "او موی سیاه و مجعد دارد."
+        },
+        {
+          "text": "Our teacher is very friendly.",
+          "meaning": "معلم ما خیلی خوش‌برخورد است."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Tall» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "خوش‌برخورد",
+      "مجعد",
+      "قدبلند"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوش‌برخورد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Curly",
+        "Friendly",
+        "Quiet"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Quiet",
+      "options": [
+        "قدبلند",
+        "آرام و کم‌حرف",
+        "خوش‌برخورد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«My brother is tall and thin.» یعنی «او موی سیاه و مجعد دارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My brother is tall and thin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Our teacher is very friendly.» یعنی «معلم ما خیلی خوش‌برخورد است.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Our teacher is very friendly.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «مجعد»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "curly"
+      ]
+    }
+  ]
+}

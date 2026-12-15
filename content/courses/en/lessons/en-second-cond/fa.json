@@ -1,0 +1,112 @@
+{
+  "title": "اگر پولدار بودم...: if + would",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای خیال و حالت غیرواقعی در حال: If + گذشته، would + فعل.",
+  "concept": [
+    {
+      "emoji": "💭",
+      "term": "If I were",
+      "meaning": "اگر من بودم"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Would",
+      "meaning": "می‌کردم (شرطی)"
+    },
+    {
+      "emoji": "🌈",
+      "term": "Imagine",
+      "meaning": "تصور کردن"
+    },
+    {
+      "emoji": "🪄",
+      "term": "Could",
+      "meaning": "می‌توانستم"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "If I were rich, I would build a school.",
+          "meaning": "اگر پولدار بودم، یک مکتب می‌ساختم."
+        },
+        {
+          "text": "Imagine you could fly.",
+          "meaning": "تصور کن که می‌توانستی پرواز کنی."
+        },
+        {
+          "text": "What would you do in my place?",
+          "meaning": "تو جای من بودی چه می‌کردی؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«If I were» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "می‌کردم (شرطی)",
+      "اگر من بودم",
+      "تصور کردن"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«می‌کردم (شرطی)» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Would",
+        "Imagine",
+        "Could"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Could",
+      "options": [
+        "اگر من بودم",
+        "می‌کردم (شرطی)",
+        "می‌توانستم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«If I were rich, I would build a school.» یعنی «تصور کن که می‌توانستی پرواز کنی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "If I were rich, I would build a school.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«What would you do in my place?» یعنی «تو جای من بودی چه می‌کردی؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "What would you do in my place?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «تصور کردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "imagine"
+      ]
+    }
+  ]
+}

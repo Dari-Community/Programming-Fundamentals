@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: جامعه و جهان",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Pollution",
+        "آلودگی"
+      ],
+      [
+        "Privacy",
+        "حریم شخصی"
+      ],
+      [
+        "Headline",
+        "عنوان خبر"
+      ],
+      [
+        "Climate change",
+        "تغییر اقلیم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «به گفتهٔ گزارش، قیمت‌ها بالا می‌روند.»",
+    "order": [
+      "According",
+      "to",
+      "the",
+      "report,",
+      "prices",
+      "are",
+      "rising."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Climate change» یعنی چه؟",
+      "speak": "Climate change",
+      "options": [
+        "بازیافت کردن",
+        "تغییر اقلیم",
+        "خشک‌سالی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خشک‌سالی» به انگلیسی کدام است؟",
+      "options": [
+        "Drought",
+        "Pollution",
+        "Recycle"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Secure» یعنی چه؟",
+      "speak": "Secure",
+      "options": [
+        "امن",
+        "کلاه‌برداری",
+        "دستگاه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دستگاه» به انگلیسی کدام است؟",
+      "options": [
+        "Device",
+        "Privacy",
+        "Scam"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Source» یعنی چه؟",
+      "speak": "Source",
+      "options": [
+        "به گفتهٔ",
+        "منبع",
+        "خبر جعلی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«خبر جعلی» به انگلیسی کدام است؟",
+      "options": [
+        "Headline",
+        "Fake news",
+        "According to"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Always check the source.» یعنی «همیشه منبع را بررسی کن.».",
+      "speak": "Always check the source.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«Air pollution is a big problem in Kabul.» یعنی «باید بوتل‌های پلاستیکی را بازیافت کنیم.».",
+      "speak": "Air pollution is a big problem in Kabul.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «حریم شخصی»",
+      "answer": [
+        "privacy"
+      ]
+    }
+  ]
+}

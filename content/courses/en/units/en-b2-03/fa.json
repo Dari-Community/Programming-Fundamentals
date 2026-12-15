@@ -1,0 +1,117 @@
+{
+  "review": {
+    "title": "مرور: پیوند و نقل",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Moreover",
+        "علاوه بر این"
+      ],
+      [
+        "Said that",
+        "گفت که"
+      ],
+      [
+        "Give up",
+        "دست کشیدن"
+      ],
+      [
+        "Therefore",
+        "بنابراین"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «از رؤیاهایت دست نکش.»",
+    "order": [
+      "Don't",
+      "give",
+      "up",
+      "on",
+      "your",
+      "dreams."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Therefore» یعنی چه؟",
+      "speak": "Therefore",
+      "options": [
+        "با وجود",
+        "در حالی که (مقایسه)",
+        "بنابراین"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در حالی که (مقایسه)» به انگلیسی کدام است؟",
+      "options": [
+        "Whereas",
+        "Moreover",
+        "Despite"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Told me» یعنی چه؟",
+      "speak": "Told me",
+      "options": [
+        "پرسید که آیا",
+        "توضیح داد",
+        "به من گفت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«توضیح داد» به انگلیسی کدام است؟",
+      "options": [
+        "Said that",
+        "Explained",
+        "Asked if"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Find out» یعنی چه؟",
+      "speak": "Find out",
+      "options": [
+        "فهمیدن، پی بردن",
+        "ادامه دادن",
+        "مشتاق ... بودن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مشتاق ... بودن» به انگلیسی کدام است؟",
+      "options": [
+        "Look forward to",
+        "Give up",
+        "Carry on"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I want to find out the truth.» یعنی «می‌خواهم حقیقت را بفهمم.».",
+      "speak": "I want to find out the truth.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«The plan is cheap. Moreover, it is fast.» یعنی «او ریاضی را دوست دارد، در حالی که من هنر را ترجیح می‌دهم.».",
+      "speak": "The plan is cheap. Moreover, it is fast.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گفت که»",
+      "answer": [
+        "said that"
+      ]
+    }
+  ]
+}

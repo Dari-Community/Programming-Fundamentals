@@ -1,0 +1,112 @@
+{
+  "title": "some، any، much، many",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د شمېرلو وړ شیان له many سره او نه شمېرل کېدونکي له much سره؛ some په مثبته جمله کې او any په پوښتنه او منفي کې.",
+  "concept": [
+    {
+      "emoji": "🍚",
+      "term": "Some",
+      "meaning": "یو څه"
+    },
+    {
+      "emoji": "❔",
+      "term": "Any",
+      "meaning": "هېڅ، اصلاً"
+    },
+    {
+      "emoji": "🥛",
+      "term": "Much",
+      "meaning": "ډېر (نه شمېرل کېدونکی)"
+    },
+    {
+      "emoji": "🍎",
+      "term": "Many",
+      "meaning": "ډېر (د شمېرلو وړ)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "We need some rice.",
+          "meaning": "موږ یو څه وریجو ته اړتیا لرو."
+        },
+        {
+          "text": "Do you have any eggs?",
+          "meaning": "هګۍ لرې؟"
+        },
+        {
+          "text": "There isn't much milk.",
+          "meaning": "ډېرې شیدې نه دي پاتې."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Some» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "هېڅ، اصلاً",
+      "یو څه",
+      "ډېر (نه شمېرل کېدونکی)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«هېڅ، اصلاً» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Much",
+        "Many",
+        "Any"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Many",
+      "options": [
+        "یو څه",
+        "ډېر (د شمېرلو وړ)",
+        "هېڅ، اصلاً"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«We need some rice.» یعنې «هګۍ لرې؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "We need some rice.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«There isn't much milk.» یعنې «ډېرې شیدې نه دي پاتې.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "There isn't much milk.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ډېر (نه شمېرل کېدونکی)»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "much"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "همین حالا: am ...ing",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "برای کاری که همین حالا در جریان است: am / is / are + فعل ing.",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "Now",
+      "meaning": "حالا"
+    },
+    {
+      "emoji": "📖",
+      "term": "Reading",
+      "meaning": "در حال خواندن"
+    },
+    {
+      "emoji": "🍳",
+      "term": "Cooking",
+      "meaning": "در حال پختن"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "Raining",
+      "meaning": "در حال باریدن"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I am reading a book now.",
+          "meaning": "من حالا کتاب می‌خوانم."
+        },
+        {
+          "text": "My mother is cooking dinner.",
+          "meaning": "مادرم دارد غذای شب را می‌پزد."
+        },
+        {
+          "text": "It is raining outside.",
+          "meaning": "بیرون باران می‌بارد."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Now» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "در حال خواندن",
+      "در حال پختن",
+      "حالا"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«در حال خواندن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Reading",
+        "Cooking",
+        "Raining"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Raining",
+      "options": [
+        "در حال باریدن",
+        "حالا",
+        "در حال خواندن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am reading a book now.» یعنی «مادرم دارد غذای شب را می‌پزد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I am reading a book now.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is raining outside.» یعنی «بیرون باران می‌بارد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "It is raining outside.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «در حال پختن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "cooking"
+      ]
+    }
+  ]
+}

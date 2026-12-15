@@ -1,0 +1,112 @@
+{
+  "title": "مجهول: is made، was built",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "کله چې کوونکی مهم نه وي: is / was + درېیم فعل.",
+  "concept": [
+    {
+      "emoji": "🏭",
+      "term": "Is made",
+      "meaning": "جوړېږي"
+    },
+    {
+      "emoji": "🏛️",
+      "term": "Was built",
+      "meaning": "جوړ شو"
+    },
+    {
+      "emoji": "🗣️",
+      "term": "Is spoken",
+      "meaning": "ویل کېږي"
+    },
+    {
+      "emoji": "✍️",
+      "term": "Was written",
+      "meaning": "ولیکل شو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Carpets are made by hand here.",
+          "meaning": "دلته غالۍ په لاس اوبدل کېږي."
+        },
+        {
+          "text": "The Minaret of Jam was built long ago.",
+          "meaning": "د جام منار ډېر پخوا جوړ شوی."
+        },
+        {
+          "text": "Dari is spoken in many provinces.",
+          "meaning": "دري په ډېرو ولایتونو کې ویل کېږي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Is made» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "جوړ شو",
+      "ویل کېږي",
+      "جوړېږي"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«جوړ شو» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Was built",
+        "Is spoken",
+        "Was written"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Was written",
+      "options": [
+        "جوړېږي",
+        "جوړ شو",
+        "ولیکل شو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Carpets are made by hand here.» یعنې «د جام منار ډېر پخوا جوړ شوی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Carpets are made by hand here.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dari is spoken in many provinces.» یعنې «دري په ډېرو ولایتونو کې ویل کېږي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dari is spoken in many provinces.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ویل کېږي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "is spoken"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "د رسمي برېښنالیک لیکل",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "یو رسمي برېښنالیک پیل کړه، فایل ورسره ونښلوه او په ادب یې پای ته ورسوه.",
+  "concept": [
+    {
+      "emoji": "✉️",
+      "term": "Dear",
+      "meaning": "درنه / درانه"
+    },
+    {
+      "emoji": "📎",
+      "term": "Attached",
+      "meaning": "ضمیمه شوی"
+    },
+    {
+      "emoji": "↩️",
+      "term": "Reply",
+      "meaning": "ځواب ورکول"
+    },
+    {
+      "emoji": "🙏",
+      "term": "Kind regards",
+      "meaning": "په درنښت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Dear Mr. Karimi,",
+          "meaning": "درانه ښاغلي کریمي،"
+        },
+        {
+          "text": "Please find my CV attached.",
+          "meaning": "مهرباني وکړئ زما ژوندلیک په ضمیمه کې وګورئ."
+        },
+        {
+          "text": "I look forward to your reply.",
+          "meaning": "ستاسو د ځواب په تمه یم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Dear» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ضمیمه شوی",
+      "درنه / درانه",
+      "ځواب ورکول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ضمیمه شوی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Reply",
+        "Kind regards",
+        "Attached"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Kind regards",
+      "options": [
+        "درنه / درانه",
+        "ضمیمه شوی",
+        "په درنښت"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Dear Mr. Karimi,» یعنې «مهرباني وکړئ زما ژوندلیک په ضمیمه کې وګورئ.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Dear Mr. Karimi,",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I look forward to your reply.» یعنې «ستاسو د ځواب په تمه یم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I look forward to your reply.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ځواب ورکول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "reply"
+      ]
+    }
+  ]
+}

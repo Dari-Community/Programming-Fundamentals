@@ -1,0 +1,112 @@
+{
+  "title": "هدف‌ها و پیشرفت",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "از هدف‌هایت بگو و اینکه چطور می‌خواهی بهتر شوی.",
+  "concept": [
+    {
+      "emoji": "🎯",
+      "term": "Goal",
+      "meaning": "هدف"
+    },
+    {
+      "emoji": "📈",
+      "term": "Improve",
+      "meaning": "بهتر کردن"
+    },
+    {
+      "emoji": "🏆",
+      "term": "Achieve",
+      "meaning": "به دست آوردن"
+    },
+    {
+      "emoji": "⏩",
+      "term": "Progress",
+      "meaning": "پیشرفت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "My goal is to become a nurse.",
+          "meaning": "هدف من نرس شدن است."
+        },
+        {
+          "text": "I want to improve my English.",
+          "meaning": "می‌خواهم انگلیسی‌ام را بهتر کنم."
+        },
+        {
+          "text": "You are making good progress.",
+          "meaning": "خوب پیشرفت می‌کنی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Goal» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "هدف",
+      "بهتر کردن",
+      "به دست آوردن"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بهتر کردن» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Achieve",
+        "Improve",
+        "Progress"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Progress",
+      "options": [
+        "پیشرفت",
+        "هدف",
+        "بهتر کردن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«My goal is to become a nurse.» یعنی «می‌خواهم انگلیسی‌ام را بهتر کنم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "My goal is to become a nurse.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«You are making good progress.» یعنی «خوب پیشرفت می‌کنی.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "You are making good progress.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «به دست آوردن»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "achieve"
+      ]
+    }
+  ]
+}

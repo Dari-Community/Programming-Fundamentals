@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: قصه‌های گذشته",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Worked",
+        "کار کردم"
+      ],
+      [
+        "Did you",
+        "آیا تو ... کردی"
+      ],
+      [
+        "First",
+        "اول"
+      ],
+      [
+        "Played",
+        "بازی کردم"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «اول، وقت بیدار شدم.»",
+    "order": [
+      "First,",
+      "I",
+      "woke",
+      "up",
+      "early."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Played» یعنی چه؟",
+      "speak": "Played",
+      "options": [
+        "دیدن کردم",
+        "درس خواندم",
+        "بازی کردم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درس خواندم» به انگلیسی کدام است؟",
+      "options": [
+        "Worked",
+        "Visited",
+        "Studied"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Didn't» یعنی چه؟",
+      "speak": "Didn't",
+      "options": [
+        "دیشب",
+        "دیروز",
+        "نکردم"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«دیروز» به انگلیسی کدام است؟",
+      "options": [
+        "Did you",
+        "Yesterday",
+        "Last night"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Then» یعنی چه؟",
+      "speak": "Then",
+      "options": [
+        "بعد",
+        "بعد از",
+        "در آخر"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در آخر» به انگلیسی کدام است؟",
+      "options": [
+        "Finally",
+        "First",
+        "After"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Then I had breakfast with my family.» یعنی «بعد با خانواده‌ام صبحانه خوردم.».",
+      "speak": "Then I had breakfast with my family.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I worked in a shop last year.» یعنی «آن‌ها بعد از مکتب فوتبال بازی کردند.».",
+      "speak": "I worked in a shop last year.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «آیا تو ... کردی»",
+      "answer": [
+        "did you"
+      ]
+    }
+  ]
+}

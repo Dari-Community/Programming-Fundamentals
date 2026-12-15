@@ -1,0 +1,112 @@
+{
+  "title": "خبر او سرچینه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "خبر ولوله، سرچینه یې وارزوه او په خپله ژبه یې ووایه.",
+  "concept": [
+    {
+      "emoji": "📰",
+      "term": "Headline",
+      "meaning": "د خبر سرلیک"
+    },
+    {
+      "emoji": "📚",
+      "term": "Source",
+      "meaning": "سرچینه"
+    },
+    {
+      "emoji": "📊",
+      "term": "According to",
+      "meaning": "د ... له قوله"
+    },
+    {
+      "emoji": "❌",
+      "term": "Fake news",
+      "meaning": "جعلي خبر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "According to the report, prices are rising.",
+          "meaning": "د راپور له قوله، بیې لوړېږي."
+        },
+        {
+          "text": "Always check the source.",
+          "meaning": "تل سرچینه وڅېړه."
+        },
+        {
+          "text": "That headline is misleading.",
+          "meaning": "هغه سرلیک غولوونکی دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Headline» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د خبر سرلیک",
+      "سرچینه",
+      "د ... له قوله"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«سرچینه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "According to",
+        "Source",
+        "Fake news"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Fake news",
+      "options": [
+        "جعلي خبر",
+        "د خبر سرلیک",
+        "سرچینه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«According to the report, prices are rising.» یعنې «تل سرچینه وڅېړه.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "According to the report, prices are rising.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«That headline is misleading.» یعنې «هغه سرلیک غولوونکی دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "That headline is misleading.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د ... له قوله»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "according to"
+      ]
+    }
+  ]
+}

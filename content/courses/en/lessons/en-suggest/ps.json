@@ -1,0 +1,112 @@
+{
+  "title": "وړاندیز کول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Let's، How about او Why don't we وړاندیز وکړه.",
+  "concept": [
+    {
+      "emoji": "👫",
+      "term": "Let's",
+      "meaning": "راځه چې"
+    },
+    {
+      "emoji": "💡",
+      "term": "How about",
+      "meaning": "د ... په اړه دې څه نظر دی"
+    },
+    {
+      "emoji": "📝",
+      "term": "Suggestion",
+      "meaning": "وړاندیز"
+    },
+    {
+      "emoji": "🤷",
+      "term": "Why don't we",
+      "meaning": "ولې ... ونه کړو"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Let's go to the park.",
+          "meaning": "راځه چې پارک ته لاړ شو."
+        },
+        {
+          "text": "How about watching a film?",
+          "meaning": "د یوه فلم کتلو په اړه دې څه نظر دی؟"
+        },
+        {
+          "text": "Why don't we ask the teacher?",
+          "meaning": "ولې له ښوونکي ونه پوښتو؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Let's» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "راځه چې",
+      "د ... په اړه دې څه نظر دی",
+      "وړاندیز"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د ... په اړه دې څه نظر دی» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Suggestion",
+        "Why don't we",
+        "How about"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Why don't we",
+      "options": [
+        "راځه چې",
+        "د ... په اړه دې څه نظر دی",
+        "ولې ... ونه کړو"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Let's go to the park.» یعنې «د یوه فلم کتلو په اړه دې څه نظر دی؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Let's go to the park.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Why don't we ask the teacher?» یعنې «ولې له ښوونکي ونه پوښتو؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Why don't we ask the teacher?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «وړاندیز»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "suggestion"
+      ]
+    }
+  ]
+}

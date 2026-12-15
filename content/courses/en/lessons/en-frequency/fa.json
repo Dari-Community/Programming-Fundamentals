@@ -1,0 +1,112 @@
+{
+  "title": "همیشه، گاهی، هرگز",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بگو یک کار را چند وقت یک بار انجام می‌دهی.",
+  "concept": [
+    {
+      "emoji": "💯",
+      "term": "Always",
+      "meaning": "همیشه"
+    },
+    {
+      "emoji": "🔁",
+      "term": "Usually",
+      "meaning": "معمولاً"
+    },
+    {
+      "emoji": "🌗",
+      "term": "Sometimes",
+      "meaning": "گاهی"
+    },
+    {
+      "emoji": "🚫",
+      "term": "Never",
+      "meaning": "هرگز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I always drink tea in the morning.",
+          "meaning": "من همیشه صبح چای می‌نوشم."
+        },
+        {
+          "text": "We sometimes eat at a restaurant.",
+          "meaning": "ما گاهی در رستورانت غذا می‌خوریم."
+        },
+        {
+          "text": "She never comes late.",
+          "meaning": "او هرگز دیر نمی‌آید."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Always» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "معمولاً",
+      "گاهی",
+      "همیشه"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«معمولاً» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Sometimes",
+        "Usually",
+        "Never"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Never",
+      "options": [
+        "هرگز",
+        "همیشه",
+        "معمولاً"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I always drink tea in the morning.» یعنی «ما گاهی در رستورانت غذا می‌خوریم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I always drink tea in the morning.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«She never comes late.» یعنی «او هرگز دیر نمی‌آید.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "She never comes late.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «گاهی»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "sometimes"
+      ]
+    }
+  ]
+}

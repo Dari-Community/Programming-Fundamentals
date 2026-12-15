@@ -1,0 +1,112 @@
+{
+  "title": "په تېر وخت کې پوښتنه او منفي",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په Did وپوښته او په didn't منفي جوړه کړه. له did وروسته ساده فعل راځي.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Did you",
+      "meaning": "ایا تا ... وکړل"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Didn't",
+      "meaning": "ونه کړل"
+    },
+    {
+      "emoji": "🌙",
+      "term": "Last night",
+      "meaning": "تېره شپه"
+    },
+    {
+      "emoji": "☀️",
+      "term": "Yesterday",
+      "meaning": "پرون"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Did you see the match?",
+          "meaning": "ایا لوبه دې ولیده؟"
+        },
+        {
+          "text": "I didn't go to school yesterday.",
+          "meaning": "پرون ښوونځي ته لاړ نه شوم."
+        },
+        {
+          "text": "Did she call you last night?",
+          "meaning": "ایا تېره شپه یې تاته زنګ وواهه؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Did you» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "ونه کړل",
+      "ایا تا ... وکړل",
+      "تېره شپه"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«ونه کړل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Last night",
+        "Didn't",
+        "Yesterday"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Yesterday",
+      "options": [
+        "ایا تا ... وکړل",
+        "پرون",
+        "ونه کړل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Did you see the match?» یعنې «پرون ښوونځي ته لاړ نه شوم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Did you see the match?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Did she call you last night?» یعنې «ایا تېره شپه یې تاته زنګ وواهه؟».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Did she call you last night?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تېره شپه»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "last night"
+      ]
+    }
+  ]
+}

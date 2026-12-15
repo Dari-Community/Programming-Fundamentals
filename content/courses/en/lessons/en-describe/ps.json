@@ -1,0 +1,112 @@
+{
+  "title": "د خلکو بیانول",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "ووایه چې یو کس څنګه ښکاري او څه اخلاق لري.",
+  "concept": [
+    {
+      "emoji": "📏",
+      "term": "Tall",
+      "meaning": "لوړ قد"
+    },
+    {
+      "emoji": "😊",
+      "term": "Friendly",
+      "meaning": "خوش اخلاقه"
+    },
+    {
+      "emoji": "🧑‍🦱",
+      "term": "Curly",
+      "meaning": "تاو شوي"
+    },
+    {
+      "emoji": "🤫",
+      "term": "Quiet",
+      "meaning": "غلی او کم‌خبری"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "My brother is tall and thin.",
+          "meaning": "ورور مې لوړ قد او ډنګر دی."
+        },
+        {
+          "text": "She has curly black hair.",
+          "meaning": "هغه تور او تاو شوي ویښتان لري."
+        },
+        {
+          "text": "Our teacher is very friendly.",
+          "meaning": "زموږ ښوونکی ډېر خوش اخلاقه دی."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Tall» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "خوش اخلاقه",
+      "تاو شوي",
+      "لوړ قد"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«خوش اخلاقه» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Curly",
+        "Friendly",
+        "Quiet"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Quiet",
+      "options": [
+        "لوړ قد",
+        "غلی او کم‌خبری",
+        "خوش اخلاقه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«My brother is tall and thin.» یعنې «هغه تور او تاو شوي ویښتان لري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "My brother is tall and thin.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Our teacher is very friendly.» یعنې «زموږ ښوونکی ډېر خوش اخلاقه دی.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Our teacher is very friendly.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «تاو شوي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "curly"
+      ]
+    }
+  ]
+}

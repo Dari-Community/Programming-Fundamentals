@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "بیاکتنه: د تېر وخت کیسې",
+    "intro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.",
+    "pairs": [
+      [
+        "Worked",
+        "کار مې وکړ"
+      ],
+      [
+        "Did you",
+        "ایا تا ... وکړل"
+      ],
+      [
+        "First",
+        "لومړی"
+      ],
+      [
+        "Played",
+        "لوبه مې وکړه"
+      ]
+    ],
+    "orderTitle": "دا جمله جوړه کړه: «لومړی، وختي راویښ شوم.»",
+    "order": [
+      "First,",
+      "I",
+      "woke",
+      "up",
+      "early."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Played» څه مانا لري؟",
+      "speak": "Played",
+      "options": [
+        "ورغلم",
+        "درس مې ووایه",
+        "لوبه مې وکړه"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«درس مې ووایه» په انګلیسي کوم دی؟",
+      "options": [
+        "Worked",
+        "Visited",
+        "Studied"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Didn't» څه مانا لري؟",
+      "speak": "Didn't",
+      "options": [
+        "تېره شپه",
+        "پرون",
+        "ونه کړل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«پرون» په انګلیسي کوم دی؟",
+      "options": [
+        "Did you",
+        "Yesterday",
+        "Last night"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Then» څه مانا لري؟",
+      "speak": "Then",
+      "options": [
+        "بیا",
+        "وروسته له",
+        "په پای کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«په پای کې» په انګلیسي کوم دی؟",
+      "options": [
+        "Finally",
+        "First",
+        "After"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«Then I had breakfast with my family.» یعنې «بیا مې له کورنۍ سره ناشته وکړه.».",
+      "speak": "Then I had breakfast with my family.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I worked in a shop last year.» یعنې «هغوی له ښوونځي وروسته فوټبال وکړ.».",
+      "speak": "I worked in a shop last year.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «ایا تا ... وکړل»",
+      "answer": [
+        "did you"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "review": {
+    "title": "مرور: همین حالا و همیشه",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "Now",
+        "حالا"
+      ],
+      [
+        "What are you doing?",
+        "چه کار می‌کنی؟"
+      ],
+      [
+        "Always",
+        "همیشه"
+      ],
+      [
+        "Reading",
+        "در حال خواندن"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «من همیشه صبح چای می‌نوشم.»",
+    "order": [
+      "I",
+      "always",
+      "drink",
+      "tea",
+      "in",
+      "the",
+      "morning."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«Reading» یعنی چه؟",
+      "speak": "Reading",
+      "options": [
+        "در حال پختن",
+        "در حال باریدن",
+        "در حال خواندن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در حال باریدن» به انگلیسی کدام است؟",
+      "options": [
+        "Now",
+        "Raining",
+        "Cooking"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Waiting» یعنی چه؟",
+      "speak": "Waiting",
+      "options": [
+        "در انتظار",
+        "کار نمی‌کند",
+        "در حال قدم زدن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«در حال قدم زدن» به انگلیسی کدام است؟",
+      "options": [
+        "Walking",
+        "What are you doing?",
+        "Not working"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Usually» یعنی چه؟",
+      "speak": "Usually",
+      "options": [
+        "معمولاً",
+        "گاهی",
+        "هرگز"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«هرگز» به انگلیسی کدام است؟",
+      "options": [
+        "Never",
+        "Always",
+        "Sometimes"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«We sometimes eat at a restaurant.» یعنی «ما گاهی در رستورانت غذا می‌خوریم.».",
+      "speak": "We sometimes eat at a restaurant.",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am reading a book now.» یعنی «بیرون باران می‌بارد.».",
+      "speak": "I am reading a book now.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چه کار می‌کنی؟»",
+      "answer": [
+        "what are you doing?"
+      ]
+    }
+  ]
+}

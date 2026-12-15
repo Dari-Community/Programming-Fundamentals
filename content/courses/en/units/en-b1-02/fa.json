@@ -1,0 +1,116 @@
+{
+  "review": {
+    "title": "مرور: نظر و پیشنهاد",
+    "intro": "کلمه‌ها را با معنی‌شان جفت کن و یک جمله بساز.",
+    "pairs": [
+      [
+        "I think",
+        "فکر می‌کنم"
+      ],
+      [
+        "Because",
+        "چون"
+      ],
+      [
+        "Let's",
+        "بیا که"
+      ],
+      [
+        "In my opinion",
+        "به نظر من"
+      ]
+    ],
+    "orderTitle": "این جمله را بساز: «بیا که به پارک برویم.»",
+    "order": [
+      "Let's",
+      "go",
+      "to",
+      "the",
+      "park."
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«In my opinion» یعنی چه؟",
+      "speak": "In my opinion",
+      "options": [
+        "به نظر من",
+        "موافق بودن",
+        "مخالف بودن"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«مخالف بودن» به انگلیسی کدام است؟",
+      "options": [
+        "I think",
+        "Disagree",
+        "Agree"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«So» یعنی چه؟",
+      "speak": "So",
+      "options": [
+        "پس، بنابراین",
+        "با اینکه",
+        "اما، با این حال"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«اما، با این حال» به انگلیسی کدام است؟",
+      "options": [
+        "However",
+        "Because",
+        "Although"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«How about» یعنی چه؟",
+      "speak": "How about",
+      "options": [
+        "نظرت دربارهٔ ... چیست",
+        "پیشنهاد",
+        "چرا ... نکنیم"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«چرا ... نکنیم» به انگلیسی کدام است؟",
+      "options": [
+        "Why don't we",
+        "Let's",
+        "Suggestion"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«How about watching a film?» یعنی «نظرت دربارهٔ دیدن یک فیلم چیست؟».",
+      "speak": "How about watching a film?",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«I think learning English is important.» یعنی «با تو موافق نیستم.».",
+      "speak": "I think learning English is important.",
+      "answer": false
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «چون»",
+      "answer": [
+        "because"
+      ]
+    }
+  ]
+}

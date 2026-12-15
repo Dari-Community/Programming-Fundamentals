@@ -1,0 +1,112 @@
+{
+  "title": "قصه گفتن از گذشته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با first، then، after that و finally یک قصهٔ کوتاه بگو.",
+  "concept": [
+    {
+      "emoji": "1️⃣",
+      "term": "First",
+      "meaning": "اول"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Then",
+      "meaning": "بعد"
+    },
+    {
+      "emoji": "⏭️",
+      "term": "After",
+      "meaning": "بعد از"
+    },
+    {
+      "emoji": "🏁",
+      "term": "Finally",
+      "meaning": "در آخر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "First, I woke up early.",
+          "meaning": "اول، وقت بیدار شدم."
+        },
+        {
+          "text": "Then I had breakfast with my family.",
+          "meaning": "بعد با خانواده‌ام صبحانه خوردم."
+        },
+        {
+          "text": "Finally, I arrived at work.",
+          "meaning": "در آخر به کار رسیدم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«First» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "اول",
+      "بعد",
+      "بعد از"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بعد» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Then",
+        "After",
+        "Finally"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Finally",
+      "options": [
+        "در آخر",
+        "اول",
+        "بعد"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«First, I woke up early.» یعنی «بعد با خانواده‌ام صبحانه خوردم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "First, I woke up early.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Finally, I arrived at work.» یعنی «در آخر به کار رسیدم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Finally, I arrived at work.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «بعد از»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "after"
+      ]
+    }
+  ]
+}

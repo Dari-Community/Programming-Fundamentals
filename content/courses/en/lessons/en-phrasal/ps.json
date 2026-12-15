@@ -1,0 +1,112 @@
+{
+  "title": "څو کلیمه‌یي فعلونه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "هغه فعلونه لکه give up او find out چې مانا یې له کلیمو جلا ده.",
+  "concept": [
+    {
+      "emoji": "🏳️",
+      "term": "Give up",
+      "meaning": "لاس اخیستل"
+    },
+    {
+      "emoji": "🔍",
+      "term": "Find out",
+      "meaning": "پوهېدل، موندل"
+    },
+    {
+      "emoji": "▶️",
+      "term": "Carry on",
+      "meaning": "دوام ورکول"
+    },
+    {
+      "emoji": "🙂",
+      "term": "Look forward to",
+      "meaning": "د ... تمه او لېوالتیا لرل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "Don't give up on your dreams.",
+          "meaning": "له خپلو هیلو لاس مه اخله."
+        },
+        {
+          "text": "I want to find out the truth.",
+          "meaning": "غواړم په حقیقت پوه شم."
+        },
+        {
+          "text": "I look forward to meeting you.",
+          "meaning": "ستا د لیدو تمه او لېوالتیا لرم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Give up» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "پوهېدل، موندل",
+      "لاس اخیستل",
+      "دوام ورکول"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پوهېدل، موندل» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Find out",
+        "Carry on",
+        "Look forward to"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Look forward to",
+      "options": [
+        "لاس اخیستل",
+        "پوهېدل، موندل",
+        "د ... تمه او لېوالتیا لرل"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«Don't give up on your dreams.» یعنې «غواړم په حقیقت پوه شم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Don't give up on your dreams.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«I look forward to meeting you.» یعنې «ستا د لیدو تمه او لېوالتیا لرم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I look forward to meeting you.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «دوام ورکول»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "carry on"
+      ]
+    }
+  ]
+}

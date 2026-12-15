@@ -1,0 +1,112 @@
+{
+  "title": "پیوند ایده‌ها: moreover، therefore",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "در نوشتن رسمی ایده‌ها را با moreover، therefore، despite و whereas وصل کن.",
+  "concept": [
+    {
+      "emoji": "➕",
+      "term": "Moreover",
+      "meaning": "علاوه بر این"
+    },
+    {
+      "emoji": "➡️",
+      "term": "Therefore",
+      "meaning": "بنابراین"
+    },
+    {
+      "emoji": "🧱",
+      "term": "Despite",
+      "meaning": "با وجود"
+    },
+    {
+      "emoji": "⚖️",
+      "term": "Whereas",
+      "meaning": "در حالی که (مقایسه)"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "The plan is cheap. Moreover, it is fast.",
+          "meaning": "این طرح ارزان است. علاوه بر این، سریع است."
+        },
+        {
+          "text": "Despite the rain, the match continued.",
+          "meaning": "با وجود باران، مسابقه ادامه پیدا کرد."
+        },
+        {
+          "text": "He loves maths, whereas I prefer art.",
+          "meaning": "او ریاضی را دوست دارد، در حالی که من هنر را ترجیح می‌دهم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Moreover» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "علاوه بر این",
+      "بنابراین",
+      "با وجود"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«بنابراین» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Therefore",
+        "Despite",
+        "Whereas"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Whereas",
+      "options": [
+        "علاوه بر این",
+        "بنابراین",
+        "در حالی که (مقایسه)"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«The plan is cheap. Moreover, it is fast.» یعنی «با وجود باران، مسابقه ادامه پیدا کرد.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "The plan is cheap. Moreover, it is fast.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He loves maths, whereas I prefer art.» یعنی «او ریاضی را دوست دارد، در حالی که من هنر را ترجیح می‌دهم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "He loves maths, whereas I prefer art.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «با وجود»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "despite"
+      ]
+    }
+  ]
+}

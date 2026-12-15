@@ -1,0 +1,112 @@
+{
+  "title": "دلیل و نتیجه: because، so، but",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "جمله‌ها را با because (چون)، so (پس) و although (با اینکه) به هم وصل کن.",
+  "concept": [
+    {
+      "emoji": "🔗",
+      "term": "Because",
+      "meaning": "چون"
+    },
+    {
+      "emoji": "➡️",
+      "term": "So",
+      "meaning": "پس، بنابراین"
+    },
+    {
+      "emoji": "🤔",
+      "term": "Although",
+      "meaning": "با اینکه"
+    },
+    {
+      "emoji": "↔️",
+      "term": "However",
+      "meaning": "اما، با این حال"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "I stayed home because I was sick.",
+          "meaning": "در خانه ماندم چون مریض بودم."
+        },
+        {
+          "text": "It was late, so we took a taxi.",
+          "meaning": "دیر بود، پس تکسی گرفتیم."
+        },
+        {
+          "text": "Although it was cold, we went out.",
+          "meaning": "با اینکه هوا سرد بود، بیرون رفتیم."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Because» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "پس، بنابراین",
+      "با اینکه",
+      "چون"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پس، بنابراین» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Although",
+        "So",
+        "However"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "However",
+      "options": [
+        "چون",
+        "پس، بنابراین",
+        "اما، با این حال"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I stayed home because I was sick.» یعنی «دیر بود، پس تکسی گرفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "I stayed home because I was sick.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Although it was cold, we went out.» یعنی «با اینکه هوا سرد بود، بیرون رفتیم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Although it was cold, we went out.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «با اینکه»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "although"
+      ]
+    }
+  ]
+}

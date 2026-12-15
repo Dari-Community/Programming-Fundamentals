@@ -1,0 +1,112 @@
+{
+  "title": "څه کوې؟",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په What are you doing? وپوښته او په منفي ووایه چې کوم کار نه کوې.",
+  "concept": [
+    {
+      "emoji": "❓",
+      "term": "What are you doing?",
+      "meaning": "څه کوې؟"
+    },
+    {
+      "emoji": "📱",
+      "term": "Waiting",
+      "meaning": "د انتظار په حال کې"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Not working",
+      "meaning": "کار نه کوي"
+    },
+    {
+      "emoji": "🚶",
+      "term": "Walking",
+      "meaning": "د ګرځېدو په حال کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "What are you doing here?",
+          "meaning": "دلته څه کوې؟"
+        },
+        {
+          "text": "I am waiting for the bus.",
+          "meaning": "د بس انتظار باسم."
+        },
+        {
+          "text": "He is not working today.",
+          "meaning": "هغه نن کار نه کوي."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«What are you doing?» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د انتظار په حال کې",
+      "کار نه کوي",
+      "څه کوې؟"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د انتظار په حال کې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Waiting",
+        "Not working",
+        "Walking"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Walking",
+      "options": [
+        "د ګرځېدو په حال کې",
+        "څه کوې؟",
+        "د انتظار په حال کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«What are you doing here?» یعنې «د بس انتظار باسم.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "What are you doing here?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«He is not working today.» یعنې «هغه نن کار نه کوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "He is not working today.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «کار نه کوي»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "not working"
+      ]
+    }
+  ]
+}

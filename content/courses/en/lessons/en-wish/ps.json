@@ -1,0 +1,112 @@
+{
+  "title": "کاشکې او پښېماني",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "په I wish او should have د هیلې او پښېمانۍ په اړه خبرې وکړه.",
+  "concept": [
+    {
+      "emoji": "🌠",
+      "term": "I wish",
+      "meaning": "کاشکې"
+    },
+    {
+      "emoji": "😞",
+      "term": "Regret",
+      "meaning": "پښېماني"
+    },
+    {
+      "emoji": "🕰️",
+      "term": "Should have",
+      "meaning": "باید ... مې کړي وای"
+    },
+    {
+      "emoji": "🙏",
+      "term": "If only",
+      "meaning": "یوازې که"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I wish I had more time.",
+          "meaning": "کاشکې ډېر وخت مې درلودای."
+        },
+        {
+          "text": "I should have studied harder.",
+          "meaning": "باید ډېر مې لوستي وای."
+        },
+        {
+          "text": "If only I knew the answer!",
+          "meaning": "یوازې که ځواب مې زده وای!"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«I wish» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "کاشکې",
+      "پښېماني",
+      "باید ... مې کړي وای"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«پښېماني» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Should have",
+        "Regret",
+        "If only"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If only",
+      "options": [
+        "کاشکې",
+        "پښېماني",
+        "یوازې که"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«I wish I had more time.» یعنې «باید ډېر مې لوستي وای.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I wish I had more time.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«If only I knew the answer!» یعنې «یوازې که ځواب مې زده وای!».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "If only I knew the answer!",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «باید ... مې کړي وای»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "should have"
+      ]
+    }
+  ]
+}

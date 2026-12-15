@@ -1,0 +1,112 @@
+{
+  "title": "همدا اوس: am ...ing",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "د هغه کار لپاره چې همدا اوس روان دی: am / is / are + فعل ing.",
+  "concept": [
+    {
+      "emoji": "⏳",
+      "term": "Now",
+      "meaning": "اوس"
+    },
+    {
+      "emoji": "📖",
+      "term": "Reading",
+      "meaning": "د لوستلو په حال کې"
+    },
+    {
+      "emoji": "🍳",
+      "term": "Cooking",
+      "meaning": "د پخلي په حال کې"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "Raining",
+      "meaning": "د ورېدو په حال کې"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جملې",
+      "text": "دا جملې ولوله او پر 🔊 ټک وکړه چې تلفظ یې واورې.",
+      "exampleTitle": "انګلیسي جمله او مانا",
+      "phrases": [
+        {
+          "text": "I am reading a book now.",
+          "meaning": "زه اوس کتاب لولم."
+        },
+        {
+          "text": "My mother is cooking dinner.",
+          "meaning": "مور مې د شپې ډوډۍ پخوي."
+        },
+        {
+          "text": "It is raining outside.",
+          "meaning": "بهر باران وري."
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Now» څه مانا لري؟",
+    "success": "آفرین!",
+    "retry": "یو ځل بیا کلمې وګوره.",
+    "options": [
+      "د لوستلو په حال کې",
+      "د پخلي په حال کې",
+      "اوس"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«د لوستلو په حال کې» په انګلیسي کوم دی؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "options": [
+        "Reading",
+        "Cooking",
+        "Raining"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "څه دې واورېدل؟",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "Raining",
+      "options": [
+        "د ورېدو په حال کې",
+        "اوس",
+        "د لوستلو په حال کې"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«I am reading a book now.» یعنې «مور مې د شپې ډوډۍ پخوي.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "I am reading a book now.",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«It is raining outside.» یعنې «بهر باران وري.».",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "speak": "It is raining outside.",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "په انګلیسي یې ولیکه: «د پخلي په حال کې»",
+      "success": "آفرین!",
+      "retry": "یو ځل بیا کلمې وګوره.",
+      "answer": [
+        "cooking"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "سؤال و منفی در گذشته",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "با Did بپرس و با didn't منفی بساز. بعد از did فعل ساده می‌آید.",
+  "concept": [
+    {
+      "emoji": "❔",
+      "term": "Did you",
+      "meaning": "آیا تو ... کردی"
+    },
+    {
+      "emoji": "🙅",
+      "term": "Didn't",
+      "meaning": "نکردم"
+    },
+    {
+      "emoji": "🌙",
+      "term": "Last night",
+      "meaning": "دیشب"
+    },
+    {
+      "emoji": "☀️",
+      "term": "Yesterday",
+      "meaning": "دیروز"
+    }
+  ],
+  "sections": [
+    {
+      "title": "جمله‌ها",
+      "text": "این جمله‌ها را بخوان و روی 🔊 بزن تا تلفظشان را بشنوی.",
+      "exampleTitle": "جملهٔ انگلیسی و معنی",
+      "phrases": [
+        {
+          "text": "Did you see the match?",
+          "meaning": "آیا مسابقه را دیدی؟"
+        },
+        {
+          "text": "I didn't go to school yesterday.",
+          "meaning": "دیروز به مکتب نرفتم."
+        },
+        {
+          "text": "Did she call you last night?",
+          "meaning": "آیا دیشب به تو زنگ زد؟"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Did you» یعنی چه؟",
+    "success": "آفرین!",
+    "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+    "options": [
+      "نکردم",
+      "آیا تو ... کردی",
+      "دیشب"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«نکردم» به انگلیسی کدام است؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "options": [
+        "Last night",
+        "Didn't",
+        "Yesterday"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "چه شنیدی؟",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Yesterday",
+      "options": [
+        "آیا تو ... کردی",
+        "دیروز",
+        "نکردم"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«Did you see the match?» یعنی «دیروز به مکتب نرفتم.».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Did you see the match?",
+      "answer": false
+    },
+    {
+      "type": "tf",
+      "prompt": "«Did she call you last night?» یعنی «آیا دیشب به تو زنگ زد؟».",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "speak": "Did she call you last night?",
+      "answer": true
+    },
+    {
+      "type": "fill",
+      "prompt": "به انگلیسی بنویس: «دیشب»",
+      "success": "آفرین!",
+      "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
+      "answer": [
+        "last night"
+      ]
+    }
+  ]
+}
