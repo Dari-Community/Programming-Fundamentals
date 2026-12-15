@@ -1,0 +1,85 @@
+{
+  "title": "فنکشن په def",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په def یو کار یو ځل لیکې او هر ځای چې اړتیا شوه غږوې یې.",
+  "concept": [
+    {
+      "emoji": "🧩",
+      "term": "def",
+      "meaning": "هغه کلیمه چې د فنکشن تعریف پیلوي"
+    },
+    {
+      "emoji": "↩️",
+      "term": "return",
+      "meaning": "د فنکشن ځواب هغه ځای ته ورګرځوي چې ترې غږ شوی"
+    },
+    {
+      "emoji": "⚙️",
+      "term": "اصلي ارزښت (default)",
+      "meaning": "هغه ارزښت چې پارامتر یې اخلي که څه ورنه کړل شي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "لیکل او غږول",
+      "text": "فنکشن پارامتر اخلي، کار کوي او په return ځواب ورکوي. بې له return فنکشن None ورکوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "def area(w, h):",
+        "    return w * h",
+        "print(area(3, 4))   # 12"
+      ]
+    },
+    {
+      "title": "اصلي ارزښت",
+      "text": "که پارامتر اصلي ارزښت ولري، نه لېږل یې هم کېږي.",
+      "exampleTitle": "سلام اچول",
+      "steps": [
+        "def greet(name=\"friend\"):",
+        "    return f\"Salam, {name}!\"",
+        "greet()          # Salam, friend!",
+        "greet(\"Aziz\")    # Salam, Aziz!"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کومه کلیمه په Python کې د فنکشن تعریف پیلوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "def",
+      "function",
+      "func"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "هغه فنکشن چې return نه لري None ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "که def double(x): return x * 2 وي، double(5) څه دی؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "7",
+        "25",
+        "10"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "هغه پارامتر چې اصلي ارزښت لري، تل باید ولېږل شي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "په Python کې if، for او while",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "همغه شرط او حلقه چې زده دې کړه، دا ځل د Python په بڼه.",
+  "concept": [
+    {
+      "emoji": "🔀",
+      "term": "elif",
+      "meaning": "بل شرط کله چې مخکینی شرط سم نه و"
+    },
+    {
+      "emoji": "🔁",
+      "term": "range()",
+      "meaning": "د for حلقې لپاره د شمېرو لړۍ"
+    },
+    {
+      "emoji": "⏳",
+      "term": "while",
+      "meaning": "هغه حلقه چې تر هغه چې شرط سم وي تکرارېږي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "پرېکړه په if",
+      "text": "Python شرطونه په ترتیب ازمويي او لومړی سم شرط اجرا کوي.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "if score >= 90:",
+        "    print(\"A\")",
+        "elif score >= 70:",
+        "    print(\"B\")",
+        "else:",
+        "    print(\"C\")"
+      ]
+    },
+    {
+      "title": "تکرار په for",
+      "text": "range(5) له ۰ تر ۴ شمېرې ورکوي؛ وروستۍ شمېره نه شمېرل کېږي.",
+      "exampleTitle": "شمېرل",
+      "steps": [
+        "for i in range(5):",
+        "    print(i)",
+        "# 0 1 2 3 4"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "range(3) کومې شمېرې ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "elif یوازې هغه وخت ازمویل کېږي چې مخکینی if شرط ناسم وي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "کومه حلقه تر هغه چې شرط سم وي دوام کوي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "for",
+        "while",
+        "elif"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "کومه کلیمه د «که نه» مانا لري او د if وروستی حالت نیسي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": [
+        "else",
+        "else:"
+      ]
+    }
+  ]
+}

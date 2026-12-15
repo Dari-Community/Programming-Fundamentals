@@ -1,0 +1,84 @@
+{
+  "title": "ننوت او f-string",
+  "duration": "۴ تر ۶ دقیقې",
+  "lead": "په input له کاروونکي پوښتنه وکړه، په int شمېره جوړه کړه او په f-string ځواب ښکلی وښیه.",
+  "concept": [
+    {
+      "emoji": "⌨️",
+      "term": "input()",
+      "meaning": "هغه متن اخلي چې کاروونکی یې ټایپوي"
+    },
+    {
+      "emoji": "🔢",
+      "term": "int()",
+      "meaning": "شمېریز متن په بشپړه شمېره اړوي"
+    },
+    {
+      "emoji": "🧵",
+      "term": "f-string",
+      "meaning": "هغه متن چې په پیل کې f لري او متغیرونه په {} کې ږدي"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له کاروونکي پوښتنه",
+      "text": "input تل متن ورکوي، که څه هم کاروونکی شمېره ولیکي. د حساب لپاره باید په int یې واړوې.",
+      "exampleTitle": "کوډ",
+      "steps": [
+        "name = input(\"Name? \")",
+        "age = int(input(\"Age? \"))",
+        "print(f\"{name} will be {age + 1} next year\")"
+      ]
+    },
+    {
+      "title": "عامه تېروتنه",
+      "text": "که \"5\" + 1 ولیکې تېروتنه اخلې، ځکه متن او شمېره نه جمع کېږي. لومړی یې واړوه.",
+      "exampleTitle": "سمول",
+      "steps": [
+        "\"5\" + 1        # error",
+        "int(\"5\") + 1   # 6",
+        "str(5) + \"1\"   # \"51\""
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "input() تل کوم ډول ډېټا ورکوي؟",
+    "success": "سمه ده!",
+    "retry": "یو ځل بیا درس وګوره.",
+    "options": [
+      "بشپړه شمېره (int)",
+      "متن (str)",
+      "لړلیک (list)"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "tf",
+      "prompt": "int(\"7\") د ۷ شمېره ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": true
+    },
+    {
+      "type": "mcq",
+      "prompt": "که name = \"Ali\" وي، f\"Hi {name}\" څه کېږي؟",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "options": [
+        "Hi {name}",
+        "Hi Ali",
+        "Hi name"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په Python کې \"5\" + 1 د ۶ شمېره ورکوي.",
+      "success": "سمه ده!",
+      "retry": "یو ځل بیا درس وګوره.",
+      "answer": false
+    }
+  ]
+}
