@@ -30,7 +30,12 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
   const mistakesRef = useRef<string[]>([]);
 
   useEffect(() => { let live = true; teacherStatus().then((x) => live && setStatus(x)); return () => { live = false; }; }, []);
-  useEffect(() => { try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-30))); } catch { /* private mode */ } end.current?.scrollIntoView({ block: "end", behavior: "smooth" }); }, [messages, busy]);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    try { sessionStorage.setItem(KEY, JSON.stringify(messages.slice(-30))); } catch { /* private mode */ }
+    if (firstRender.current) { firstRender.current = false; return; }
+    end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+  }, [messages, busy]);
   useEffect(() => {
     if (!draft) return;
     mistakesRef.current = draft.split("\n").filter(Boolean).slice(0, 3);

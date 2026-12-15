@@ -421,3 +421,4 @@ button.stat:hover { background: var(--soft); }
 .unit-count { display: inline-block; margin-inline-start: .4rem; padding: 0 .5rem; border-radius: 99px; background: rgba(255,255,255,.22); }
 .quest-reward { display: inline-flex; gap: .45rem; }
 .nowrap { white-space: nowrap; }
+.heart-lost { margin-top: .3rem !important; font-size: .88rem; }

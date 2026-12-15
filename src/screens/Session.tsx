@@ -16,7 +16,7 @@ import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
 import { ComboAnnouncement, ComboMeter, type Announce } from "../components/Combo";
 import { useToasts } from "../components/Celebrate";
-import { ContinueButton, type Step, type StepProps } from "../exercises/common";
+import { ContinueButton, HeartLost, type Step, type StepProps } from "../exercises/common";
 import { QuestionStep } from "../exercises/Question";
 import { PairsStep } from "../exercises/Pairs";
 import { ArrangeStep } from "../exercises/Arrange";
@@ -87,6 +87,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [broke, setBroke] = useState(0);
   const [announce, setAnnounce] = useState<Announce | null>(null);
   const [hearts, setHearts] = useState(maxHearts);
+  const [lostHeart, setLostHeart] = useState(false);
   const [phase, setPhase] = useState<"play" | "dead" | "end">("play");
   const [quitting, setQuitting] = useState(false);
   const [result, setResult] = useState<SessionResult | null>(null);
@@ -133,12 +134,13 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       }
     }
     setComboCount(combo.current.count);
+    setLostHeart(stats.current.hearts < hearts);
     setHearts(stats.current.hearts);
     if (isQuestion && step.id) store.answered(step.id, ok, !step.retry);
     if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
   };
   const advance = () => {
-    setBroke(0);
+    setBroke(0); setLostHeart(false);
     if (!practice && outOfHearts(stats.current)) { sfx.lose(); setDeadMid(false); return setPhase("dead"); }
     if (pos + 1 < steps.length) return setPos(pos + 1);
     finish();
@@ -216,7 +218,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       </header>
       <ComboAnnouncement a={announce} />
       <div key={`${pos}-${round}`} className="session-body step-in">{body}</div>
-      <footer className={`session-foot ${opts?.mood ?? ""}`}>{footer}</footer>
+      <footer className={`session-foot ${opts?.mood ?? ""}`}><HeartLost.Provider value={lostHeart}>{footer}</HeartLost.Provider></footer>
       {quitting && (
         <div className="modal" onClick={() => setQuitting(false)}>
           <div className="modal-card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>

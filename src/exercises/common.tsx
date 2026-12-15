@@ -1,5 +1,5 @@
 // Shared parts of every exercise: the step types, the Continue button, Enter-to-continue and the feedback footer.
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon, useT } from "../components/ui";
 import { fd, pick } from "../lib/text";
 import type { GuideView } from "../guides";
@@ -45,9 +45,13 @@ export function ContinueButton({ onClick, disabled, danger = false, label }: { o
   return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={onClick}>{label ?? t.continue}</button>;
 }
 
+/** True right after a wrong answer cost a heart, so the feedback can say why the heart went. */
+export const HeartLost = createContext(false);
+
 export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; broke?: number; onNext(): void }) {
   const t = useT();
   const [praise] = useState(() => pick(t.correct));
+  const lost = useContext(HeartLost);
   return (
     <div className={`session-foot-inner ${ok ? "good" : "bad"}`}>
       <div className="fb" role="status" aria-live="polite">
@@ -55,6 +59,7 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
         <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
           {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
           {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
+          {!ok && lost && <p className="heart-lost"><span aria-hidden="true">❤️ −۱  </span>{t.heartLost} {t.heartRegainHint}</p>}
           {!ok && broke >= 2 && <p className="combo-broke"><span aria-hidden="true">💔 </span><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
       </div>
