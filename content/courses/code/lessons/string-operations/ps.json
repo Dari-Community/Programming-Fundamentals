@@ -22,12 +22,12 @@
   "sections": [
     {
       "title": "بېلګه: ښه راغلاست",
-      "text": "که name = \"Zohra\" وي، \"Hello \" + name کېږي \"Hello Zohra\". تشه هم یو توری ګڼل کېږي.",
+      "text": "که name = \"Belawrin\" وي، \"Hello \" + name کېږي \"Hello Belawrin\". تشه هم یو توری ګڼل کېږي.",
       "exampleTitle": "د دوو متنونو نښلول",
       "steps": [
         "first = \"Hello \"",
-        "name = \"Zohra\"",
-        "first + name ← \"Hello Zohra\""
+        "name = \"Belawrin\"",
+        "first + name ← \"Hello Belawrin\""
       ]
     },
     {

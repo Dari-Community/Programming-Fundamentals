@@ -25,7 +25,7 @@
       "How",
       "are",
       "you,",
-      "Gulnaz?"
+      "Kainat?"
     ]
   },
   "exam": [
@@ -100,8 +100,8 @@
     },
     {
       "type": "tf",
-      "prompt": "«Hello, Ali!» یعنې «ډېره مننه.».",
-      "speak": "Hello, Ali!",
+      "prompt": "«Hello, Omar!» یعنې «ډېره مننه.».",
+      "speak": "Hello, Omar!",
       "answer": false
     },
     {

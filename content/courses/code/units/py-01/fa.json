@@ -81,10 +81,10 @@
     },
     {
       "type": "mcq",
-      "prompt": "اگر name = \"Ali\" باشد، f\"Hi {name}\" چه می‌شود؟",
+      "prompt": "اگر name = \"Omar\" باشد، f\"Hi {name}\" چه می‌شود؟",
       "options": [
         "Hi {name}",
-        "Hi Ali",
+        "Hi Omar",
         "Hi name"
       ],
       "answer": 1

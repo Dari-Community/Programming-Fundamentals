@@ -25,10 +25,10 @@
       "text": "که ارزښت بدلېدونکی وي let ولیکه، که نه const. اصلي ډولونه: شمېره، د کوټېشن دننه متن، او true یا false.",
       "exampleTitle": "کوډ",
       "steps": [
-        "const name = \"Laila\";",
+        "const name = \"Belawrin\";",
         "let score = 0;",
         "score = score + 10;",
-        "console.log(name, score);   // Laila 10"
+        "console.log(name, score);   // Belawrin 10"
       ]
     },
     {

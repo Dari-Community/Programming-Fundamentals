@@ -31,8 +31,8 @@
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "This is my friend Ahmad.",
-          "meaning": "این دوستم احمد است."
+          "text": "This is my friend Zaid.",
+          "meaning": "این دوستم زید است."
         },
         {
           "text": "Welcome, please come in.",
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«This is my friend Ahmad.» یعنی «خوش آمدی، لطفاً داخل بیا.».",
+      "prompt": "«This is my friend Zaid.» یعنی «خوش آمدی، لطفاً داخل بیا.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "This is my friend Ahmad.",
+      "speak": "This is my friend Zaid.",
       "answer": false
     },
     {

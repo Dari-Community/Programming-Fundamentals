@@ -25,10 +25,10 @@
       "text": "اگر مقدار قرار است عوض شود let بنویس، وگرنه const. نوع‌های اصلی: عدد، متن داخل گیومه، و true یا false.",
       "exampleTitle": "کد",
       "steps": [
-        "const name = \"Laila\";",
+        "const name = \"Belawrin\";",
         "let score = 0;",
         "score = score + 10;",
-        "console.log(name, score);   // Laila 10"
+        "console.log(name, score);   // Belawrin 10"
       ]
     },
     {

@@ -31,8 +31,8 @@
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "My name is Gulnaz.",
-          "meaning": "نام من گلناز است."
+          "text": "My name is Kainat.",
+          "meaning": "نام من کاینات است."
         },
         {
           "text": "I am from Herat.",
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«My name is Gulnaz.» یعنی «من از هرات هستم.».",
+      "prompt": "«My name is Kainat.» یعنی «من از هرات هستم.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "My name is Gulnaz.",
+      "speak": "My name is Kainat.",
       "answer": false
     },
     {

@@ -38,7 +38,7 @@
       "steps": [
         "scores = {\"Zahra\": 95, \"Omid\": 88}",
         "scores[\"Zahra\"]    # 95",
-        "scores[\"Laila\"] = 91"
+        "scores[\"Belawrin\"] = 91"
       ]
     }
   ],

@@ -25,7 +25,7 @@
       "How",
       "are",
       "you,",
-      "Gulnaz?"
+      "Kainat?"
     ]
   },
   "exam": [
@@ -100,8 +100,8 @@
     },
     {
       "type": "tf",
-      "prompt": "«Hello, Ali!» یعنی «بسیار تشکر.».",
-      "speak": "Hello, Ali!",
+      "prompt": "«Hello, Omar!» یعنی «بسیار تشکر.».",
+      "speak": "Hello, Omar!",
       "answer": false
     },
     {

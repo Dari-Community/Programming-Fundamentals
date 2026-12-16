@@ -25,14 +25,14 @@
       "text": "هر زده‌کوونکی لومړی خپل ټیم دی. کله چې دوه ټیمونه یو شي، د یوه مشر د بل مشر لاندې ځي. د دې پوهېدو لپاره چې دوه زده‌کوونکي په یوه ټیم کې دي، د دواړو مشر پیدا کوو.",
       "exampleTitle": "union او find",
       "steps": [
-        "union(Ahmad, Karim) ← یو ټیم",
-        "union(Karim, Wali) ← درې واړه یو ټیم",
-        "find(Wali) == find(Ahmad) ← هو، یو ټیم دي"
+        "union(Zaid, Esmat) ← یو ټیم",
+        "union(Esmat, Wali) ← درې واړه یو ټیم",
+        "find(Wali) == find(Zaid) ← هو، یو ټیم دي"
       ]
     },
     {
       "title": "د لارې لنډول",
-      "text": "که د Wali → Karim → Ahmad ځنځیر اوږد وي، find ورو کېږي. د لارې په لنډولو، له لومړي find وروسته Wali نېغ Ahmad ته اشاره کوي. له union by rank سره، هر کار نږدې O(1) کېږي.",
+      "text": "که د Wali → Esmat → Zaid ځنځیر اوږد وي، find ورو کېږي. د لارې په لنډولو، له لومړي find وروسته Wali نېغ Zaid ته اشاره کوي. له union by rank سره، هر کار نږدې O(1) کېږي.",
       "exampleTitle": "کوچنی کوډ",
       "steps": [
         "def find(x):",

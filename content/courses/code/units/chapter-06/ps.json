@@ -81,7 +81,7 @@
     },
     {
       "type": "tf",
-      "prompt": "\"Hello\" + \"Ali\" کېږي \"Hello Ali\" له تشې سره.",
+      "prompt": "\"Hello\" + \"Omar\" کېږي \"Hello Omar\" له تشې سره.",
       "answer": false
     },
     {

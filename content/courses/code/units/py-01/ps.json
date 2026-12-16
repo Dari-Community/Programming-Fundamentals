@@ -81,10 +81,10 @@
     },
     {
       "type": "mcq",
-      "prompt": "که name = \"Ali\" وي، f\"Hi {name}\" څه کېږي؟",
+      "prompt": "که name = \"Omar\" وي، f\"Hi {name}\" څه کېږي؟",
       "options": [
         "Hi {name}",
-        "Hi Ali",
+        "Hi Omar",
         "Hi name"
       ],
       "answer": 1

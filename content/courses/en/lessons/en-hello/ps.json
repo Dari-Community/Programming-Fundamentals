@@ -31,7 +31,7 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "Hello, Ali!",
+          "text": "Hello, Omar!",
           "meaning": "سلام، علي!"
         },
         {
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«Hello, Ali!» یعنې «سهار مو پخیر، ښوونکیه.».",
+      "prompt": "«Hello, Omar!» یعنې «سهار مو پخیر، ښوونکیه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "Hello, Ali!",
+      "speak": "Hello, Omar!",
       "answer": false
     },
     {

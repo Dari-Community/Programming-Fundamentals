@@ -31,8 +31,8 @@
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "Hello, Ali!",
-          "meaning": "سلام، علی!"
+          "text": "Hello, Omar!",
+          "meaning": "سلام، عمر!"
         },
         {
           "text": "Good morning, teacher.",
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«Hello, Ali!» یعنی «صبح بخیر، معلم صاحب.».",
+      "prompt": "«Hello, Omar!» یعنی «صبح بخیر، معلم صاحب.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "Hello, Ali!",
+      "speak": "Hello, Omar!",
       "answer": false
     },
     {

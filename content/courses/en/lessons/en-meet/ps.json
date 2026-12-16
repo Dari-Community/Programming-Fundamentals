@@ -31,8 +31,8 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "This is my friend Ahmad.",
-          "meaning": "دا زما ملګری احمد دی."
+          "text": "This is my friend Zaid.",
+          "meaning": "دا زما ملګری زید دی."
         },
         {
           "text": "Welcome, please come in.",
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«This is my friend Ahmad.» یعنې «ښه راغلې، مهرباني وکړه راننوځه.».",
+      "prompt": "«This is my friend Zaid.» یعنې «ښه راغلې، مهرباني وکړه راننوځه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "This is my friend Ahmad.",
+      "speak": "This is my friend Zaid.",
       "answer": false
     },
     {

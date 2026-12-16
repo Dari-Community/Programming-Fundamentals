@@ -35,8 +35,8 @@
       "text": "Set مثل جدول هش کار می‌کند. برای بررسی یک مسافر بس مزار در لیست، باید یکی‌یکی بگردی: O(n). در Set با هش مستقیم به جایش می‌روی: به‌طور میانگین O(1).",
       "exampleTitle": "بررسی تکت مسافر",
       "steps": [
-        "passengers = {\"Ahmad\", \"Zarghuna\"}",
-        "\"Ahmad\" in passengers → True",
+        "passengers = {\"Zaid\", \"Zarghuna\"}",
+        "\"Zaid\" in passengers → True",
         "در لیست O(n)، در Set به‌طور میانگین O(1)"
       ]
     }
