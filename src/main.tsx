@@ -7,6 +7,7 @@ import "./styles.css";
 import "./interactive.css";
 import "./game.css";
 import "./energy.css";
+import "./social.css";
 import "./art.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";

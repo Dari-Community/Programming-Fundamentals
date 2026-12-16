@@ -18,6 +18,8 @@ import type { PracticeMode } from "../lib/practice";
 import { TEACHER_ENABLED } from "../lib/config";
 import { CoursePick } from "../components/CourseSheet";
 import { StreakWidget } from "../components/StreakWidget";
+import { cloudEnabled, useCloud } from "../lib/supabase";
+import { useSocial, type PeoplePage } from "../lib/socialStore";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -25,13 +27,31 @@ const Teacher = lazy(() => import("./Teacher"));
 const Profile = lazy(() => import("./Profile"));
 const Shop = lazy(() => import("./Shop"));
 const Quests = lazy(() => import("./Quests"));
+const Feed = lazy(() => import("./Feed"));
+const People = lazy(() => import("./People"));
 
-export type Tab = "learn" | "practice" | "league" | "teacher" | "profile";
-export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings";
+export type Tab = "learn" | "practice" | "league" | "feed" | "teacher" | "profile";
+export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
-  { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
+  { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "feed", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" ? "profile" : v === "quests" ? "learn" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
+
+/** How often the count of new congratulations is checked while Barfi is open and visible. */
+const CONGRATS_EVERY = 3 * 60 * 1000;
+/** Keep the count of new congratulations (the badge on the feed tab) fresh while signed in. */
+function useCongratsBadge() {
+  const signedIn = useCloud((c) => !!c.user);
+  useEffect(() => {
+    if (!cloudEnabled || !signedIn) return;
+    const check = () => { if (document.visibilityState !== "hidden") void import("../lib/social").then((m) => m.refreshUnseen()).catch(() => {}); };
+    const first = setTimeout(check, 1500);
+    const id = setInterval(check, CONGRATS_EVERY);
+    document.addEventListener("visibilitychange", check);
+    return () => { clearTimeout(first); clearInterval(id); document.removeEventListener("visibilitychange", check); };
+  }, [signedIn]);
+  return useSocial((s) => (signedIn ? s.unseen : 0));
+}
 const UNIT_COLORS = ["#3b78c2", "#2f9c95", "#5a6b85", "#4a8fd8", "#2a5c99", "#3d8f9e", "#6b7a93", "#3568ad"];
 const UNIT_SHADES = ["#2a5c99", "#23807a", "#45536a", "#3573b8", "#1e4677", "#2d717e", "#535f75", "#284f86"];
 const OFFSETS = [0, 44, 70, 44, 0, -44, -70, -44];
@@ -55,20 +75,25 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
   const avatar = useStore(avatarOf);
   const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
   const tab = parentOf(view);
-  const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "league" ? t.league : id === "teacher" ? t.teacher : t[id]);
+  const unseen = useCongratsBadge();
+  const people = (p: PeoplePage) => { useSocial.getState().openPeople(p, true); go("people"); };
+  const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "league" ? t.league : id === "teacher" ? t.teacher : id === "feed" ? t.feedTab : t[id]);
   const nav = TABS.map(({ id, icon }) => (
     <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
       {id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}<span>{label(id)}</span>
       {id === "teacher" && !TEACHER_ENABLED && <em className="nav-tag">{t.premiumBadge}</em>}
+      {id === "feed" && unseen > 0 && tab !== "feed" && <em className="nav-count" aria-label={t.social.newCongrats(fd(unseen))}>{fd(Math.min(unseen, 99))}</em>}
     </button>
   ));
   const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} onStreak={() => go("profile")} />
     : view === "practice" ? <Practice onPractice={onPractice} onStart={onStart} />
-    : view === "league" ? <Leaderboard />
+    : view === "league" ? <Leaderboard onLearner={(id) => people({ kind: "learner", id })} />
+    : view === "feed" ? <Feed onPeople={people} />
+    : view === "people" ? <People onExit={() => go("feed")} />
     : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile page={view === "friends" || view === "badges" || view === "settings" ? view : "main"} go={go} />;
+    : <Profile page={view === "friends" || view === "badges" || view === "settings" ? view : "main"} go={go} onPeople={people} />;
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>
