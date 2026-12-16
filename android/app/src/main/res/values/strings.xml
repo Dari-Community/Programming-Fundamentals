@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Barfi</string>
+    <string name="title_activity_main">Barfi</string>
+    <string name="package_name">af.barfi.app</string>
+    <string name="custom_url_scheme">af.barfi.app</string>
+</resources>

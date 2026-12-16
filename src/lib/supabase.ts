@@ -2,6 +2,7 @@
 // offline and local only. The Supabase library itself is loaded only when cloud save is on.
 import { create } from "zustand";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { isNative, PUBLIC_SITE } from "./platform";
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
@@ -12,12 +13,18 @@ let client: Promise<SupabaseClient | null> | null = null;
 export function getSupabase(): Promise<SupabaseClient | null> {
   if (!cloudEnabled) return Promise.resolve(null);
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
-    createClient(url!, key!, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: "barfi-auth" } }));
+    createClient(url!, key!, {
+      // The Android app gets its sign-in back through a link (lib/sync finishNativeSignIn), as a one-time code (PKCE).
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !isNative(), storageKey: "barfi-auth", ...(isNative() ? { flowType: "pkce" as const } : {}) },
+    }));
   return client;
 }
 
-/** Where confirmation and password-reset emails send the learner back to (works on Vercel and GitHub Pages). */
-export const authRedirect = () => `${window.location.origin}${import.meta.env.BASE_URL}`;
+/**
+ * Where confirmation and password-reset emails send the learner back to (works on Vercel and GitHub Pages).
+ * Inside the Android app the page address is the app's own (https://localhost), so the public website is used.
+ */
+export const authRedirect = () => (isNative() ? PUBLIC_SITE : `${window.location.origin}${import.meta.env.BASE_URL}`);
 
 export type SyncStatus = "idle" | "saving" | "saved" | "offline" | "error";
 export interface CloudState {

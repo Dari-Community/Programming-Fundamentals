@@ -686,3 +686,39 @@ body.sheet-open { overflow: hidden; }
 .jump-card.compact .jump-btn { min-width: 0; padding-inline: 1rem; }
 /* Three courses: on a phone the top bar shows only the current course (tap it to switch). */
 @media (max-width: 560px) { .stats .course-pick .course-ic:not(.active) { display: none; } }
+
+/* ---------- v0.9: daily streak moment ---------- */
+.daily-streak .ds-card { gap: .35rem; overflow: hidden; }
+.ds-flame { position: relative; display: grid; place-items: center; width: 170px; height: 170px; }
+.ds-flame .flame { position: relative; z-index: 1; animation: ds-ignite .9s cubic-bezier(.2, .9, .3, 1.25) both, flicker 1.6s ease-in-out .9s infinite; transform-origin: 50% 90%; }
+.ds-glow { position: absolute; inset: 18px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 190, 80, .65), rgba(239, 125, 127, .25) 55%, transparent 70%); animation: ds-glow 1.2s ease-out .2s both, ds-pulse 2.4s ease-in-out 1.4s infinite; }
+.ds-count { margin: -.4rem 0 0 !important; font-size: 3.4rem; font-weight: 900; line-height: 1; color: var(--orange) !important; animation: ds-count .5s cubic-bezier(.3, 1.6, .5, 1) .6s both; }
+.daily-streak h2 { color: var(--orange); }
+.ds-week { display: flex; gap: .4rem; margin: .4rem 0 .2rem; direction: rtl; }
+.ds-day { display: grid; justify-items: center; gap: .2rem; }
+.ds-day i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--line); color: #fff; font-style: normal; font-weight: 900; font-size: .85rem; }
+.ds-day.on i { background: var(--orange); }
+.ds-day.future i { opacity: .55; }
+.ds-day em { font-style: normal; font-size: .75rem; color: var(--muted); font-weight: 700; }
+.ds-day.today i { box-shadow: 0 0 0 3px rgba(239, 125, 127, .3); animation: ds-fill .55s cubic-bezier(.3, 1.6, .5, 1) 1.5s both; }
+.ds-day.today em { color: var(--orange); }
+@keyframes ds-ignite { 0% { transform: scale(.15) translateY(30px); opacity: 0; } 55% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes ds-glow { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ds-pulse { 50% { transform: scale(1.08); opacity: .8; } }
+@keyframes ds-count { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ds-fill { 0% { background: var(--line); transform: scale(.7); } 60% { transform: scale(1.25); } 100% { background: var(--orange); transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-flame .flame, .ds-glow, .ds-count, .ds-day.today i { animation: none !important; }
+}
+
+/* ---------- v0.9: Android app (edge to edge) and offline badge ---------- */
+.mobile-only { padding-top: env(safe-area-inset-top); }
+.unit-banner { top: calc(64px + env(safe-area-inset-top)); }
+.toasts, .toast { margin-top: env(safe-area-inset-top); }
+html.native body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: env(safe-area-inset-top); background: var(--card); z-index: 70; pointer-events: none; }
+html.native .end-screen, html.native .onboarding, html.native .sign-in-gate { padding-top: env(safe-area-inset-top); }
+html.native { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; overscroll-behavior: none; }
+html.native input, html.native textarea { -webkit-user-select: text; user-select: text; }
+.offline-chip { display: inline-flex; align-items: center; gap: .35rem; margin: 0 auto .75rem; padding: .3rem .75rem; border-radius: 999px; background: var(--card); border: 2px solid var(--line); color: var(--muted); font-size: .8rem; font-weight: 700; }
+.offline-chip .art-lead { width: 1.1em; height: 1.1em; }
+.offline-row { display: flex; justify-content: center; }

@@ -5,7 +5,8 @@ import { useStore, streakNow } from "../store";
 import { GoalRing, Icon, useT, mascotImg, Art } from "../components/ui";
 import { CountUp, Flame } from "../components/motion";
 import { Character } from "../components/Character";
-import { LevelUp, StreakMilestone } from "../components/Celebrate";
+import { LevelUp, StreakMilestone, DailyStreak } from "../components/Celebrate";
+import { useBack } from "../lib/back";
 import { useEnter } from "../exercises/common";
 import { confetti, burst, reducedMotion } from "../lib/fx";
 import { sfx } from "../lib/sound";
@@ -32,9 +33,12 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
   const tier = !passed ? "fail" : unit ? "unit" : perfect ? "perfect" : "normal";
   const title = !passed ? t.examFailed : unit ? t.unitComplete : perfect ? t.perfectLesson
     : result.kind === "exam" ? t.examPassed : result.kind === "review" ? t.reviewDone : t.lessonDone;
-  const [overlay, setOverlay] = useState<"none" | "level" | "streak">("none");
+  type Overlay = "level" | "streak" | "daily";
+  const [overlay, setOverlay] = useState<"none" | Overlay>("none");
   const xpRef = useRef<HTMLDivElement>(null);
-  const queue = () => [sum.levelAfter > sum.levelBefore ? "level" : null, sum.streakMilestone ? "streak" : null].filter(Boolean) as ("level" | "streak")[];
+  // Milestone days show the milestone (with its gems) instead of the daily streak moment, never both.
+  const streakOverlay: Overlay | null = sum.streakMoment === "milestone" && sum.streakMilestone ? "streak" : sum.streakMoment === "daily" ? "daily" : null;
+  const queue = () => [sum.levelAfter > sum.levelBefore ? "level" : null, streakOverlay].filter(Boolean) as Overlay[];
   const [pending, setPending] = useState(queue);
 
   useEffect(() => {
@@ -52,6 +56,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
     onExit();
   };
   useEnter(next, overlay === "none");
+  useBack(overlay === "none", next);
   const closeOverlay = () => { setOverlay("none"); if (!pending.length) onExit(); else { setOverlay(pending[0]); setPending(pending.slice(1)); } };
 
   const parts = [
@@ -103,6 +108,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       </div>
       {overlay === "level" && <LevelUp level={sum.levelAfter} xp={s.xp} onDone={closeOverlay} />}
       {overlay === "streak" && sum.streakMilestone && <StreakMilestone days={sum.streakMilestone} gems={sum.milestoneGems} onDone={closeOverlay} />}
+      {overlay === "daily" && <DailyStreak from={sum.streakBefore} to={sum.streakAfter} history={s.history ?? {}} onDone={closeOverlay} />}
     </section>
   );
 }

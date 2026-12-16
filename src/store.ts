@@ -18,6 +18,8 @@ import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from ".
 import { achievementStats, feedMarks } from "./lib/stats";
 import { feedEvents, type FeedSnapshot } from "./lib/feed";
 import { useSocial } from "./lib/socialStore";
+import { enqueueRun, clearSynced, type QueuedRun } from "./lib/offlineQueue";
+import { streakMoment, type StreakMoment } from "./lib/streakMoment";
 
 export { XP, MAX_ENERGY };
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
@@ -85,6 +87,10 @@ interface Device {
   sessions: string[];
   /** Paid gems and Barfi Super, read from the server for the signed-in learner (never written by the app). */
   paid: Paid;
+  /** Finished runs not yet in a cloud save (see lib/offlineQueue). */
+  pendingRuns: QueuedRun[];
+  /** The last day the streak moment was shown on this device (once per day). */
+  streakShown: string;
 }
 /** What the learner bought with real money, as the server recorded it. */
 export interface Paid { userId: string | null; gems: number; plusUntil: number; checkedAt: number }
@@ -119,6 +125,8 @@ export interface FinishSummary {
   /** Quests finished by this run, ready to claim. */
   questsReady: string[];
   firstTime: boolean;
+  /** The full-screen streak moment to show: milestone, the daily one, or none. */
+  streakMoment: StreakMoment;
 }
 
 interface Actions {
@@ -154,6 +162,8 @@ interface Actions {
   buyEnergyRefill(): BuyProblem | null;
   /** Store what the server says the learner bought (paid gems, Plus). */
   setPaid(p: Paid): void;
+  /** A cloud save made at `savedAt` went through: forget the runs it contains. */
+  markSynced(savedAt: number): void;
   equip(p: Partial<SyncedProgress["equipped"]>): void;
   /** Unlock achievements already earned (silent: gems only, used for progress saved before achievements existed). */
   checkAchievements(silent?: boolean): string[];
@@ -170,7 +180,7 @@ export const freshProgress = (): SyncedProgress => ({
   questsClaimed: 0, history: {}, shieldDays: [], daily: freshDaily(), weekly: freshWeekly(), achievements: [], owned: [],
   energyRefills: { bought: 0, used: 0 }, energy: fullEnergy(0), equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
 });
-const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid() });
+const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), pendingRuns: [], streakShown: "" });
 const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
 export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
@@ -318,7 +328,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const empty: Rewards = { base: 0, perfect: 0, combo: 0, unit: 0, total: 0, perfectRun: false };
       const lvl0 = levelOf(s0.xp).level, st0 = streakOn(s0.streak, s0.freezes, d);
       if ((s0.sessions ?? []).includes(r.sessionId)) {
-        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false };
+        return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false, streakMoment: null };
       }
       const feedBefore = feedSnapshot(s0, d);
       get().ensureQuests();
@@ -373,10 +383,15 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       });
       const achievements = unlock(false);
       post(feedBefore);
+      const moment = streakMoment({ passed: r.passed, streakBefore: st0, streakAfter: st1, streakMilestone: milestone }, get().streakShown ?? "", d);
+      set({
+        ...(moment ? { streakShown: d } : {}),
+        ...(r.passed ? { pendingRuns: enqueueRun(get().pendingRuns ?? [], { id: r.sessionId, day: d, item: r.itemId, xp: rewards.total, at: Date.now() }) } : {}),
+      });
       const s2 = get();
       return {
         duplicate: false, rewards, goalHit, usedFreeze, levelBefore: lvl0, levelAfter: levelOf(s2.xp).level, streakBefore: st0, streakAfter: st1,
-        streakMilestone: milestone, milestoneGems, energyBonus, achievements, questsReady: readyQuests(s, s2), firstTime,
+        streakMilestone: milestone, milestoneGems, energyBonus, achievements, questsReady: readyQuests(s, s2), firstTime, streakMoment: moment,
       };
     },
     answered(questionId, ok, firstTry) {
@@ -470,6 +485,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       return null;
     },
     setPaid: (paid) => set({ paid }),
+    markSynced: (savedAt) => { const q = get().pendingRuns ?? []; if (q.length) set({ pendingRuns: clearSynced(q, savedAt) }); },
     equip(p) {
       const s = get();
       const owns = (kind: "theme" | "frame", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
@@ -480,7 +496,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),
-    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, ...touch() }); },
+    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, streakShown: s.streakShown, ...touch() }); },
   };
 }, {
   name: "barfi-progress", version: 3, storage: createJSONStorage(() => progressStorage),

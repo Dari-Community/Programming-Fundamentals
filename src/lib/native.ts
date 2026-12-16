@@ -1,0 +1,56 @@
+// The Android app's native side: splash, status bar, back button, network, sign-in links. Loaded only inside the app.
+import { App } from "@capacitor/app";
+import { SplashScreen } from "@capacitor/splash-screen";
+import { StatusBar, Style } from "@capacitor/status-bar";
+import { Network } from "@capacitor/network";
+import { handleBack } from "./back";
+import { useNet } from "./net";
+import { NATIVE_AUTH_CALLBACK } from "./platform";
+
+/** What the app screen does on a back press with no layer open: go back a screen (true) or nothing to go back to (false). */
+let navigateBack: () => boolean = () => false;
+export const setNavigateBack = (f: () => boolean) => { navigateBack = f; };
+
+/** Light or dark status bar icons to match the app's theme. */
+export async function themeStatusBar(dark: boolean) {
+  try {
+    await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
+    await StatusBar.setBackgroundColor({ color: dark ? "#151b26" : "#ffffff" });
+  } catch { /* edge-to-edge Android ignores the colour; the page draws behind the bar */ }
+}
+
+/** A sign-in link came back into the app (Google): finish signing in. */
+async function openUrl(url: string) {
+  if (!url.startsWith(NATIVE_AUTH_CALLBACK)) return;
+  const { finishNativeSignIn } = await import("./sync");
+  await finishNativeSignIn(url);
+}
+
+export async function startNative() {
+  document.documentElement.classList.add("native");
+  App.addListener("backButton", () => {
+    if (handleBack()) return;
+    if (navigateBack()) return;
+    void App.exitApp();
+  });
+  App.addListener("appUrlOpen", ({ url }) => void openUrl(url));
+  // Opened from a cold start by the sign-in link.
+  void App.getLaunchUrl().then((r) => { if (r?.url) void openUrl(r.url); }).catch(() => {});
+  // Back in the foreground: save anything waiting (lessons finished offline) and refresh offline lessons.
+  App.addListener("resume", () => window.dispatchEvent(new Event("barfi:resume")));
+  try {
+    const st = await Network.getStatus();
+    useNet.setState({ online: st.connected });
+    Network.addListener("networkStatusChange", (s) => {
+      const was = useNet.getState().online;
+      useNet.setState({ online: s.connected });
+      if (s.connected && !was) window.dispatchEvent(new Event("online"));
+      if (!s.connected && was) window.dispatchEvent(new Event("offline"));
+    });
+  } catch { /* keep navigator.onLine */ }
+}
+
+/** Hide the launch screen once the first screen has drawn (the web splash takes over for its short fade). */
+export function hideSplash() {
+  void SplashScreen.hide({ fadeOutDuration: 200 }).catch(() => {});
+}

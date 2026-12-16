@@ -30,8 +30,22 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Launch screen: shown at once while the app script loads, then faded out by src/main.tsx (see #splash below). -->
+  <style>
+    #splash { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #f7f9fc; color: #3c4454; font-family: system-ui, sans-serif; transition: opacity .28s ease-out; }
+    #splash .sp-logo { width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 10px 30px rgba(59, 120, 194, .28); animation: sp-pop .5s cubic-bezier(.2, .9, .3, 1.2) both; }
+    #splash .sp-foot { position: absolute; bottom: calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    #splash .sp-badge { height: 64px; width: auto; }
+    #splash .sp-made { font-size: 13px; letter-spacing: .01em; opacity: .85; direction: ltr; }
+    #splash.sp-hide { opacity: 0; pointer-events: none; }
+    @keyframes sp-pop { from { transform: scale(.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @media (prefers-color-scheme: dark) { #splash { background: #151b26; color: #e1e6ee; } }
+    @media (prefers-reduced-motion: reduce) { #splash, #splash .sp-logo { transition: none; animation: none; } }
+  </style>
 </head>
 <body>
+  <div id="splash" aria-hidden="true"><img class="sp-logo" src="%BASE_URL%img/icon-512.png" alt=""><div class="sp-foot"><img class="sp-badge" src="%BASE_URL%img/laal-badge.webp" alt=""><span class="sp-made">made with ❤️ by Laal Community</span></div></div>
   <!-- Shown until the app starts (and to crawlers that do not run JavaScript): links to the public legal pages,
        which Google's OAuth verification requires on the home page. React replaces it on first render. -->
   <div id="app"><footer class="legal-links static-legal" dir="ltr"><a href="%BASE_URL%privacy">Privacy Policy · پالیسی حریم خصوصی</a> · <a href="%BASE_URL%terms">Terms of Service · شرایط استفاده</a></footer></div>

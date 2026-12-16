@@ -27,6 +27,7 @@ import { ListenStep } from "../exercises/Listen";
 import { SpeakStep } from "../exercises/Speak";
 import { FlashStep } from "../exercises/Flash";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
+import { useBack } from "../lib/back";
 import type { Course } from "../content";
 import type { Lang } from "../content/schema";
 
@@ -99,6 +100,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [lostEnergy, setLostEnergy] = useState(0);
   const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
   const [quitting, setQuitting] = useState(false);
+  // Android back during a lesson: ask whether to quit; a second press keeps learning.
+  useBack(phase === "play", () => setQuitting((q) => !q));
   const [result, setResult] = useState<SessionResult | null>(null);
   const finished = useRef(false);
   const sessionId = useRef(newSessionId());
@@ -306,6 +309,7 @@ function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; l
 export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; onExit(): void; preview?: { configured: boolean } }) {
   const t = useT(), store = useStore();
   const toast = useToasts((s) => s.push);
+  useBack(!preview, onExit);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
   const configured = usePay((p) => p.configured);

@@ -65,6 +65,14 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
       const course: Course = { ...getOutline(id, lang), ...pack };
       cache.set(k, course);
       return course;
+    }, async (e) => {
+      // Offline with the lesson file missing from the cache: open the lessons saved for offline use (lib/offline).
+      const outline = getOutline(id, lang);
+      const saved = await import("../lib/offline").then((m) => m.offlineCourse(outline, id, lang)).catch(() => null);
+      if (!saved) throw e;
+      const stub: Lesson = { title: "", duration: "", lead: "", concept: [], sections: [], practice: [] };
+      const lessons = Object.fromEntries(outline.units.flatMap((u) => u.lessons).map((l) => [l, saved.lessons[l] ?? stub]));
+      return { ...saved, lessons }; // not cached: the full file loads next time the connection is back
     }).finally(() => pending.delete(k)));
   }
   return pending.get(k)!;

@@ -2,18 +2,31 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { loadEnv } from "vite";
+import legacy from "@vitejs/plugin-legacy";
 import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
+import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
+// `npm run build:android` (BARFI_ANDROID=1) builds the copy that ships inside the Android app: it must also run on old
+// Android WebViews (Capacitor 9 supports Chrome 60+), so it adds transpiled legacy chunks and lowers the CSS for them.
+const android = process.env.BARFI_ANDROID === "1";
+/** The oldest WebView the Android app supports (Capacitor 9: Android 8+, Chrome 60+). */
+const ANDROID_TARGETS = ["chrome >= 60", "android >= 60"];
 
 export default defineConfig(({ mode }) => ({
   base,
   plugins: [
     react(),
+    // Plain colour fallbacks in front of color-mix() for browsers and WebViews that do not know it (all builds).
+    cssFallbacks(),
+    // Android app only: transpiled + polyfilled chunks for WebViews without modern JavaScript (loaded only there).
+    android && legacy({ targets: ANDROID_TARGETS, modernTargets: ["chrome >= 64"], modernPolyfills: true }),
     // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     VitePWA({
+      // The Android app ships every file in the APK and registers no service worker.
+      disable: android,
       registerType: "autoUpdate",
       includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
       manifest: {
@@ -65,6 +78,8 @@ export default defineConfig(({ mode }) => ({
     }),
   ],
   // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
-  build: { chunkSizeWarningLimit: 500 },
+  // Android: the modern chunks go to WebViews that pass the legacy plugin's modern check (Chrome 64+), so they are
+  // lowered to ES2018 for those; older WebViews get the legacy chunks.
+  build: { chunkSizeWarningLimit: 500, ...(android ? { target: ["chrome64"], cssTarget: ["chrome60"] } : {}) },
   test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
 }));
