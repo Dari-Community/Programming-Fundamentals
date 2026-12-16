@@ -451,3 +451,7 @@ img { max-width: 100%; }
 .account-msg { font-weight: 800; margin: 0 !important; }
 .account-msg.ok { color: var(--green-d) !important; } .account-msg.bad { color: var(--red-d) !important; }
 .account-sheet .link-btn { font-size: .9rem; padding: .25rem; }
+/* Privacy Policy and Terms links (sign-in gate, welcome, account card; static copy in index.html until the app starts). */
+.legal-links { margin-top: 1rem; text-align: center; font-size: .8rem; color: var(--muted); }
+.legal-links a { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.legal-links a:hover { color: var(--blue); }
