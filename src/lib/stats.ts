@@ -39,3 +39,15 @@ export function achievementStats(s: SyncedProgress): AchStats {
     questsClaimed: s.questsClaimed ?? 0,
   };
 }
+
+/** Finished sections ("course:index", courses with more than one section) and finished courses, for feed posts. */
+export function feedMarks(completed: readonly string[], lang: Lang = "fa"): { sections: string[]; courses: CourseId[] } {
+  const sections: string[] = [], courses: CourseId[] = [];
+  for (const id of COURSE_IDS) {
+    const c = getOutline(id, lang);
+    const items = pathItems(c), isDone = doneChecker(items, completed);
+    if (c.sections.length > 1) c.sections.forEach((_, i) => { if (items.filter((it) => it.section === i).every((it) => isDone(it.id))) sections.push(`${id}:${i}`); });
+    if (items.length && items.every((it) => isDone(it.id))) courses.push(id);
+  }
+  return { sections, courses };
+}

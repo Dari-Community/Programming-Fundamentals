@@ -1,6 +1,6 @@
 // Cloud save: merge local and cloud progress on sign-in, then save every change (debounced) while online.
 import type { AuthError } from "@supabase/supabase-js";
-import { useStore, syncedOf, SYNCED_KEYS, weekXp, noPaid } from "../store";
+import { useStore, syncedOf, SYNCED_KEYS, weekXp, noPaid, streakNow } from "../store";
 import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
@@ -75,14 +75,15 @@ async function push() {
   const { error } = await sb.from("progress").upsert({ user_id: id, data: syncedOf(useStore.getState()), updated_at: new Date().toISOString() });
   if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus("error"); return schedule(RETRY_DELAY); }
   if (!dirty) setStatus("saved");
-  void pushLeague();
+  // The public profile first, then feed posts waiting on this device (both optional).
+  void pushLeague().finally(() => import("./social").then((m) => m.flushFeed()).catch(() => {}));
 }
 
 // Public profile and weekly XP for leagues: sent with the progress save, only when something they show changed.
 let leagueSig = "";
 async function pushLeague() {
   const s = useStore.getState();
-  const sig = JSON.stringify([weekXp(s), s.xp, s.profile?.name, s.profile?.avatar]);
+  const sig = JSON.stringify([weekXp(s), s.xp, s.profile?.name, s.profile?.avatar, streakNow(s)]);
   if (sig === leagueSig) return;
   try {
     const r = await pushGameData();
