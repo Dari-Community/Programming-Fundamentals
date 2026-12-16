@@ -199,6 +199,8 @@ button.stat:hover { background: var(--soft); }
 .answer-line.row { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
 .answer-line.solved { border-color: var(--green); }
 .answer-line.failed { border-color: var(--red); }
+/* The sentence to build (Dari or Pashto), right above the answer line of a word-order step. */
+.arrange-source { font-size: 1.35rem; font-weight: 900; line-height: 1.7; margin: 1rem 0 .25rem; text-align: start; }
 .listen-row { display: flex; gap: .6rem; }
 .say.slow { background: var(--card); color: var(--ink); border-color: var(--line); }
 .speak-zone { display: grid; justify-items: center; gap: .6rem; margin-top: 1rem; text-align: center; }
