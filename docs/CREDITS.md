@@ -3,31 +3,46 @@
 ## Sounds (`public/sfx/*.mp3`)
 
 All game sounds are original. They are synthesized from scratch by [`scripts/sfx/gen.py`](../scripts/sfx/gen.py)
-(numpy + ffmpeg): a rubab-like plucked string (Karplus-Strong), bells, marimba, a small brass section, a zirbaghali
-goblet drum (dum and tak) and a room reverb. No samples or third-party recordings are used, so they are covered by
-this repository's licence (see `LICENSE.md`). Run `python3 scripts/sfx/gen.py` to rebuild them.
+(numpy + ffmpeg). No samples or third-party recordings are used, so they are covered by this repository's licence
+(see `LICENSE.md`). Run `python3 scripts/sfx/gen.py` to rebuild them (then bump `SFX_VERSION` in `src/lib/sound.ts`).
 
-The interface sounds (`tap`, `select`, `tick`, `correct`, `wrong`) were redesigned in December 2026 after learner
-feedback that they sounded harsh on phones: they are now clean, soft, modern UI sounds made only of sine and soft
-triangle tones with a gentle attack, no reverb, saturation or noise, loudness-normalised with a -1 dBFS peak ceiling
-and encoded as 44.1 kHz mono MP3 at 128 kbps. `tap` is a ~30 ms muted click, `select` a gentle wooden pop, `tick` a
-faint high pop, `correct` a ~250 ms rising two-note chime and `wrong` a soft low two-note "bonk". Rebuild just these
-with `python3 scripts/sfx/gen.py tap select tick correct wrong`.
+**Sound set v3 (December 2026): the Barfi motif everywhere.** Learners found the earlier interface sounds tiny,
+harsh and forgettable on the iPhone speaker, so the whole set was rebuilt around one key, one motif and one voice:
 
-**The Barfi motif (sound identity).** Barfi's positive sounds share one signature: three notes rising
-**D5 - G5 - B5** (a fourth, then a major third), short-short-long, in a warm mallet voice (a marimba-like body with a
-faint kalimba tine overtone), over a soft rubab pluck mixed low, with a quick rubab grace note from a semitone below
-into the last note (A#5 - B5) as a small Afghan/Persian ornament. `tap`, `select` and `tick` are the same mallet as a
-soft pop; `correct` is the motif's first two notes; `combo1` … `combo4` play the motif and land on its octave, a step
-higher and fuller each tier (in D, E, G and A); `win` and `streak` are the whole motif as a fanfare. All original,
-synthesized in `scripts/sfx/gen.py` (no samples), loudness-normalised, no clipping, 44.1 kHz mono MP3 at 128 kbps.
+- **Key:** G major pentatonic (G A B D E).
+- **Motif:** **D5 → G5 → B5** rising (a fourth, then a major third: "ba-ar-FI"), short-short-long.
+- **Voice, the "Barfi chime":** a sine fundamental with a short FM mallet strike (harmonic 2:1, so warm, not clangy),
+  a quieter octave and twelfth that fade fast, and a soft low body an octave or two below in the 200–400 Hz range
+  that still carries on a phone speaker. 6 ms rounded attack, 150–400 ms decay, a release to exactly zero (no
+  clicks). A soft rubab pluck (Karplus-Strong) and a rubab grace note from a semitone below into the motif's last
+  note (A♯5 → B5) appear on the big moments as a small Afghan/Persian ornament.
+- **Mastering:** low-pass at about 3.6 kHz (no raw square or saw anywhere), a gentle stereo width from two short early
+  reflections (mono-safe), a light room only on the big moments, loudness-normalised per sound, -1 dBFS peak
+  ceiling, no saturation. 48 kHz (the iPhone hardware rate) stereo MP3, 128 kbps.
+
+| Sound | Built from |
+| --- | --- |
+| `tap` | one soft note, D5 over a D4 body |
+| `select` | the motif's middle note, G5 over G4 |
+| `tick` | a tiny, quiet B5 |
+| `correct` | the motif's first two notes, D5 → G5, with a faint octave sparkle |
+| `wrong` | a gentle falling minor third, G4 → E4 (the relative minor), darker and softer; not a buzzer |
+| `match` / `break` | a B5 + D6 dyad / the motif falling back down (B5 G5 D5) |
+| `combo1` … `combo4` | the motif landing on its octave, a step higher and fuller each tier (D, E, G, A) |
+| `win` | the full motif, slower, landing on D6 over a G chord, with the rubab grace note and a sparkle |
+| `streak` | the motif, answered a fourth higher, landing on G6 |
+| `goal`, `levelup`, `achievement` | the motif as an arpeggio; a pentatonic run into the motif in thirds; the motif in thirds |
+| `lose` | B4 A4 G4 E4, slow and gentle |
+| `energy`, `claim` | a quick pentatonic run up into a bright chime; a small B5 D6 G6 sparkle |
+
+In the app (`src/lib/sound.ts`) every sound goes through a master gain and a limiter, so overlapping sounds never clip.
 
 | File | Used for |
 | --- | --- |
 | `tap`, `select`, `tick` | button taps, choosing an answer, counting numbers |
 | `correct`, `wrong`, `match` | answers and matched pairs |
 | `combo1` … `combo4` | combo celebration at 5, 10, 15 and 20+ in a row |
-| `energy` | energy won by a combo (every 5 in a row) or a refill: an electric charge-up into a bell ding |
+| `energy` | energy won by a combo (every 5 in a row) or a refill |
 | `win`, `lose` | lesson complete fanfare, out of energy / failed exam |
 | `levelup`, `streak`, `achievement`, `goal`, `claim` | level up, streak milestone, achievement, daily goal, rewards |
 | `break` | a combo of 5 or more broke |
