@@ -83,7 +83,7 @@ barfi/
 │       │   └── units/<id>/      د هرې برخې بیاکتنه او ازموینه په دواړو ژبو
 │       └── en/                  د انګلیسي ژبې کورس (همدغه جوړښت)
 ├── public/img/                  انځورونه او آیکونونه
-├── supabase/migrations/         د progress، profiles او weekly_xp جدولونه له RLS سره
+├── supabase/migrations/         د progress، profiles، weekly_xp، تادیې او ملګرو (follows، feed_events، feed_reactions) جدولونه له RLS سره
 ├── api/teacher.ts               د استاد برفي لپاره د Vercel فنکشن (Gemini)
 └── src/
     ├── content/                 د منځپانګې بارول، Schema (Zod) او د منځپانګې ټسټ
@@ -111,7 +111,7 @@ barfi/
 ## په Supabase سره په وريځ کې ساتنه (د پروژې د ساتونکو لپاره)
 
 1. په [Supabase](https://supabase.com) کې یوه پروژه جوړه کړه.
-2. د `supabase/migrations/0001_progress.sql` او بیا د `0002_gamification.sql` منځپانګه د پروژې په SQL Editor کې وچلوه. لومړی فایل د `progress` جدول جوړوي او دویم یې د اونیزو لیګونو لپاره د `profiles` او `weekly_xp` جدولونه (ټول له RLS او اړینو لاسرسیو سره).
+2. د `supabase/migrations/0001_progress.sql` او بیا د `0002_gamification.sql` منځپانګه د پروژې په SQL Editor کې وچلوه. لومړی فایل د `progress` جدول جوړوي او دویم یې د اونیزو لیګونو لپاره د `profiles` او `weekly_xp` جدولونه (ټول له RLS او اړینو لاسرسیو سره). د تادیې لپاره `0003_payments.sql` او د خبرونو، تعقیب او مبارکۍ لپاره `0004_social.sql` هم په همدې ترتیب وچلوه.
 3. په Authentication → URL Configuration کې د سایټ پته (`Site URL`) او د بېرته ستنېدو پتې (`Redirect URLs`) ولیکه؛ د بېلګې په توګه `https://laal-community.github.io/barfi/` او د Vercel پته. د برېښنالیک د تایید او د پټنوم د بدلولو لینک `window.location.origin + BASE_URL` ته ستنېږي.
 4. دوه متغیرونه تنظیم کړه:
 

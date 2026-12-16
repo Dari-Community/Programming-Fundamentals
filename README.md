@@ -83,7 +83,7 @@ barfi/
 │       │   └── units/<id>/      مرور و آزمون هر بخش به دو زبان
 │       └── en/                  دورهٔ زبان انگلیسی (همان ساختار)
 ├── public/img/                  تصویرها و آیکن‌ها
-├── supabase/migrations/         جدول‌های progress، profiles و weekly_xp با RLS
+├── supabase/migrations/         جدول‌های progress، profiles، weekly_xp، پرداخت و بخش دوستان (follows، feed_events، feed_reactions) با RLS
 ├── api/teacher.ts               تابع Vercel برای استاد برفی (Gemini)
 └── src/
     ├── content/                 بارگذاری محتوا و Schema (Zod) و تست محتوا
@@ -111,7 +111,7 @@ barfi/
 ## ذخیرهٔ ابری با Supabase (برای نگه‌دارندگان)
 
 1. یک پروژه در [Supabase](https://supabase.com) بساز.
-2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم).
+2. محتوای `supabase/migrations/0001_progress.sql` و بعد `0002_gamification.sql` را در SQL Editor پروژه اجرا کن. اولی جدول `progress` را می‌سازد و دومی جدول‌های `profiles` و `weekly_xp` را برای لیگ‌های هفتگی (همه با RLS و دسترسی‌های لازم). برای پرداخت `0003_payments.sql` و برای تازه‌ها، دنبال کردن و تبریک `0004_social.sql` را هم به همین ترتیب اجرا کن.
 3. در Authentication → URL Configuration، نشانی سایت (`Site URL`) و نشانی‌های برگشت (`Redirect URLs`) را بگذار؛ مثلاً `https://laal-community.github.io/barfi/` و نشانی Vercel. پیوند تأیید ایمیل و تغییر رمز به `window.location.origin + BASE_URL` برمی‌گردد.
 4. دو متغیر را تنظیم کن:
 
