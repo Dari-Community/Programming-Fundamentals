@@ -8,3 +8,5 @@ interface ImportMetaEnv {
   /** Optional: origin of the payment functions when they are not on this site (e.g. the GitHub Pages mirror). */
   readonly VITE_PAY_URL?: string;
 }
+
+declare const __APP_VERSION__: string;

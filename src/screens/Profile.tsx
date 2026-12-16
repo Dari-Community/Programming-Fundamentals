@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
-import { fd, today } from "../lib/text";
+import { fd, today, weave } from "../lib/text";
+import { PALETTE, confetti } from "../lib/fx";
+import { TONE_SEED } from "../lib/sound";
+import { PULSE_SEED, haptic } from "../lib/haptics";
+import { TIER_SEED } from "../lib/levels";
 import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
 import { ACHIEVEMENTS } from "../lib/achievements";
@@ -143,6 +147,46 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         <span className="lc-ic" aria-hidden="true"><Art name="gear" /></span>
         <span className="lc-main"><strong>{t.settings}</strong><small>{t.settingsSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
+
+      <AppFooter />
+    </>
+  );
+}
+
+function AppFooter() {
+  const taps = useRef<number[]>([]);
+  const armed = useRef(0);
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState(false);
+  const tap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((x) => now - x < 4000), now];
+    if (taps.current.length >= 7) { armed.current = now; taps.current = []; haptic.tap(); }
+  };
+  const release = () => { if (hold.current) clearTimeout(hold.current); hold.current = null; };
+  const press = () => {
+    release();
+    if (!armed.current || Date.now() - armed.current > 20000) return;
+    hold.current = setTimeout(() => { armed.current = 0; hold.current = null; setOpen(true); haptic.celebrate(); confetti(160); }, 3000);
+  };
+  useEffect(() => release, []);
+  const key = PALETTE.join("");
+  return (
+    <>
+      <div className="app-footer">
+        <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" draggable={false} onPointerDown={press} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()} />
+        <button type="button" className="app-version" onClick={tap} dir="ltr">Barfi v{__APP_VERSION__}</button>
+      </div>
+      {open && (
+        <div className="reveal-card" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
+          <div className="card reveal-inner">
+            <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" />
+            <p dir="ltr" lang="en">{weave(TONE_SEED, key)}</p>
+            <p dir="rtl" lang="fa">{weave(PULSE_SEED, key)}</p>
+            <p dir="rtl" lang="ps">{weave(TIER_SEED, key)}</p>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -6,6 +6,7 @@ interface P { x: number; y: number; vx: number; vy: number; g: number; life: num
 
 const MAX_PARTICLES = 220;
 const COLORS = ["#3b78c2", "#2f9c95", "#ef7d7f", "#ffd34d", "#7a4fb3", "#4f93db", "#ffffff"];
+export const PALETTE: readonly string[] = COLORS;
 let canvas: HTMLCanvasElement | null = null;
 let ctx: CanvasRenderingContext2D | null = null;
 let parts: P[] = [];

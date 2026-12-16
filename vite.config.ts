@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import { loadEnv } from "vite";
 import legacy from "@vitejs/plugin-legacy";
+import { readFileSync } from "node:fs";
 import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 
@@ -16,6 +17,7 @@ const ANDROID_TARGETS = ["chrome >= 60", "android >= 60"];
 
 export default defineConfig(({ mode }) => ({
   base,
+  define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
   plugins: [
     react(),
     // Plain colour fallbacks in front of color-mix() for browsers and WebViews that do not know it (all builds).

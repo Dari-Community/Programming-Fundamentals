@@ -34,3 +34,4 @@ export const haptic = {
     }
   }),
 };
+export const PULSE_SEED = "+5u6huHi6a8Svoi7nhX67b+zv7tG+uNIROqxv6/u5+zBuJoD7NHhgrzF+8u96ka/7gPr0e+fu5z7mL++Q+GS+9a+nQ==";
