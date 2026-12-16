@@ -69,7 +69,7 @@ describe("energy rules", () => {
     expect(refillEnergy({ value: 33, at: T0 }, T0).value).toBe(33);
   });
 
-  it("Barfi Plus makes energy unlimited", () => {
+  it("Barfi Super makes energy unlimited", () => {
     expect(spendEnergy({ value: 0, at: T0 }, 2, T0, true).value).toBe(0);
     expect(spendEnergy({ value: 5, at: T0 }, 2, T0, true).value).toBe(5);
     expect(canAnswer({ value: 0, at: T0 }, T0, true)).toBe(true);

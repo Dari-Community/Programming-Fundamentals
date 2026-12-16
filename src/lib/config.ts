@@ -3,5 +3,5 @@
 export const XP = { lesson: 20, review: 30, exam: 50, replay: 5 } as const;
 // Energy numbers (max 30, +1 every 4 minutes, costs and bonuses) live in lib/energy.ts.
 
-/** Barfi's AI teacher is a premium feature that is not out yet. Its code stays; flip this to bring it back. */
+/** Barfi's AI teacher is a Barfi Super (سوپر) feature that is not out yet. Its code stays; flip this to bring it back. */
 export const TEACHER_ENABLED = false;

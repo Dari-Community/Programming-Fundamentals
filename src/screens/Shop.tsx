@@ -1,5 +1,5 @@
 // The shop: gems buy streak shields, energy refills, themes, character accessories and profile frames.
-// "Buy" (100 gems, Barfi Plus) uses real money through HesabPay and only appears when the server has checkout set up.
+// "Buy" (100 gems, Barfi Super) uses real money through HesabPay and only appears when the server has checkout set up.
 import { useEffect, useRef, useState } from "react";
 import { useStore, gemsOf, energyRefillsOf, avatarOf, plusOf, type Paid } from "../store";
 import { Icon, useT, Art } from "../components/ui";

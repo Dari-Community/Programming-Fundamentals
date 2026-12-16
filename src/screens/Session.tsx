@@ -89,7 +89,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [comboCount, setComboCount] = useState(0);
   const [broke, setBroke] = useState(0);
   const [blast, setBlast] = useState<Blast | null>(null);
-  // Energy lives in the store (it regenerates over time); practice sessions and Barfi Plus never spend it.
+  // Energy lives in the store (it regenerates over time); practice sessions and Barfi Super never spend it.
   const plus = useStore((s) => plusOf(s));
   // Read energy without a clock: the header counter ticks on its own (LiveEnergyCount), so the session and the
   // exercise on screen are not re-rendered every second.
@@ -302,7 +302,7 @@ function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; l
     <span key={plus ? "inf" : energy} className="energy-num">{plus ? "∞" : fd(energy)}</span></span>;
 }
 
-/** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Plus. */
+/** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Super. */
 export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; onExit(): void; preview?: { configured: boolean } }) {
   const t = useT(), store = useStore();
   const toast = useToasts((s) => s.push);

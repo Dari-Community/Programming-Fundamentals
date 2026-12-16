@@ -17,7 +17,7 @@ import type { RunKind } from "../lib/rewards";
 export interface SessionResult {
   kind: RunKind; passed: boolean; accuracy: number; secs: number;
   correct: number; wrong: number; answered: number;
-  /** Energy left after the run (null in practice), and whether Barfi Plus made it unlimited. */
+  /** Energy left after the run (null in practice), and whether Barfi Super made it unlimited. */
   energy: number | null; plus: boolean; maxCombo: number;
   summary: FinishSummary;
 }

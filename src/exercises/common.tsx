@@ -46,7 +46,7 @@ export function ContinueButton({ onClick, disabled, danger = false, label }: { o
   return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={onClick}>{label ?? t.continue}</button>;
 }
 
-/** Energy the last wrong answer cost (0 when none, e.g. practice or Barfi Plus), so the feedback can say why. */
+/** Energy the last wrong answer cost (0 when none, e.g. practice or Barfi Super), so the feedback can say why. */
 export const EnergyLost = createContext(0);
 
 export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok: boolean; message?: ReactNode; hint?: string; almost?: string; broke?: number; onNext(): void }) {

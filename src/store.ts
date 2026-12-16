@@ -83,7 +83,7 @@ interface Device {
   reminders: boolean;
   /** Ids of recently finished runs, so a finish can never be counted twice. */
   sessions: string[];
-  /** Paid gems and Barfi Plus, read from the server for the signed-in learner (never written by the app). */
+  /** Paid gems and Barfi Super, read from the server for the signed-in learner (never written by the app). */
   paid: Paid;
 }
 /** What the learner bought with real money, as the server recorded it. */
@@ -144,7 +144,7 @@ interface Actions {
   ensureQuests(): void;
   claimQuest(id: string): { xp: number; gems: number } | null;
   buy(id: string): BuyProblem | null;
-  /** Spend energy for an answer (nothing with Barfi Plus); returns the energy left. */
+  /** Spend energy for an answer (nothing with Barfi Super); returns the energy left. */
   spendEnergy(cost: number): number;
   /** Add energy (combo reward up to ENERGY_BONUS_CAP by default). */
   gainEnergy(n: number, cap?: number): number;
@@ -213,7 +213,7 @@ export const progressStorage: StateStorage = {
 /** Gems to spend: earned in the app, plus gems bought (as the server recorded them), minus spent. */
 export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid }) => Math.max(0, (s.gems?.earned ?? 0) + (s.paid?.gems ?? 0) - (s.gems?.spent ?? 0));
 export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Math.max(0, (s.energyRefills?.bought ?? 0) - (s.energyRefills?.used ?? 0));
-/** True while Barfi Plus (unlimited energy) is active for this learner. */
+/** True while Barfi Super (unlimited energy) is active for this learner. */
 export const plusOf = (s: { paid?: Paid }, now = Date.now()) => plusActive(s.paid?.plusUntil, now);
 /** Energy right now (after regeneration). */
 export const energyOf = (s: Pick<SyncedProgress, "energy">, now = Date.now()) => energyAt(s.energy, now).value;

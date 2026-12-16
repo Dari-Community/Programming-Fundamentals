@@ -139,9 +139,9 @@ All rules are pure functions in `src/lib/energy.ts` (tests: `src/lib/energy.test
 | Cost | Each answered exercise costs 1; a wrong answer costs 2 in all. Match-the-pairs charges only mistakes (1 per wrong match), so a pairs step is not 5× the price of a question. Flashcards, intro/concept/try-it steps and skipped speaking steps are free. |
 | Combo | Every 5 right in a row gives +1, even above full, up to 35 (`ENERGY_BONUS_CAP`). Nothing regenerates above 30. |
 | Finishing | A passed lesson / review / exam gives +1; a perfect one +2 more (never above 30). Practice gives none. |
-| Out of energy | The session pauses before the next exercise (nothing is lost). The screen shows a live countdown to the next point and to full, a stored energy refill if the learner has one, "refill for 40 gems" otherwise, and Barfi Plus when checkout is configured. When a point comes back, "Continue" appears. A match/order step interrupted by 0 energy starts again. |
+| Out of energy | The session pauses before the next exercise (nothing is lost). The screen shows a live countdown to the next point and to full, a stored energy refill if the learner has one, "refill for 40 gems" otherwise, and Barfi Super when checkout is configured. When a point comes back, "Continue" appears. A match/order step interrupted by 0 energy starts again. |
 | Practice hub | Free: never spends energy. |
-| Barfi Plus | Unlimited energy while `plus_until` is in the future (shown as ∞). |
+| Barfi Super | Unlimited energy while `plus_until` is in the future (shown as ∞). |
 
 Migration: saves from before energy (store version < 3) and cloud copies with `heartRefills` keep their unused
 refills as energy refills (`migrateHearts` in `store.ts`, `parseProgress` in `lib/progress.ts`) and start with
@@ -156,7 +156,7 @@ Two products, paid through HesabPay's hosted checkout (https://docs.hesab.com):
 | Product | Price | What it gives |
 |---|---|---|
 | 100 gems (`gems100`) | 60 AFN | 100 gems, added on the server (`entitlements.paid_gems`) |
-| Barfi Plus (`plus30`) | 50 AFN | Unlimited energy for 30 days from payment (added on top of a running period). No automatic renewal: the learner buys again when they want. |
+| Barfi Super (`plus30`) | 50 AFN | Unlimited energy for 30 days from payment (added on top of a running period). No automatic renewal: the learner buys again when they want. |
 
 Barfi has no ads, so nothing is promised about ads.
 

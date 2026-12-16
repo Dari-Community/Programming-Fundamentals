@@ -7,7 +7,7 @@ import { solvablePairs } from "../lib/exercises";
 
 export function PairsStep({ title, kicker, pairs: given, done: doneText, ltrLeft, frame, onAnswer, onNext, energy, outOfEnergy }: StepProps & {
   title: string; kicker?: string; pairs: [string, string][]; done?: string; ltrLeft?: boolean;
-  /** Energy left (Infinity with Barfi Plus or in practice); at 0 the session pauses on the out-of-energy screen. */
+  /** Energy left (Infinity with Barfi Super or in practice); at 0 the session pauses on the out-of-energy screen. */
   energy: number; outOfEnergy(): void;
 }) {
   const t = useT();

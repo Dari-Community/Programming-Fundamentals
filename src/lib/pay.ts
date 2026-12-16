@@ -1,4 +1,4 @@
-// Buying with real money (HesabPay): 100 gems for 60 AFN, Barfi Plus (unlimited energy for 30 days) for 50 AFN.
+// Buying with real money (HesabPay): 100 gems for 60 AFN, Barfi Super (unlimited energy for 30 days) for 50 AFN.
 // The server (api/pay/*) creates the checkout and, after HesabPay's verified webhook, records the purchase.
 // This file only asks whether checkout is set up, starts it, and reads back what the server recorded.
 import { create } from "zustand";

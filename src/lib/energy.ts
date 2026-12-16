@@ -6,7 +6,7 @@
 //   It is worked out from timestamps, so it refills while the app is closed or offline.
 // - Combos (every 5 right in a row) give +1, even above full, up to ENERGY_BONUS_CAP (35).
 // - Finishing a lesson, review or exam gives a small bonus (never above full).
-// - Barfi Plus: energy is unlimited while it lasts; nothing is spent.
+// - Barfi Super: energy is unlimited while it lasts; nothing is spent.
 
 /** Full energy. */
 export const MAX_ENERGY = 30;

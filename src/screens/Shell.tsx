@@ -138,7 +138,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
   );
 }
 
-/** Energy in the top bar: the number (∞ with Barfi Plus), and when below full, the time to the next point. */
+/** Energy in the top bar: the number (∞ with Barfi Super), and when below full, the time to the next point. */
 function EnergyStat({ go }: { go(v: View): void }) {
   const t = useT();
   const stored = useStore((s) => s.energy);

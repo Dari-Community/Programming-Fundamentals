@@ -76,7 +76,7 @@ export const PRIVACY: LegalDoc = {
           "Learning progress: completed lessons, XP, levels, daily XP, streaks and streak freezes, mistakes saved for review, quests, achievements, gems and shop items, and app settings (such as sound, theme and reminders). This is stored on your device and saved to your account as one record so it follows you across devices.",
           "Leagues and public profile: your display name, avatar, level, total XP, weekly XP and league are shown to other signed-in learners on the leaderboard.",
           "Social features (being added in an upcoming version): an optional @username, your current streak and the date you joined on your public profile; the learners you follow; achievement posts created automatically from your progress (for example streak milestones, levels, completed sections and courses, achievements and league results); and the congratulation reactions you give. These are visible to other signed-in learners.",
-          "Purchases (only where buying is available): when you buy gems or Barfi Plus we record the product, the amount in afghanis, the payment status, the payment session and transaction IDs from our payment provider HesabPay, and the time. Your email address is sent to HesabPay with the checkout. We never receive or store your card, bank or wallet details.",
+          "Purchases (only where buying is available): when you buy gems or Barfi Super we record the product, the amount in afghanis, the payment status, the payment session and transaction IDs from our payment provider HesabPay, and the time. Your email address is sent to HesabPay with the checkout. We never receive or store your card, bank or wallet details.",
           "Technical information: like any website, our hosting and database providers (Vercel and Supabase) process your IP address, browser and device type, and request logs, so they can deliver the service and keep it secure.",
         ],
         after: [
@@ -200,7 +200,7 @@ export const PRIVACY: LegalDoc = {
           "پیشرفت درسی: درس‌های تمام‌شده، XP، سطح، XP روزانه، زنجیره و محافظ زنجیره، اشتباه‌های ذخیره‌شده برای مرور، مأموریت‌ها، دست‌آوردها، الماس و اجناس فروشگاه، و تنظیمات اپ (مانند صدا، رنگ و یادآوری). این معلومات روی دستگاه شما نگه داشته می‌شود و به عنوان یک ریکارد در حساب شما ذخیره می‌شود تا در همهٔ دستگاه‌ها همراهتان باشد.",
           "لیگ‌ها و پروفایل عمومی: نام، اواتار، سطح، مجموع XP، XP هفته‌وار و لیگ شما در جدول رده‌بندی به دیگر یادگیرندگان واردشده نشان داده می‌شود.",
           "ویژگی‌های اجتماعی (که در نسخهٔ آینده اضافه می‌شود): نام کاربری اختیاری (@username)، زنجیرهٔ فعلی و تاریخ پیوستن شما در پروفایل عمومی؛ کسانی که دنبال می‌کنید؛ پست‌های دست‌آورد که خودکار از پیشرفت شما ساخته می‌شوند (مانند رسیدن به زنجیرهٔ مهم، سطح جدید، تمام کردن بخش و کورس، دست‌آوردها و نتیجهٔ لیگ)؛ و واکنش‌های تبریکی که می‌دهید. این‌ها برای دیگر یادگیرندگان واردشده قابل دیدن است.",
-          "خریدها (فقط جایی که خرید فعال باشد): وقتی الماس یا «برفی پلاس» می‌خرید، محصول، مبلغ به افغانی، وضعیت پرداخت، شناسه‌های جلسه و تراکنش از فراهم‌کنندهٔ پرداخت ما HesabPay و زمان آن را ثبت می‌کنیم. آدرس ایمیل شما همراه پرداخت به HesabPay فرستاده می‌شود. ما هرگز معلومات کارت، بانک یا کیف پول شما را دریافت یا ذخیره نمی‌کنیم.",
+          "خریدها (فقط جایی که خرید فعال باشد): وقتی الماس یا «سوپر برفی» می‌خرید، محصول، مبلغ به افغانی، وضعیت پرداخت، شناسه‌های جلسه و تراکنش از فراهم‌کنندهٔ پرداخت ما HesabPay و زمان آن را ثبت می‌کنیم. آدرس ایمیل شما همراه پرداخت به HesabPay فرستاده می‌شود. ما هرگز معلومات کارت، بانک یا کیف پول شما را دریافت یا ذخیره نمی‌کنیم.",
           "معلومات تخنیکی: مانند هر ویب‌سایت، فراهم‌کنندگان میزبانی و دیتابیس ما (Vercel و Supabase) آدرس IP، نوع مرورگر و دستگاه و لاگ‌های درخواست را پردازش می‌کنند تا خدمت را برسانند و امن نگه دارند.",
         ],
         after: [
@@ -322,7 +322,7 @@ export const PRIVACY: LegalDoc = {
           "د زده‌کړې پرمختګ: بشپړ شوي لوستونه، XP، کچې، ورځنی XP، لړۍ او د لړۍ ساتونکي، د بیاکتنې لپاره ساتل شوې تېروتنې، ماموریتونه، لاسته راوړنې، الماسونه او د هټۍ توکي، او د اپ امستنې (لکه غږ، رنګ او یادونې). دا معلومات ستاسو په وسیله کې ساتل کېږي او ستاسو په حساب کې د یوه ریکارډ په توګه خوندي کېږي څو په ټولو وسیلو کې درسره وي.",
           "لیګونه او عامه پروفایل: ستاسو نوم، اواتار، کچه، ټول XP، اونیز XP او لیګ د درجه‌بندۍ په جدول کې نورو ننوتو زده‌کوونکو ته ښودل کېږي.",
           "ټولنیز ځانګړتیاوې (چې په راتلونکې نسخه کې ورزیاتېږي): اختیاري کارن‌نوم (@username)، اوسنۍ لړۍ او په عامه پروفایل کې د یوځای کېدو نېټه؛ هغه کسان چې تاسو یې تعقیبوئ؛ د لاسته راوړنو پوسټونه چې ستاسو له پرمختګ څخه په خپله جوړېږي (لکه د لړۍ مهمې پړاوونه، نوې کچې، د برخو او کورسونو بشپړول، لاسته راوړنې او د لیګ پایلې)؛ او هغه مبارکۍ غبرګونونه چې تاسو یې ورکوئ. دا نورو ننوتو زده‌کوونکو ته ښکاري.",
-          "پېرودنې (یوازې چېرې چې پېرل فعال وي): کله چې الماس یا «برفي پلس» پېرئ، موږ محصول، په افغانیو کې اندازه، د تادیې حالت، زموږ د تادیې چمتو کوونکي HesabPay د غونډې او راکړې ورکړې پېژندنې او وخت ثبتوو. ستاسو برېښنالیک له تادیې سره HesabPay ته لېږل کېږي. موږ هېڅکله ستاسو د کارت، بانک یا بټوې معلومات نه ترلاسه کوو او نه یې ساتو.",
+          "پېرودنې (یوازې چېرې چې پېرل فعال وي): کله چې الماس یا «سوپر برفي» پېرئ، موږ محصول، په افغانیو کې اندازه، د تادیې حالت، زموږ د تادیې چمتو کوونکي HesabPay د غونډې او راکړې ورکړې پېژندنې او وخت ثبتوو. ستاسو برېښنالیک له تادیې سره HesabPay ته لېږل کېږي. موږ هېڅکله ستاسو د کارت، بانک یا بټوې معلومات نه ترلاسه کوو او نه یې ساتو.",
           "تخنیکي معلومات: د هرې وېبپاڼې په څېر، زموږ د کوربه‌توب او ډیټابېس چمتو کوونکي (Vercel او Supabase) ستاسو IP پته، د براوزر او وسیلې ډول او د غوښتنو لاګونه پروسس کوي، څو خدمت ورسوي او خوندي یې وساتي.",
         ],
         after: [
@@ -473,8 +473,8 @@ export const TERMS: LegalDoc = {
       {
         heading: "6. Purchases",
         list: [
-          "Where buying is available, you can buy gems or Barfi Plus with afghanis through our payment provider, HesabPay. Prices are shown before you pay. HesabPay's own terms also apply to the payment.",
-          "Barfi Plus gives unlimited energy for 30 days from purchase (added to any time still left) and does not renew automatically.",
+          "Where buying is available, you can buy gems or Barfi Super with afghanis through our payment provider, HesabPay. Prices are shown before you pay. HesabPay's own terms also apply to the payment.",
+          "Barfi Super gives unlimited energy for 30 days from purchase (added to any time still left) and does not renew automatically.",
           "Gems and other in-app items are a license to use them inside Barfi. They have no cash value, cannot be exchanged for money and cannot be transferred to another account.",
           `If a payment fails, is charged twice, or you did not receive what you paid for, write to ${CONTACT_EMAIL} and we will fix it or refund you. Other refunds are given where the law requires them.`,
         ],
@@ -569,8 +569,8 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. خریدها",
         list: [
-          "جایی که خرید فعال باشد، می‌توانید الماس یا «برفی پلاس» را با افغانی از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay، بخرید. قیمت‌ها پیش از پرداخت نشان داده می‌شوند. شرایط خود HesabPay نیز بر پرداخت اعمال می‌شود.",
-          "«برفی پلاس» از زمان خرید برای ۳۰ روز انرژی نامحدود می‌دهد (به زمان باقی‌مانده اضافه می‌شود) و خودکار تمدید نمی‌شود.",
+          "جایی که خرید فعال باشد، می‌توانید الماس یا «سوپر برفی» را با افغانی از طریق فراهم‌کنندهٔ پرداخت ما، HesabPay، بخرید. قیمت‌ها پیش از پرداخت نشان داده می‌شوند. شرایط خود HesabPay نیز بر پرداخت اعمال می‌شود.",
+          "«سوپر برفی» از زمان خرید برای ۳۰ روز انرژی نامحدود می‌دهد (به زمان باقی‌مانده اضافه می‌شود) و خودکار تمدید نمی‌شود.",
           "الماس و دیگر اجناس داخل اپ فقط اجازهٔ استفاده در داخل برفی است. ارزش نقدی ندارند، با پول تبادله نمی‌شوند و به حساب دیگر منتقل نمی‌شوند.",
           `اگر پرداختی ناکام شد، دو بار کسر شد یا آنچه را پرداخته‌اید نگرفتید، به ${CONTACT_EMAIL} بنویسید تا مشکل را حل کنیم یا پول را برگردانیم. دیگر بازپرداخت‌ها جایی انجام می‌شود که قانون بخواهد.`,
         ],
@@ -653,8 +653,8 @@ export const TERMS: LegalDoc = {
       {
         heading: "۶. پېرودنې",
         list: [
-          "چېرې چې پېرل فعال وي، کولی شئ الماس یا «برفي پلس» په افغانیو زموږ د تادیې چمتو کوونکي HesabPay له لارې وپېرئ. بیې له تادیې مخکې ښودل کېږي. د HesabPay خپل شرطونه هم په تادیه پلي کېږي.",
-          "«برفي پلس» د پېرلو له وخته ۳۰ ورځې نامحدوده انرژي درکوي (پاتې وخت ته ورزیاتېږي) او په خپله نه نوي کېږي.",
+          "چېرې چې پېرل فعال وي، کولی شئ الماس یا «سوپر برفي» په افغانیو زموږ د تادیې چمتو کوونکي HesabPay له لارې وپېرئ. بیې له تادیې مخکې ښودل کېږي. د HesabPay خپل شرطونه هم په تادیه پلي کېږي.",
+          "«سوپر برفي» د پېرلو له وخته ۳۰ ورځې نامحدوده انرژي درکوي (پاتې وخت ته ورزیاتېږي) او په خپله نه نوي کېږي.",
           "الماس او د اپ نور توکي یوازې په برفي کې د کارونې اجازه ده. نغدي ارزښت نه لري، په پیسو نه بدلېږي او بل حساب ته نه لېږدول کېږي.",
           `که تادیه ناکامه شوه، دوه ځله وکټل شوه یا هغه څه مو ترلاسه نه کړل چې پیسې مو ورکړې، ${CONTACT_EMAIL} ته ولیکئ څو ستونزه حل کړو یا پیسې بېرته درکړو. نور بېرته ورکړې هلته کېږي چې قانون یې وغواړي.`,
         ],
