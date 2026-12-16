@@ -15,7 +15,9 @@ import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, fitQuests
 import { achievementById, newlyUnlocked } from "./lib/achievements";
 import { recordInDeck, type Deck } from "./lib/srs";
 import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
-import { achievementStats } from "./lib/stats";
+import { achievementStats, feedMarks } from "./lib/stats";
+import { feedEvents, type FeedSnapshot } from "./lib/feed";
+import { useSocial } from "./lib/socialStore";
 
 export { XP, MAX_ENERGY };
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
@@ -251,7 +253,19 @@ function withCourse<T extends { course?: unknown }>(s: T): T {
   return (s.course as string) === "dsa" ? { ...s, course: "code" } : s;
 }
 
+/** What the feed compares before and after a moment (see lib/feed). */
+export function feedSnapshot(s: SyncedProgress, d = today()): FeedSnapshot {
+  return { streak: streakOn(s.streak, s.freezes ?? 0, d), level: levelOf(s.xp ?? 0).level, xp: s.xp ?? 0, achievements: s.achievements ?? [], ...feedMarks(s.completed ?? [], s.language ?? "fa") };
+}
+
 export const useStore = create<Progress & Actions>()(persist((set, get) => {
+  /** Queue the feed posts a moment earned (sent to the server by lib/social when signed in). Never breaks a run. */
+  const post = (before: FeedSnapshot) => {
+    try {
+      const d = today();
+      useSocial.getState().record(feedEvents(before, feedSnapshot(get(), d), d));
+    } catch { /* the feed is optional */ }
+  };
   /** Grant achievements whose conditions hold now. */
   const unlock = (silent: boolean): string[] => {
     const s = get();
@@ -306,6 +320,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       if ((s0.sessions ?? []).includes(r.sessionId)) {
         return { duplicate: true, rewards: empty, goalHit: false, usedFreeze: false, levelBefore: lvl0, levelAfter: lvl0, streakBefore: st0, streakAfter: st0, streakMilestone: null, milestoneGems: 0, energyBonus: 0, achievements: [], questsReady: [], firstTime: false };
       }
+      const feedBefore = feedSnapshot(s0, d);
       get().ensureQuests();
       const s = get();
       const daily = dailyOf(s, d), weekly = weeklyOf(s, d);
@@ -357,6 +372,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         ...touch(),
       });
       const achievements = unlock(false);
+      post(feedBefore);
       const s2 = get();
       return {
         duplicate: false, rewards, goalHit, usedFreeze, levelBefore: lvl0, levelAfter: levelOf(s2.xp).level, streakBefore: st0, streakAfter: st1,
@@ -398,6 +414,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const counters = isDaily ? dailyCounters(s, d) : weeklyCounters(s, d);
       if (!canClaim(id, scope.quests, counters, scope.claimed)) return null;
       const claimed = [...scope.claimed, id];
+      const feedBefore = feedSnapshot(s, d);
       set({
         ...(isDaily ? { daily: { ...(scope as Daily), claimed } } : { weekly: { ...(scope as Weekly), claimed } }),
         gems: { ...s.gems, earned: s.gems.earned + q.gems },
@@ -406,6 +423,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         ...touch(),
       });
       unlock(false);
+      post(feedBefore);
       return { xp: q.xp, gems: q.gems };
     },
     buy(id) {

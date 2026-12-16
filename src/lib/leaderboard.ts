@@ -2,11 +2,13 @@
 // Tables and policies: supabase/migrations/0002_gamification.sql. Only real signed-in learners appear; nothing is simulated.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getSupabase, useCloud } from "./supabase";
-import { useStore, weekXp } from "../store";
+import { useStore, weekXp, streakNow } from "../store";
 import { levelOf } from "./levels";
 import { addDays, today, weekStart } from "./text";
 import { clampWeeklyXp, isLeague, nextLeague, rankRows, type League } from "./league";
 import type { AvatarConfig } from "../components/Avatar";
+import { leagueEvents } from "./feed";
+import { useSocial } from "./socialStore";
 
 export interface LeagueRow { user_id: string; xp: number; rank: number; name: string; avatar: AvatarConfig | null; level: number; me: boolean }
 export type LeagueResult =
@@ -17,15 +19,17 @@ const SENT_KEY = (week: string) => `barfi-weekly-sent:${week}`;
 const lastSent = (week: string) => Number(localStorage.getItem(SENT_KEY(week))) || 0;
 const missingTable = (e: { code?: string; message?: string } | null) => !!e && (e.code === "42P01" || e.code === "PGRST205" || /does not exist|schema cache/i.test(e.message ?? ""));
 
-/** The league for a new week, from how the learner finished last week. */
-async function leagueForNewWeek(sb: SupabaseClient, userId: string, week: string): Promise<League> {
+type LastWeek = { league: League; rank: number; size: number; xp: number; week: string };
+/** The league for a new week, from how the learner finished last week (also returned, for the feed). */
+async function leagueForNewWeek(sb: SupabaseClient, userId: string, week: string): Promise<{ league: League; last: LastWeek | null }> {
   const prev = addDays(week, -7);
   const { data: mine } = await sb.from("weekly_xp").select("league, xp").eq("user_id", userId).eq("week_start", prev).maybeSingle();
-  if (!mine || !isLeague(mine.league)) return "bronze";
+  if (!mine || !isLeague(mine.league)) return { league: "bronze", last: null };
   const { data: table } = await sb.from("weekly_xp").select("user_id, xp").eq("week_start", prev).eq("league", mine.league).limit(500);
   const ranked = rankRows((table ?? []) as { user_id: string; xp: number }[]);
   const me = ranked.find((r) => r.user_id === userId);
-  return nextLeague(mine.league, me?.rank ?? ranked.length, Math.max(1, ranked.length), mine.xp ?? 0);
+  const last: LastWeek = { league: mine.league, rank: me?.rank ?? ranked.length, size: Math.max(1, ranked.length), xp: mine.xp ?? 0, week: prev };
+  return { league: nextLeague(last.league, last.rank, last.size, last.xp), last };
 }
 
 /** Save the public profile and this week's XP (clamped). Called after cloud save and when the league opens. */
@@ -40,11 +44,20 @@ export async function pushGameData(): Promise<{ ok: boolean; league?: League; no
     id: user.id, display_name: (s.profile?.name ?? "").trim().slice(0, 40) || "Barfi learner",
     avatar: s.profile?.avatar ?? null, level: levelOf(s.xp).level, total_xp: Math.min(10_000_000, Math.max(0, Math.floor(s.xp))), updated_at: new Date().toISOString(),
   };
-  const p = await sb.from("profiles").upsert(profile);
+  // The streak is a public profile field since 0004_social.sql; without that migration the profile is saved without it.
+  let p = await sb.from("profiles").upsert({ ...profile, streak: Math.min(100_000, streakNow(s)) });
+  if (p.error && /streak/.test(p.error.message ?? "")) p = await sb.from("profiles").upsert(profile);
   if (p.error) return { ok: false, notReady: missingTable(p.error) };
   const { data: row, error } = await sb.from("weekly_xp").select("league, xp").eq("user_id", user.id).eq("week_start", week).maybeSingle();
   if (error) return { ok: false, notReady: missingTable(error) };
-  const league: League = row && isLeague(row.league) ? row.league : await leagueForNewWeek(sb, user.id, week);
+  let league: League;
+  if (row && isLeague(row.league)) league = row.league;
+  else {
+    const fresh = await leagueForNewWeek(sb, user.id, week);
+    league = fresh.league;
+    // A new week: post last week's top-3 finish and a promotion to the feed (once each, by key).
+    try { useSocial.getState().record(leagueEvents(fresh.last, league, week)); } catch { /* the feed is optional */ }
+  }
   const value = Math.max(xp, row?.xp ?? 0);
   const w = await sb.from("weekly_xp").upsert({ user_id: user.id, week_start: week, xp: value, league, updated_at: new Date().toISOString() }, { onConflict: "user_id,week_start" });
   if (w.error) return { ok: false, notReady: missingTable(w.error) };

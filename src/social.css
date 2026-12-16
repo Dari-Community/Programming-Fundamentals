@@ -1,0 +1,141 @@
+/* ---------- social: feed, congratulations, following ---------- */
+
+/* Six tabs on a phone: every tab gets an equal share and labels stay on one line. */
+.bottomnav .nav-btn { position: relative; flex: 1 1 0; min-width: 0; padding: .35rem .2rem; }
+.bottomnav .nav-btn span:not(.icon) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-btn { position: relative; }
+.nav-count {
+  position: absolute; top: -4px; inset-inline-end: 10%; min-width: 1.25rem; height: 1.25rem; padding: 0 .3rem;
+  display: grid; place-items: center; border-radius: 999px; background: var(--red); color: #fff;
+  font-style: normal; font-size: .7rem; font-weight: 900; line-height: 1; box-shadow: 0 0 0 2px var(--card); animation: pop-in .3s ease-out;
+}
+.sidenav .nav-count { position: static; margin-inline-start: auto; box-shadow: none; }
+
+.feed-head { text-align: center; }
+.congrats-banner {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .5rem 0 0; padding: .6rem 1rem;
+  border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 14%, var(--card)); color: var(--gold-d); font-weight: 900; animation: pop-in .35s ease-out;
+}
+.congrats-banner span { font-size: 1.3rem; }
+.find-link { margin-top: .75rem; }
+
+.feed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin: 1rem 0 .75rem; padding: .3rem; border: 2px solid var(--line); border-radius: var(--radius); background: var(--soft); }
+.feed-tab {
+  border: 2px solid transparent; border-radius: 12px; background: none; padding: .55rem .4rem; font: inherit; font-weight: 800; font-size: .92rem;
+  color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.feed-tab.active { background: var(--card); color: var(--blue-d); border-color: var(--line); border-bottom-width: 4px; }
+.feed-tab:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 2px; }
+.feed-list { display: grid; gap: .75rem; }
+.feed-list > .btn { justify-self: center; }
+
+/* A post */
+.feed-card { display: grid; gap: .7rem; border-bottom-width: 4px; animation: rise-in .35s ease-out backwards; animation-delay: var(--d, 0ms); }
+.fc-head { display: flex; align-items: center; gap: .7rem; }
+.fc-avatar { border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; line-height: 0; }
+.fc-avatar:disabled { cursor: default; }
+.fc-avatar .lt-avatar-ph { width: 44px; height: 44px; }
+.fc-meta { display: grid; min-width: 0; }
+.fc-name { border: 0; background: none; padding: 0; font: inherit; font-weight: 900; color: var(--ink); text-align: start; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+strong.fc-name { cursor: default; }
+.fc-meta small { color: var(--muted); font-weight: 700; font-size: .8rem; }
+.fc-body { display: flex; align-items: center; gap: .9rem; padding: .7rem .8rem; border-radius: 14px; background: var(--soft); }
+.fc-art { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--card); border: 2px solid var(--line); }
+.fc-art .art { width: 36px; height: 36px; vertical-align: middle; }
+.fc-headline { margin: 0; font-weight: 800; line-height: 1.8; }
+.feed-card.highlight .fc-body { flex-direction: column; text-align: center; padding: 1rem; background: linear-gradient(160deg, color-mix(in srgb, var(--gold) 14%, var(--card)), var(--soft)); }
+.feed-card.highlight .fc-art { width: 84px; height: 84px; border-radius: 50%; animation: pop-in .4s ease-out backwards; animation-delay: calc(var(--d, 0ms) + 120ms); }
+.feed-card.highlight .fc-art .art { width: 58px; height: 58px; }
+.feed-card.highlight .fc-headline { font-size: 1.08rem; }
+.fk-streak .fc-art { border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); }
+.fk-course .fc-art, .fk-section .fc-art { border-color: color-mix(in srgb, var(--gold) 45%, var(--line)); }
+.fk-league-up .fc-art, .fk-league-top .fc-art { border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+
+/* The congratulations bar */
+.fc-bar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 2.4rem; }
+.fc-count { display: inline-flex; align-items: center; gap: .4rem; border: 0; background: none; padding: .2rem; font: inherit; font-size: .85rem; font-weight: 800; color: var(--muted); cursor: pointer; }
+.fc-count:disabled { cursor: default; }
+.fc-count:not(:disabled):hover span:last-child { text-decoration: underline; }
+.fc-emojis { display: inline-flex; }
+.fc-emojis span { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--card); border: 2px solid var(--line); font-size: .85rem; margin-inline-end: -.45rem; }
+.fc-emojis span:last-child { margin-inline-end: 0; }
+.fc-react { position: relative; margin-inline-start: auto; }
+.fc-congrats { min-height: 40px; gap: .35rem; }
+.fc-congrats.on { --c: color-mix(in srgb, var(--gold) 16%, var(--card)); --s: var(--gold); --t: var(--gold-d); }
+.fc-emoji { font-size: 1.1rem; line-height: 1; }
+.fc-picker {
+  position: absolute; bottom: calc(100% + .5rem); inset-inline-end: 0; z-index: 10; display: flex; gap: .2rem; padding: .35rem;
+  background: var(--card); border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.14); animation: pop-in .18s ease-out;
+}
+.fc-picker button {
+  width: 2.6rem; height: 2.6rem; display: grid; place-items: center; border: 2px solid transparent; border-radius: 50%; background: none;
+  font-size: 1.45rem; line-height: 1; cursor: pointer; transition: transform .12s; animation: pop-in .25s ease-out backwards; animation-delay: var(--d, 0ms);
+}
+.fc-picker button:hover, .fc-picker button:focus-visible { transform: scale(1.22) translateY(-3px); outline: none; background: var(--soft); }
+.fc-picker button.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.fc-picker .fc-undo { font-size: 1rem; color: var(--muted); }
+.fc-picker .fc-undo .icon { width: 1rem; height: 1rem; }
+
+/* Learners */
+.learner-list { list-style: none; margin: 0; padding: .4rem; display: grid; gap: .2rem; }
+.modal-card .learner-list { padding: 0; text-align: start; max-height: 60vh; overflow-y: auto; }
+.learner-item { display: flex; align-items: center; gap: .6rem; padding: .45rem .5rem; border-radius: 14px; animation: rise-in .3s ease-out backwards; animation-delay: var(--d, 0ms); }
+.li-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.li-text { display: grid; min-width: 0; }
+.li-text strong { font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.li-text small { color: var(--muted); font-weight: 700; font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friend-tag { display: inline-block; margin-inline-start: .4rem; padding: 0 .5rem; border-radius: 999px; background: var(--blue-l); color: var(--blue-d); font-style: normal; font-size: .72rem; font-weight: 900; vertical-align: middle; }
+.follow-btn { flex: none; min-height: 40px; gap: .35rem; }
+.follow-btn .icon { width: 1.1rem; height: 1.1rem; }
+.follow-btn.on { --t: var(--muted); }
+.reactor-emoji { font-size: 1.5rem; }
+.reactors-sheet { position: relative; }
+.people-search { display: flex; gap: .5rem; margin: 1rem 0 .5rem; }
+.people-search .answer-input { min-height: 0; padding: .55rem .8rem; font-size: 1rem; }
+.username-card { display: grid; gap: .4rem; margin-top: .5rem; }
+.uc-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; }
+.uc-row span { display: grid; }
+.uc-row small, .username-card > small { color: var(--muted); font-weight: 700; }
+.uc-row strong { font-size: 1.1rem; }
+.username-card .answer-input { min-height: 0; }
+
+/* A learner's public profile */
+.learner-hero { display: flex; gap: 1.1rem; align-items: center; background: linear-gradient(135deg, #3b78c2, #2f9c95); color: #fff; border: 0; }
+.learner-hero .avatar, .learner-hero .lt-avatar-ph { flex: none; border: 4px solid rgba(255,255,255,.7); border-radius: 50%; }
+.lh-info { display: grid; gap: .3rem; min-width: 0; }
+.lh-info h1 { margin: 0; font-size: 1.4rem; font-weight: 900; overflow-wrap: anywhere; }
+.lh-info small { opacity: .9; font-weight: 700; }
+.lh-counts { display: flex; gap: .5rem; margin: .2rem 0; }
+.lh-counts button, .follow-card > button:not(.btn) {
+  display: grid; justify-items: center; gap: 0; border: 0; border-radius: 12px; padding: .3rem .8rem; font: inherit; cursor: pointer;
+}
+.lh-counts button { background: rgba(255,255,255,.18); color: #fff; }
+.lh-counts strong, .follow-card strong { font-size: 1.15rem; font-weight: 900; }
+.lh-counts span { font-size: .78rem; font-weight: 700; }
+.learner-hero .follow-btn { justify-self: start; }
+.learner-hero .follow-btn.on { --c: rgba(255,255,255,.18); --s: rgba(255,255,255,.35); --t: #fff; }
+.learner-hero .follow-btn.primary { --c: #fff; --s: rgba(0,0,0,.15); --t: var(--green); }
+.learner-hero :focus-visible { outline-color: #fff; }
+.learner-stats { margin-top: .75rem; }
+.stat-box > .art { grid-row: span 2; width: 2rem; height: 2rem; }
+
+/* Followers / following on the learner's own profile */
+.follow-card { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+.follow-card > button:not(.btn) { background: var(--soft); color: var(--ink); }
+.follow-card > button:not(.btn) span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.follow-card .btn { margin-inline-start: auto; }
+
+/* League table names open the learner's profile */
+.lt-open { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: inherit; text-align: start; cursor: pointer; }
+.lt-open:hover { text-decoration: underline; }
+
+@media (max-width: 380px) {
+  .fc-congrats { padding: .4rem .7rem; }
+  .follow-card { flex-wrap: wrap; }
+  .follow-card .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-card, .learner-item, .fc-picker, .fc-picker button, .nav-count, .congrats-banner, .feed-card.highlight .fc-art { animation: none; }
+}
+:root[data-theme="dark"] .fc-congrats.on, :root[data-theme="dark"] .congrats-banner { --t: var(--gold); color: var(--gold); }
+:root[data-theme="dark"] .feed-tab.active { color: var(--ink); }

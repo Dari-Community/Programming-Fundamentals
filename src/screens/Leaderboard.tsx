@@ -12,7 +12,7 @@ import type { LeagueResult } from "../lib/leaderboard";
 
 const RANK_KEY = "barfi-last-rank";
 
-export default function Leaderboard() {
+export default function Leaderboard({ onLearner }: { onLearner?(id: string): void }) {
   const t = useT();
   const user = useCloud((s) => s.user);
   const xp = useStore(weekXp);
@@ -73,7 +73,9 @@ export default function Leaderboard() {
               {z.demote > 0 && i === res.rows.length - z.demote && <span className="zone-line down" aria-hidden="true">▼ {t.demoteZone}</span>}
               <span className={`lt-rank r${r.rank}`}>{r.rank <= 3 ? <Art name={(["medal-gold", "medal-silver", "medal-bronze"] as const)[r.rank - 1]} /> : fd(r.rank)}</span>
               {r.avatar ? <Avatar a={r.avatar} size={40} /> : <span className="lt-avatar-ph" aria-hidden="true"><Art name="paw" /></span>}
-              <span className="lt-name" dir="auto">{r.me ? `${r.name} (${t.you})` : r.name}<small>{t.levelN(fd(r.level))}</small></span>
+              {onLearner && !r.me
+                ? <button type="button" className="lt-name lt-open" dir="auto" onClick={() => onLearner(r.user_id)}>{r.name}<small>{t.levelN(fd(r.level))}</small></button>
+                : <span className="lt-name" dir="auto">{r.me ? `${r.name} (${t.you})` : r.name}<small>{t.levelN(fd(r.level))}</small></span>}
               <span className="lt-xp">{fd(r.xp)} XP</span>
               {move !== "stay" && <span className={`lt-move ${move}`} aria-label={move === "up" ? t.promoteZone : t.demoteZone}>{move === "up" ? "▲" : "▼"}</span>}
             </li>

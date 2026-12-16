@@ -1,6 +1,6 @@
 // Profile: character, level, stats, calendar, course progress, and links to the badges, friends and settings pages.
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
 import { fd, today } from "../lib/text";
@@ -17,13 +17,37 @@ import { AccountSection } from "../components/Account";
 import { AnimatedBar, CountUp } from "../components/motion";
 import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
 import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
+import { cloudEnabled, useCloud } from "../lib/supabase";
+import type { PeoplePage } from "../lib/socialStore";
 
 type Page = "main" | "friends" | "badges" | "settings";
 type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop") => void;
 
-export default function Profile({ page, go }: { page: Page; go: Go }) {
+export default function Profile({ page, go, onPeople }: { page: Page; go: Go; onPeople?(p: PeoplePage): void }) {
   const back = () => go("profile");
-  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} />;
+  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
+}
+
+/** Followers and following (signed-in learners with cloud save), and the way to find friends. */
+function FollowCard({ onPeople }: { onPeople(p: PeoplePage): void }) {
+  const t = useT();
+  const me = useCloud((c) => c.user?.id ?? null);
+  const [counts, setCounts] = useState<{ followers: number; following: number } | null>(null);
+  useEffect(() => {
+    if (!me) return;
+    let live = true;
+    void import("../lib/social").then((m) => m.loadProfile(me)).then((r) => { if (live && r.status === "ok" && r.data) setCounts({ followers: r.data.followers, following: r.data.following }); });
+    return () => { live = false; };
+  }, [me]);
+  if (!cloudEnabled || !me) return null;
+  const n = (v: number | undefined) => (v === undefined ? "–" : fd(v));
+  return (
+    <div className="card follow-card">
+      <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "followers" })}><strong>{n(counts?.followers)}</strong><span>{t.social.followers}</span></button>
+      <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "following" })}><strong>{n(counts?.following)}</strong><span>{t.social.following}</span></button>
+      <button type="button" className="btn primary small" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>
+    </div>
+  );
 }
 
 function BackLink({ onBack }: { onBack(): void }) {
@@ -31,7 +55,7 @@ function BackLink({ onBack }: { onBack(): void }) {
   return <button className="link-btn back-link" onClick={onBack}>‹ {t.profile}</button>;
 }
 
-function ProfileMain({ go }: { go: Go }) {
+function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void }) {
   const t = useT(), s = useStore(), lang = useLang();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(avatarOf(s));
@@ -80,6 +104,8 @@ function ProfileMain({ go }: { go: Go }) {
           </div>
         </div>
       </div>
+
+      {onPeople && <FollowCard onPeople={onPeople} />}
 
       <h2 className="section-title">{t.stats}</h2>
       <div className="stat-grid">

@@ -109,6 +109,7 @@ questions.
 | Shop items and prices | `src/lib/shop.ts` |
 | Streak milestones and gems | `src/lib/streak.ts` |
 | League zones, promotion minimum, XP clamps | `src/lib/league.ts` (and the trigger in `0002_gamification.sql`) |
+| Feed: which milestones post, significance, highlight half-life, reactions | `src/lib/feed.ts` (and `feed_significance` in `0004_social.sql`) |
 
 ## 6. Leagues: how they work
 
@@ -172,3 +173,30 @@ only the service role writes). Gems shown = earned in the app + bought (server) 
 Setup: run `supabase/migrations/0003_payments.sql`; set `HESABPAY_API_KEY`, `HESABPAY_ENV` (`sandbox` default /
 `production`) and `SUPABASE_SERVICE_ROLE_KEY` in Vercel (optional `SUPABASE_URL`, `APP_URL`); register
 `https://<domain>/api/pay/webhook` in the HesabPay portal for `payment_success` and `payment_failure`.
+
+## 10. Feed, following and congratulations (v0.8.0)
+
+A social layer on top of the existing gamification. Rules are pure functions in `src/lib/feed.ts`
+(tests: `src/lib/feed.test.ts`); Supabase calls in `src/lib/social.ts`; device state (outbox, posted keys,
+seen time) in `src/lib/socialStore.ts`; screens `src/screens/Feed.tsx` (new "Feed" tab) and `src/screens/People.tsx`.
+
+| Moment that posts | Key (one post per learner per key) |
+|---|---|
+| Streak 7, 14, 30, 50, 100, 150, 200, 250, 300, 365, 500, 730, 1000 (biggest crossed only) | `streak-<n>-<day>` (a new streak can post again) |
+| Every fifth level | `level-<n>` |
+| Total XP 1000, 5000, 10000, 25000, 50000, 100000 | `xp-<n>` |
+| Section finished (multi-section courses; the last section is the course post) | `section-<course>-<index>` |
+| Course finished | `course-<course>` |
+| Achievement unlocked (skipped when another post of the same moment says it, e.g. `streak7`) | `ach-<id>` |
+| Last week's top 3 (table of 3+, XP > 0) / promotion, when a new week's league is picked | `league-top-<week>` / `league-up-<week>` |
+
+Posts are generated in `finishRun` and `claimQuest` (never for silent retro unlocks), queued on the device and sent
+after the cloud save (`sync.ts`); the database's unique `(user_id, dedupe_key)` makes a second send from any device a
+no-op. Without cloud save the learner still sees their own recent achievements on the Feed tab.
+
+Community highlights: posts of the last 7 days, ranked by `significance × 0.5^(age/48h) + 4·log2(1 + congratulations)`,
+at most 2 per learner. The server recomputes significance itself (trigger), clamps timestamps (max 3 days old, never
+in the future) and allows 50 posts per learner per day. Congratulations: 🎉 🔥 💪 👏 ❤️, one per learner per post
+(can be changed or taken back), never on one's own post. The feed tab shows a count of new congratulations
+(checked every 3 minutes while Barfi is open). "Friends" are mutual follows. Usernames (`a-z0-9_`, 3–20) are optional
+and used by search. Known limit: like weekly XP, posts are client-reported (server-side limits only).

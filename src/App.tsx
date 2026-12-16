@@ -43,7 +43,7 @@ export default function App() {
   // A home-screen shortcut opens the app on a tab (?view=profile).
   const [view, setView] = useState<View>(() => {
     const v = new URLSearchParams(location.search).get("view");
-    return v === "profile" || v === "practice" || v === "league" ? v : "learn";
+    return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : "learn";
   });
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");

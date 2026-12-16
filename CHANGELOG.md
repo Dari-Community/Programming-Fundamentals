@@ -4,6 +4,37 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-16
+
+> **Database migration required** for the new social features: run
+> `supabase/migrations/0004_social.sql` in the Supabase SQL editor (after `0001`–`0003`). Without it the app keeps
+> working and the Feed shows a friendly "not ready yet" message. Builds without Supabase are unaffected.
+
+### Added
+- **Feed** tab: achievements of the people you follow, and your own, so friends can congratulate you.
+- **Community highlights**: the week's most notable achievements across all learners (big streaks, course and
+  section completions, league top-3 finishes and promotions, level and XP milestones), ranked by significance,
+  recency and congratulations, at most two per learner.
+- **Follow system**: follow and unfollow learners, followers/following counts, friends (mutual follows), search by
+  name or optional `@username`, suggestions (people who follow you, friends of friends, your league, top learners),
+  and public learner profiles with a Follow button.
+- **Congratulate** reactions: 🎉 🔥 💪 👏 ❤️, one per learner per post (change it or take it back), a list of who
+  reacted, and a badge on the Feed tab for new congratulations.
+- Feed posts generated automatically and deduplicated from existing gamification moments: streak milestones,
+  every fifth level, total-XP records, section and course completion, achievements, league top-3 and promotion.
+- `supabase/migrations/0004_social.sql`: `follows`, `feed_events`, `feed_reactions`, new public profile fields
+  (`username`, `streak`, `created_at`), row level security, indexes, the `feed_events_public` view and RPCs for the
+  following feed, highlights, reactions, profiles, follower lists, search and suggestions.
+- Unit tests for post generation and dedupe, highlight ranking and reaction toggling (`src/lib/feed.test.ts`).
+
+### Changed
+- Profile: followers/following counts and a Find friends button (signed-in learners with cloud save).
+- Leaderboard: names open the learner's public profile.
+- Navigation: a sixth tab (Feed); bottom-bar tabs share the width evenly on phones.
+- The public profile now also saves the current streak.
+
+[0.8.0]: https://github.com/Laal-Community/barfi/compare/v0.7.0...v0.8.0
+
 ## [0.7.0] - 2026-12-16
 
 ### Added
@@ -44,3 +75,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the learner's music and follow the ring/silent switch.
 
 [0.5.1]: https://github.com/Laal-Community/barfi/compare/v0.5.0...v0.5.1
+
+## [0.5.0] - 2026-12-16
+
+### Added
+- English C1: two new sections, 18 lessons (#22).
+- Programming: web development section (HTML, CSS, JavaScript), 12 lessons (#21), and Python in practice, 9 lessons (#17).
+- Data science course in Persian and Pashto (#15), one more chapter per section, DS daily quest and onboarding question (#20).
+- English A2, B1 and B2: 39 new lessons in 13 chapters (#16).
+- Sections by level with locked sections, section final exams and Jump here (#13).
+- HesabPay Buy section (#14); illustrated game-style icons (#18).
+
+### Changed
+- Energy replaces hearts: 30 max, full in 2 hours (#14).
+- Path characters with a soft bottom fade (#19); course icons with a details sheet, badges and settings pages, floating bottom bar, streak widget.
+- Rebrand to Laal Community; license renamed to LCRUL (terms unchanged).
+- DSA merged into programming; English course gained CEFR A1.
+
+## [0.4.0] - 2026-12-15
+
+Earlier history is not available in this repository's (shallow) git log; these are the changes visible before the tag.
+
+### Added
+- Gamification (combos, levels, quests, gems and shop, achievements, leagues) and Supabase cloud save.
+- Combo celebration every 5, synthesized sounds, living characters (#9); combos give an extra heart (#8).
+- Pashto README translation (#6) and a Dari/Pashto language correction issue template (#5).
+
+### Changed
+- Sign-in required before using Barfi when cloud save is configured (#7).
+
+### Fixed
+- Unclear match-the-pairs and irrelevant answer options; every exercise is tested to be answerable (#10).
+
+[0.5.0]: https://github.com/Laal-Community/barfi/compare/v0.4.0...v0.5.0
+[0.4.0]: https://github.com/Laal-Community/barfi/releases/tag/v0.4.0
