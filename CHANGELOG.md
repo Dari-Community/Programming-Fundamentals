@@ -32,10 +32,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Leaderboard: names open the learner's public profile.
 - Navigation: a sixth tab (Feed); bottom-bar tabs share the width evenly on phones.
 - The public profile now also saves the current streak.
-- Sounds: no sound on iPhone fixed and softer interface sounds; Barfi motif sound identity (#23, #25).
-
-### Fixed
-- Word-order chips no longer reshuffle every second; the sentence to build is shown (#24).
 
 [0.8.0]: https://github.com/Laal-Community/barfi/compare/v0.7.0...v0.8.0
 
