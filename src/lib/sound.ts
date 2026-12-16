@@ -1,6 +1,6 @@
 // Game sounds: small recorded-quality files in public/sfx (made by scripts/sfx/gen.py: rubab, bells, brass and
-// zirbaghali drum, synthesized from scratch; the interface sounds tap/select/tick/correct/wrong are clean soft
-// sine/triangle tones, see docs/CREDITS.md). The service worker caches them, so they work offline.
+// zirbaghali drum, synthesized from scratch). Taps, correct, combos, streak and lesson complete are all built from
+// the Barfi motif, D5-G5-B5 in a warm mallet voice over a soft rubab (see docs/CREDITS.md). The service worker caches them, so they work offline.
 // They play through Web Audio (low latency, can overlap). Until a file is decoded, a soft synthesized tone stands in.
 //
 // iPhone notes (Safari and the home-screen app):
@@ -68,7 +68,9 @@ function ac() {
 }
 
 const base = () => (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
-const url = (name: SoundName) => `${base()}sfx/${name}.mp3`;
+/** Bump when public/sfx changes: the service worker caches sounds cache-first by URL, so a new version means new URLs. */
+export const SFX_VERSION = "2";
+const url = (name: SoundName) => `${base()}sfx/${name}.mp3?v=${SFX_VERSION}`;
 
 function loadAll() {
   if (loading || typeof fetch === "undefined") return;

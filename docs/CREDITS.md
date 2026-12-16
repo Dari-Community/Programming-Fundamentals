@@ -14,6 +14,14 @@ and encoded as 44.1 kHz mono MP3 at 128 kbps. `tap` is a ~30 ms muted click, `se
 faint high pop, `correct` a ~250 ms rising two-note chime and `wrong` a soft low two-note "bonk". Rebuild just these
 with `python3 scripts/sfx/gen.py tap select tick correct wrong`.
 
+**The Barfi motif (sound identity).** Barfi's positive sounds share one signature: three notes rising
+**D5 - G5 - B5** (a fourth, then a major third), short-short-long, in a warm mallet voice (a marimba-like body with a
+faint kalimba tine overtone), over a soft rubab pluck mixed low, with a quick rubab grace note from a semitone below
+into the last note (A#5 - B5) as a small Afghan/Persian ornament. `tap`, `select` and `tick` are the same mallet as a
+soft pop; `correct` is the motif's first two notes; `combo1` … `combo4` play the motif and land on its octave, a step
+higher and fuller each tier (in D, E, G and A); `win` and `streak` are the whole motif as a fanfare. All original,
+synthesized in `scripts/sfx/gen.py` (no samples), loudness-normalised, no clipping, 44.1 kHz mono MP3 at 128 kbps.
+
 | File | Used for |
 | --- | --- |
 | `tap`, `select`, `tick` | button taps, choosing an answer, counting numbers |
