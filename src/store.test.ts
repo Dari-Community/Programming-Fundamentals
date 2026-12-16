@@ -23,6 +23,20 @@ describe("progress storage", () => {
     const legacy = JSON.parse(progressStorage.getItem("barfi-progress") as string);
     expect(legacy.state).toMatchObject({ language: "ps", xp: 12, completed: ["x"] });
   });
+
+  it("keeps sound on for old saves and migrations (nothing mutes it unless the learner turns it off)", async () => {
+    // A v0.1 save, a legacy save and an old store version without a `sound` field all come back with sound on.
+    localStorage.setItem("barfi-progress", JSON.stringify({ xp: 40, completed: ["a"] }));
+    expect(JSON.parse(progressStorage.getItem("barfi-progress") as string).state.sound).toBe(true);
+    localStorage.setItem("barfi-progress", JSON.stringify({ state: { xp: 5, hearts: 3 }, version: 2 }));
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().sound).toBe(true);
+    // An explicit choice is kept.
+    localStorage.setItem("barfi-progress", JSON.stringify({ state: { xp: 5, sound: false }, version: 3 }));
+    await useStore.persist.rehydrate();
+    expect(useStore.getState().sound).toBe(false);
+    useStore.getState().setSound(true);
+  });
 });
 
 describe("mistakes", () => {
