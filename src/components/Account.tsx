@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useT, Art, Icon } from "./ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
+import { LegalLinks } from "./LegalLinks";
 
 // Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate).
 const sync = () => import("../lib/sync");
@@ -21,6 +22,7 @@ export function AccountSection() {
             <p className="account-who"><Art name="cloud" className="art-lead" />{t.signedInAs(user.email)}</p>
             {t.syncStatus[status] && <p className={`account-status ${status}`} role="status">{t.syncStatus[status]}</p>}
             <button className="btn ghost small" disabled={busy} onClick={async () => { setBusy(true); try { await (await sync()).signOut(); } finally { setBusy(false); } }}>{t.signOut}</button>
+            <LegalLinks />
           </>
         ) : (
           <>
@@ -108,6 +110,8 @@ export function AccountSheet({ initial = "signIn", onClose, required = false }: 
         </>}
         {mode === "signUp" && <button type="button" className="link-btn" onClick={() => go("signIn")}>{t.haveAccount}</button>}
         {mode === "reset" && <button type="button" className="link-btn" onClick={() => go("signIn")}>{t.backToSignIn}</button>}
+        {/* Google's OAuth verification needs the privacy policy linked from the home page, which is this gate. */}
+        <LegalLinks />
       </form>
     </div>
   );

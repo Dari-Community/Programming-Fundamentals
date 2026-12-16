@@ -8,6 +8,7 @@ import { fd } from "../lib/text";
 import { pathItems } from "../lib/path";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { randomAvatar, type AvatarConfig } from "../components/Avatar";
+import { LegalLinks } from "../components/LegalLinks";
 
 type Step = "lang" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
 
@@ -34,6 +35,7 @@ export function Onboarding() {
           <button className="lang-card" lang="ps" onClick={() => { store.setLanguage("ps"); set({ step: 1 }); }}><span className="lang-big">پښتو</span><small>Pashto</small></button>
         </div>
         <Friends />
+        <LegalLinks />
       </section>
     );
   }
