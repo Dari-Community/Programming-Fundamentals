@@ -227,44 +227,6 @@ def tri(freq, sec, harmonics=(1, 3, 5)):
     return x
 
 
-def ui_chime(freq, sec):
-    t = t_axis(sec)
-    body = 0.75 * np.sin(2 * np.pi * freq * t) + 0.25 * tri(freq, sec)
-    air = 0.12 * np.sin(2 * np.pi * freq * 2 * t) * np.exp(-t / 0.05)  # a touch of sparkle on the onset
-    return (body + air) * soft_env(sec, 0.005, 0.11, 0.03)
-
-
-def ui_tap():
-    # ~30 ms: a very soft, muted click (a tiny sine pop that falls in pitch, plus a little low body).
-    sec = 0.03
-    x = 0.8 * tone_sweep(1500, 900, sec, 0.006) * soft_env(sec, 0.0015, 0.007, 0.006)
-    x += 0.35 * tone_sweep(420, 300, sec, 0.01) * soft_env(sec, 0.002, 0.01, 0.008)
-    return x
-
-
-def ui_select():
-    # ~90 ms: a gentle wooden pop (fast pitch drop, a quiet inharmonic overtone like a wood block).
-    sec = 0.09
-    x = tone_sweep(980, 620, sec, 0.012) * soft_env(sec, 0.002, 0.03, 0.02)
-    x += 0.18 * tone_sweep(980 * 2.7, 620 * 2.7, sec, 0.012) * soft_env(sec, 0.0015, 0.008, 0.02)
-    return x
-
-
-def ui_tick():
-    # ~25 ms: the faintest high pop, for counting numbers.
-    sec = 0.025
-    return tone_sweep(2200, 1800, sec, 0.005) * soft_env(sec, 0.001, 0.005, 0.008)
-
-
-def ui_correct():
-    # ~250 ms: a bright, rising two-note chime (A5 then E6, a fifth up).
-    x = buf(0.26)
-    add(x, ui_chime(note(81), 0.16), 0)
-    add(x, ui_chime(note(88), 0.18) * 1.05, 0.08)
-    x[-int(0.02 * SR):] *= np.linspace(1, 0, int(0.02 * SR))
-    return x
-
-
 def ui_wrong():
     # ~330 ms: a soft, low two-note "bonk" falling a minor third (Eb4 then C4), rounded off, never buzzy.
     # Kept above 250 Hz with a little 2nd harmonic so phone speakers still play it.
@@ -295,6 +257,171 @@ def write_ui(name, x, kbps=128):
     _encode(name, x, kbps)
 
 
+# ---------------- the Barfi motif ----------------
+# Barfi's signature: three notes rising D5 - G5 - B5 (a fourth, then a major third: "ba-ar-FI"), short-short-long,
+# in a warm mallet voice (marimba body with a kalimba-like tine overtone). A soft rubab pluck sits underneath, mixed
+# low, and the last note is approached by a quick rubab grace note from a semitone below (A#5 -> B5), a small
+# Afghan/Persian ornament. Every positive sound is built from it:
+#   tap / select / tick  the same mallet as a soft pop (D6 / G5 / D7)
+#   correct              the motif's first two notes, D5 -> G5
+#   combo1..4            the motif plus its octave landing, a step higher and fuller each tier (D, E, G, A)
+#   win, streak          the whole motif as a fanfare
+MOTIF_ROOT = 74                    # D5
+MOTIF = [(0, 0.0), (5, 0.1), (9, 0.2)]  # (semitones above the root, onset in seconds at normal tempo)
+GRACE = 8                          # the rubab grace note: a semitone under the motif's last note
+
+
+def mallet(freq, sec, vol=1.0, decay=0.3, bright=1.0):
+    """Warm mallet: sine body, a marimba overtone (x3.99) and a faint kalimba tine partial (x5.95), soft attack."""
+    t = t_axis(sec)
+    x = np.sin(2 * np.pi * freq * t) * np.exp(-t / decay)
+    x += 0.22 * bright * np.sin(2 * np.pi * freq * 3.99 * t) * np.exp(-t / 0.045)
+    x += 0.07 * bright * np.sin(2 * np.pi * freq * 5.95 * t) * np.exp(-t / 0.02)
+    return x * soft_env(sec, 0.002, 10.0, min(0.03, sec * 0.3)) * vol
+
+
+def soft_rubab(freq, sec, vol):
+    """The rubab layer: a darker pluck, low-passed so it is felt more than heard."""
+    x = onepole_lp(onepole_lp(rubab(freq, sec, 0.2, 1.0), 2000), 2400)  # two gentle poles: warm, no pick noise
+    return x * soft_env(sec, 0.004, 10.0, min(0.03, sec * 0.3)) * vol  # soft attack, so the pluck never clicks
+
+
+def motif_voice(x, midi, at, sec=0.6, vol=1.0, rubab_vol=0.16, octave_below=0.0, harmony=None, decay=0.3):
+    add(x, mallet(note(midi), sec, vol, decay), at)
+    if rubab_vol:
+        add(x, soft_rubab(note(midi), sec, rubab_vol * vol), at)
+    if octave_below:
+        add(x, mallet(note(midi - 12), sec, octave_below * vol, decay * 1.2, bright=0.5), at)
+    if harmony is not None:
+        add(x, mallet(note(harmony), sec, 0.35 * vol, decay, bright=0.6), at)
+
+
+# A diatonic third above each motif note (in the motif's own key), for the fuller tiers.
+THIRD_ABOVE = {0: 4, 5: 9, 9: 12, 12: 16}
+
+
+def play_motif(x, root, at=0.0, tempo=1.0, vol=1.0, rubab_vol=0.16, octave_below=0.0, harmony=False, grace=True, last_sec=0.7):
+    for i, (step, t) in enumerate(MOTIF):
+        last = i == len(MOTIF) - 1
+        if last and grace:
+            add(x, soft_rubab(note(root + GRACE), 0.12, 0.22 * vol), at + t * tempo - 0.035)
+        motif_voice(x, root + step, at + t * tempo, last_sec if last else 0.4, vol, rubab_vol, octave_below,
+                    root + THIRD_ABOVE[step] if harmony else None, decay=0.38 if last else 0.22)
+    return at + MOTIF[-1][1] * tempo
+
+
+def soft_dum(sec=0.4, vol=0.5):
+    """A round, low heartbeat under the big moments: a sine with a pitch drop, no click or noise."""
+    return tone_sweep(130, 65, sec, 0.04) * soft_env(sec, 0.004, 0.14, 0.05) * vol
+
+
+def m_tap():
+    # ~30 ms: the motif's mallet as a muted pop on D6.
+    return mallet(note(86), 0.03, 1.0, decay=0.008, bright=0.35)
+
+
+def m_select():
+    # ~90 ms: the same mallet, a rounder pop on G5 (the motif's middle note), with a whisper of rubab.
+    x = mallet(note(79), 0.09, 1.0, decay=0.03, bright=0.6)
+    return x + soft_rubab(note(79), 0.09, 0.08) * soft_env(0.09, 0.002, 10, 0.03)
+
+
+def m_tick():
+    return mallet(note(98), 0.025, 1.0, decay=0.005, bright=0.2)
+
+
+def m_correct():
+    # ~300 ms: the motif's first two notes, D5 -> G5, bright (an octave sparkle on the second note).
+    x = buf(0.45)
+    motif_voice(x, MOTIF_ROOT, 0.0, 0.2, 0.85, 0.08, decay=0.07)
+    motif_voice(x, MOTIF_ROOT + 5, 0.09, 0.28, 1.0, 0.09, decay=0.1)
+    add(x, mallet(note(MOTIF_ROOT + 17), 0.25, 0.22, decay=0.08, bright=0.4), 0.09)
+    return x
+
+
+COMBO_ROOT = {1: MOTIF_ROOT, 2: MOTIF_ROOT + 2, 3: MOTIF_ROOT + 5, 4: MOTIF_ROOT + 7}  # D, E, G, A
+
+
+def m_combo(level):
+    # The motif, then a landing on the octave; each tier a step higher and fuller.
+    r = COMBO_ROOT[level]
+    tempo = 0.95 - 0.05 * level
+    x = buf(1.2 + 0.35 * level)
+    end = play_motif(x, r, 0.0, tempo, 0.9, 0.16, octave_below=0.25 if level >= 2 else 0.0, harmony=level >= 3,
+                     last_sec=0.35)
+    land = end + 0.12 * tempo
+    if level >= 4:  # the joyful extra: the last two notes again, an octave up, before landing
+        motif_voice(x, r + 5 + 12, land, 0.25, 0.55, 0.0, decay=0.1)
+        motif_voice(x, r + 9 + 12, land + 0.07, 0.25, 0.6, 0.0, decay=0.1)
+        land += 0.15
+    sustain = 0.6 + 0.2 * level
+    motif_voice(x, r + 12, land, sustain, 1.0, 0.18, octave_below=0.35 if level >= 2 else 0.0, decay=0.45)
+    chord = [r + 5, r + 9] + ([r + 5 - 12] if level >= 2 else []) + ([r + 16] if level >= 3 else [])
+    for c in chord:  # the landing blooms into the motif's own chord
+        add(x, mallet(note(c), sustain, 0.32, decay=0.4, bright=0.5), land + 0.01)
+    if level >= 2:
+        add(x, pad([note(r + 5 - 12), note(r + 9 - 12), note(r)], sustain + 0.2, 0.12 + 0.03 * level, attack=0.03), land)
+    if level >= 3:
+        add(x, soft_dum(0.45, 0.55), land)
+        add(x, shimmer(0.6, base=note(r + 24), count=2 + 2 * level, vol=0.06, spread=0.3), land + 0.03)
+    return x
+
+
+def m_win():
+    # Lesson complete: the whole motif, slower, doubled an octave below, landing on D6 over a G major chord.
+    x = buf(2.4)
+    end = play_motif(x, MOTIF_ROOT, 0.0, 1.45, 1.0, 0.2, octave_below=0.35, last_sec=0.45)
+    land = end + 0.17
+    motif_voice(x, MOTIF_ROOT + 12, land, 1.2, 1.0, 0.2, octave_below=0.35, decay=0.6)
+    for c in (MOTIF_ROOT - 7, MOTIF_ROOT + 5, MOTIF_ROOT + 9):
+        add(x, mallet(note(c), 1.2, 0.35, decay=0.55, bright=0.5), land + 0.02)
+    add(x, pad([note(MOTIF_ROOT - 7), note(MOTIF_ROOT - 3), note(MOTIF_ROOT)], 1.4, 0.18, attack=0.05), land)
+    add(x, soft_dum(0.5, 0.6), land)
+    add(x, shimmer(0.9, base=note(98), count=8, vol=0.06, spread=0.5), land + 0.05)
+    return x
+
+
+def m_streak():
+    # Streak milestone: the motif, answered by the motif a fourth higher (G - C - E), landing on G6. Warm, proud.
+    x = buf(2.6)
+    end = play_motif(x, MOTIF_ROOT, 0.0, 1.1, 0.9, 0.18, octave_below=0.3, last_sec=0.3)
+    end = play_motif(x, MOTIF_ROOT + 5, end + 0.14, 1.0, 1.0, 0.18, octave_below=0.3, harmony=True, last_sec=0.3)
+    land = end + 0.14
+    motif_voice(x, MOTIF_ROOT + 17, land, 1.3, 1.0, 0.2, octave_below=0.35, decay=0.6)
+    for c in (MOTIF_ROOT - 2, MOTIF_ROOT + 9, MOTIF_ROOT + 14):
+        add(x, mallet(note(c), 1.3, 0.33, decay=0.55, bright=0.5), land + 0.02)
+    add(x, pad([note(MOTIF_ROOT - 7), note(MOTIF_ROOT - 3), note(MOTIF_ROOT + 2)], 1.5, 0.18, attack=0.05), land)
+    add(x, soft_dum(0.5, 0.6), land)
+    add(x, shimmer(1.0, base=note(98), count=10, vol=0.06, spread=0.6), land + 0.05)
+    return x
+
+
+MOTIF_LEVEL = {"tap": -24, "select": -20, "tick": -27, "correct": -15,
+               "combo1": -15, "combo2": -14, "combo3": -13.5, "combo4": -13, "win": -14, "streak": -14}
+MOTIF_REVERB = {"correct": 0.08, "combo1": 0.14, "combo2": 0.16, "combo3": 0.18, "combo4": 0.2, "win": 0.2, "streak": 0.2}
+
+
+def write_motif(name, x, kbps=128):
+    """Clean path for the motif sounds: a light room (big moments only), DC removed, loudness-normalised,
+    -1 dBFS peak ceiling, silent tail trimmed with a short fade. No saturation."""
+    wet = MOTIF_REVERB.get(name, 0.0)
+    if wet:
+        x = reverb(x, wet)
+    x = x - np.mean(x)
+    peak = np.max(np.abs(x))
+    nz = np.nonzero(np.abs(x) > peak * 0.002)[0]
+    x = x[: nz[-1] + 1].copy()
+    f = min(int(0.03 * SR), len(x) // 3)
+    x[-f:] *= np.linspace(1, 0, f)
+    x = x - np.mean(x)
+    active = np.abs(x) > np.max(np.abs(x)) * 0.05
+    x = x * (10 ** (MOTIF_LEVEL[name] / 20) / np.sqrt(np.mean(x[active] ** 2)))
+    ceiling = 10 ** (-1 / 20)
+    if np.max(np.abs(x)) > ceiling:
+        x *= ceiling / np.max(np.abs(x))
+    _encode(name, x, kbps)
+
+
 # ---------------- the sounds ----------------
 C4 = 60
 
@@ -303,35 +430,6 @@ def s_match():
     x = buf(0.6)
     add(x, bell(note(88), 0.5, 0.6, decay=0.25), 0)
     add(x, marimba(note(81), 0.3, 0.5), 0)
-    return x
-
-
-def s_combo(level):
-    # Escalating milestone: a rubab run up a major pentatonic, then a chord hit; bigger and longer each level.
-    scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]
-    root = 67 + 2 * (level - 1)
-    run = scale[: 4 + level * 2 if level < 4 else len(scale)]
-    step = 0.055 if level < 3 else 0.045
-    dur = 1.2 + 0.25 * level
-    x = buf(dur + 0.4)
-    if level >= 2:
-        add(x, whoosh(0.35 + 0.05 * level, True, 0.25 + 0.05 * level), 0)
-    t0 = 0.05 if level >= 2 else 0
-    for i, s in enumerate(run):
-        add(x, rubab(note(root + s), 0.6, 0.7, 0.45), t0 + i * step)
-    hit = t0 + len(run) * step
-    chord = [0, 4, 7, 12] + ([16] if level >= 2 else []) + ([19, 24] if level >= 3 else [])
-    for s in chord:
-        add(x, brass(note(root - 12 + s), 0.55 + 0.1 * level, 0.35, attack=0.02, release=0.3, vib=0.003), hit)
-        add(x, bell(note(root + 12 + s), 0.9, 0.18, decay=0.4), hit)
-    add(x, dum(0.5, 160, 70, 0.8), hit)
-    if level >= 2:
-        add(x, tak(0.2, 0.5), hit - 0.11); add(x, tak(0.2, 0.4), hit - 0.055)
-    if level >= 3:
-        add(x, dum(0.5, 150, 65, 0.6), hit + 0.22); add(x, tak(0.2, 0.5), hit + 0.33)
-    add(x, shimmer(0.9, base=note(96), count=4 + 3 * level, vol=0.13, spread=0.5), hit)
-    if level >= 4:
-        add(x, pad([note(root - 12 + s) for s in (0, 7, 16)], 1.0, 0.3, attack=0.05), hit)
     return x
 
 
@@ -352,30 +450,6 @@ def s_energy():
     add(x, bell(note(95), 0.7, 0.45, decay=0.3), 0.27)
     add(x, shimmer(0.5, base=2637, count=6, vol=0.18), 0.24)
     return x
-
-
-def fanfare(notes, chord_root, final_len=1.0, drums=True):
-    x = buf(sum(d for _, d in notes) + final_len + 0.6)
-    at = 0.0
-    for n, d in notes:
-        add(x, brass(note(n), d * 0.95, 0.55, attack=0.02, release=0.05), at)
-        add(x, brass(note(n - 12), d * 0.95, 0.3, attack=0.02, release=0.05), at)
-        add(x, rubab(note(n), 0.5, 0.8, 0.3), at)
-        if drums:
-            add(x, tak(0.15, 0.35), at)
-        at += d
-    for s in (0, 4, 7, 12, 16):
-        add(x, brass(note(chord_root + s), final_len, 0.4, attack=0.03, release=0.5, vib=0.004), at)
-    add(x, pad([note(chord_root - 12), note(chord_root - 5)], final_len + 0.2, 0.3, attack=0.05), at)
-    if drums:
-        add(x, dum(0.7, 160, 60, 1.0), at)
-    add(x, shimmer(final_len, base=note(96), count=10, vol=0.15, spread=final_len * 0.6), at)
-    return x
-
-
-def s_win():
-    # Lesson complete: a short festive fanfare (attan-style dum-tak under brass and rubab).
-    return fanfare([(67, 0.11), (72, 0.11), (76, 0.11), (79, 0.22), (76, 0.11)], 72, 1.1)
 
 
 def s_levelup():
@@ -431,19 +505,6 @@ def s_claim():
     return x
 
 
-def s_streak():
-    # Streak milestone: a whoosh of fire into a bold chord.
-    x = buf(2.0)
-    add(x, whoosh(0.5, True, 0.5), 0)
-    for i, n in enumerate((69, 73, 76, 81)):
-        add(x, brass(note(n), 0.18, 0.45, attack=0.02, release=0.05), 0.35 + i * 0.09)
-    for s in (0, 4, 7, 12):
-        add(x, brass(note(69 + s), 1.0, 0.4, attack=0.03, release=0.5, vib=0.005), 0.71)
-    add(x, dum(0.7, 160, 60, 1.0), 0.71)
-    add(x, shimmer(1.0, base=note(96), count=10, vol=0.15), 0.71)
-    return x
-
-
 def s_break():
     # The combo broke (5 or more): a soft glassy fall.
     x = buf(0.6)
@@ -452,19 +513,20 @@ def s_break():
     return x
 
 
-UI = {"tap": ui_tap, "select": ui_select, "tick": ui_tick, "correct": ui_correct, "wrong": ui_wrong}
+UI = {"wrong": ui_wrong}
+
+MOTIF_SOUNDS = {"tap": m_tap, "select": m_select, "tick": m_tick, "correct": m_correct,
+                **{f"combo{lvl}": (lambda lvl=lvl: m_combo(lvl)) for lvl in (1, 2, 3, 4)},
+                "win": m_win, "streak": m_streak}
 
 GAME = [
     ("match", s_match, -4, 80),
-    *[(f"combo{lvl}", (lambda lvl=lvl: s_combo(lvl)), -1, 72) for lvl in (1, 2, 3, 4)],
     ("energy", s_energy, -3, 80),
-    ("win", s_win, -1, 72),
     ("levelup", s_levelup, -1, 72),
     ("lose", s_lose, -3, 72),
     ("goal", s_goal, -3, 80),
     ("achievement", s_achievement, -2, 80),
     ("claim", s_claim, -3, 80),
-    ("streak", s_streak, -1, 72),
     ("break", s_break, -5, 80),
 ]
 
@@ -473,6 +535,9 @@ if __name__ == "__main__":
     # python3 scripts/sfx/gen.py tap wrong  -> only those
     import sys
     only = set(sys.argv[1:])
+    for name, fn in MOTIF_SOUNDS.items():
+        if not only or name in only:
+            write_motif(name, fn())
     for name, fn in UI.items():
         if not only or name in only:
             write_ui(name, fn())

@@ -38,7 +38,8 @@ export default defineConfig({
         // Fonts: woff2 only (every browser that runs a service worker reads woff2).
         // Sounds are not precached: Safari's <audio> (the iPhone fallback) asks for byte ranges, and a precached
         // file answers a range request with a full 200, which Safari rejects. They get their own cache instead, which
-        // answers ranges with 206 and fills on first play (the app fetches them all once audio is unlocked).
+        // answers ranges with 206 and fills on first play (the app fetches them all once audio is unlocked). The app asks for
+        // them with ?v=SFX_VERSION (src/lib/sound.ts), so changed sounds get new URLs and never come stale from this cache.
         globPatterns: ["**/*.{js,css,html,webp,png,woff2,svg}"],
         globIgnores: ["**/*.woff"],
         runtimeCaching: [
@@ -49,7 +50,7 @@ export default defineConfig({
               cacheName: "barfi-sfx",
               rangeRequests: true,
               cacheableResponse: { statuses: [200] },
-              expiration: { maxEntries: 40 },
+              expiration: { maxEntries: 60 },
             },
           },
         ],

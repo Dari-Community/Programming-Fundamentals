@@ -118,7 +118,7 @@ describe("sound on iPhone", () => {
     b.fire("touchend");
     expect(s._soundState().poolSize).toBeGreaterThan(0);
     s.sfx.correct();
-    expect(b.played.at(-1)).toMatch(/sfx\/correct\.mp3$/);
+    expect(b.played.at(-1)).toMatch(/sfx\/correct\.mp3\?v=\d+$/);
   });
 
   it("stays silent when sound is off", async () => {
