@@ -21,12 +21,20 @@
   <meta name="twitter:title" content="برفی · Barfi — برنامه‌نویسی و انگلیسی به فارسی و پښتو">
   <meta name="twitter:description" content="برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر؛ حتی بدون انترنت.">
   <meta name="twitter:image" content="%BASE_URL%img/icon-512.png">
+  <!-- ===== Google Search Console verification (barfiaf.vercel.app) =====
+       Hardcoded so it is always in the served HTML of the home page. A token set in VITE_GOOGLE_SITE_VERIFICATION
+       or NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION is added below this block at build time (src/legal/plugin.ts).
+       To verify another property, add its tag here. -->
+  <meta name="google-site-verification" content="jrpoqsRvjV2PAh0EVu5N6qQOe0o5NdX_SjL_SfW4Ees" />
+  <!-- ===== end Google Search Console verification ===== -->
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-  <div id="app"></div>
+  <!-- Shown until the app starts (and to crawlers that do not run JavaScript): links to the public legal pages,
+       which Google's OAuth verification requires on the home page. React replaces it on first render. -->
+  <div id="app"><footer class="legal-links static-legal" dir="ltr"><a href="%BASE_URL%privacy">Privacy Policy · پالیسی حریم خصوصی</a> · <a href="%BASE_URL%terms">Terms of Service · شرایط استفاده</a></footer></div>
   <noscript>برای استفاده از برفی، JavaScript را فعال کن.</noscript>
   <script type="module" src="/src/main.tsx"></script>
 </body>
