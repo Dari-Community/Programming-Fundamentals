@@ -3,7 +3,7 @@ and every chapter's review and exam.
 
 Run from the repo root: python3 scripts/build_en.py
 """
-import hashlib, json, os, sys
+import hashlib, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from en_a1_data import LESSONS as A1_LESSONS
 import en_more_data
@@ -22,6 +22,12 @@ T = {
          "ok": "آفرین!", "retry": "یو ځل بیا کلمې وګوره.", "rev": "بیاکتنه: {}", "revIntro": "کلمې له خپلو ماناوو سره جوړې کړه او یوه جمله جوړه کړه.", "order": "دا جمله جوړه کړه: «{}»"},
 }
 LANGS = ("fa", "ps")
+
+ABBREV = {"mr.", "mrs.", "ms.", "dr.", "st.", "vs.", "etc.", "e.g.", "i.e."}
+def one_sentence(text):
+    """A word-order item is one sentence: no word but the last ends with . ! ? (abbreviations aside)."""
+    w = text.split()
+    return all(not re.search(r'[.!?]["”’)]*$', x) or x.lower() in ABBREV for x in w[:-1])
 
 def rot(seed, n):
     return int(hashlib.md5(seed.encode()).hexdigest(), 16) % n
@@ -100,7 +106,7 @@ for u in units:
                 if a.lower() in seen_t or b.lower() in seen_m or a.lower() == b.lower(): continue
                 seen_t.add(a.lower()); seen_m.add(b.lower()); pairs.append([a, b])
         phrases = [p for l in reversed(ls) for s in l["sections"] for p in s.get("phrases", [])]
-        ph = next(p for p in phrases if 3 <= len(p["text"].split()) <= 7)
+        ph = next(p for p in phrases if 3 <= len(p["text"].split()) <= 7 and one_sentence(p["text"]) and p["meaning"].strip())
         exam = []
         for n, (lid, l) in enumerate(zip(u["lessons"], ls)):
             c = l["concept"]

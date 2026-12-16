@@ -15,6 +15,14 @@ export type Derived =
 export const phrasesOf = (l: Lesson): Phrase[] => l.sections.flatMap((s) => s.phrases ?? []);
 export const wordsOf = (text: string) => text.trim().split(/\s+/).filter(Boolean);
 
+/** One sentence only: no sentence end (. ! ?) followed by more words, so a word-order item has exactly one answer. */
+const ABBREV = /^(mr|mrs|ms|dr|st|vs|etc|e\.g|i\.e)\.$/i;
+export function oneSentence(text: string): boolean {
+  const w = wordsOf(text);
+  // Every word but the last must not end a sentence (abbreviations like "Mr." are fine).
+  return w.slice(0, -1).every((x) => !/[.!?]["”’)]*$/.test(x) || ABBREV.test(x));
+}
+
 /** Compare spoken or typed English while ignoring case and punctuation. */
 export const plain = (s: string) => norm(s).replace(/[.,!?;:"“”'’()\-–—…]/g, "").replace(/\s+/g, " ").trim();
 
@@ -58,12 +66,10 @@ export function deriveExercises(lessonId: string, l: Lesson, o: DeriveOpts): Der
   if (!o.english) return out;
   const phrases = order(phrasesOf(l).filter((p) => { const n = wordsOf(p.text).length; return n >= 2 && n <= 9; }), lessonId);
   const [first, second, third] = phrases;
-  if (first) {
-    const words = wordsOf(first.text);
-    const taken = new Set(words.map(plain));
-    const extra = order(phrases.slice(1).flatMap((p) => wordsOf(p.text)).filter((w) => { const k = plain(w); if (!k || taken.has(k)) return false; taken.add(k); return true; }), `${lessonId}:x`).slice(0, 2);
-    out.push({ kind: "arrange", id: `${lessonId}#arrange`, phrase: first, words, extra });
-  }
+  // Word order: one sentence with its meaning shown, and only its own words on the board. Words borrowed from the
+  // lesson's other phrases ("Good", "morning,") read as a second sentence, so none are added.
+  const target = phrases.find((p) => oneSentence(p.text) && !!p.meaning.trim());
+  if (target) out.push({ kind: "arrange", id: `${lessonId}#arrange`, phrase: target, words: wordsOf(target.text), extra: [] });
   if (o.speech && (second ?? first)) out.push({ kind: "listen", id: `${lessonId}#listen`, phrase: second ?? first });
   if (o.speaking && (third ?? first)) out.push({ kind: "speak", id: `${lessonId}#speak`, phrase: third ?? first });
   return out;

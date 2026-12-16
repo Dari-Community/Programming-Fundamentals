@@ -91,9 +91,11 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [blast, setBlast] = useState<Blast | null>(null);
   // Energy lives in the store (it regenerates over time); practice sessions and Barfi Plus never spend it.
   const plus = useStore((s) => plusOf(s));
-  const energyNowValue = useEnergyTick();
+  // Read energy without a clock: the header counter ticks on its own (LiveEnergyCount), so the session and the
+  // exercise on screen are not re-rendered every second.
+  const storedEnergy = useStore((s) => s.energy);
   const free = practice || plus;
-  const energy = free ? Infinity : energyNowValue;
+  const energy = free ? Infinity : energyOf({ energy: storedEnergy });
   const [lostEnergy, setLostEnergy] = useState(0);
   const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
   const [quitting, setQuitting] = useState(false);
@@ -215,7 +217,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         </div>
         <ComboMeter count={comboCount} broke={broke} />
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
-          : practice ? null : <EnergyCount energy={energyNowValue} plus={plus} label={t.energyLabel} />}
+          : practice ? null : <LiveEnergyCount plus={plus} label={t.energyLabel} />}
       </header>
       <div key={`${pos}-${round}`} className="session-body step-in">{body}</div>
       <footer className={`session-foot ${opts?.mood ?? ""}`}><EnergyLost.Provider value={lostEnergy}>{footer}</EnergyLost.Provider></footer>
@@ -262,9 +264,9 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     case "question": return <QuestionStep key={`${pos}-${round}`} step={step} {...common} />;
     case "match": return <PairsStep key={`${pos}-${round}`} {...common} kicker={step.data.title} title={t.matchTitle} pairs={step.data.pairs} done={step.data.intro} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "pairs": return <PairsStep key={`${pos}-${round}`} {...common} title={t.pairsTitle} kicker={t.newWords} pairs={step.pairs} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
-    case "order": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.orderTitle} title={step.data.orderTitle} hint={t.orderHint} tiles={step.data.order} need={step.data.order.length}
+    case "order": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.orderTitle} source={step.data.orderTitle} hint={t.orderHint} tiles={step.data.order} need={step.data.order.length}
       answer={step.data.order} isRight={(c) => c.every((x, k) => x === step.data.order[k]) && c.length === step.data.order.length} retryUntilRight numbered ltr={speech} energy={energy} outOfEnergy={outOfEnergy} />;
-    case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} title={step.phrase.meaning} hint={t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
+    case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} source={step.phrase.meaning} hint={t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
       answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
@@ -284,6 +286,10 @@ function useEnergyTick() {
     return () => clearInterval(id);
   }, [full]);
   return energyOf({ energy: stored }, Math.max(now, Date.now()));
+}
+
+function LiveEnergyCount({ plus, label }: { plus: boolean; label: string }) {
+  return <EnergyCount energy={useEnergyTick()} plus={plus} label={label} />;
 }
 
 function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; label: string }) {
