@@ -1,14 +1,18 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { loadEnv } from "vite";
+import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base,
   plugins: [
     react(),
+    // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).
+    legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
     VitePWA({
       registerType: "autoUpdate",
       includeAssets: ["img/*.webp", "img/icon-*.png", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"],
@@ -55,10 +59,12 @@ export default defineConfig({
           },
         ],
         navigateFallback: "index.html",
+        // The legal pages are their own static HTML: never answer them with the app shell.
+        navigateFallbackDenylist: LEGAL_PAGES.map((p) => new RegExp(`^${base}${p}(/|$)`)),
       },
     }),
   ],
   // Lessons load per course and language as separate chunks; the service worker precaches them all for offline use.
   build: { chunkSizeWarningLimit: 500 },
   test: { environment: "node", setupFiles: ["src/test/setup.ts"] },
-});
+}));
