@@ -7,6 +7,13 @@ All game sounds are original. They are synthesized from scratch by [`scripts/sfx
 goblet drum (dum and tak) and a room reverb. No samples or third-party recordings are used, so they are covered by
 this repository's licence (see `LICENSE.md`). Run `python3 scripts/sfx/gen.py` to rebuild them.
 
+The interface sounds (`tap`, `select`, `tick`, `correct`, `wrong`) were redesigned in December 2026 after learner
+feedback that they sounded harsh on phones: they are now clean, soft, modern UI sounds made only of sine and soft
+triangle tones with a gentle attack, no reverb, saturation or noise, loudness-normalised with a -1 dBFS peak ceiling
+and encoded as 44.1 kHz mono MP3 at 128 kbps. `tap` is a ~30 ms muted click, `select` a gentle wooden pop, `tick` a
+faint high pop, `correct` a ~250 ms rising two-note chime and `wrong` a soft low two-note "bonk". Rebuild just these
+with `python3 scripts/sfx/gen.py tap select tick correct wrong`.
+
 | File | Used for |
 | --- | --- |
 | `tap`, `select`, `tick` | button taps, choosing an answer, counting numbers |
