@@ -4,6 +4,14 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.1] - 2026-12-16
+
+### Fixed
+- Lessons: the top bar (close button, progress, combo and energy) now stays pinned while a long lesson scrolls,
+  instead of scrolling out of view.
+
+[0.8.1]: https://github.com/Laal-Community/barfi/compare/v0.8.0...v0.8.1
+
 ## [0.8.0] - 2026-12-16
 
 > **Database migration required** for the new social features: run
