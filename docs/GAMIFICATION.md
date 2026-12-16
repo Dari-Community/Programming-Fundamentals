@@ -174,7 +174,7 @@ Setup: run `supabase/migrations/0003_payments.sql`; set `HESABPAY_API_KEY`, `HES
 `production`) and `SUPABASE_SERVICE_ROLE_KEY` in Vercel (optional `SUPABASE_URL`, `APP_URL`); register
 `https://<domain>/api/pay/webhook` in the HesabPay portal for `payment_success` and `payment_failure`.
 
-## 10. Feed, following and congratulations (v0.6.0)
+## 10. Feed, following and congratulations (v0.8.0)
 
 A social layer on top of the existing gamification. Rules are pure functions in `src/lib/feed.ts`
 (tests: `src/lib/feed.test.ts`); Supabase calls in `src/lib/social.ts`; device state (outbox, posted keys,
