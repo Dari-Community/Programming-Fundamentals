@@ -11,7 +11,7 @@ import { randomAvatar, type AvatarConfig } from "../components/Avatar";
 
 type Step = "lang" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
 
-// Barfi asks a few friendly questions on the first visit, like Duolingo's onboarding.
+// Barfi asks a few friendly questions on the first visit.
 export function Onboarding() {
   const store = useStore();
   const t = useT(), lang = useLang();

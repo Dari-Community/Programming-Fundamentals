@@ -1,4 +1,4 @@
-// The courses as icons (Duolingo style) and a sheet with one course's units, chapters and lesson counts.
+// The courses as icons and a sheet with one course's units, chapters and lesson counts.
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useStore } from "../store";

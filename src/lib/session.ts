@@ -9,7 +9,7 @@ export const startStats = (now = Date.now()): SessionStats => ({ mistakes: 0, an
 
 /**
  * Count one answer. Energy is spent by the store (see lib/energy); here a wrong question is only
- * marked to be asked again at the end of the session (`retry`), like Duolingo. Exams never retry.
+ * marked to be asked again at the end of the session (`retry`). Exams never retry.
  */
 export function recordAnswer(s: SessionStats, ok: boolean, opts: { exam?: boolean; question?: boolean } = {}): { stats: SessionStats; retry: boolean } {
   const stats = { ...s, answered: s.answered + 1 };

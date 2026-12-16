@@ -148,7 +148,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     setComboCount(combo.current.count);
     setLostEnergy(ok ? 0 : cost);
     if (isQuestion && step.id) store.answered(step.id, ok, !step.retry);
-    if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end, like Duolingo
+    if (r.retry && isQuestion) setSteps((all) => [...all, { ...step, retry: true }]); // ask again at the end
   };
   /** Out of energy: the session pauses (nothing is lost) until energy comes back, a refill, or Plus. */
   const needsEnergy = (i: number) => i < steps.length && isExercise(steps[i]) && !canAnswer(useStore.getState().energy, Date.now(), free);
