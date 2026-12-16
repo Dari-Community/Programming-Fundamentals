@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Barfi game sounds, synthesized from scratch (no samples), so they are ours under the repo's MIT licence.
 
-Instruments: a rubab-like plucked string (Karplus-Strong with a sympathetic string), bells (inharmonic partials),
+Interface sounds (tap, select, tick, correct, wrong) are clean sine/triangle tones in a soft, modern style.
+Game sounds use: a rubab-like plucked string (Karplus-Strong with a sympathetic string), bells (inharmonic partials),
 a marimba, a brass section (additive harmonics with a brightening envelope), a zirbaghali goblet drum
 (dum and tak) and a small room reverb. Run:  python3 scripts/sfx/gen.py  (needs numpy and ffmpeg).
-Writes public/sfx/*.mp3 (mono, 44.1 kHz).
+Writes public/sfx/*.mp3 (mono, 44.1 kHz). Pass sound names to rebuild only those.
 """
 import os, subprocess, tempfile, wave
 import numpy as np
@@ -179,8 +180,7 @@ def finish(x, peak_db=-1.0, fade=0.04):
     return x * 10 ** (peak_db / 20)
 
 
-def write(name, x, peak_db=-1.0, kbps=80, reverb_wet=None):
-    x = finish(x, peak_db)
+def _encode(name, x, kbps):
     os.makedirs(OUT, exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as f:
         path = f.name
@@ -188,47 +188,115 @@ def write(name, x, peak_db=-1.0, kbps=80, reverb_wet=None):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
     dst = os.path.join(OUT, f"{name}.mp3")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-codec:a", "libmp3lame", "-b:a", f"{kbps}k", "-map_metadata", "-1", "-write_xing", "0", dst], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-codec:a", "libmp3lame", "-b:a", f"{kbps}k", "-map_metadata", "-1", "-write_xing", "0", dst], check=True)
     os.unlink(path)
     print(f"{name:12s} {len(x) / SR:4.2f}s {os.path.getsize(dst) / 1024:5.1f} kB")
 
 
+def write(name, x, peak_db=-1.0, kbps=80, reverb_wet=None):
+    _encode(name, finish(x, peak_db), kbps)
+
+
+# ---------------- clean UI sounds (tap, select, tick, correct, wrong) ----------------
+# Soft, modern interface sounds: pure sine/triangle tones with a soft attack, no plucked/brass timbre, no noise and
+# no reverb, so they stay clean on a phone speaker. Each is loudness-normalised (RMS of its audible part) with a
+# peak ceiling, so nothing clips; the app sets the final level per sound (GAIN in src/lib/sound.ts).
+
+
+def soft_env(sec, attack, decay, release=0.01):
+    """Raised-cosine attack, exponential decay and a short cosine release to exactly zero at the end."""
+    t = t_axis(sec)
+    a = np.where(t < attack, 0.5 - 0.5 * np.cos(np.pi * np.clip(t / attack, 0, 1)), 1.0)
+    r = np.clip((sec - t) / release, 0, 1)
+    return a * np.exp(-t / decay) * (0.5 - 0.5 * np.cos(np.pi * r))
+
+
+def tone_sweep(f0, f1, sec, glide):
+    """Sine whose pitch glides from f0 to f1 (time constant `glide`), phase-continuous."""
+    t = t_axis(sec)
+    f = f1 + (f0 - f1) * np.exp(-t / glide)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR)
+
+
+def tri(freq, sec, harmonics=(1, 3, 5)):
+    """A soft triangle (only the first few odd harmonics, so it stays round)."""
+    t = t_axis(sec)
+    x = np.zeros_like(t)
+    for k in harmonics:
+        x += ((-1) ** ((k - 1) // 2)) * np.sin(2 * np.pi * freq * k * t) / k ** 2
+    return x
+
+
+def ui_chime(freq, sec):
+    t = t_axis(sec)
+    body = 0.75 * np.sin(2 * np.pi * freq * t) + 0.25 * tri(freq, sec)
+    air = 0.12 * np.sin(2 * np.pi * freq * 2 * t) * np.exp(-t / 0.05)  # a touch of sparkle on the onset
+    return (body + air) * soft_env(sec, 0.005, 0.11, 0.03)
+
+
+def ui_tap():
+    # ~30 ms: a very soft, muted click (a tiny sine pop that falls in pitch, plus a little low body).
+    sec = 0.03
+    x = 0.8 * tone_sweep(1500, 900, sec, 0.006) * soft_env(sec, 0.0015, 0.007, 0.006)
+    x += 0.35 * tone_sweep(420, 300, sec, 0.01) * soft_env(sec, 0.002, 0.01, 0.008)
+    return x
+
+
+def ui_select():
+    # ~90 ms: a gentle wooden pop (fast pitch drop, a quiet inharmonic overtone like a wood block).
+    sec = 0.09
+    x = tone_sweep(980, 620, sec, 0.012) * soft_env(sec, 0.002, 0.03, 0.02)
+    x += 0.18 * tone_sweep(980 * 2.7, 620 * 2.7, sec, 0.012) * soft_env(sec, 0.0015, 0.008, 0.02)
+    return x
+
+
+def ui_tick():
+    # ~25 ms: the faintest high pop, for counting numbers.
+    sec = 0.025
+    return tone_sweep(2200, 1800, sec, 0.005) * soft_env(sec, 0.001, 0.005, 0.008)
+
+
+def ui_correct():
+    # ~250 ms: a bright, rising two-note chime (A5 then E6, a fifth up).
+    x = buf(0.26)
+    add(x, ui_chime(note(81), 0.16), 0)
+    add(x, ui_chime(note(88), 0.18) * 1.05, 0.08)
+    x[-int(0.02 * SR):] *= np.linspace(1, 0, int(0.02 * SR))
+    return x
+
+
+def ui_wrong():
+    # ~330 ms: a soft, low two-note "bonk" falling a minor third (Eb4 then C4), rounded off, never buzzy.
+    # Kept above 250 Hz with a little 2nd harmonic so phone speakers still play it.
+    def bonk(freq, sec):
+        t = t_axis(sec)
+        f = tone_sweep(freq * 1.06, freq, sec, 0.015)
+        h = 0.3 * tone_sweep(freq * 2.12, freq * 2, sec, 0.015) * np.exp(-t / 0.04)
+        return (f + h) * soft_env(sec, 0.006, 0.09, 0.04)
+    x = buf(0.34)
+    add(x, bonk(note(63), 0.14), 0)
+    add(x, bonk(note(60), 0.2), 0.13)
+    return x
+
+
+UI_LEVEL = {"tap": -24, "select": -20, "tick": -27, "correct": -15, "wrong": -16}  # RMS dBFS of the audible part
+
+
+def write_ui(name, x, kbps=128):
+    """Clean path for UI sounds: remove DC, normalise loudness, cap the peak at -1 dBFS, no reverb or saturation."""
+    x = x - np.mean(x)
+    active = np.abs(x) > np.max(np.abs(x)) * 0.05
+    rms = np.sqrt(np.mean(x[active] ** 2))
+    x = x * (10 ** (UI_LEVEL[name] / 20) / rms)
+    peak = np.max(np.abs(x))
+    ceiling = 10 ** (-1 / 20)
+    if peak > ceiling:
+        x *= ceiling / peak
+    _encode(name, x, kbps)
+
+
 # ---------------- the sounds ----------------
 C4 = 60
-
-
-def s_tap():
-    x = buf(0.12)
-    add(x, marimba(note(84), 0.1, 0.8), 0)
-    add(x, tak(0.06, 0.25, f=1400), 0)
-    return x
-
-
-def s_select():
-    x = buf(0.16)
-    add(x, marimba(note(88), 0.14, 0.9), 0)
-    add(x, bell(note(100), 0.12, 0.15, decay=0.1), 0)
-    return x
-
-
-def s_correct():
-    # Bright rising "ding-ding!": rubab pluck + bell on a major third then fifth, with sparkle.
-    x = buf(1.0)
-    for at, n in ((0, 76), (0.085, 83)):
-        add(x, rubab(note(n), 0.8, 0.8, 0.55), at)
-        add(x, bell(note(n + 12), 0.9, 0.5, decay=0.35), at)
-        add(x, marimba(note(n), 0.4, 0.35), at)
-    add(x, shimmer(0.7, base=note(95), count=4, vol=0.12, spread=0.2), 0.12)
-    return x
-
-
-def s_wrong():
-    # A soft, low "bwom-bwom": muted brass falling a semitone, padded by a dum. Kind, not harsh.
-    x = buf(0.75)
-    add(x, onepole_lp(brass(note(50), 0.22, 0.8, attack=0.02, release=0.08), 1400), 0)
-    add(x, onepole_lp(brass(note(49), 0.38, 0.85, attack=0.02, release=0.2, vib=0.004), 1200), 0.18)
-    add(x, dum(0.4, 120, 60, 0.5), 0)
-    return x
 
 
 def s_match():
@@ -384,27 +452,30 @@ def s_break():
     return x
 
 
-def s_tick():
-    x = buf(0.05)
-    add(x, marimba(note(96), 0.04, 0.5), 0)
-    return x
+UI = {"tap": ui_tap, "select": ui_select, "tick": ui_tick, "correct": ui_correct, "wrong": ui_wrong}
 
+GAME = [
+    ("match", s_match, -4, 80),
+    *[(f"combo{lvl}", (lambda lvl=lvl: s_combo(lvl)), -1, 72) for lvl in (1, 2, 3, 4)],
+    ("energy", s_energy, -3, 80),
+    ("win", s_win, -1, 72),
+    ("levelup", s_levelup, -1, 72),
+    ("lose", s_lose, -3, 72),
+    ("goal", s_goal, -3, 80),
+    ("achievement", s_achievement, -2, 80),
+    ("claim", s_claim, -3, 80),
+    ("streak", s_streak, -1, 72),
+    ("break", s_break, -5, 80),
+]
 
 if __name__ == "__main__":
-    write("tap", s_tap(), -10, 64)
-    write("select", s_select(), -9, 64)
-    write("tick", s_tick(), -16, 64)
-    write("correct", s_correct(), -2)
-    write("wrong", s_wrong(), -4)
-    write("match", s_match(), -4)
-    for lvl in (1, 2, 3, 4):
-        write(f"combo{lvl}", s_combo(lvl), -1, 72)
-    write("energy", s_energy(), -3)
-    write("win", s_win(), -1, 72)
-    write("levelup", s_levelup(), -1, 72)
-    write("lose", s_lose(), -3, 72)
-    write("goal", s_goal(), -3)
-    write("achievement", s_achievement(), -2)
-    write("claim", s_claim(), -3)
-    write("streak", s_streak(), -1, 72)
-    write("break", s_break(), -5)
+    # python3 scripts/sfx/gen.py            -> every sound
+    # python3 scripts/sfx/gen.py tap wrong  -> only those
+    import sys
+    only = set(sys.argv[1:])
+    for name, fn in UI.items():
+        if not only or name in only:
+            write_ui(name, fn())
+    for name, fn, peak, kbps in GAME:
+        if not only or name in only:
+            write(name, fn(), peak, kbps)
