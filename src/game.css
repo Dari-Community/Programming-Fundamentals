@@ -731,6 +731,7 @@ html.native input, html.native textarea { -webkit-user-select: text; user-select
 .reveal-card { position: fixed; inset: 0; z-index: 89; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(10, 16, 28, .72); animation: pop-in .3s ease-out; }
 .reveal-inner { max-width: 26rem; width: 100%; text-align: center; padding: 2rem 1.5rem; }
 .reveal-inner img { width: 96px; height: 96px; object-fit: contain; }
+.reveal-inner img.reveal-face { width: 112px; height: 112px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(59, 120, 194, .35); }
 .reveal-inner p { font-size: 1.15rem; font-weight: 700; margin: .8rem 0; line-height: 1.6; }
 
 /* Admin page (v0.10.0) */
