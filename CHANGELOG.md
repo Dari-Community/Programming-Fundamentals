@@ -38,6 +38,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   accuracy, the topic learned best and a goal for next week worked out from this week's XP-per-minute and the XP to
   the next level. Dismissable, and shareable as a 1080×1920 story image (uses the share-cards `renderWeeklyRecap`
   template when present, a simple built-in card otherwise). Dari, Pashto and English text.
+- **Share cards and certificates.** 7-, 14-, 30-, 50-, 100- and 365-day streaks and every finished unit offer a
+  ready-to-share Stories card (1080×1920) with Barfi, your name and the milestone, in Dari, Pashto or English, drawn
+  on the phone and working offline; a weekly recap card is included. Finishing a whole level (such as English A1 or
+  Python Basics) earns a bilingual certificate (A4, PDF and PNG) with the solar and Gregorian date, a Barfi seal and its
+  own ID. Each is offered once and stays under Badges. The Android app needs a rebuild (new @capacitor/filesystem).
 
 ### Changed
 - **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one

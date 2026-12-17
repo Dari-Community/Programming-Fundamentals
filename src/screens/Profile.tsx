@@ -37,6 +37,7 @@ import type { PeoplePage } from "../lib/socialStore";
 type Page = "main" | "friends" | "badges" | "settings" | "admin";
 type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop" | "admin") => void;
 const Admin = lazy(() => import("./Admin"));
+const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ default: m.ShareGallery })));
 
 export default function Profile({ page, go, onPeople }: { page: Page; go: Go; onPeople?(p: PeoplePage): void }) {
   const back = () => go("profile");
@@ -298,6 +299,7 @@ function Badges({ onBack }: { onBack(): void }) {
       <BackLink onBack={onBack} />
       <h1 className="page-title">{t.badgesTitle} <small className="muted">{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></h1>
       <BadgeGrid />
+      <Suspense fallback={null}><ShareGallery /></Suspense>
       <h2 className="section-title">{t.weeklyActivity}</h2>
       <WeekChart />
     </>
