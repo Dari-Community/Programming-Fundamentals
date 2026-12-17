@@ -277,7 +277,7 @@ function AppFooter() {
       {open && (
         <div className="reveal-card" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
           <div className="card reveal-inner">
-            <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" />
+            <img className="reveal-face" src={`${import.meta.env.BASE_URL}img/aurora.webp`} alt="" />
             <p dir="ltr" lang="en">{weave(TONE_SEED, key)}</p>
             <p dir="rtl" lang="fa">{weave(PULSE_SEED, key)}</p>
             <p dir="rtl" lang="ps">{weave(TIER_SEED, key)}</p>
