@@ -4,6 +4,21 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.3] - 2026-12-18
+
+### Fixed
+- **Android: the app no longer hangs on its loading screen.** Since 0.11.2 the app could stay on the loading screen
+  forever, also on the very first start. Reading the saved session waited on a promise that was resolved with the
+  Capacitor Preferences plugin itself; the plugin answers `then`, and `Preferences.then()` never settles on Android.
+  - The session storage now hands Supabase a plain wrapper around the plugin, so no promise resolves with it.
+  - Each call to the app's storage falls back to the WebView's localStorage after 1.5 seconds.
+  - The app opens after at most 5 seconds even if the saved session was not read by then; a session found later
+    still signs in.
+- **Recent achievements on a learner's page have space between them.** The cards under "Recent achievements" (opened
+  from the Feed tab) touched each other; they now use the same gap as the Feed list.
+
+[0.11.3]: https://github.com/Laal-Community/barfi/compare/v0.11.2...v0.11.3
+
 ## [0.11.2] - 2026-12-17
 
 ### Fixed

@@ -174,7 +174,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
       <h2 className="section-title">{t.social.recent}</h2>
       {!posts ? <Loading /> : posts.status !== "ok" ? <Problem p={posts.status} />
         : posts.data.length === 0 ? <p className="hint-line">{t.social.noPosts}</p>
-        : posts.data.map((x: FeedPost) => <FeedCard key={x.id} post={x} onReact={onReact} onReactors={(y) => setReactors(y.id)} />)}
+        : <div className="feed-list">{posts.data.map((x: FeedPost) => <FeedCard key={x.id} post={x} onReact={onReact} onReactors={(y) => setReactors(y.id)} />)}</div>}
       {reactors && <ReactorsSheet eventId={reactors} onClose={() => setReactors(null)} onLearner={onOpen} />}
     </>
   );

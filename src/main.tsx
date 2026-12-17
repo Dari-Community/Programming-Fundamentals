@@ -13,7 +13,7 @@ import App from "./App";
 import { Toasts } from "./components/Celebrate";
 import { UpdatePrompt } from "./components/UpdatePrompt";
 import { useT, Art } from "./components/ui";
-import { cloudEnabled, useCloud } from "./lib/supabase";
+import { checkAuthWithin, cloudEnabled, useCloud } from "./lib/supabase";
 import { isNative } from "./lib/platform";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
@@ -36,7 +36,11 @@ function hideSplash() {
 }
 
 // Accounts: when Supabase is configured, learners sign in before using the app (see SignInGate in App.tsx).
-if (cloudEnabled) void import("./lib/sync").then((m) => m.startSync()).catch(() => useCloud.setState({ checked: true }));
+// Never wait forever for the saved session: the app opens after AUTH_CHECK_WAIT whatever happens.
+if (cloudEnabled) {
+  checkAuthWithin();
+  void import("./lib/sync").then((m) => m.startSync()).catch(() => useCloud.setState({ checked: true }));
+}
 
 function OfflineToast() {
   const t = useT();

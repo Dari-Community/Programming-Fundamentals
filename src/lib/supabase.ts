@@ -39,3 +39,11 @@ export interface CloudState {
   checked: boolean;
 }
 export const useCloud = create<CloudState>(() => ({ user: null, status: "idle", recovery: false, checked: false }));
+
+/** The longest the app waits at start for the saved session before it opens anyway (offline first). */
+export const AUTH_CHECK_WAIT = 5000;
+/** Opens the app after `ms` even if the saved session was not read by then; a session found later still signs in. */
+export function checkAuthWithin(ms = AUTH_CHECK_WAIT): () => void {
+  const t = setTimeout(() => { if (!useCloud.getState().checked) useCloud.setState({ checked: true }); }, ms);
+  return () => clearTimeout(t);
+}
