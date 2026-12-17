@@ -120,10 +120,9 @@ strong.fc-name { cursor: default; }
 .stat-box > .art { grid-row: span 2; width: 2rem; height: 2rem; }
 
 /* Followers / following on the learner's own profile */
-.follow-card { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+.follow-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: .5rem; margin-top: 1rem; }
 .follow-card > button:not(.btn) { background: var(--soft); color: var(--ink); }
 .follow-card > button:not(.btn) span { font-size: .78rem; font-weight: 700; color: var(--muted); }
-.follow-card .btn { margin-inline-start: auto; }
 
 /* League table names open the learner's profile */
 .lt-open { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: inherit; text-align: start; cursor: pointer; }
@@ -131,8 +130,6 @@ strong.fc-name { cursor: default; }
 
 @media (max-width: 380px) {
   .fc-congrats { padding: .4rem .7rem; }
-  .follow-card { flex-wrap: wrap; }
-  .follow-card .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .feed-card, .learner-item, .fc-picker, .fc-picker button, .nav-count, .congrats-banner, .feed-card.highlight .fc-art { animation: none; }
