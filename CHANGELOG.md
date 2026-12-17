@@ -4,6 +4,14 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-17
+
+### Fixed
+- Google sign-in now returns to the app on Android. The browser tab used to stop at "This site can't be reached";
+  sign-in now comes back through https://barfiaf.vercel.app/auth/app, which opens the app and closes the tab.
+
+[0.9.1]: https://github.com/Laal-Community/barfi/compare/v0.9.0...v0.9.1
+
 ## [0.9.0] - 2026-12-16
 
 ### Added
