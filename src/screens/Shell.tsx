@@ -34,11 +34,11 @@ const Feed = lazy(() => import("./Feed"));
 const People = lazy(() => import("./People"));
 
 export type Tab = "learn" | "practice" | "league" | "feed" | "teacher" | "profile";
-export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "people";
+export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "admin" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "feed", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
 
 /** How often the count of new congratulations is checked while Barfi is open and visible. */
 const CONGRATS_EVERY = 3 * 60 * 1000;
@@ -96,7 +96,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile page={view === "friends" || view === "badges" || view === "settings" ? view : "main"} go={go} onPeople={people} />;
+    : <Profile page={view === "friends" || view === "badges" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>

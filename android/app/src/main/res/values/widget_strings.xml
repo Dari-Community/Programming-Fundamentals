@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Barfi streak</string>
+    <string name="widget_description">Your streak, big and bright, and your best combo. Tap to open Barfi.</string>
+    <string name="widget_streak_label">day streak</string>
+    <string name="widget_combo_label">Combo</string>
+    <string name="widget_open">Open Barfi</string>
+</resources>

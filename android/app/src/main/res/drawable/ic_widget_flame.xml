@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barfi's streak flame (same outline as the in-app art). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="64dp" android:height="64dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:pathData="M32 4c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-19c0-8 4-13 8-17 0 6 2 10 5 11-1-9 1-19 3-27z"
+        android:strokeColor="#C23A0E" android:strokeWidth="3" android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="32" android:startY="4" android:endX="32" android:endY="56">
+                <item android:offset="0" android:color="#FFB347" />
+                <item android:offset="1" android:color="#FF4E1A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M32 30c3 5 8 8 8 15 0 6-4 9-8 9s-8-3-8-9c0-4 2-6 4-8 0 3 1 5 3 5-1-4 0-8 1-12z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="32" android:startY="30" android:endX="32" android:endY="54">
+                <item android:offset="0" android:color="#FFF7A8" />
+                <item android:offset="1" android:color="#FFC21A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

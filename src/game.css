@@ -340,6 +340,8 @@ button.stat:hover { background: var(--soft); }
 .theme-swatch span { width: 26px; height: 26px; border-radius: 50%; }
 .theme-swatch.active { border-color: var(--blue); background: var(--blue-l); }
 .theme-swatch:disabled { opacity: .55; cursor: default; }
+.theme-swatch.locked { flex-wrap: wrap; opacity: .7; }
+.swatch-lock { flex-basis: 100%; display: flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
 .th-barfi span { background: linear-gradient(135deg, #3b78c2, #2f9c95); }
 .th-sunset span { background: linear-gradient(135deg, #e0663d, #d6457a); }
 .th-night span { background: linear-gradient(135deg, #6b4fc2, #3d6fd8); }
@@ -730,3 +732,26 @@ html.native input, html.native textarea { -webkit-user-select: text; user-select
 .reveal-inner { max-width: 26rem; width: 100%; text-align: center; padding: 2rem 1.5rem; }
 .reveal-inner img { width: 96px; height: 96px; object-fit: contain; }
 .reveal-inner p { font-size: 1.15rem; font-weight: 700; margin: .8rem 0; line-height: 1.6; }
+
+/* Admin page (v0.10.0) */
+.admin-grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 560px) { .admin-grid { grid-template-columns: repeat(3, 1fr); } }
+.admin-stat strong { font-size: 1.5rem; }
+.admin-updated { display: block; margin: .35rem 0 0; }
+.admin-list { list-style: none; margin: 0; padding: .25rem .9rem; }
+.admin-list li { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.admin-list li:last-child { border-bottom: 0; }
+.admin-list:empty { display: none; }
+.admin-email { overflow-wrap: anywhere; font-weight: 700; font-size: .9rem; }
+.admin-list .danger { color: var(--red-d); }
+.admin-add { display: flex; gap: .5rem; margin-top: .75rem; }
+.admin-add .answer-input { flex: 1; min-width: 0; }
+
+/* Streak reminder question, after the first lesson (Android app, v0.10.0) */
+.reminder-ask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; padding: 1rem; padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); background: rgba(10, 16, 28, .45); }
+.reminder-ask-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; padding: 1.25rem; }
+.reminder-ask-card img { width: 96px; height: 96px; object-fit: contain; }
+.reminder-ask-card h2 { margin: 0; font-size: 1.2rem; }
+.reminder-ask-card p { margin: 0 0 .4rem; color: var(--muted); }
+.update-prompt { z-index: 80; }
+.update-notes { font-size: .85rem; background: var(--soft); border-radius: 12px; padding: .6rem .75rem; }

@@ -9,6 +9,7 @@ import { isLeague, LEAGUE_ICONS } from "../lib/league";
 import { FeedCard, type CardPost } from "../components/FeedCard";
 import { FollowButton, LearnerAvatar, LearnerItem, ReactorsSheet, problemText } from "../components/SocialBits";
 import { fd } from "../lib/text";
+import { FriendStreaksSection, StartFriendStreak } from "../components/FriendStreaks";
 import type { FeedPost, Learner, LearnerProfile, SocialProblem, SocialResult } from "../lib/social";
 
 const social = () => import("../lib/social");
@@ -72,6 +73,7 @@ function Find({ onOpen }: { onOpen(id: string): void }) {
   return (
     <>
       <h1 className="page-title">{t.social.findFriends}</h1>
+      <FriendStreaksSection onOpen={onOpen} />
       <UsernameCard />
       <form className="people-search" role="search" onSubmit={search}>
         <input className="answer-input" type="search" dir="auto" value={q} maxLength={40} placeholder={t.social.searchPh} aria-label={t.social.searchPh} onChange={(e) => setQ(e.target.value)} />
@@ -160,6 +162,7 @@ function LearnerPage({ id, onOpen }: { id: string; onOpen(id: string): void }) {
             <button type="button" onClick={() => list("following")}><strong>{fd(p.following)}</strong><span>{t.social.following}</span></button>
           </div>
           <FollowButton learner={p} onChange={onFollow} small={false} />
+          {!p.me && <StartFriendStreak friendId={p.id} following={p.iFollow} />}
         </div>
       </div>
       <div className="stat-grid learner-stats">

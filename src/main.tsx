@@ -11,6 +11,7 @@ import "./social.css";
 import "./art.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
+import { UpdatePrompt } from "./components/UpdatePrompt";
 import { useT, Art } from "./components/ui";
 import { cloudEnabled, useCloud } from "./lib/supabase";
 import { isNative } from "./lib/platform";
@@ -49,6 +50,7 @@ createRoot(document.getElementById("app")!).render(
     <App />
     <OfflineToast />
     <Toasts />
+    <UpdatePrompt />
   </StrictMode>,
 );
 requestAnimationFrame(() => requestAnimationFrame(hideSplash));
