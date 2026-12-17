@@ -1,11 +1,12 @@
-// The Android app's native side: splash, status bar, back button, network, sign-in links. Loaded only inside the app.
+// The native apps' side (Android and iOS): splash, status bar, back button, network, sign-in links. Loaded only inside the app.
+// The back button, exiting the app and the status bar colour exist only on Android, so they are guarded with isAndroid().
 import { App } from "@capacitor/app";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Network } from "@capacitor/network";
 import { handleBack } from "./back";
 import { useNet } from "./net";
-import { isAuthReturnUrl, PUBLIC_SITE } from "./platform";
+import { isAndroid, isAuthReturnUrl, PUBLIC_SITE } from "./platform";
 
 /** What the app screen does on a back press with no layer open: go back a screen (true) or nothing to go back to (false). */
 let navigateBack: () => boolean = () => false;
@@ -15,7 +16,8 @@ export const setNavigateBack = (f: () => boolean) => { navigateBack = f; };
 export async function themeStatusBar(dark: boolean) {
   try {
     await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
-    await StatusBar.setBackgroundColor({ color: dark ? "#151b26" : "#ffffff" });
+    // Android only: on iOS the status bar is always transparent over the page.
+    if (isAndroid()) await StatusBar.setBackgroundColor({ color: dark ? "#151b26" : "#ffffff" });
   } catch { /* edge-to-edge Android ignores the colour; the page draws behind the bar */ }
 }
 
@@ -32,7 +34,8 @@ async function openUrl(url: string) {
 
 export async function startNative() {
   document.documentElement.classList.add("native");
-  App.addListener("backButton", () => {
+  // Android's back button (iOS has none, and exitApp is Android-only).
+  if (isAndroid()) App.addListener("backButton", () => {
     if (handleBack()) return;
     if (navigateBack()) return;
     void App.exitApp();

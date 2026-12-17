@@ -12,7 +12,8 @@
     "test": "vitest run",
     "check:content": "vitest run src/content",
     "build:android": "tsc -b && BARFI_ANDROID=1 vite build && cap sync android",
-    "android:apk": "npm run build:android && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run build:android && cd android && ./gradlew assembleDebug",
+    "build:ios": "tsc -b && BARFI_IOS=1 vite build && cap sync ios"
   },
   "license": "MIT",
   "dependencies": {
@@ -23,6 +24,7 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.0",
     "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/network": "^9.0.2",
     "@capacitor/preferences": "^9.0.2",
