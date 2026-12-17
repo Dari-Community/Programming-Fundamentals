@@ -14,6 +14,8 @@ import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
+import { ResetConfirm } from "../components/ResetUndo";
+import { useBack } from "../lib/back";
 import { listVoices, say, canSpeak, type Voice } from "../lib/speech";
 import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
@@ -251,6 +253,8 @@ function Badges({ onBack }: { onBack(): void }) {
 function Settings({ onBack }: { onBack(): void }) {
   const t = useT(), s = useStore(), x = useX();
   const myLevel = levelOf(s.xp).level;
+  const [confirmReset, setConfirmReset] = useState(false);
+  useBack(confirmReset, () => setConfirmReset(false));
   const [remNote, setRemNote] = useState<string | null>(null);
   const toggleReminders = async (on: boolean) => {
     setRemNote(null);
@@ -317,7 +321,8 @@ function Settings({ onBack }: { onBack(): void }) {
       <Backup />
 
       <InstallButton />
-      <button className="btn danger-outline" onClick={() => { if (confirm(t.resetConfirm)) s.reset(); }}>{t.reset}</button>
+      <button className="btn danger-outline reset-wide" onClick={() => setConfirmReset(true)}>{t.reset}</button>
+      {confirmReset && <ResetConfirm onClose={() => setConfirmReset(false)} />}
     </>
   );
 }

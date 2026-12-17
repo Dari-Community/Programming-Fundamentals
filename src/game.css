@@ -826,3 +826,22 @@ html, body { overflow-x: clip; }
 .voice-row.active .voice-dot { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 45%, transparent 50%); }
 .rail .stats .course-pick .course-ic { height: 44px; }
 .rail .stats .course-pick .course-ic .art { width: 2em; height: 2em; }
+
+/* ---------- v0.11.2 ---------- */
+/* League: the promotion/demotion line is its own row between learners, never on top of a row */
+.league-table .zone-line { position: static; display: flex; align-items: center; gap: .5rem; border: 0; padding: .35rem .4rem; margin: .1rem 0; font-size: .74rem; font-weight: 900; line-height: 1.3; text-align: center; }
+.league-table .zone-line::before, .league-table .zone-line::after { content: ""; flex: 1; border-top: 2px dashed currentColor; opacity: .6; }
+.league-table .zone-line span { flex: none; white-space: nowrap; }
+.lt-row:has(.zone-line) { margin-top: 0; }
+
+/* Settings: erase progress spans the full width */
+.btn.reset-wide { display: flex; width: 100%; justify-content: center; }
+
+/* Undo bar after erasing progress */
+.undo-bar { position: fixed; z-index: 90; inset-inline: .75rem; bottom: calc(1rem + env(safe-area-inset-bottom)); margin-inline: auto; max-width: 440px; display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem .8rem; border-radius: 16px; background: #2d3a4f; color: #fff; font-weight: 800; box-shadow: 0 10px 30px rgba(0,0,0,.25); overflow: hidden; animation: rise .25s ease-out; }
+.undo-bar > span { flex: 1; }
+.undo-btn { border: 0; border-radius: 12px; padding: .45rem .9rem; background: #fff; color: #2d3a4f; font: inherit; font-weight: 900; cursor: pointer; }
+.undo-timer { position: absolute; inset-inline-start: 0; bottom: 0; height: 4px; width: 100%; background: var(--blue); transform-origin: right; animation: undo-shrink var(--undo-ms) linear forwards; }
+[dir="ltr"] .undo-timer { transform-origin: left; }
+@keyframes undo-shrink { to { transform: scaleX(0); } }
+.reset-card .btn { width: 100%; }

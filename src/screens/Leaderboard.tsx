@@ -1,5 +1,5 @@
 // Weekly league table from real weekly XP on Supabase. Signed-out learners see a prompt to sign in; no fake rows ever.
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { useStore, weekXp } from "../store";
 import { useT, mascotImg, Loading, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
@@ -76,9 +76,10 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
         {res.rows.map((r, i) => {
           const move = moveFor(r.rank, res.rows.length, res.league, r.xp);
           return (
-            <li key={r.user_id} className={`lt-row ${r.me ? "me" : ""} move-${move}`} style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
-              {i === z.promote && z.promote > 0 && i > 0 && <span className="zone-line up" aria-hidden="true">▲ {t.promoteZone}</span>}
-              {z.demote > 0 && i === res.rows.length - z.demote && <span className="zone-line down" aria-hidden="true">▼ {t.demoteZone}</span>}
+            <Fragment key={r.user_id}>
+            {i === z.promote && z.promote > 0 && i > 0 && <li className="zone-line up" aria-hidden="true"><span>▲ {t.promoteZone}</span></li>}
+            {z.demote > 0 && i === res.rows.length - z.demote && <li className="zone-line down" aria-hidden="true"><span>▼ {t.demoteZone}</span></li>}
+            <li className={`lt-row ${r.me ? "me" : ""} move-${move}`} style={{ "--d": `${i * 40}ms` } as React.CSSProperties}>
               <span className={`lt-rank r${r.rank}`}>{r.rank <= 3 ? <Art name={(["medal-gold", "medal-silver", "medal-bronze"] as const)[r.rank - 1]} /> : fd(r.rank)}</span>
               {r.avatar ? <Avatar a={r.avatar} size={40} /> : <span className="lt-avatar-ph" aria-hidden="true"><Art name="paw" /></span>}
               {onLearner && !r.me
@@ -87,6 +88,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
               <span className="lt-xp">{fd(r.xp)} XP</span>
               {move !== "stay" && <span className={`lt-move ${move}`} aria-label={move === "up" ? t.promoteZone : t.demoteZone}>{move === "up" ? "▲" : "▼"}</span>}
             </li>
+            </Fragment>
           );
         })}
       </ol>

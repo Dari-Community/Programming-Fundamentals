@@ -17,6 +17,7 @@ import { ReminderAsk } from "./components/ReminderAsk";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
+import { ResetUndoBar } from "./components/ResetUndo";
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -102,11 +103,11 @@ export default function App() {
   // Sign-in is required: nothing else opens until the learner is signed in.
   if (cloudEnabled && !authChecked) return <Loading />;
   if (cloudEnabled && !signedIn) return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
-  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading />}><Onboarding /></Suspense><PasswordRecovery /></>;
+  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
   if (active) return <Suspense fallback={<Loading />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;
-  return <><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
+  return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
     teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><ReminderAsk /><PasswordRecovery /></>;
 }

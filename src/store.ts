@@ -11,6 +11,7 @@ import { setPreferredVoice } from "./lib/speech";
 import { XP } from "./lib/config";
 import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
+import { THEME_LEVELS, themeUnlocked } from "./lib/themes";
 import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
 import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, fitQuests, pickQuests, questById, type Counters } from "./lib/quests";
 import { achievementById, newlyUnlocked } from "./lib/achievements";
@@ -494,8 +495,10 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     equip(p) {
       const s = get();
       const owns = (kind: "theme" | "frame", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
+      // Themes open by level since v0.10.0 (lib/themes.ts), not only by purchase.
+      const themeOpen = (v: string) => owns("theme", v) || (v in THEME_LEVELS && themeUnlocked(v as Theme, levelOf(s.xp ?? 0).level, s.owned ?? []));
       const next = { ...s.equipped };
-      if (p.theme && owns("theme", p.theme)) next.theme = p.theme;
+      if (p.theme && themeOpen(p.theme)) next.theme = p.theme;
       if (p.frame && owns("frame", p.frame)) next.frame = p.frame;
       set({ equipped: next, ...touch() });
     },
