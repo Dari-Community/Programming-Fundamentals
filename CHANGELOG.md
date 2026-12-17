@@ -4,6 +4,32 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-17
+
+### Added
+- **Profile sharing**: share your profile from the phone's own share sheet (Android app or supported browsers), or
+  Barfi's own sheet with copy link and messenger buttons; profile links (`?u=`) and a share card image.
+- **Flashcards graded Again / Hard / Good / Easy** with adaptive spaced repetition and a new design.
+- League pull-to-refresh.
+- Special course badges and a shinier Super badge.
+- The Android APK is now attached to every GitHub release (`android-release.yml`).
+
+### Changed
+- Profile: followers, following and courses side by side in one row on every phone, then Find friends (¾) beside
+  Share (¼).
+- New Persian launch screen with the Laal logo, and more room above the Barfi wordmark so its top is not clipped.
+- Lesson new words in a two-column grid; "I can't listen now" asks the phrase another way each time.
+- Erasing progress asks in an app dialog with a few seconds to undo.
+- English voice picker is saved on the device.
+
+### Fixed
+- Level-unlocked accent themes now actually apply.
+- Desktop sideways scroll from the rail stats; centred sheet close button; equal appearance tiles; custom scrollbars.
+- The Learn path card opens upward at a unit's last node so it never hides under the next unit.
+- Header install icon hides once Barfi is installed; league zone line sits on its own row.
+
+[0.11.0]: https://github.com/Laal-Community/barfi/compare/v0.10.0...v0.11.0
+
 ## [0.10.0] - 2026-12-17
 
 ### Added
