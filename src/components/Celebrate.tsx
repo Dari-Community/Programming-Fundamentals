@@ -1,7 +1,7 @@
 // Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, energy back).
 import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
-import { useT, mascotImg, Art } from "./ui";
+import { useT, Art } from "./ui";
 import { Flame, AnimatedBar, CountUp } from "./motion";
 import { confetti, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
@@ -10,6 +10,7 @@ import { addDays, fd, today, weekStart } from "../lib/text";
 import { levelOf } from "../lib/levels";
 import { achievementById } from "../lib/achievements";
 import { useBack } from "../lib/back";
+import { Barfi } from "../mascot";
 
 export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDone(): void }) {
   const t = useT();
@@ -39,6 +40,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
   return (
     <div className={`celebrate streak-up ${big ? "epic" : ""}`} role="dialog" aria-modal="true" aria-labelledby="streak-title" onClick={onDone}>
       <div className="celebrate-card" onClick={(e) => e.stopPropagation()}>
+        <Barfi className="streak-barfi lv-loop" state="streak" />
         <Flame on big size={big ? 140 : 110} />
         <h2 id="streak-title">{t.streakMilestone(fd(days))}</h2>
         <p>{t.streakMilestoneSub}</p>
@@ -119,4 +121,4 @@ export function Toasts() {
   return <div className="toasts" role="status" aria-live="polite">{list.map((x) => <ToastItem key={x.id} toast={x} />)}</div>;
 }
 
-export const MascotCheer = ({ mood = "celebrate" }: { mood?: "celebrate" | "think" | "wave" }) => <img className="end-mascot bounce" src={mascotImg(mood)} alt="" />;
+export const MascotCheer = ({ mood = "celebrate" }: { mood?: "celebrate" | "think" | "wave" }) => <Barfi className="end-mascot" state={mood === "celebrate" ? "complete" : mood} />;

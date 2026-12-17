@@ -2,10 +2,11 @@
 // Talks to api/teacher.ts; when that is unavailable the screen says so instead of pretending.
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useStore } from "../store";
-import { Icon, useT, useLang, mascotImg, Art } from "../components/ui";
+import { Icon, useT, useLang, Art } from "../components/ui";
 import { askTeacher, teacherStatus, MAX_MESSAGE, type ChatMessage, type TeacherProblem, type TeacherStatus } from "../lib/teacher";
 import { levelOf } from "../lib/levels";
 import { fd } from "../lib/text";
+import { Barfi } from "../mascot";
 
 const KEY = "barfi-teacher-chat";
 const load = (): ChatMessage[] => { try { const x = JSON.parse(sessionStorage.getItem(KEY) ?? "[]"); return Array.isArray(x) ? x.slice(-30) : []; } catch { return []; } };
@@ -59,11 +60,11 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
 
   return (
     <div className="teacher">
-      <div className="page-hero teacher-hero"><img src={mascotImg("wave")} alt="" /><div><h1 className="page-title">{t.teacher}</h1><p className="page-sub">{t.teacherSub}</p></div></div>
+      <div className="page-hero teacher-hero"><Barfi state="wave" /><div><h1 className="page-title">{t.teacher}</h1><p className="page-sub">{t.teacherSub}</p></div></div>
       {status === "checking" && <p className="hint-line" role="status">{t.checking}</p>}
       {(status === "unavailable" || status === "unconfigured" || status === "offline") && (
         <div className="card empty-state" role="status">
-          <img src={mascotImg("think")} alt="" />
+          <Barfi state="curious" />
           <p>{status === "unavailable" ? t.teacherUnavailable : status === "unconfigured" ? t.teacherNotConfigured : t.teacherOffline}</p>
           <button className="btn ghost small" onClick={() => { setStatus("checking"); void teacherStatus().then(setStatus); }}>{t.refresh}</button>
         </div>
@@ -80,11 +81,11 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
           <div className="chat" aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`msg ${m.role}`}>
-                {m.role === "model" && <img src={mascotImg("wave")} alt="" />}
+                {m.role === "model" && <Barfi tappable={false} />}
                 <div className="msg-bubble" dir="auto"><Rich text={m.text} /></div>
               </div>
             ))}
-            {busy && <div className="msg model"><img src={mascotImg("think")} alt="" /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
+            {busy && <div className="msg model"><Barfi state="think" tappable={false} /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
             <div ref={end} />
           </div>
           {problem && <p className="backup-note bad" role="alert">{problemText(problem)}</p>}

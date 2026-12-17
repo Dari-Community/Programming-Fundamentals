@@ -72,7 +72,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
 
   return (
     <section className={`end-screen tier-${tier} ${passed ? "win" : ""}`}>
-      <Character className={`end-mascot ${passed ? "dance" : "sad"}`} src={mascotImg(passed ? "celebrate" : "think")} />
+      <Character className={`end-mascot ${passed ? "dance" : "sad"}`} src={mascotImg(passed ? "celebrate" : "think")} state={passed ? "complete" : "wrong"} />
       <h1 className="end-title">{title}</h1>
       {result.kind === "exam" && <p>{t.score(fd(result.correct), fd(result.answered))}</p>}
       {sum.goalHit && <p className="goal-hit"><GoalRing size={28} /> {t.goalDone}</p>}

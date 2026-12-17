@@ -3,10 +3,10 @@
 import { useEffect } from "react";
 import { useStore } from "../store";
 import { useX } from "../i18n/extra";
-import { mascotImg } from "./ui";
 import { fd } from "../lib/text";
 import { isNative } from "../lib/platform";
 import { checkForUpdate, storeUrlFor, updateLater, useUpdate } from "../lib/appUpdate";
+import { Barfi } from "../mascot";
 
 export function UpdatePrompt() {
   const x = useX().update;
@@ -29,7 +29,7 @@ export function UpdatePrompt() {
   return (
     <div className="reminder-ask update-prompt" role="alertdialog" aria-modal="true" aria-labelledby="update-title">
       <div className="card reminder-ask-card">
-        <img src={mascotImg("celebrate")} alt="" />
+        <Barfi state="correct" />
         <h2 id="update-title">{x.title}</h2>
         <p>{required ? x.required : x.body(fd(release.latest_version))}</p>
         {notes && <p className="update-notes">{notes}</p>}
