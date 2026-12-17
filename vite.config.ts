@@ -75,7 +75,8 @@ export default defineConfig(({ mode }) => ({
         ],
         navigateFallback: "index.html",
         // The legal pages are their own static HTML: never answer them with the app shell.
-        navigateFallbackDenylist: LEGAL_PAGES.map((p) => new RegExp(`^${base}${p}(/|$)`)),
+        // Nor the sign-in bridge page the Barfi apps return through (public/auth/app/index.html).
+        navigateFallbackDenylist: [...LEGAL_PAGES, "auth/app"].map((p) => new RegExp(`^${base}${p}(/|$)`)),
       },
     }),
   ],

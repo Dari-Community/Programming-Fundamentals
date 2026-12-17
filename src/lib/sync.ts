@@ -8,7 +8,7 @@ import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
 import { reconcile } from "./offlineQueue";
-import { isNative, NATIVE_AUTH_CALLBACK } from "./platform";
+import { isNative, NATIVE_AUTH_BRIDGE } from "./platform";
 import { isOnline } from "./net";
 
 const SAVE_DELAY = 3000;
@@ -152,12 +152,13 @@ export async function signUp(email: string, password: string): Promise<Result<{ 
 
 /**
  * Sign in (or sign up) with Google. On the website the browser leaves for Google and comes back to the app, already
- * signed in. In the Android app Google opens in a browser tab and returns through af.barfi.app://login-callback.
+ * signed in. In the app Google opens in a browser tab and returns to https://barfiaf.vercel.app/auth/app, which opens
+ * af.barfi.app://login-callback (the tab cannot be sent to the app's scheme directly).
  */
 export async function signInWithGoogle(): Promise<Result> {
   try {
     if (isNative()) {
-      const { data, error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: NATIVE_AUTH_CALLBACK, skipBrowserRedirect: true } });
+      const { data, error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: NATIVE_AUTH_BRIDGE, skipBrowserRedirect: true } });
       if (error) return fail(error);
       if (!data?.url) return { ok: false, problem: "other" };
       const { Browser } = await import("@capacitor/browser");
@@ -171,6 +172,8 @@ export async function signInWithGoogle(): Promise<Result> {
 
 /** The Android app was opened by the sign-in link: trade its code (or tokens) for a session and close the browser tab. */
 export async function finishNativeSignIn(link: string): Promise<boolean> {
+  // The result is in hand: close the sign-in tab right away (also when it carries an error).
+  void import("@capacitor/browser").then(({ Browser }) => Browser.close()).catch(() => {});
   const sb = await getSupabase();
   if (!sb) return false;
   const url = new URL(link.replace(/^[a-z.]+:\/\//i, "https://callback/"));
@@ -185,8 +188,6 @@ export async function finishNativeSignIn(link: string): Promise<boolean> {
   } catch (e) {
     console.warn("Barfi cloud: Google sign-in did not finish", (e as Error).message);
     return false;
-  } finally {
-    void import("@capacitor/browser").then(({ Browser }) => Browser.close()).catch(() => {});
   }
 }
 

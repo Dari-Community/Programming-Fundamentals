@@ -23,12 +23,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Google sign-in comes back here: af.barfi.app://login-callback (allow it in Supabase, see docs/ANDROID.md). -->
+            <!-- Google sign-in comes back here: af.barfi.app://login-callback, opened by https://barfiaf.vercel.app/auth/app
+                 (see docs/ANDROID.md). The scheme is written out: a string resource here is not matched by every browser. -->
             <intent-filter android:autoVerify="false">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="@string/custom_url_scheme" android:host="login-callback" />
+                <data android:scheme="af.barfi.app" android:host="login-callback" />
             </intent-filter>
 
         </activity>

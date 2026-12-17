@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- The sign-in code is in this page's address: never send it to anyone as a referrer, and keep the page out of search. -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3b78c2">
+  <title>برفی · Barfi</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: #f7f9fc; color: #1d2433;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center;
+    }
+    main { width: 100%; max-width: 380px; }
+    img { width: 120px; height: 120px; object-fit: contain; }
+    h1 { font-size: 22px; margin: 12px 0 6px; }
+    p { margin: 4px 0; color: #5a6478; line-height: 1.7; }
+    p[dir="ltr"] { font-size: 14px; }
+    .open {
+      display: block; width: 100%; margin: 24px 0 12px; padding: 16px 20px;
+      font: inherit; font-size: 20px; font-weight: 800; color: #fff;
+      background: #3b78c2; border: 0; border-radius: 16px;
+      box-shadow: 0 5px 0 #2c5b94; cursor: pointer; text-decoration: none;
+    }
+    .open:active { transform: translateY(4px); box-shadow: 0 1px 0 #2c5b94; }
+    .open small { display: block; font-size: 14px; font-weight: 600; opacity: .9; margin-top: 2px; }
+    .err { color: #c0392b; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #151b26; color: #e8ecf3; }
+      p { color: #a9b2c3; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/img/barfi-wave.webp" alt="" width="120" height="120">
+    <h1 id="title">برگشت به برفی</h1>
+    <p id="fa">ورود با گوگل تمام شد. برای ادامه، برفی را باز کن.</p>
+    <p id="ps" lang="ps">د ګوګل ننوتل بشپړ شو. د دوام لپاره برفي پرانیزه.</p>
+    <p id="en" dir="ltr" lang="en">Google sign-in is done. Open Barfi to continue.</p>
+    <a class="open" id="open" href="#" role="button">
+      باز کردن برفی · برفي پرانیزه
+      <small dir="ltr" lang="en">Open Barfi</small>
+    </a>
+  </main>
+  <script>
+    // Google sign-in in the Barfi app (Android, iOS) ends here, on https, because Chrome Custom Tabs will not follow a
+    // server redirect to the app's own scheme (ERR_UNKNOWN_URL_SCHEME). This page hands the sign-in result straight to
+    // the app: af.barfi.app://login-callback?<the same parameters>. The code is never logged, stored or sent anywhere else.
+    (function () {
+      var SCHEME = "af.barfi.app", PACKAGE = "af.barfi.app", HOST = "login-callback";
+      var params = new URLSearchParams(location.search);
+      // Errors (and any tokens) can come back in the fragment instead of the query.
+      new URLSearchParams(location.hash.replace(/^#/, "")).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
+      var query = params.toString();
+      // Take the code out of the address bar (and history) now that it is held in memory.
+      try { history.replaceState(null, "", location.pathname); } catch (e) {}
+
+      var android = /Android/i.test(navigator.userAgent);
+      var target = android
+        ? "intent://" + HOST + "?" + query + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE + ";end"
+        : SCHEME + "://" + HOST + "?" + query;
+
+      if (params.has("error") || params.has("error_description")) {
+        document.getElementById("title").textContent = "ورود تمام نشد";
+        document.getElementById("fa").textContent = "ورود با گوگل تمام نشد. به برفی برگرد و دوباره امتحان کن.";
+        document.getElementById("ps").textContent = "د ګوګل ننوتل بشپړ نه شو. برفي ته ورشه او بیا هڅه وکړه.";
+        document.getElementById("en").textContent = "Google sign-in did not finish. Go back to Barfi and try again.";
+        document.getElementById("title").className = "err";
+      }
+
+      var go = function () { location.href = target; };
+      var btn = document.getElementById("open");
+      btn.setAttribute("href", target);
+      btn.addEventListener("click", function (e) { e.preventDefault(); go(); });
+      // Try right away; Chrome may want a tap first, which the button gives.
+      go();
+    })();
+  </script>
+</body>
+</html>

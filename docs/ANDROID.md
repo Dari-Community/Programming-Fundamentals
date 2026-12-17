@@ -8,7 +8,9 @@ The Android app is a [Capacitor](https://capacitorjs.com/) shell (`android/`) ar
 - Android 8.0 (API 26) and newer.
 - Phones and tablets, portrait and landscape.
 - Works without Google services (no Google Play services or Firebase dependency). Google sign-in opens a browser
-  tab and returns to the app through `af.barfi.app://login-callback`.
+  tab and returns to the app: Supabase sends the tab to `https://barfiaf.vercel.app/auth/app`, which opens
+  `af.barfi.app://login-callback` (browser tabs will not follow a redirect straight to the app's scheme). That https
+  page must be in the Supabase project's Redirect URLs.
 - One universal APK for all CPU architectures.
 
 ## Requirements
