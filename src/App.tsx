@@ -22,6 +22,7 @@ import { StreakSheets } from "./components/StreakSheets";
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
 import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
+import { useStudyClock } from "./lib/studyTracker";
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -87,6 +88,7 @@ export default function App() {
   useStreakBadge();
   useProgressWatchers();
   useOfflineLessons();
+  useStudyClock(!!active); // learning time for the calendar heatmap (lib/studyTime)
   useEffect(() => {
     if (!isNative()) return;
     void import("./lib/native").then((m) => m.setNavigateBack(() => {
