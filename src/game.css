@@ -845,3 +845,31 @@ html, body { overflow-x: clip; }
 [dir="ltr"] .undo-timer { transform-origin: left; }
 @keyframes undo-shrink { to { transform: scaleX(0); } }
 .reset-card .btn { width: 100%; }
+
+/* ---------- v0.11.3 ---------- */
+/* Pull to refresh (league) */
+.ptr-ind { display: grid; place-items: end center; overflow: hidden; transition: height .2s ease; }
+.ptr.pulling:not(.busy) .ptr-ind { transition: none; }
+.ptr-spin { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: .5rem; border-radius: 50%; background: var(--card); border: 2px solid var(--line); box-shadow: 0 4px 12px rgba(0,0,0,.08); transition: border-color .15s; }
+.ptr-spin .art { width: 24px; height: 24px; }
+.ptr-spin.ready { border-color: var(--blue); }
+.ptr.busy .ptr-spin { animation: ptr-spin .8s linear infinite; border-color: var(--blue); }
+@keyframes ptr-spin { to { transform: rotate(360deg); } }
+@media (hover: none) and (pointer: coarse) { .ptr-fallback { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ptr.busy .ptr-spin { animation-duration: 2s; } }
+
+/* Path card opening upward (the unit's last node, e.g. its exam) */
+.popover { z-index: 12; }
+.popover.above { transform: translateY(-100%); animation: pop-up .15s ease-out; }
+.popover.above::before { bottom: auto; top: 100%; border-bottom-color: transparent; border-top-color: var(--unit); }
+.popover.locked.above::before { border-top-color: var(--line); }
+@keyframes pop-up { from { opacity: 0; transform: translateY(-100%) scale(.96); } to { opacity: 1; transform: translateY(-100%); } }
+
+/* Own profile: followers and following fill the card evenly, Find friends beside or under them */
+.follow-card { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; align-items: stretch; }
+.follow-card > button:not(.btn) { width: 100%; padding: .6rem .5rem; align-content: center; }
+.follow-card .btn { grid-column: 1 / -1; width: 100%; margin: 0; justify-content: center; }
+@media (min-width: 560px) {
+  .follow-card { grid-template-columns: 1fr 1fr 1.4fr; }
+  .follow-card .btn { grid-column: auto; }
+}

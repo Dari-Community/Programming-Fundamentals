@@ -236,7 +236,7 @@ const LAST_CURRENT = "barfi-last-current";
 function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onStart(id: string): void; onQuests(): void; onStreak(): void }) {
   const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
-  const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect } | null>(null);
+  const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect; roomBelow?: number } | null>(null);
   useBack(!!pop, () => setPop(null));
   const offline = useOffline();
   const offlineReady = offline.course === `${course.id}:${lang}` ? offline.items.filter((id) => course.lessons[id] && !done(id)).length : 0;
@@ -341,7 +341,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                           <div className="node-row" style={{ "--x": `${x}px` } as React.CSSProperties}>
                             {status === "current" && <span className="start-bubble">{t.start}</span>}
                             <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}
-                              onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect() }); }}><Icon name={ic} /></button>
+                              onClick={(e) => { e.stopPropagation(); setPop({ it, rect: e.currentTarget.getBoundingClientRect(), roomBelow: (e.currentTarget.closest("section")?.getBoundingClientRect().bottom ?? Infinity) - e.currentTarget.getBoundingClientRect().bottom }); }}><Icon name={ic} /></button>
                           </div>
                         </Fragment>
                       );
@@ -403,14 +403,17 @@ function UnitPath({ children, sig }: { children: React.ReactNode; sig: string })
   );
 }
 
-function Popover({ it, rect, title, sub, locked, isDone, replayPaid, color, onStart }: { it: PathItem; rect: DOMRect; title: string; sub: string; locked: boolean; isDone: boolean; replayPaid: boolean; color: string; onStart(): void }) {
+function Popover({ it, rect, roomBelow = Infinity, title, sub, locked, isDone, replayPaid, color, onStart }: { it: PathItem; rect: DOMRect; roomBelow?: number; title: string; sub: string; locked: boolean; isDone: boolean; replayPaid: boolean; color: string; onStart(): void }) {
   const t = useT();
   const w = Math.min(300, window.innerWidth - 24);
   const left = Math.max(12, Math.min(window.innerWidth - w - 12, rect.left + rect.width / 2 - w / 2));
   const xp = isDone ? (replayPaid ? 0 : XP.replay) : XP[it.kind];
+  // The last node of a unit (its exam) has the next unit's banner right below it: open upward there,
+  // so the card never slides under that banner.
+  const above = roomBelow < 190;
   return (
-    <div className={`popover ${locked ? "locked" : ""}`} onClick={(e) => e.stopPropagation()}
-      style={{ top: rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
+    <div className={`popover ${locked ? "locked" : ""} ${above ? "above" : ""}`} onClick={(e) => e.stopPropagation()}
+      style={{ top: above ? rect.top + window.scrollY - 12 : rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
       <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
       {locked ? <button className="btn" disabled>{t.locked}</button>
         : <button className="btn white" ref={(b) => b?.focus({ preventScroll: true })} onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}

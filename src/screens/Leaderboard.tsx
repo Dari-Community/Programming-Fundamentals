@@ -2,6 +2,7 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { useStore, weekXp } from "../store";
 import { useT, mascotImg, Loading, Art } from "../components/ui";
+import { PullToRefresh } from "../components/PullToRefresh";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { Avatar } from "../components/Avatar";
 import { AccountSheet } from "../components/Account";
@@ -21,10 +22,11 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
   const [signIn, setSignIn] = useState(false);
   const [moved, setMoved] = useState(0);
   const online = useNet((n) => n.online);
-  const load = useCallback(async () => {
+  // soft: a pull-to-refresh keeps the table on screen while the new one loads.
+  const load = useCallback(async (soft = false) => {
     if (!cloudEnabled) return setRes({ status: "nocloud" });
     if (!user) return setRes({ status: "signedout" });
-    setRes(null);
+    if (!soft) setRes(null);
     const r = await (await import("../lib/leaderboard")).loadLeague();
     if (r.status === "ok") {
       const key = `${RANK_KEY}:${r.week}`, prev = Number(localStorage.getItem(key)) || 0;
@@ -69,7 +71,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
   }
   const z = zones(res.rows.length, res.league);
   return (
-    <>
+    <PullToRefresh onRefresh={() => load(true)} label={t.refresh}>
       {header(res.league)}
       {moved > 0 && <p className="rank-moved" role="status"><Art name="arrow-up" className="art-lead" />{t.rankMoved(fd(moved))}</p>}
       <ol className="card league-table">
@@ -93,7 +95,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
         })}
       </ol>
       {res.rows.length <= 1 && <p className="hint-line">{t.leagueAlone}</p>}
-      <button className="btn ghost small" onClick={() => void load()}>{t.refresh}</button>
-    </>
+      <button className="btn ghost small ptr-fallback" onClick={() => void load()}>{t.refresh}</button>
+    </PullToRefresh>
   );
 }
