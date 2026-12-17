@@ -8,7 +8,7 @@ import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
 import { reconcile } from "./offlineQueue";
-import { isNative, NATIVE_AUTH_BRIDGE } from "./platform";
+import { authParams, isNative, NATIVE_AUTH_BRIDGE } from "./platform";
 import { isOnline } from "./net";
 
 const SAVE_DELAY = 3000;
@@ -161,6 +161,10 @@ export async function signInWithGoogle(): Promise<Result> {
       const { data, error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: NATIVE_AUTH_BRIDGE, skipBrowserRedirect: true } });
       if (error) return fail(error);
       if (!data?.url) return { ok: false, problem: "other" };
+      // A Custom Tab of a browser that has them (Chrome on most phones), so a default browser without Custom Tabs
+      // (Mi Browser on Xiaomi) does not take the sign-in out of the app into a full browser.
+      const { openAuthTab } = await import("./authTab");
+      if (await openAuthTab(data.url, "#3b78c2")) return { ok: true };
       const { Browser } = await import("@capacitor/browser");
       await Browser.open({ url: data.url, presentationStyle: "popover", toolbarColor: "#3b78c2" });
       return { ok: true };
@@ -170,18 +174,23 @@ export async function signInWithGoogle(): Promise<Result> {
   } catch (e) { return fail(e as Error); }
 }
 
-/** The Android app was opened by the sign-in link: trade its code (or tokens) for a session and close the browser tab. */
+/** Codes already traded: the same result can arrive twice (App Link and the bridge page, or launch URL and resume). */
+const usedCodes = new Set<string>();
+
+/**
+ * The Android app was opened by the sign-in result, either af.barfi.app://login-callback?… or the verified App Link
+ * https://barfiaf.vercel.app/auth/app/?…: trade its code (or tokens) for a session and close the browser tab.
+ */
 export async function finishNativeSignIn(link: string): Promise<boolean> {
   // The result is in hand: close the sign-in tab right away (also when it carries an error).
   void import("@capacitor/browser").then(({ Browser }) => Browser.close()).catch(() => {});
+  const params = authParams(link);
+  const code = params.get("code"), access = params.get("access_token"), refresh = params.get("refresh_token");
+  if (code && usedCodes.has(code)) return true;
   const sb = await getSupabase();
   if (!sb) return false;
-  const url = new URL(link.replace(/^[a-z.]+:\/\//i, "https://callback/"));
-  const params = new URLSearchParams(url.hash.replace(/^#/, ""));
-  url.searchParams.forEach((v, k) => params.set(k, v));
   try {
-    const code = params.get("code"), access = params.get("access_token"), refresh = params.get("refresh_token");
-    if (code) { const { error } = await sb.auth.exchangeCodeForSession(code); if (error) throw error; }
+    if (code) { usedCodes.add(code); const { error } = await sb.auth.exchangeCodeForSession(code); if (error) { usedCodes.delete(code); throw error; } }
     else if (access && refresh) { const { error } = await sb.auth.setSession({ access_token: access, refresh_token: refresh }); if (error) throw error; }
     else return false;
     return true;

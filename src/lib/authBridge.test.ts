@@ -7,7 +7,7 @@ const read = (p: string) => readFileSync(new URL(`../../${p}`, import.meta.url),
 
 describe("app sign-in bridge", () => {
   it("returns to an https page on the public site, which hands over to the app's scheme", () => {
-    expect(NATIVE_AUTH_BRIDGE).toBe(`${PUBLIC_SITE}auth/app`);
+    expect(NATIVE_AUTH_BRIDGE).toBe(`${PUBLIC_SITE}auth/app/`);
     expect(NATIVE_AUTH_BRIDGE.startsWith("https://")).toBe(true);
     expect(NATIVE_AUTH_CALLBACK).toBe("af.barfi.app://login-callback");
   });
@@ -15,7 +15,8 @@ describe("app sign-in bridge", () => {
   it("the bridge page opens the app by intent on Android and by scheme elsewhere, with a button", () => {
     const html = read("public/auth/app/index.html");
     expect(html).toContain(`var SCHEME = "${APP_SCHEME}", PACKAGE = "af.barfi.app", HOST = "login-callback"`);
-    expect(html).toContain('"intent://" + HOST + "?" + query + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE + ";end"');
+    expect(html).toContain('"intent://" + HOST + "?" + query + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE +');
+    expect(html).toContain('";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end"');
     expect(html).toContain('SCHEME + "://" + HOST + "?" + query');
     expect(html).toContain('id="open"');
     expect(html).toContain('content="no-referrer"');

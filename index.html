@@ -4,6 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3b78c2">
+  <script>
+    // A Google sign-in started in the Barfi app can end on this website instead of the bridge page that hands it to
+    // the app: a one-time ?code= that this browser never asked for (its PKCE verifier lives in the app; the website
+    // signs in without codes). Send it to the bridge page so the app gets it and the learner is not left on the
+    // website, signed out, while the app stays signed out too. "auth/app/" with the slash: website service workers
+    // installed before 0.11.2 answer "auth/app?…" with this page, which would send it round in a loop.
+    (function () {
+      try {
+        var base = "%BASE_URL%";
+        if (window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) return;
+        if (!new URLSearchParams(location.search).get("code")) return;
+        if (location.pathname.indexOf(base + "auth/") === 0) return;
+        for (var i = 0; i < localStorage.length; i++) if ((localStorage.key(i) || "").indexOf("barfi-auth-code-verifier") === 0) return;
+        location.replace(base + "auth/app/" + location.search + location.hash);
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="برفی: برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر.">
   <title>برفی · Barfi — برنامه‌نویسی و انگلیسی به فارسی و پښتو</title>
   <!-- Link previews (WhatsApp, Telegram, Facebook, X). %BASE_URL% is "/" on Vercel and "/barfi/" on GitHub Pages. -->

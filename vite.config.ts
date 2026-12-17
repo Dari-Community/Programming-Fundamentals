@@ -6,6 +6,7 @@ import legacy from "@vitejs/plugin-legacy";
 import { readFileSync } from "node:fs";
 import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
+import { swNavigateDenylist } from "./src/build/swDenylist.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -74,9 +75,9 @@ export default defineConfig(({ mode }) => ({
           },
         ],
         navigateFallback: "index.html",
-        // The legal pages are their own static HTML: never answer them with the app shell.
-        // Nor the sign-in bridge page the Barfi apps return through (public/auth/app/index.html).
-        navigateFallbackDenylist: [...LEGAL_PAGES, "auth/app"].map((p) => new RegExp(`^${base}${p}(/|$)`)),
+        // The legal pages are their own static HTML: never answer them with the app shell. Nor the sign-in bridge page
+        // the Barfi apps return through (public/auth/app/index.html), with its ?code=, nor /.well-known (src/build/swDenylist.ts).
+        navigateFallbackDenylist: swNavigateDenylist(base, [...LEGAL_PAGES, "auth/app", ".well-known"]),
       },
     }),
   ],

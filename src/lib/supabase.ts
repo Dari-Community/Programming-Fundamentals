@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isNative, PUBLIC_SITE } from "./platform";
+import { nativeAuthStorage } from "./authStorage";
 
 const url = import.meta.env.VITE_SUPABASE_URL?.trim();
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim();
@@ -14,8 +15,9 @@ export function getSupabase(): Promise<SupabaseClient | null> {
   if (!cloudEnabled) return Promise.resolve(null);
   client ??= import("@supabase/supabase-js").then(({ createClient }) =>
     createClient(url!, key!, {
-      // The Android app gets its sign-in back through a link (lib/sync finishNativeSignIn), as a one-time code (PKCE).
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !isNative(), storageKey: "barfi-auth", ...(isNative() ? { flowType: "pkce" as const } : {}) },
+      // The Android app gets its sign-in back through a link (lib/sync finishNativeSignIn), as a one-time code (PKCE),
+      // and keeps its session in the app's own storage as well as the WebView's (lib/authStorage).
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !isNative(), storageKey: "barfi-auth", ...(isNative() ? { flowType: "pkce" as const, storage: nativeAuthStorage() } : {}) },
     }));
   return client;
 }
