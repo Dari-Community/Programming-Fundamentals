@@ -1,0 +1,59 @@
+// Barfi as a Trusted Web Activity: the installed PWA at https://barfiaf.vercel.app, full screen in Chrome's engine.
+// No web code ships here; the app is always the live PWA (same login, same service worker, same updates).
+import groovy.json.JsonSlurper
+
+plugins { id "com.android.application" }
+
+def pkg = new JsonSlurper().parse(file("../../package.json"))
+def (major, minor, patch) = pkg.version.tokenize(".").collect { it.replaceAll("[^0-9].*", "") as int }
+
+// Signing comes from the environment (CI secrets) so the key never lives in the repo.
+def ks = System.getenv("BARFI_KEYSTORE_FILE")
+
+android {
+    namespace "af.barfi.twa"
+    compileSdk 37
+
+    defaultConfig {
+        // Test package, installs beside the Capacitor app. Switch to af.barfi.app (same key as MyAppKhana) to replace it.
+        applicationId "af.barfi.twa"
+        minSdk 23
+        targetSdk 37
+        versionCode major * 10000 + minor * 100 + patch
+        versionName pkg.version
+
+        def host = "barfiaf.vercel.app"
+        manifestPlaceholders = [
+            hostName       : host,
+            launchUrl      : "https://${host}/?source=twa",
+            appName        : "برفی",
+            themeColor     : "#3B78C2",
+            navColor       : "#FFFFFF",
+            backgroundColor: "#F7F9FC",
+        ]
+        resValue "string", "asset_statements",
+            "[{\\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": {\\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${host}\\\"}}]"
+    }
+
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv("BARFI_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("BARFI_KEY_ALIAS")
+                keyPassword System.getenv("BARFI_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (ks) signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+    buildFeatures { resValues true }
+}
+
+dependencies {
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.8.0"
+}
