@@ -4,6 +4,40 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-17
+
+### Added
+- **Home-screen widget** (Android): your streak, big with its flame, and your best combo with its tier word. The flame
+  lights up once today's lesson is done, the streak drops to 0 by itself after missed days that no shield covers,
+  and tapping the widget opens Barfi. Follows light and dark mode, in Dari, Pashto and English.
+- **Streak reminders** (Android): when your streak is at risk, Barfi sends a playful reminder at 19:00 and a last call
+  at 21:30 (local time); finishing a lesson moves them to tomorrow. A gentle "come back" note follows 1 day and
+  3 days after a missed day. Barfi asks for notification permission after your first lesson, and you can turn
+  reminders on or off in Profile → Settings.
+- **Friend streaks**: invite a friend you follow to a shared streak; once they accept, it grows by one for every day
+  you both finish a lesson (each in your own local day) and breaks when a day passes without both. The friends
+  screen shows each friend streak with the friend, the count and who has done today's lesson; Profile mentions
+  them; and the evening reminders add "<friend> is waiting for you". Up to 5 per learner. Server side:
+  `supabase/migrations/0006_friend_streaks.sql` (only the two friends can read their streak).
+- **Update prompt** (Android): when a newer Barfi is out, the app offers to open its MyAppKhana page ("Update" or
+  "Later"); a version below the minimum supported one must update. Checked on start and resume, at most every
+  6 hours, silently skipped offline (`supabase/migrations/0007_app_release.sql`).
+- **Admin page** for Barfi admins: total accounts, new accounts and sign-ins in the last 24 hours and 7 days, the
+  most recent sign-ups, and adding or removing admins (the last admin can never be removed). Only admins see it;
+  every action is checked on the server (`supabase/migrations/0005_admin.sql`).
+
+### Changed
+- Energy refills more slowly: from empty to full now takes 6 hours (+1 every 12 minutes) instead of 2 hours.
+- Starting a lesson, review or unit test now costs 1 energy, on top of the energy its answers cost. Practice stays free.
+- Accent themes now unlock by level instead of being bought with gems: Kabul Sunset at level 3, Pamir Night at
+  level 6 and Babur Garden at level 10. Locked themes show the level they open at, and a level-up that opens one
+  says so. Themes you already bought stay yours.
+
+### Removed
+- The three accent themes are no longer sold in the gem shop.
+
+[0.10.0]: https://github.com/Laal-Community/barfi/compare/v0.9.2...v0.10.0
+
 ## [0.9.2] - 2026-12-17
 
 ### Fixed

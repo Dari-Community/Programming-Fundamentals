@@ -1,7 +1,7 @@
 {
   "name": "barfi",
   "private": true,
-  "version": "0.9.2",
+  "version": "0.10.0",
   "type": "module",
   "description": "Barfi: learn programming and English in Persian and Pashto, one short lesson at a time.",
   "scripts": {
@@ -22,7 +22,9 @@
     "@capacitor/browser": "^9.0.2",
     "@capacitor/core": "^9.2.0",
     "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/network": "^9.0.2",
+    "@capacitor/preferences": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
     "@capacitor/status-bar": "^9.0.2",
     "@fontsource-variable/vazirmatn": "^5.3.1",
