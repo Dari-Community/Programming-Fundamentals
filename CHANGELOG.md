@@ -4,6 +4,16 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.2] - 2026-12-17
+
+### Fixed
+- Privacy Policy and Terms of Service links now open in the Android app. Tapping them did nothing; they now open
+  https://barfiaf.vercel.app/privacy and /terms in the in-app browser.
+- Locked-lesson popup no longer floats over the top bar while scrolling. The lesson and unit-test popups on the
+  Learn path now close when the path scrolls and always stay below the top bar and bottom navigation.
+
+[0.9.2]: https://github.com/Laal-Community/barfi/compare/v0.9.1...v0.9.2
+
 ## [0.9.1] - 2026-12-17
 
 ### Fixed
