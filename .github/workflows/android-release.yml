@@ -39,8 +39,10 @@ jobs:
       - run: ./gradlew assembleDebug
         working-directory: android
       - name: Name the APK after the release
-        run: cp android/app/build/outputs/apk/debug/*.apk "barfi-${TAG}.apk"
-          cp "barfi-${TAG}.apk" barfi.apk  # stable name for releases/latest/download/barfi.apk
+        # barfi.apk is the stable name behind releases/latest/download/barfi.apk
+        run: |
+          cp android/app/build/outputs/apk/debug/*.apk "barfi-${TAG}.apk"
+          cp "barfi-${TAG}.apk" barfi.apk
       - name: Attach to the release
         env:
           GH_TOKEN: ${{ github.token }}
