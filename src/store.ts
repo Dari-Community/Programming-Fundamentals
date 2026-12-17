@@ -15,7 +15,7 @@ import { THEME_LEVELS, themeUnlocked } from "./lib/themes";
 import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
 import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, fitQuests, pickQuests, questById, type Counters } from "./lib/quests";
 import { achievementById, newlyUnlocked } from "./lib/achievements";
-import { recordInDeck, type Deck } from "./lib/srs";
+import { recordInDeck, gradeInDeck, type Deck, type Grade } from "./lib/srs";
 import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
 import { achievementStats, feedMarks } from "./lib/stats";
 import { feedEvents, type FeedSnapshot } from "./lib/feed";
@@ -153,6 +153,8 @@ interface Actions {
   answered(questionId: string, ok: boolean, firstTry: boolean): void;
   /** A flashcard or practice answer: moves the card in the spaced-repetition deck. */
   reviewed(cardId: string, ok: boolean): void;
+  /** A flashcard rated again / hard / good / easy (spaced repetition). */
+  rated(cardId: string, grade: Grade): void;
   /** Make sure today's quests and this week's challenges are picked. */
   ensureQuests(): void;
   claimQuest(id: string): { xp: number; gems: number } | null;
@@ -411,6 +413,11 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const s = get();
       set({ srs: recordInDeck(s.srs ?? {}, cardId, ok, today(), true), ...touch() });
       if (ok && s.mistakes?.includes(cardId)) set({ mistakes: removeMistake(s.mistakes, cardId) });
+    },
+    rated(cardId, grade) {
+      const s = get();
+      set({ srs: gradeInDeck(s.srs ?? {}, cardId, grade, today()), ...touch() });
+      if (grade > 0 && s.mistakes?.includes(cardId)) set({ mistakes: removeMistake(s.mistakes, cardId) });
     },
     ensureQuests() {
       const s = get(), d = today(), w = weekStart(d);

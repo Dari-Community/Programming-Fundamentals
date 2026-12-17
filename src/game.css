@@ -901,3 +901,53 @@ html, body { overflow-x: clip; }
 .share-app.x span { background: #111; }
 .share-app.fb span { background: #1877f2; }
 .share-app:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+/* ---------- v0.11.5 ---------- */
+/* Own profile: one 1×3 row, then Find friends (¾) beside Share (¼) */
+.follow-card { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.follow-card > :nth-child(n) { grid-column: auto !important; }
+.profile-actions { display: grid; grid-template-columns: 3fr 1fr; gap: .6rem; margin-top: .75rem; }
+.profile-actions .btn { width: 100%; margin: 0; justify-content: center; min-height: 52px; }
+.find-friends-btn { margin-top: 0; }
+.share-btn { display: inline-flex; align-items: center; gap: .35rem; padding-inline: .4rem; background: var(--card); color: var(--blue-d); border: 2px solid var(--line); border-bottom-width: 4px; font-weight: 900; white-space: nowrap; }
+.share-glyph { font-size: 1.15rem; line-height: 1; font-family: system-ui, sans-serif; }
+.sheet-modal { align-items: flex-end; }
+.sheet-modal .share-card { position: relative; width: min(520px, 100%); margin: 0; border-radius: 26px 26px 0 0; padding: 1.4rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom)); text-align: start; animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
+.sheet-modal .cs-close { position: absolute; top: .7rem; inset-inline-end: .7rem; }
+.sheet-modal .share-apps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@media (min-width: 700px) { .sheet-modal { align-items: center; } .sheet-modal .share-card { border-radius: 26px; } }
+
+/* Lesson new words: two per row */
+.concepts.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.concepts.grid2 .concept { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .3rem; margin: 0; padding: .9rem .6rem; text-align: center; min-width: 0; }
+.concepts.grid2 .concept .emoji { font-size: 2rem; margin: 0; }
+.concepts.grid2 .concept strong { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25rem; font-size: 1rem; overflow-wrap: anywhere; }
+.concepts.grid2 .concept p { margin: 0; font-size: .86rem; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.concepts.grid2 .concept:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Flashcards with four grades */
+.fc-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.fc-top .kicker { margin: 0; }
+.fc-count { padding: .2rem .65rem; border-radius: 99px; background: var(--soft); color: var(--muted); font-size: .8rem; font-weight: 800; }
+.flashcard { min-height: 280px; margin: .9rem 0 .6rem; cursor: pointer; }
+.flashcard .face { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55rem; padding: 1.4rem 1.1rem; border: 0; border-radius: 26px;
+  box-shadow: 0 2px 0 var(--line), 0 14px 30px rgba(31, 60, 110, .12); }
+.flashcard .front { background: linear-gradient(160deg, var(--card) 0%, var(--soft) 100%); outline: 2px solid var(--line); outline-offset: -2px; }
+.flashcard .back { background: linear-gradient(160deg, var(--blue) 0%, #5b5ee0 100%); color: #fff; }
+.fc-chip { position: absolute; top: .9rem; inset-inline-start: .9rem; padding: .18rem .6rem; border-radius: 99px; background: var(--blue-l); color: var(--blue-d); font-size: .74rem; font-weight: 900; }
+.fc-chip.new { background: #e7f8ee; color: #1f8a4c; }
+.fc-term { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 900; line-height: 1.4; overflow-wrap: anywhere; }
+.fc-hint { position: absolute; bottom: .9rem; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.fc-emoji { font-size: 3rem; line-height: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,.18)); }
+.fc-meaning { font-size: clamp(1.25rem, 5.5vw, 1.6rem); font-weight: 900; line-height: 1.6; text-align: center; overflow-wrap: anywhere; }
+.fc-term-small { padding: .2rem .7rem; border-radius: 99px; background: rgba(255,255,255,.18); font-size: .9rem; font-weight: 800; }
+.grade-btns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; width: 100%; }
+.grade { display: grid; justify-items: center; gap: .1rem; padding: .6rem .2rem; border: 2px solid transparent; border-bottom-width: 5px; border-radius: 16px; font: inherit; color: #fff; cursor: pointer; }
+.grade strong { font-size: .95rem; font-weight: 900; }
+.grade small { font-size: .72rem; font-weight: 700; opacity: .9; white-space: nowrap; }
+.grade:active { transform: translateY(3px); border-bottom-width: 2px; }
+.grade.again { background: #ef5b5b; border-color: #c63e3e; }
+.grade.hard { background: #f2a33a; border-color: #c9801f; }
+.grade.good { background: #3fb36b; border-color: #2a8b50; }
+.grade.easy { background: var(--blue); border-color: var(--blue-d); }

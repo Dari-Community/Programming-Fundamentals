@@ -14,6 +14,7 @@ import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
 import { deriveExercises, arrangementCorrect, phrasesOf, wordsOf, type Phrase } from "../lib/exercises";
 import { alternativeFor, listenOff, muteListening } from "../exercises/alternatives";
+import type { Grade } from "../lib/srs";
 import { buildPractice, type PracticeMode } from "../lib/practice";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
@@ -268,6 +269,14 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   );
   const cont = <ContinueButton onClick={advance} disabled={quitting} />;
   const common: StepProps = { frame, guide, speech, quitting, broke, onAnswer: (ok) => answer(ok, step), onNext: advance };
+  // Flashcards: "again" brings the card back at the end of this session, as well as resetting its gap.
+  const flashTotal = steps.filter((x) => x.kind === "flash").length;
+  const flashIndex = steps.slice(0, pos + 1).filter((x) => x.kind === "flash").length;
+  const onRate = (g: Grade) => {
+    if (step.kind !== "flash") return;
+    store.rated(step.id, g);
+    if (g === 0) setSteps((all) => [...all, { ...step }]);
+  };
 
   // The celebration sits outside the step, so moving to the next step never replays or cuts it.
   return <>{stepView()}<ComboBlast blast={blast} /></>;
@@ -278,7 +287,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         <Speech image={guide.image}><strong>{guide.name}</strong>{step.lesson.lead}</Speech></>, cont);
     case "concept":
       return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title">{step.lesson.title}</h1>
-        <div className="concepts">{step.lesson.concept.map((c, i) => (
+        <div className="concepts grid2">{step.lesson.concept.map((c, i) => (
           <div key={c.term} className="concept" style={{ "--d": `${i * 70}ms` } as React.CSSProperties}><span className="emoji">{c.emoji}</span>
             <strong dir={speech ? "ltr" : undefined}>{c.term}{speech && <SayButton text={c.term} />}</strong><p>{c.meaning}</p></div>
         ))}</div></>, cont);
@@ -304,7 +313,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} onCantListen={cantListen} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
-    case "flash": return <FlashStep key={`${pos}-${round}`} {...common} front={step.front} back={step.back} english={step.english} />;
+    case "flash": return <FlashStep key={`${pos}-${round}`} {...common} id={step.id} front={step.front} back={step.back} english={step.english} onRate={onRate} index={flashIndex} total={flashTotal} />;
   }
   }
 }

@@ -56,7 +56,7 @@ export const ProgressSchema = z.object({
   energy: z.object({ value: z.number().finite().min(0).max(ENERGY_BONUS_CAP).transform(Math.floor), at: count })
     .catch({ value: MAX_ENERGY, at: 0 }).default({ value: MAX_ENERGY, at: 0 }),
   equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none") }).catch({ theme: "barfi", frame: "none" }).default({ theme: "barfi", frame: "none" }),
-  srs: z.record(z.string().max(160), z.object({ b: z.number().int().min(0).max(5), due: day, lapses: count, seen: count })).catch({}).default({})
+  srs: z.record(z.string().max(160), z.object({ b: z.number().int().min(0).max(5), due: day, lapses: count, seen: count, e: z.number().min(1).max(4).optional().catch(undefined), i: z.number().int().min(0).max(3650).optional().catch(undefined) })).catch({}).default({})
     .transform((d) => Object.fromEntries(Object.entries(d).slice(0, MAX_CARDS)) as Deck),
   updatedAt: count.default(0),
 });

@@ -47,6 +47,7 @@ function FollowCard({ onPeople, courses }: { onPeople(p: PeoplePage): void; cour
   const t = useT();
   const me = useCloud((c) => c.user?.id ?? null);
   const [counts, setCounts] = useState<{ followers: number; following: number } | null>(null);
+  const [sheet, setSheet] = useState(false);
   useEffect(() => {
     if (!me) return;
     let live = true;
@@ -55,6 +56,20 @@ function FollowCard({ onPeople, courses }: { onPeople(p: PeoplePage): void; cour
   }, [me]);
   if (!cloudEnabled || !me) return null;
   const n = (v: number | undefined) => (v === undefined ? "–" : fd(v));
+  // The phone's own share sheet first (the Android app, or a browser that has one); otherwise Barfi's own sheet.
+  const share = async () => {
+    const st = useStore.getState();
+    const msg = shareMessage(t, st);
+    const url = profileLink(me);
+    if (isNative()) {
+      try { const { Share } = await import("@capacitor/share"); await Share.share({ title: "Barfi", text: msg, url, dialogTitle: t.shareTitle }); return; }
+      catch (e) { if (String((e as Error)?.message ?? e).toLowerCase().includes("cancel")) return; }
+    } else if (typeof navigator.share === "function") {
+      try { await navigator.share({ title: "Barfi", text: msg, url }); return; }
+      catch (e) { if ((e as Error)?.name === "AbortError") return; }
+    }
+    setSheet(true);
+  };
   return (
     <>
       <div className="card follow-card">
@@ -62,50 +77,53 @@ function FollowCard({ onPeople, courses }: { onPeople(p: PeoplePage): void; cour
         <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "following" })}><strong>{n(counts?.following)}</strong><span>{t.social.following}</span></button>
         <button type="button" onClick={() => document.getElementById("my-courses")?.scrollIntoView({ behavior: "smooth", block: "start" })}><strong>{fd(courses)}</strong><span>{t.coursesCount}</span></button>
       </div>
-      <button type="button" className="btn primary wide find-friends-btn" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>
-      <ShareProfile id={me} />
+      <div className="profile-actions">
+        <button type="button" className="btn primary find-friends-btn" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>
+        <button type="button" className="btn share-btn" onClick={() => void share()} aria-label={t.shareTitle}><span className="share-glyph" aria-hidden="true">⤴</span>{t.shareProfile}</button>
+      </div>
+      {sheet && <ShareSheet id={me} onClose={() => setSheet(false)} />}
     </>
   );
 }
 
-/** The learner's public profile link, shared through the phone's share sheet or straight to a messenger. */
-function ShareProfile({ id }: { id: string }) {
+const shareMessage = (t: ReturnType<typeof useT>, s: ReturnType<typeof useStore.getState>) =>
+  t.shareText(s.profile?.name ?? "", fd(levelOf(s.xp).level), fd(streakNow(s)));
+
+/** Barfi's own share sheet, for browsers with no share sheet: copy the link or send it straight to a messenger. */
+function ShareSheet({ id, onClose }: { id: string; onClose(): void }) {
   const t = useT();
   const s = useStore();
   const [copied, setCopied] = useState(false);
   const url = profileLink(id);
-  const lvl = levelOf(s.xp).level, streak = streakNow(s);
-  const text = t.shareText(s.profile?.name ?? "", fd(lvl), fd(streak));
-  const open = (href: string) => {
-    if (isNative()) void import("@capacitor/browser").then(({ Browser }) => Browser.open({ url: href })).catch(() => window.open(href, "_blank"));
-    else window.open(href, "_blank", "noopener");
-  };
+  const text = shareMessage(t, s);
+  const open = (href: string) => window.open(href, "_blank", "noopener");
   const copy = async () => {
     try { await navigator.clipboard.writeText(url); } catch {
       const el = document.createElement("textarea"); el.value = url; document.body.appendChild(el); el.select(); document.execCommand("copy"); el.remove();
     }
     setCopied(true); haptic.tap(); setTimeout(() => setCopied(false), 1800);
   };
-  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const enc = encodeURIComponent;
   return (
-    <section className="card share-card" aria-labelledby="share-title">
-      <div className="share-head">
-        <span className="share-ic" aria-hidden="true"><Art name="rocket" /></span>
-        <div><h3 id="share-title">{t.shareTitle}</h3><p>{t.shareSub}</p></div>
-      </div>
-      <div className="share-link">
-        <input readOnly dir="ltr" value={url} aria-label={t.shareTitle} onFocus={(e) => e.currentTarget.select()} />
-        <button type="button" className={`btn small ${copied ? "primary" : ""}`} onClick={() => void copy()}>{copied ? t.copied : t.copyLink}</button>
-      </div>
-      <div className="share-apps">
-        {canShare && <button type="button" className="share-app sys" onClick={() => void navigator.share({ title: "Barfi", text, url }).catch(() => {})}><span>⤴</span>{t.shareMore}</button>}
-        <button type="button" className="share-app wa" onClick={() => open(`https://wa.me/?text=${enc(`${text}\n${url}`)}`)}><span>W</span>WhatsApp</button>
-        <button type="button" className="share-app tg" onClick={() => open(`https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`)}><span>✈</span>Telegram</button>
-        <button type="button" className="share-app x" onClick={() => open(`https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`)}><span>𝕏</span>X</button>
-        <button type="button" className="share-app fb" onClick={() => open(`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`)}><span>f</span>Facebook</button>
-      </div>
-    </section>
+    <div className="modal sheet-modal" onClick={onClose}>
+      <section className="modal-card share-card" role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="cs-close" onClick={onClose} aria-label={t.close}>×</button>
+        <div className="share-head">
+          <span className="share-ic" aria-hidden="true"><Art name="rocket" /></span>
+          <div><h3 id="share-title">{t.shareTitle}</h3><p>{t.shareSub}</p></div>
+        </div>
+        <div className="share-link">
+          <input readOnly dir="ltr" value={url} aria-label={t.shareTitle} onFocus={(e) => e.currentTarget.select()} />
+          <button type="button" className={`btn small ${copied ? "primary" : ""}`} onClick={() => void copy()}>{copied ? t.copied : t.copyLink}</button>
+        </div>
+        <div className="share-apps">
+          <button type="button" className="share-app wa" onClick={() => open(`https://wa.me/?text=${enc(`${text}\n${url}`)}`)}><span>W</span>WhatsApp</button>
+          <button type="button" className="share-app tg" onClick={() => open(`https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`)}><span>✈</span>Telegram</button>
+          <button type="button" className="share-app fb" onClick={() => open(`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`)}><span>f</span>Facebook</button>
+          <button type="button" className="share-app x" onClick={() => open(`https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`)}><span>𝕏</span>X</button>
+        </div>
+      </section>
+    </div>
   );
 }
 
