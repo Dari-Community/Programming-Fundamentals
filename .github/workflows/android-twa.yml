@@ -8,7 +8,7 @@ on:
     paths: ["android-twa/**", ".github/workflows/android-twa.yml", "package.json"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   twa:
@@ -56,3 +56,12 @@ jobs:
           path: |
             barfi-twa.apk
             assetlinks.json
+      - name: Publish test build (pre-release twa-test)
+        if: steps.key.outputs.file == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp barfi-twa.apk barfi-twa-test.apk
+          gh release view twa-test >/dev/null 2>&1 || gh release create twa-test --target "$GITHUB_SHA" --prerelease --latest=false \
+            --title "Barfi TWA test build" --notes "تست TWA برفی، با کلید تستی عمومی امضا شده. فقط برای آزمایش. / TWA test build signed with the public test key. Testing only."
+          gh release upload twa-test barfi-twa-test.apk --clobber
