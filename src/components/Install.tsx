@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useT, Art } from "./ui";
+import { isNative } from "../lib/platform";
+import { useBack } from "../lib/back";
 
 interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 let deferred: BeforeInstallPromptEvent | null = null;
@@ -20,6 +22,9 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   const t = useT();
   const { installed } = useInstallState();
   const [help, setHelp] = useState(false);
+  useBack(help, () => setHelp(false));
+  // The Android app is already installed: nothing to offer.
+  if (isNative()) return null;
   if (installed) return compact ? null : <p className="installed-note">{t.installed}</p>;
   const go = async () => {
     if (deferred) { await deferred.prompt(); await deferred.userChoice.catch(() => null); deferred = null; listeners.forEach((f) => f()); return; }

@@ -1,13 +1,20 @@
 // Profile: character, level, stats, calendar, course progress, and links to the badges, friends and settings pages.
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
-import { fd, today } from "../lib/text";
+import { fd, today, weave } from "../lib/text";
+import { PALETTE, confetti } from "../lib/fx";
+import { TONE_SEED } from "../lib/sound";
+import { PULSE_SEED, haptic } from "../lib/haptics";
+import { TIER_SEED } from "../lib/levels";
 import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
 import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
+import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
+import { useX } from "../i18n/extra";
+import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
 import { characters, groupOf, img } from "../content";
 import { Avatar } from "../components/Avatar";
@@ -18,13 +25,16 @@ import { AnimatedBar, CountUp } from "../components/motion";
 import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
 import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
 import { cloudEnabled, useCloud } from "../lib/supabase";
+import { isNative } from "../lib/platform";
 import type { PeoplePage } from "../lib/socialStore";
 
-type Page = "main" | "friends" | "badges" | "settings";
-type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop") => void;
+type Page = "main" | "friends" | "badges" | "settings" | "admin";
+type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop" | "admin") => void;
+const Admin = lazy(() => import("./Admin"));
 
 export default function Profile({ page, go, onPeople }: { page: Page; go: Go; onPeople?(p: PeoplePage): void }) {
   const back = () => go("profile");
+  if (page === "admin") return <Suspense fallback={null}><Admin onBack={back} /></Suspense>;
   return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
 }
 
@@ -106,6 +116,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       </div>
 
       {onPeople && <FollowCard onPeople={onPeople} />}
+      {onPeople && cloudEnabled && <FriendStreaksLine onOpen={() => onPeople({ kind: "find" })} />}
 
       <h2 className="section-title">{t.stats}</h2>
       <div className="stat-grid">
@@ -143,6 +154,69 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         <span className="lc-ic" aria-hidden="true"><Art name="gear" /></span>
         <span className="lc-main"><strong>{t.settings}</strong><small>{t.settingsSub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
+
+      <AdminLink onOpen={() => go("admin")} />
+
+      <AppFooter />
+    </>
+  );
+}
+
+/** The admin page's entry point, shown only when the server says the signed-in learner is an admin. */
+function AdminLink({ onOpen }: { onOpen(): void }) {
+  const x = useX().admin;
+  const me = useCloud((c) => c.user?.id ?? null);
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    setAdmin(false);
+    if (!cloudEnabled || !me) return;
+    let live = true;
+    void import("../lib/admin").then((m) => m.isAdmin()).then((ok) => { if (live) setAdmin(ok); });
+    return () => { live = false; };
+  }, [me]);
+  if (!admin) return null;
+  return (
+    <button className="card link-card admin-link" onClick={onOpen}>
+      <span className="lc-ic" aria-hidden="true"><Art name="chart" /></span>
+      <span className="lc-main"><strong>{x.entry}</strong><small>{x.entrySub}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+    </button>
+  );
+}
+
+function AppFooter() {
+  const taps = useRef<number[]>([]);
+  const armed = useRef(0);
+  const hold = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [open, setOpen] = useState(false);
+  const tap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((x) => now - x < 4000), now];
+    if (taps.current.length >= 7) { armed.current = now; taps.current = []; haptic.tap(); }
+  };
+  const release = () => { if (hold.current) clearTimeout(hold.current); hold.current = null; };
+  const press = () => {
+    release();
+    if (!armed.current || Date.now() - armed.current > 20000) return;
+    hold.current = setTimeout(() => { armed.current = 0; hold.current = null; setOpen(true); haptic.celebrate(); confetti(160); }, 3000);
+  };
+  useEffect(() => release, []);
+  const key = PALETTE.join("");
+  return (
+    <>
+      <div className="app-footer">
+        <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" draggable={false} onPointerDown={press} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()} />
+        <button type="button" className="app-version" onClick={tap} dir="ltr">Barfi v{__APP_VERSION__}</button>
+      </div>
+      {open && (
+        <div className="reveal-card" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
+          <div className="card reveal-inner">
+            <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" />
+            <p dir="ltr" lang="en">{weave(TONE_SEED, key)}</p>
+            <p dir="rtl" lang="fa">{weave(PULSE_SEED, key)}</p>
+            <p dir="rtl" lang="ps">{weave(TIER_SEED, key)}</p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
@@ -174,14 +248,15 @@ function Badges({ onBack }: { onBack(): void }) {
 }
 
 function Settings({ onBack }: { onBack(): void }) {
-  const t = useT(), s = useStore();
+  const t = useT(), s = useStore(), x = useX();
+  const myLevel = levelOf(s.xp).level;
   const [remNote, setRemNote] = useState<string | null>(null);
   const toggleReminders = async (on: boolean) => {
     setRemNote(null);
-    if (!on) return s.setReminders(false);
+    if (!on) { s.setReminders(false); if (isNative()) startReminders(); return; }
     const r = await enableReminders();
     if (r === "granted") { s.setReminders(true); startReminders(); }
-    else setRemNote(r === "unsupported" ? t.remindersUnsupported : t.remindersDenied);
+    else setRemNote(r === "unsupported" ? t.remindersUnsupported : isNative() ? x.remindersDeniedNative : t.remindersDenied);
   };
   return (
     <>
@@ -203,10 +278,13 @@ function Settings({ onBack }: { onBack(): void }) {
         <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => s.setThemeMode(m)}><strong><Art name={m === "dark" ? "moon" : m === "light" ? "sun" : "phone"} className="art-lead" />{t.themeModes[m]}</strong></button>
       ))}</div>
       <h3 className="sub-title">{t.accentTheme}</h3>
+      <p className="hint-line">{x.themeByLevelHint}</p>
       <div className="theme-swatches">{THEMES.map((th) => {
-        const owned = th === "barfi" || (s.owned ?? []).includes(`theme-${th}`);
-        return <button key={th} className={`theme-swatch th-${th} ${s.equipped?.theme === th ? "active" : ""}`} aria-pressed={s.equipped?.theme === th} disabled={!owned}
-          onClick={() => s.equip({ theme: th })} title={owned ? t.themes[th] : `${t.themes[th]} · ${t.shop}`}><span />{t.themes[th]}{!owned && <Art name="lock" className="art-trail" />}</button>;
+        const open = themeUnlocked(th, myLevel, s.owned ?? []);
+        const lockText = x.themeUnlocksAt(fd(THEME_LEVELS[th]));
+        return <button key={th} className={`theme-swatch th-${th} ${s.equipped?.theme === th ? "active" : ""} ${open ? "" : "locked"}`} aria-pressed={s.equipped?.theme === th} disabled={!open}
+          onClick={() => s.equip({ theme: th })} title={open ? t.themes[th] : `${t.themes[th]} · ${lockText}`}><span />{t.themes[th]}
+          {!open && <small className="swatch-lock"><Art name="lock" className="art-lead" />{lockText}</small>}</button>;
       })}</div>
 
       <h3 className="sub-title">{t.sound}</h3>
@@ -222,9 +300,9 @@ function Settings({ onBack }: { onBack(): void }) {
         </div>
       </>}
       {notificationsSupported() && <>
-        <h3 className="sub-title">{t.reminders}</h3>
+        <h3 className="sub-title">{isNative() ? x.remindersTitle : t.reminders}</h3>
         <div className="card reminder-card">
-          <p>{t.remindersHint}</p>
+          <p>{isNative() ? x.remindersNativeHint : t.remindersHint}</p>
           <div className="goal-chips two">
             <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => toggleReminders(true)}><strong><Art name="bell" className="art-lead" />{t.on}</strong></button>
             <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => toggleReminders(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>

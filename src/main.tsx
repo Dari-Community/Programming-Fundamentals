@@ -11,12 +11,29 @@ import "./social.css";
 import "./art.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
+import { UpdatePrompt } from "./components/UpdatePrompt";
 import { useT, Art } from "./components/ui";
 import { cloudEnabled, useCloud } from "./lib/supabase";
+import { isNative } from "./lib/platform";
 
 // Cache the app for offline use; new versions install themselves on the next visit.
+// The Android app ships every file inside the APK, so it needs no service worker.
 let notifyOffline: (() => void) | null = null;
-registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
+if (!isNative()) registerSW({ immediate: true, onOfflineReady: () => notifyOffline?.() });
+else void import("./lib/native").then((m) => m.startNative());
+
+/** The launch screen in index.html stays a moment (at least SPLASH_MS from page start), then fades out. */
+const SPLASH_MS = 700;
+function hideSplash() {
+  const el = document.getElementById("splash");
+  const wait = Math.max(0, SPLASH_MS - performance.now());
+  setTimeout(() => {
+    if (isNative()) void import("./lib/native").then((m) => m.hideSplash());
+    if (!el) return;
+    el.classList.add("sp-hide");
+    setTimeout(() => el.remove(), 320);
+  }, wait);
+}
 
 // Accounts: when Supabase is configured, learners sign in before using the app (see SignInGate in App.tsx).
 if (cloudEnabled) void import("./lib/sync").then((m) => m.startSync()).catch(() => useCloud.setState({ checked: true }));
@@ -33,5 +50,7 @@ createRoot(document.getElementById("app")!).render(
     <App />
     <OfflineToast />
     <Toasts />
+    <UpdatePrompt />
   </StrictMode>,
 );
+requestAnimationFrame(() => requestAnimationFrame(hideSplash));

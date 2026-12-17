@@ -165,7 +165,8 @@ img { max-width: 100%; }
 .course-done img { width: 200px; }
 
 .popover {
-  position: absolute; z-index: 40; width: min(320px, calc(100vw - 24px)); padding: 1rem;
+  /* Above the path's nodes (z 1-2), below the sticky unit header (10), top bar (20) and bottom nav (30). */
+  position: absolute; z-index: 5; width: min(320px, calc(100vw - 24px)); padding: 1rem;
   background: var(--unit); color: #fff; border-radius: var(--radius); box-shadow: 0 6px 0 rgba(0,0,0,.12);
   animation: pop .15s ease-out;
 }

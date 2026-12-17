@@ -4,6 +4,79 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-17
+
+### Added
+- **Home-screen widget** (Android): your streak, big with its flame, and your best combo with its tier word. The flame
+  lights up once today's lesson is done, the streak drops to 0 by itself after missed days that no shield covers,
+  and tapping the widget opens Barfi. Follows light and dark mode, in Dari, Pashto and English.
+- **Streak reminders** (Android): when your streak is at risk, Barfi sends a playful reminder at 19:00 and a last call
+  at 21:30 (local time); finishing a lesson moves them to tomorrow. A gentle "come back" note follows 1 day and
+  3 days after a missed day. Barfi asks for notification permission after your first lesson, and you can turn
+  reminders on or off in Profile → Settings.
+- **Friend streaks**: invite a friend you follow to a shared streak; once they accept, it grows by one for every day
+  you both finish a lesson (each in your own local day) and breaks when a day passes without both. The friends
+  screen shows each friend streak with the friend, the count and who has done today's lesson; Profile mentions
+  them; and the evening reminders add "<friend> is waiting for you". Up to 5 per learner. Server side:
+  `supabase/migrations/0006_friend_streaks.sql` (only the two friends can read their streak).
+- **Update prompt** (Android): when a newer Barfi is out, the app offers to open its MyAppKhana page ("Update" or
+  "Later"); a version below the minimum supported one must update. Checked on start and resume, at most every
+  6 hours, silently skipped offline (`supabase/migrations/0007_app_release.sql`).
+- **Admin page** for Barfi admins: total accounts, new accounts and sign-ins in the last 24 hours and 7 days, the
+  most recent sign-ups, and adding or removing admins (the last admin can never be removed). Only admins see it;
+  every action is checked on the server (`supabase/migrations/0005_admin.sql`).
+
+### Changed
+- Energy refills more slowly: from empty to full now takes 6 hours (+1 every 12 minutes) instead of 2 hours.
+- Starting a lesson, review or unit test now costs 1 energy, on top of the energy its answers cost. Practice stays free.
+- Accent themes now unlock by level instead of being bought with gems: Kabul Sunset at level 3, Pamir Night at
+  level 6 and Babur Garden at level 10. Locked themes show the level they open at, and a level-up that opens one
+  says so. Themes you already bought stay yours.
+
+### Removed
+- The three accent themes are no longer sold in the gem shop.
+
+[0.10.0]: https://github.com/Laal-Community/barfi/compare/v0.9.2...v0.10.0
+
+## [0.9.2] - 2026-12-17
+
+### Fixed
+- Privacy Policy and Terms of Service links now open in the Android app. Tapping them did nothing; they now open
+  https://barfiaf.vercel.app/privacy and /terms in the in-app browser.
+- Locked-lesson popup no longer floats over the top bar while scrolling. The lesson and unit-test popups on the
+  Learn path now close when the path scrolls and always stay below the top bar and bottom navigation.
+
+[0.9.2]: https://github.com/Laal-Community/barfi/compare/v0.9.1...v0.9.2
+
+## [0.9.1] - 2026-12-17
+
+### Fixed
+- Google sign-in now returns to the app on Android. The browser tab used to stop at "This site can't be reached";
+  sign-in now comes back through https://barfiaf.vercel.app/auth/app, which opens the app and closes the tab.
+
+[0.9.1]: https://github.com/Laal-Community/barfi/compare/v0.9.0...v0.9.1
+
+## [0.9.0] - 2026-12-16
+
+### Added
+- **Android app** (Android 8.0 and newer, phones and tablets): a native shell around Barfi with the hardware back
+  button, haptics, native text-to-speech, a themed status bar and rotation support. It works on devices without
+  Google services. See [docs/ANDROID.md](docs/ANDROID.md).
+- **Offline lessons**: courses are downloaded ahead of time so lessons keep working without a connection.
+- **Offline streak sync**: lessons finished offline are queued and merged into cloud save when the connection
+  returns, without losing streak days.
+- **Daily streak screen**: a celebration moment after the first lesson of the day.
+- **Splash screen** with the Laal Community badge and "made with ❤️ by Laal Community", on the web and in the app.
+- Google sign-in in the Android app through a browser tab that returns to the app.
+- The app version is shown at the bottom of the Profile screen.
+
+### Changed
+- The premium plan is now called **سوپر** (Barfi Super) everywhere in the app.
+- Refreshed the names of the characters in lessons.
+- Older browsers and WebViews get plain CSS colour fallbacks; the Android build also ships transpiled legacy chunks.
+
+[0.9.0]: https://github.com/Laal-Community/barfi/compare/v0.8.1...v0.9.0
+
 ## [0.8.1] - 2026-12-16
 
 ### Fixed

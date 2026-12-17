@@ -31,7 +31,7 @@
       "exampleTitle": "جملهٔ انگلیسی و معنی",
       "phrases": [
         {
-          "text": "How are you, Gulnaz?",
+          "text": "How are you, Kainat?",
           "meaning": "چطور هستی، گلناز؟"
         },
         {
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«How are you, Gulnaz?» یعنی «خوبم، تشکر.».",
+      "prompt": "«How are you, Kainat?» یعنی «خوبم، تشکر.».",
       "success": "آفرین!",
       "retry": "یک بار دیگر کلمه‌ها را مرور کن.",
-      "speak": "How are you, Gulnaz?",
+      "speak": "How are you, Kainat?",
       "answer": false
     },
     {

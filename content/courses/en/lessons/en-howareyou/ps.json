@@ -31,7 +31,7 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "How are you, Gulnaz?",
+          "text": "How are you, Kainat?",
           "meaning": "څنګه یې، ګلنازې؟"
         },
         {
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«How are you, Gulnaz?» یعنې «ښه یم، مننه.».",
+      "prompt": "«How are you, Kainat?» یعنې «ښه یم، مننه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "How are you, Gulnaz?",
+      "speak": "How are you, Kainat?",
       "answer": false
     },
     {

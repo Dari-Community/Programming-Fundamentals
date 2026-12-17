@@ -35,8 +35,8 @@
           "meaning": "هغه څه چې اړتیا ورته لرم یوه ارامه کوټه ده."
         },
         {
-          "text": "It was Laila who solved the problem.",
-          "meaning": "لیلا وه چې ستونزه یې حل کړه."
+          "text": "It was Belawrin who solved the problem.",
+          "meaning": "بلورین وه چې ستونزه یې حل کړه."
         },
         {
           "text": "The thing is, we have no time.",
@@ -85,7 +85,7 @@
     },
     {
       "type": "tf",
-      "prompt": "«What I need is a quiet room.» یعنې «لیلا وه چې ستونزه یې حل کړه.».",
+      "prompt": "«What I need is a quiet room.» یعنې «بلورین وه چې ستونزه یې حل کړه.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
       "speak": "What I need is a quiet room.",

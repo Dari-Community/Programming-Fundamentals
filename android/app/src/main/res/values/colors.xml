@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#3B78C2</color>
+    <color name="colorPrimaryDark">#2A5C99</color>
+    <color name="colorAccent">#3B78C2</color>
+    <color name="barfiBlue">#3B78C2</color>
+    <color name="barfiBackground">#F7F9FC</color>
+    <color name="splashBackground">#F7F9FC</color>
+</resources>

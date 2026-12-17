@@ -81,7 +81,7 @@
     },
     {
       "type": "tf",
-      "prompt": "\"Hello\" + \"Ali\" می‌شود \"Hello Ali\" با فاصله.",
+      "prompt": "\"Hello\" + \"Omar\" می‌شود \"Hello Omar\" با فاصله.",
       "answer": false
     },
     {

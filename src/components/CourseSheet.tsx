@@ -7,6 +7,7 @@ import { fd } from "../lib/text";
 import { COURSE_IDS, getOutline } from "../content";
 import type { CourseId } from "../content/schema";
 import { AnimatedBar } from "./motion";
+import { useBack } from "../lib/back";
 
 export function CoursePick({ className = "" }: { className?: string }) {
   const t = useT(), current = useStore((s) => s.course);
@@ -31,6 +32,7 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
   const done = new Set(s.completed);
   const lessonCount = course.units.reduce((n, u) => n + u.lessons.length, 0);
   const lessonsDone = course.units.reduce((n, u) => n + u.lessons.filter((l) => done.has(l)).length, 0);
+  useBack(true, onClose);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", key);

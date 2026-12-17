@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">د برفي پرله‌پسې ورځې</string>
+    <string name="widget_description">ستا پرله‌پسې ورځې، لویې او روښانه، او ستا تر ټولو ښه کمبو. د برفي د پرانیستلو لپاره یې ټک کړه.</string>
+    <string name="widget_streak_label">پرله‌پسې ورځې</string>
+    <string name="widget_combo_label">کمبو</string>
+    <string name="widget_open">برفي پرانیستل</string>
+</resources>

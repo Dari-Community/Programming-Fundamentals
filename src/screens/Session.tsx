@@ -9,7 +9,7 @@ import { pathItems, doneChecker, examQuestions, findItem, type PathItem } from "
 import { recordAnswer, sessionOutcome, startStats } from "../lib/session";
 import { questionId, reviewQuestions } from "../lib/mistakes";
 import { comboHit, comboMiss, startCombo, celebrates, celebrationLevel, noticesBreak, type Combo } from "../lib/combo";
-import { answerCost, canAnswer, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
+import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
 import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
 import { deriveExercises, arrangementCorrect } from "../lib/exercises";
@@ -27,6 +27,7 @@ import { ListenStep } from "../exercises/Listen";
 import { SpeakStep } from "../exercises/Speak";
 import { FlashStep } from "../exercises/Flash";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
+import { useBack } from "../lib/back";
 import type { Course } from "../content";
 import type { Lang } from "../content/schema";
 
@@ -89,7 +90,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [comboCount, setComboCount] = useState(0);
   const [broke, setBroke] = useState(0);
   const [blast, setBlast] = useState<Blast | null>(null);
-  // Energy lives in the store (it regenerates over time); practice sessions and Barfi Plus never spend it.
+  // Energy lives in the store (it regenerates over time); practice sessions and Barfi Super never spend it.
   const plus = useStore((s) => plusOf(s));
   // Read energy without a clock: the header counter ticks on its own (LiveEnergyCount), so the session and the
   // exercise on screen are not re-rendered every second.
@@ -99,6 +100,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [lostEnergy, setLostEnergy] = useState(0);
   const [phase, setPhase] = useState<"play" | "empty" | "end">("play");
   const [quitting, setQuitting] = useState(false);
+  // Android back during a lesson: ask whether to quit; a second press keeps learning.
+  useBack(phase === "play", () => setQuitting((q) => !q));
   const [result, setResult] = useState<SessionResult | null>(null);
   const finished = useRef(false);
   const sessionId = useRef(newSessionId());
@@ -166,9 +169,24 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const [emptyMid, setEmptyMid] = useState(false);
   const [round, setRound] = useState(0);
   const outOfEnergy = useCallback(() => { sfx.lose(); setEmptyMid(true); setPhase("empty"); }, []);
+  // Starting a lesson, review or exam costs LESSON_START_COST (practice and Barfi Super are free). Paid once, when the
+  // session opens; with no energy the out-of-energy screen comes first and the start is paid when energy is back.
+  const startPaid = useRef(false);
+  const payStart = () => {
+    if (startPaid.current || run.type !== "path" || !steps.length) return true;
+    const st = useStore.getState();
+    if (plusOf(st)) { startPaid.current = true; return true; }
+    if (energyOf(st) < LESSON_START_COST) return false;
+    startPaid.current = true;
+    st.spendEnergy(LESSON_START_COST);
+    return true;
+  };
   // A session that opens on an exercise (exams, reviews) with no energy shows the out-of-energy screen first.
-  useEffect(() => { if (pos === 0 && needsEnergy(0)) { setEmptyMid(true); setPhase("empty"); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!payStart() || (pos === 0 && needsEnergy(0))) { setEmptyMid(true); setPhase("empty"); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const resume = () => {
+    if (!payStart() || (emptyMid && needsEnergy(pos))) return;
     setPhase("play");
     if (emptyMid) setRound((n) => n + 1);
     else if (pos + 1 < steps.length) setPos(pos + 1); else finish();
@@ -302,10 +320,11 @@ function EnergyCount({ energy, plus, label }: { energy: number; plus: boolean; l
     <span key={plus ? "inf" : energy} className="energy-num">{plus ? "∞" : fd(energy)}</span></span>;
 }
 
-/** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Plus. */
+/** Out of energy: wait (live countdown), use a stored refill, refill with gems, or get Barfi Super. */
 export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; onExit(): void; preview?: { configured: boolean } }) {
   const t = useT(), store = useStore();
   const toast = useToasts((s) => s.push);
+  useBack(!preview, onExit);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
   const configured = usePay((p) => p.configured);

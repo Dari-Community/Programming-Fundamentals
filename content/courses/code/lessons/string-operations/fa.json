@@ -22,12 +22,12 @@
   "sections": [
     {
       "title": "مثال: ساختن خوش‌آمد",
-      "text": "اگر name = \"Zohra\" باشد، \"Hello \" + name می‌شود \"Hello Zohra\". فاصله هم یک حرف حساب می‌شود.",
+      "text": "اگر name = \"Belawrin\" باشد، \"Hello \" + name می‌شود \"Hello Belawrin\". فاصله هم یک حرف حساب می‌شود.",
       "exampleTitle": "پیوند دو متن",
       "steps": [
         "first = \"Hello \"",
-        "name = \"Zohra\"",
-        "first + name ← \"Hello Zohra\""
+        "name = \"Belawrin\"",
+        "first + name ← \"Hello Belawrin\""
       ]
     },
     {

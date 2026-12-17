@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   ENERGY_BONUS_CAP, MAX_ENERGY, REGEN_MS, answerCost, canAnswer, energyAt, energyNow, finishBonus, formatCountdown, gainEnergy,
-  msToFull, msToNext, plusActive, refillEnergy, spendEnergy, winsEnergy,
+  msToFull, msToNext, plusActive, LESSON_START_COST, refillEnergy, spendEnergy, winsEnergy,
 } from "./energy";
 import { useStore, freshProgress, energyOf, gemsOf, migrateHearts, noPaid } from "../store";
 import { parseProgress, mergeProgress } from "./progress";
@@ -10,27 +10,31 @@ const MIN = 60 * 1000;
 const T0 = 1_800_000_000_000;
 
 describe("energy rules", () => {
-  it("is 30 at most and refills completely in 2 hours (+1 every 4 minutes)", () => {
+  it("is 30 at most and refills completely in 6 hours (+1 every 12 minutes)", () => {
     expect(MAX_ENERGY).toBe(30);
-    expect(REGEN_MS).toBe(4 * MIN);
-    expect(MAX_ENERGY * REGEN_MS).toBe(120 * MIN);
+    expect(REGEN_MS).toBe(12 * MIN);
+    expect(MAX_ENERGY * REGEN_MS).toBe(360 * MIN);
     const empty = { value: 0, at: T0 };
-    expect(energyNow(empty, T0 + 4 * MIN - 1)).toBe(0);
-    expect(energyNow(empty, T0 + 4 * MIN)).toBe(1);
-    expect(energyNow(empty, T0 + 60 * MIN)).toBe(15);
-    expect(energyNow(empty, T0 + 120 * MIN)).toBe(30);
+    expect(energyNow(empty, T0 + 12 * MIN - 1)).toBe(0);
+    expect(energyNow(empty, T0 + 12 * MIN)).toBe(1);
+    expect(energyNow(empty, T0 + 180 * MIN)).toBe(15);
+    expect(energyNow(empty, T0 + 360 * MIN)).toBe(30);
     expect(energyNow(empty, T0 + 24 * 60 * MIN)).toBe(30); // never above full by waiting
-    expect(msToFull(empty, T0)).toBe(120 * MIN);
+    expect(msToFull(empty, T0)).toBe(360 * MIN);
+  });
+
+  it("charges 1 energy to start a lesson, on top of the answers", () => {
+    expect(LESSON_START_COST).toBe(1);
   });
 
   it("keeps partial progress toward the next point when spending", () => {
     const e = { value: 10, at: T0 };
-    const later = T0 + 6 * MIN; // one point back, 2 minutes into the next
-    expect(energyAt(e, later)).toEqual({ value: 11, at: T0 + 4 * MIN });
-    expect(msToNext(e, later)).toBe(2 * MIN);
+    const later = T0 + 18 * MIN; // one point back, 6 minutes into the next
+    expect(energyAt(e, later)).toEqual({ value: 11, at: T0 + 12 * MIN });
+    expect(msToNext(e, later)).toBe(6 * MIN);
     const spent = spendEnergy(e, 2, later);
-    expect(spent).toEqual({ value: 9, at: T0 + 4 * MIN });
-    expect(energyNow(spent, T0 + 8 * MIN)).toBe(10);
+    expect(spent).toEqual({ value: 9, at: T0 + 12 * MIN });
+    expect(energyNow(spent, T0 + 24 * MIN)).toBe(10);
   });
 
   it("starts the clock when dropping from full, and never goes below zero", () => {
@@ -69,7 +73,7 @@ describe("energy rules", () => {
     expect(refillEnergy({ value: 33, at: T0 }, T0).value).toBe(33);
   });
 
-  it("Barfi Plus makes energy unlimited", () => {
+  it("Barfi Super makes energy unlimited", () => {
     expect(spendEnergy({ value: 0, at: T0 }, 2, T0, true).value).toBe(0);
     expect(spendEnergy({ value: 5, at: T0 }, 2, T0, true).value).toBe(5);
     expect(canAnswer({ value: 0, at: T0 }, T0, true)).toBe(true);

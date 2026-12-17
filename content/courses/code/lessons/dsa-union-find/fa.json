@@ -25,14 +25,14 @@
       "text": "هر شاگرد اول تیم خودش است. وقتی دو تیم یکی می‌شوند، سرگروه یکی زیر سرگروه دیگر می‌رود. برای فهمیدن این‌که دو شاگرد هم‌تیم‌اند، سرگروه هر دو را پیدا می‌کنیم.",
       "exampleTitle": "union و find",
       "steps": [
-        "union(Ahmad, Karim) ← یک تیم",
-        "union(Karim, Wali) ← هر سه یک تیم",
-        "find(Wali) == find(Ahmad) ← بله، هم‌تیم‌اند"
+        "union(Zaid, Esmat) ← یک تیم",
+        "union(Esmat, Wali) ← هر سه یک تیم",
+        "find(Wali) == find(Zaid) ← بله، هم‌تیم‌اند"
       ]
     },
     {
       "title": "فشرده‌سازی مسیر",
-      "text": "اگر زنجیرهٔ Wali → Karim → Ahmad دراز باشد، find کند می‌شود. با فشرده‌سازی مسیر، بعد از اولین find، Wali مستقیم به Ahmad اشاره می‌کند. همراه با union by rank، هر کار تقریباً O(1) می‌شود.",
+      "text": "اگر زنجیرهٔ Wali → Esmat → Zaid دراز باشد، find کند می‌شود. با فشرده‌سازی مسیر، بعد از اولین find، Wali مستقیم به Zaid اشاره می‌کند. همراه با union by rank، هر کار تقریباً O(1) می‌شود.",
       "exampleTitle": "کد کوچک",
       "steps": [
         "def find(x):",

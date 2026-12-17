@@ -1,7 +1,7 @@
 {
   "name": "barfi",
   "private": true,
-  "version": "0.8.1",
+  "version": "0.10.0",
   "type": "module",
   "description": "Barfi: learn programming and English in Persian and Pashto, one short lesson at a time.",
   "scripts": {
@@ -10,10 +10,23 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "check:content": "vitest run src/content"
+    "check:content": "vitest run src/content",
+    "build:android": "tsc -b && BARFI_ANDROID=1 vite build && cap sync android",
+    "android:apk": "npm run build:android && cd android && ./gradlew assembleDebug"
   },
   "license": "MIT",
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/network": "^9.0.2",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
@@ -22,11 +35,14 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-legacy": "^8.2.5",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.3.0",
+    "terser": "^5.51.4",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
     "vite-plugin-pwa": "^2.0.0",

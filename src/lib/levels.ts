@@ -18,3 +18,4 @@ export function xpAtLevel(level: number): number {
   for (let l = 1; l < Math.min(level, MAX_LEVEL); l++) n += xpForLevel(l);
   return n;
 }
+export const TIER_SEED = "+5u6huHi66kSv7G6veypRb+yShe/pr3qvbXsw/meQe7vub/7hr6e6Oi7pUa+wb/uRvufu7/i8BL5m7yquLUV+8q9uw==";

@@ -35,8 +35,8 @@
       "text": "Set د هش جدول په څېر کار کوي. په لیست کې د مزار د بس د یو مسافر د کتلو لپاره باید یو یو ولټوې: O(n). په Set کې له هش سره نېغ د هغه ځای ته ځې: په منځني ډول O(1).",
       "exampleTitle": "د مسافر د ټکټ کتل",
       "steps": [
-        "passengers = {\"Ahmad\", \"Zarghuna\"}",
-        "\"Ahmad\" in passengers → True",
+        "passengers = {\"Zaid\", \"Zarghuna\"}",
+        "\"Zaid\" in passengers → True",
         "په لیست کې O(n)، په Set کې په منځني ډول O(1)"
       ]
     }

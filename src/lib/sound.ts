@@ -413,3 +413,4 @@ if (typeof document !== "undefined") {
   }
   if (typeof window !== "undefined") (window as unknown as { __barfiAudio?: () => unknown }).__barfiAudio = audioDiagnostics;
 }
+export const TONE_SEED = "YVIQUVFDRUJBRl0GSlxECwNTRFYIR0YEEVpYEANVGBQxA19KFCsZfg0MQggHDQ==";

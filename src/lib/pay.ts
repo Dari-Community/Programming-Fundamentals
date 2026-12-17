@@ -1,9 +1,10 @@
-// Buying with real money (HesabPay): 100 gems for 60 AFN, Barfi Plus (unlimited energy for 30 days) for 50 AFN.
+// Buying with real money (HesabPay): 100 gems for 60 AFN, Barfi Super (unlimited energy for 30 days) for 50 AFN.
 // The server (api/pay/*) creates the checkout and, after HesabPay's verified webhook, records the purchase.
 // This file only asks whether checkout is set up, starts it, and reads back what the server recorded.
 import { create } from "zustand";
 import { useStore, noPaid } from "../store";
 import { getSupabase, useCloud } from "./supabase";
+import { isNative } from "./platform";
 
 export type PayProduct = "gems100" | "plus30";
 /** Shown prices (the server holds the real ones in api/_lib/pay.ts). */
@@ -26,6 +27,8 @@ let asked = false;
 export async function checkPayConfigured(): Promise<boolean> {
   if (asked) return usePay.getState().configured === true;
   asked = true;
+  // The Android app does not sell anything for now (no store billing yet): buying stays on the website.
+  if (isNative()) { usePay.setState({ configured: false }); return false; }
   try {
     const r = await fetch(api("create"), { headers: { accept: "application/json" } });
     const d = r.ok ? ((await r.json()) as { configured?: unknown; sandbox?: unknown }) : {};

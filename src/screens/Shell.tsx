@@ -20,6 +20,9 @@ import { CoursePick } from "../components/CourseSheet";
 import { StreakWidget } from "../components/StreakWidget";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial, type PeoplePage } from "../lib/socialStore";
+import { useOffline } from "../lib/offline";
+import { useBack } from "../lib/back";
+import { closeOnScroll } from "../lib/dismiss";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -31,11 +34,11 @@ const Feed = lazy(() => import("./Feed"));
 const People = lazy(() => import("./People"));
 
 export type Tab = "learn" | "practice" | "league" | "feed" | "teacher" | "profile";
-export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "people";
+export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "admin" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "feed", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
 
 /** How often the count of new congratulations is checked while Barfi is open and visible. */
 const CONGRATS_EVERY = 3 * 60 * 1000;
@@ -93,7 +96,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile page={view === "friends" || view === "badges" || view === "settings" ? view : "main"} go={go} onPeople={people} />;
+    : <Profile page={view === "friends" || view === "badges" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
   return (
     <div className="shell">
       <nav className="sidenav" aria-label={t.learn}>
@@ -138,7 +141,7 @@ function Stats({ className = "", go }: { className?: string; go(v: View): void }
   );
 }
 
-/** Energy in the top bar: the number (∞ with Barfi Plus), and when below full, the time to the next point. */
+/** Energy in the top bar: the number (∞ with Barfi Super), and when below full, the time to the next point. */
 function EnergyStat({ go }: { go(v: View): void }) {
   const t = useT();
   const stored = useStore((s) => s.energy);
@@ -234,6 +237,9 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
   const t = useT(), lang = useLang(), s = useStore();
   const { items, done, current } = usePath(course);
   const [pop, setPop] = useState<{ it: PathItem; rect: DOMRect } | null>(null);
+  useBack(!!pop, () => setPop(null));
+  const offline = useOffline();
+  const offlineReady = offline.course === `${course.id}:${lang}` ? offline.items.filter((id) => course.lessons[id] && !done(id)).length : 0;
   // A node that became available since the path was last shown plays its unlock animation once.
   const [unlocking] = useState(() => {
     try {
@@ -251,7 +257,9 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
     const key = (e: KeyboardEvent) => e.key === "Escape" && close();
     const id = setTimeout(() => document.addEventListener("click", close), 0);
     document.addEventListener("keydown", key);
-    return () => { clearTimeout(id); document.removeEventListener("click", close); document.removeEventListener("keydown", key); };
+    // The popover sits in the page, below the sticky top bar: close it when the path scrolls instead of letting it slide under.
+    const stopScroll = closeOnScroll(close);
+    return () => { clearTimeout(id); document.removeEventListener("click", close); document.removeEventListener("keydown", key); stopScroll(); };
   }, [pop]);
 
   const title = (it: PathItem) => (it.kind === "lesson" ? course.lessons[it.id].title : it.kind === "review" ? t.review : it.scope === "final" ? t.finalExam : t.exam);
@@ -262,6 +270,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
       <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
         {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
       <div className="mobile-widget"><StreakWidget onOpen={onStreak} /></div>
+      {offlineReady > 0 && <div className="offline-row"><span className="offline-chip" role="status"><Art name="wifi" className="art-lead" />{t.offlineLessons(fd(offlineReady))}</span></div>}
       <QuestPeek onQuests={onQuests} />
       {course.sections.map((sec, si) => {
         const secItems = items.filter((it) => it.section === si);
@@ -404,7 +413,7 @@ function Popover({ it, rect, title, sub, locked, isDone, replayPaid, color, onSt
       style={{ top: rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
       <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
       {locked ? <button className="btn" disabled>{t.locked}</button>
-        : <button className="btn white" autoFocus onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
+        : <button className="btn white" ref={(b) => b?.focus({ preventScroll: true })} onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
     </div>
   );
 }

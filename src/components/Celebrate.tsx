@@ -2,17 +2,19 @@
 import { useEffect, useRef, useState } from "react";
 import { create } from "zustand";
 import { useT, mascotImg, Art } from "./ui";
-import { Flame, AnimatedBar } from "./motion";
+import { Flame, AnimatedBar, CountUp } from "./motion";
 import { confetti, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
 import { haptic } from "../lib/haptics";
-import { fd } from "../lib/text";
+import { addDays, fd, today, weekStart } from "../lib/text";
 import { levelOf } from "../lib/levels";
 import { achievementById } from "../lib/achievements";
+import { useBack } from "../lib/back";
 
 export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDone(): void }) {
   const t = useT();
   useEffect(() => { sfx.levelUp(); haptic.celebrate(); confetti(120); }, []);
+  useBack(true, onDone);
   const l = levelOf(xp);
   return (
     <div className="celebrate level-up" role="dialog" aria-modal="true" aria-labelledby="lvl-title" onClick={onDone}>
@@ -33,6 +35,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
   const t = useT();
   const big = days >= 30;
   useEffect(() => { sfx.streak(); haptic.celebrate(); confetti(big ? 160 : 80, ["#ff9f43", "#ffd34d", "#ef7d7f", "#ffffff"]); }, [big]);
+  useBack(true, onDone);
   return (
     <div className={`celebrate streak-up ${big ? "epic" : ""}`} role="dialog" aria-modal="true" aria-labelledby="streak-title" onClick={onDone}>
       <div className="celebrate-card" onClick={(e) => e.stopPropagation()}>
@@ -40,6 +43,40 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
         <h2 id="streak-title">{t.streakMilestone(fd(days))}</h2>
         <p>{t.streakMilestoneSub}</p>
         {gems > 0 && <p className="reward-pill"><Art name="gem" className="art-lead" />{t.gemsReward(fd(gems))}</p>}
+        <button className="btn primary wide big-cta" autoFocus onClick={onDone}>{t.continue}</button>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * The daily streak moment: the first lesson each day that grows the streak. The flame ignites and grows, the day count
+ * rolls up from yesterday's number, and today's dot in this week's row fills in. Milestone days show StreakMilestone instead.
+ */
+export function DailyStreak({ from, to, history, onDone }: { from: number; to: number; history: Record<string, number>; onDone(): void }) {
+  const t = useT();
+  useEffect(() => {
+    const id = setTimeout(() => { sfx.streak(); haptic.streak(); }, 350);
+    const c = setTimeout(() => confetti(50, ["#ff9f43", "#ffd34d", "#ef7d7f", "#ffffff"]), 900);
+    return () => { clearTimeout(id); clearTimeout(c); };
+  }, []);
+  useBack(true, onDone);
+  const d = today(), w = weekStart(d);
+  const days = Array.from({ length: 7 }, (_, i) => addDays(w, i));
+  const cheer = t.streakCheers[to % t.streakCheers.length];
+  return (
+    <div className="celebrate streak-up daily-streak" role="dialog" aria-modal="true" aria-labelledby="ds-title" onClick={onDone}>
+      <div className="celebrate-card ds-card" onClick={(e) => e.stopPropagation()}>
+        <div className="ds-flame"><span className="ds-glow" aria-hidden="true" /><Flame on big size={150} /></div>
+        <p className="ds-count" aria-label={t.streakDays(fd(to))}><CountUp value={to} from={from} delay={700} duration={900} ticks /></p>
+        <h2 id="ds-title">{from > 0 ? t.streakExtended : t.streakStarted}</h2>
+        <div className="ds-week" aria-hidden="true">
+          {days.map((x, i) => {
+            const on = x === d || (x < d && (history[x] ?? 0) > 0);
+            return <span key={x} className={`ds-day ${on ? "on" : ""} ${x === d ? "today" : ""} ${x > d ? "future" : ""}`}><i>{on ? "✓" : ""}</i><em>{t.weekdays[i]}</em></span>;
+          })}
+        </div>
+        <p>{cheer}</p>
         <button className="btn primary wide big-cta" autoFocus onClick={onDone}>{t.continue}</button>
       </div>
     </div>

@@ -9,6 +9,7 @@ import { CountUp } from "../components/motion";
 import { LEAGUES, LEAGUE_ICONS, zones, moveFor, type League } from "../lib/league";
 import { addDays, daysBetween, fd, today, weekStart } from "../lib/text";
 import type { LeagueResult } from "../lib/leaderboard";
+import { useNet } from "../lib/net";
 
 const RANK_KEY = "barfi-last-rank";
 
@@ -19,6 +20,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
   const [res, setRes] = useState<LeagueResult | null>(null);
   const [signIn, setSignIn] = useState(false);
   const [moved, setMoved] = useState(0);
+  const online = useNet((n) => n.online);
   const load = useCallback(async () => {
     if (!cloudEnabled) return setRes({ status: "nocloud" });
     if (!user) return setRes({ status: "signedout" });
@@ -31,7 +33,7 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
     }
     setRes(r);
   }, [user]);
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { if (online) void load(); }, [load, online]);
 
   const daysLeft = Math.max(1, daysBetween(today(), addDays(weekStart(today()), 7)));
   const header = (league?: League) => (
@@ -43,6 +45,12 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
     </div>
   );
 
+  if (!online) return (
+    <>
+      {header()}
+      <div className="card empty-state" role="status"><img src={mascotImg("think")} alt="" /><p>{t.leagueOffline}</p></div>
+    </>
+  );
   if (!res) return <>{header()}<Loading /></>;
   if (res.status !== "ok") {
     const msg = res.status === "nocloud" ? t.leagueNoCloud : res.status === "signedout" ? t.leagueSignIn : res.status === "notready" ? t.leagueNotReady : t.leagueFailed;

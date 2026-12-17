@@ -9,6 +9,11 @@ import { startReminders } from "./lib/reminders";
 import { TEACHER_ENABLED } from "./lib/config";
 import { useStreakBadge } from "./components/StreakWidget";
 import { handlePayReturn } from "./lib/pay";
+import { isNative } from "./lib/platform";
+import { useNet } from "./lib/net";
+import { useSocial } from "./lib/socialStore";
+import { useProgressWatchers } from "./lib/appWatchers";
+import { ReminderAsk } from "./components/ReminderAsk";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -26,12 +31,27 @@ function useTheme() {
       root.dataset.theme = dark ? "dark" : "light";
       root.style.colorScheme = dark ? "dark" : "light";
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#151b26" : "#3b78c2");
+      if (isNative()) void import("./lib/native").then((m) => m.themeStatusBar(dark));
     };
     apply();
     mq?.addEventListener?.("change", apply);
     return () => mq?.removeEventListener?.("change", apply);
   }, [mode]);
   useEffect(() => { document.documentElement.dataset.accent = accent; }, [accent]);
+}
+
+/** Keep the next lessons of the open course saved for offline use (lib/offline), refreshed as the learner moves on. */
+function useOfflineLessons() {
+  const course = useStore((s) => s.course), lang = useStore((s) => s.language);
+  const done = useStore((s) => s.completed.length);
+  const online = useNet((n) => n.online);
+  useEffect(() => {
+    if (!lang) return;
+    const id = setTimeout(() => {
+      void import("./lib/offline").then((m) => m.prepareOffline(course, lang, useStore.getState().completed, online));
+    }, 2500);
+    return () => clearTimeout(id);
+  }, [course, lang, done, online]);
 }
 
 export default function App() {
@@ -47,8 +67,22 @@ export default function App() {
   });
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
+  // Screens visited, for the Android back button (the website keeps its own browser history).
+  const [trail, setTrail] = useState<View[]>([]);
+  const go = (v: View) => { if (v !== view) setTrail((t) => [...t, view].slice(-20)); setView(v); };
   useTheme();
   useStreakBadge();
+  useProgressWatchers();
+  useOfflineLessons();
+  useEffect(() => {
+    if (!isNative()) return;
+    void import("./lib/native").then((m) => m.setNavigateBack(() => {
+      if (view === "people" && useSocial.getState().backPeople()) return true;
+      if (trail.length) { setView(trail[trail.length - 1]); setTrail(trail.slice(0, -1)); window.scrollTo({ top: 0 }); return true; }
+      if (view !== "learn") { setView("learn"); return true; }
+      return false; // home: leave the app
+    }));
+  }, [view, trail]);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   useEffect(() => {
@@ -70,9 +104,9 @@ export default function App() {
   if (cloudEnabled && !signedIn) return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
   if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading />}><Onboarding /></Suspense><PasswordRecovery /></>;
   if (active) return <Suspense fallback={<Loading />}><Session key={JSON.stringify(active)} run={active}
-    onExit={() => { setActive(null); if (active.type === "path") setView("learn"); }}
+    onExit={() => { setActive(null); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
-    onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); setView("teacher"); } : undefined} /></Suspense>;
-  return <><Shell view={view} setView={setView} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><PasswordRecovery /></>;
+    onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;
+  return <><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><ReminderAsk /><PasswordRecovery /></>;
 }

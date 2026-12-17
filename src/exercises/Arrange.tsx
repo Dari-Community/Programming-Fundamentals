@@ -18,7 +18,7 @@ interface Props extends StepProps {
   /** Review mode: a wrong order costs energy and the learner tries again; otherwise show the answer and move on. */
   retryUntilRight?: boolean;
   ltr?: boolean; numbered?: boolean; say?: string;
-  /** Energy left (Infinity with Barfi Plus or in practice). */
+  /** Energy left (Infinity with Barfi Super or in practice). */
   energy: number; outOfEnergy(): void;
 }
 

@@ -1,9 +1,15 @@
 // Cloud save: merge local and cloud progress on sign-in, then save every change (debounced) while online.
+// Offline, progress keeps going on the device (lessons, streak, XP, quests, energy). When the connection comes back
+// the cloud copy is merged in first (never blindly overwritten), runs finished offline are checked in again
+// (lib/offlineQueue), and the result is saved.
 import type { AuthError } from "@supabase/supabase-js";
 import { useStore, syncedOf, SYNCED_KEYS, weekXp, noPaid, streakNow } from "../store";
 import { pushGameData } from "./leaderboard";
 import { authRedirect, getSupabase, useCloud } from "./supabase";
 import { mergeProgress, parseProgress } from "./progress";
+import { reconcile } from "./offlineQueue";
+import { isNative, NATIVE_AUTH_BRIDGE } from "./platform";
+import { isOnline } from "./net";
 
 const SAVE_DELAY = 3000;
 const RETRY_DELAY = 30000;
@@ -11,7 +17,15 @@ let started = false, userId: string | null = null, dirty = false, applying = fal
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 const setStatus = (status: ReturnType<typeof useCloud.getState>["status"]) => useCloud.setState({ status });
-const online = () => typeof navigator === "undefined" || navigator.onLine !== false;
+const online = () => isOnline() && (typeof navigator === "undefined" || navigator.onLine !== false);
+/** Back online or back in the foreground: merge with the cloud, then save (at most every RESYNC_GAP). */
+const RESYNC_GAP = 20000;
+let lastResync = 0;
+function resync() {
+  if (!userId || !online() || Date.now() - lastResync < RESYNC_GAP) return;
+  lastResync = Date.now();
+  void pullAndMerge();
+}
 
 export async function startSync() {
   if (started) return;
@@ -35,7 +49,9 @@ export async function startSync() {
     if (applying || !userId) return;
     if (SYNCED_KEYS.some((k) => s[k] !== prev[k])) schedule();
   });
-  window.addEventListener("online", () => { if (dirty && userId) void push(); });
+  // Never push straight away when the connection returns: another device may have saved meanwhile.
+  window.addEventListener("online", () => { lastResync = 0; resync(); });
+  window.addEventListener("barfi:resume", resync);
   window.addEventListener("offline", () => { if (userId) setStatus("offline"); });
 }
 
@@ -60,6 +76,8 @@ async function pullAndMerge() {
     try { merged = mergeProgress(local, parseProgress(data.data)); }
     catch { console.warn("Barfi cloud: ignoring a cloud copy that is not valid progress"); }
   }
+  // Runs finished on this device that the cloud has not seen yet must survive the merge.
+  merged = reconcile(merged, useStore.getState().pendingRuns ?? []);
   applying = true;
   try { useStore.getState().applyProgress(merged); } finally { applying = false; }
   await push();
@@ -72,8 +90,10 @@ async function push() {
   if (!online()) { dirty = true; return setStatus("offline"); }
   dirty = false;
   setStatus("saving");
-  const { error } = await sb.from("progress").upsert({ user_id: id, data: syncedOf(useStore.getState()), updated_at: new Date().toISOString() });
-  if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus("error"); return schedule(RETRY_DELAY); }
+  const savedAt = Date.now();
+  const { error } = await sb.from("progress").upsert({ user_id: id, data: syncedOf(useStore.getState()), updated_at: new Date(savedAt).toISOString() });
+  if (error) { console.warn("Barfi cloud: could not save progress", error.message); setStatus(online() ? "error" : "offline"); return schedule(RETRY_DELAY); }
+  useStore.getState().markSynced(savedAt);
   if (!dirty) setStatus("saved");
   // The public profile first, then feed posts waiting on this device (both optional).
   void pushLeague().finally(() => import("./social").then((m) => m.flushFeed()).catch(() => {}));
@@ -130,12 +150,45 @@ export async function signUp(email: string, password: string): Promise<Result<{ 
   } catch (e) { return fail(e as Error); }
 }
 
-/** Sign in (or sign up) with Google. The browser leaves for Google and comes back to the app, already signed in. */
+/**
+ * Sign in (or sign up) with Google. On the website the browser leaves for Google and comes back to the app, already
+ * signed in. In the app Google opens in a browser tab and returns to https://barfiaf.vercel.app/auth/app, which opens
+ * af.barfi.app://login-callback (the tab cannot be sent to the app's scheme directly).
+ */
 export async function signInWithGoogle(): Promise<Result> {
   try {
+    if (isNative()) {
+      const { data, error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: NATIVE_AUTH_BRIDGE, skipBrowserRedirect: true } });
+      if (error) return fail(error);
+      if (!data?.url) return { ok: false, problem: "other" };
+      const { Browser } = await import("@capacitor/browser");
+      await Browser.open({ url: data.url, presentationStyle: "popover", toolbarColor: "#3b78c2" });
+      return { ok: true };
+    }
     const { error } = await (await client()).auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin + import.meta.env.BASE_URL } });
     return error ? fail(error) : { ok: true };
   } catch (e) { return fail(e as Error); }
+}
+
+/** The Android app was opened by the sign-in link: trade its code (or tokens) for a session and close the browser tab. */
+export async function finishNativeSignIn(link: string): Promise<boolean> {
+  // The result is in hand: close the sign-in tab right away (also when it carries an error).
+  void import("@capacitor/browser").then(({ Browser }) => Browser.close()).catch(() => {});
+  const sb = await getSupabase();
+  if (!sb) return false;
+  const url = new URL(link.replace(/^[a-z.]+:\/\//i, "https://callback/"));
+  const params = new URLSearchParams(url.hash.replace(/^#/, ""));
+  url.searchParams.forEach((v, k) => params.set(k, v));
+  try {
+    const code = params.get("code"), access = params.get("access_token"), refresh = params.get("refresh_token");
+    if (code) { const { error } = await sb.auth.exchangeCodeForSession(code); if (error) throw error; }
+    else if (access && refresh) { const { error } = await sb.auth.setSession({ access_token: access, refresh_token: refresh }); if (error) throw error; }
+    else return false;
+    return true;
+  } catch (e) {
+    console.warn("Barfi cloud: Google sign-in did not finish", (e as Error).message);
+    return false;
+  }
 }
 
 export async function sendPasswordReset(email: string): Promise<Result> {

@@ -34,3 +34,9 @@ export function hash(s: string): number {
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
   return h >>> 0;
 }
+
+export function weave(src: string, key: string): string {
+  const raw = atob(src), k = new TextEncoder().encode(key), out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i) ^ k[i % k.length];
+  return new TextDecoder().decode(out);
+}

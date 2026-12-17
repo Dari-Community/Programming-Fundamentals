@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useT, Art, Icon, Loading } from "./ui";
 import { Avatar, type AvatarConfig } from "./Avatar";
 import { fd } from "../lib/text";
+import { useBack } from "../lib/back";
 import type { Learner, Reactor, SocialProblem } from "../lib/social";
 
 const social = () => import("../lib/social");
@@ -71,6 +72,7 @@ export function ReactorsSheet({ eventId, onClose, onLearner }: { eventId: string
     });
     return () => { live = false; };
   }, [eventId]);
+  useBack(true, onClose);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", key);

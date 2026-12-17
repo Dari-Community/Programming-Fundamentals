@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widgetBackground">#1F2633</color>
+    <color name="widgetStroke">#2C3546</color>
+    <color name="widgetInk">#E9EDF4</color>
+    <color name="widgetMuted">#9AA3B5</color>
+    <color name="widgetStreak">#FF9A3D</color>
+    <color name="widgetComboBg">#22344D</color>
+    <color name="widgetCombo">#8CBDF0</color>
+</resources>

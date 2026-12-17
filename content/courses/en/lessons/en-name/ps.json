@@ -31,8 +31,8 @@
       "exampleTitle": "انګلیسي جمله او مانا",
       "phrases": [
         {
-          "text": "My name is Gulnaz.",
-          "meaning": "زما نوم ګلناز دی."
+          "text": "My name is Kainat.",
+          "meaning": "زما نوم کاینات دی."
         },
         {
           "text": "I am from Herat.",
@@ -85,10 +85,10 @@
     },
     {
       "type": "tf",
-      "prompt": "«My name is Gulnaz.» یعنې «زه د هرات یم.».",
+      "prompt": "«My name is Kainat.» یعنې «زه د هرات یم.».",
       "success": "آفرین!",
       "retry": "یو ځل بیا کلمې وګوره.",
-      "speak": "My name is Gulnaz.",
+      "speak": "My name is Kainat.",
       "answer": false
     },
     {

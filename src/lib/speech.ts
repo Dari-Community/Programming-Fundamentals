@@ -1,7 +1,22 @@
 // English is read aloud with the device's own speech voice (works offline on most phones),
 // and, where the browser has it, heard back with speech recognition for speaking practice.
+// The Android app's WebView has no speechSynthesis, so there the phone's text-to-speech engine reads instead.
+import { isNative } from "./platform";
+
+function sayNative(text: string, lang: string, rate: number) {
+  const root = typeof document !== "undefined" ? document.documentElement : null;
+  void import("@capacitor-community/text-to-speech").then(async ({ TextToSpeech }) => {
+    await TextToSpeech.stop().catch(() => {});
+    root?.classList.add("tts-speaking");
+    try { await TextToSpeech.speak({ text, lang, rate: Math.min(1, rate + 0.1), category: "ambient" }); }
+    finally { root?.classList.remove("tts-speaking"); }
+  }).catch(() => root?.classList.remove("tts-speaking"));
+}
+
 export function say(text: string, lang = "en-US", rate = 0.85) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window) || !text) return;
+  if (!text) return;
+  if (isNative()) return sayNative(text, lang, rate);
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang; u.rate = rate;
@@ -14,7 +29,7 @@ export function say(text: string, lang = "en-US", rate = 0.85) {
   speechSynthesis.speak(u);
 }
 
-export const canSpeak = () => typeof window !== "undefined" && "speechSynthesis" in window;
+export const canSpeak = () => isNative() || (typeof window !== "undefined" && "speechSynthesis" in window);
 
 interface Recognition {
   lang: string; interimResults: boolean; maxAlternatives: number; continuous: boolean;

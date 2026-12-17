@@ -3,6 +3,7 @@ import { useT, Art, Icon } from "./ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import type { AuthProblem } from "../lib/sync";
 import { LegalLinks } from "./LegalLinks";
+import { useBack } from "../lib/back";
 
 // Signing in is required whenever Supabase is configured (App shows AccountSheet as a full-screen gate).
 const sync = () => import("../lib/sync");
@@ -48,6 +49,8 @@ type Mode = "signIn" | "signUp" | "reset" | "newPassword";
 export function AccountSheet({ initial = "signIn", onClose, required = false }: { initial?: Mode; onClose(): void; required?: boolean }) {
   const t = useT();
   const [mode, setMode] = useState<Mode>(initial);
+  useBack(!required, onClose);
+  useBack(required && (mode === "signUp" || mode === "reset"), () => setMode("signIn"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);

@@ -12,7 +12,7 @@ export interface Product { id: ProductId; name: string; price: number; gems: num
 /** Prices in AFN. Change here and in supabase/migrations (fulfill_purchase) together. */
 export const PRODUCTS: Record<ProductId, Product> = {
   gems100: { id: "gems100", name: "Barfi: 100 gems", price: 60, gems: 100, plusDays: 0 },
-  plus30: { id: "plus30", name: "Barfi Plus: unlimited energy for 30 days", price: 50, gems: 0, plusDays: 30 },
+  plus30: { id: "plus30", name: "Barfi Super: unlimited energy for 30 days", price: 50, gems: 0, plusDays: 30 },
 };
 export const isProduct = (x: unknown): x is ProductId => x === "gems100" || x === "plus30";
 
@@ -156,7 +156,7 @@ export async function handleWebhook(raw: unknown, deps: WebhookDeps): Promise<{ 
   return { status: 200, body: { success: true, result } };
 }
 
-/** When Barfi Plus ends after a purchase: 30 days from now, or added to a Plus period still running (mirrors the SQL). */
+/** When Barfi Super ends after a purchase: 30 days from now, or added to a Plus period still running (mirrors the SQL). */
 export function extendPlus(currentUntil: number | null, now: number, days: number): number {
   return Math.max(currentUntil ?? now, now) + days * 24 * 60 * 60 * 1000;
 }
