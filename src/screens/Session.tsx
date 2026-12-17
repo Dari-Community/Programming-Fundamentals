@@ -1,18 +1,19 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
-import { Icon, Loading, SayButton, Speech, useT, useCourse, useLang, mascotImg, Art } from "../components/ui";
+import { Icon, Loading, sayCard, Speech, useT, useCourse, useLang, mascotImg, Art } from "../components/ui";
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
 import { haptic } from "../lib/haptics";
 import { pathItems, doneChecker, examQuestions, findItem, type PathItem } from "../lib/path";
 import { recordAnswer, sessionOutcome, startStats } from "../lib/session";
-import { questionId, reviewQuestions } from "../lib/mistakes";
+import { reviewQuestions } from "../lib/mistakes";
+import { lessonExercises } from "../lib/curve";
 import { comboHit, comboMiss, startCombo, celebrates, celebrationLevel, noticesBreak, type Combo } from "../lib/combo";
 import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
 import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
-import { deriveExercises, arrangementCorrect, phrasesOf, wordsOf, type Phrase } from "../lib/exercises";
+import { arrangementCorrect, phrasesOf, wordsOf, type Phrase } from "../lib/exercises";
 import { alternativeFor, listenOff, muteListening } from "../exercises/alternatives";
 import type { Grade } from "../lib/srs";
 import { buildPractice, type PracticeMode } from "../lib/practice";
@@ -49,17 +50,8 @@ function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly
   lesson.sections.forEach((section) => steps.push({ kind: "section", section }));
   if (it.kind === "lesson" && it.index === 0 && course.id === "code") { const html = Interactive.diagram(it.chapter, lang); if (html) steps.push({ kind: "tryit", html, chapter: it.chapter }); }
   if (lesson.demo) { const html = Interactive.demo(lesson.demo, lang); if (html) steps.push({ kind: "tryit", html }); }
-  if (lesson.challenge) steps.push({ kind: "question", q: lesson.challenge, id: questionId(it.id, "c") });
-  // Extra exercises made from this lesson's own concepts and phrases (see lib/exercises.ts).
-  const derived = deriveExercises(it.id, lesson, { english: !!course.speech, speech: canSpeak(), speaking: canRecognize() });
-  const pairs = derived.find((d) => d.kind === "pairs");
-  if (pairs) steps.push(pairs);
-  const practice: Step[] = lesson.practice.map((q, i) => ({ kind: "question", q, id: questionId(it.id, i) }));
-  const half = Math.ceil(practice.length / 2);
-  steps.push(...practice.slice(0, half));
-  for (const d of derived) if (d.kind === "arrange" || d.kind === "listen") steps.push(d);
-  steps.push(...practice.slice(half));
-  for (const d of derived) if (d.kind === "speak") steps.push(d);
+  // The exercises: word work early in the course, sentence and text work later (see lib/curve.ts).
+  steps.push(...lessonExercises(course, it.id, it.unit, it.index, { speech: canSpeak(), speaking: canRecognize() }));
   return steps;
 }
 
@@ -288,8 +280,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     case "concept":
       return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title">{step.lesson.title}</h1>
         <div className="concepts grid2">{step.lesson.concept.map((c, i) => (
-          <div key={c.term} className="concept" style={{ "--d": `${i * 70}ms` } as React.CSSProperties}><span className="emoji">{c.emoji}</span>
-            <strong dir={speech ? "ltr" : undefined}>{c.term}{speech && <SayButton text={c.term} />}</strong><p>{c.meaning}</p></div>
+          <div key={c.term} className={`concept${speech ? " say-card" : ""}`} {...(speech ? sayCard(c.term, t.tapToListen) : {})} style={{ "--d": `${i * 70}ms` } as React.CSSProperties}><span className="emoji">{c.emoji}</span>
+            <strong dir={speech ? "ltr" : undefined}>{c.term}</strong><p>{c.meaning}</p></div>
         ))}</div></>, cont);
     case "section": {
       const s = step.section;
@@ -299,7 +291,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
           <div className="example"><span className="label">{t.example}: {s.exampleTitle}</span>
             <ol>
               {s.steps?.map((x) => <li key={x} dir="auto">{x}</li>)}
-              {s.phrases?.map((p) => <li key={p.text} className="en-line"><span dir="ltr"><SayButton text={p.text} />{p.text}</span><small>{p.meaning}</small></li>)}
+              {s.phrases?.map((p) => <li key={p.text} className="en-line say-card" {...sayCard(p.text, t.tapToListen)}><span dir="ltr">{p.text}</span><small>{p.meaning}</small></li>)}
             </ol>
           </div>) : null}</>, cont);
     }
@@ -309,7 +301,9 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     case "pairs": return <PairsStep key={`${pos}-${round}`} {...common} title={t.pairsTitle} kicker={t.newWords} pairs={step.pairs} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "order": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.orderTitle} source={step.data.orderTitle} hint={t.orderHint} tiles={step.data.order} need={step.data.order.length}
       answer={step.data.order} isRight={(c) => c.every((x, k) => x === step.data.order[k]) && c.length === step.data.order.length} retryUntilRight numbered ltr={speech} energy={energy} outOfEnergy={outOfEnergy} />;
-    case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} source={step.phrase.meaning} hint={t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
+    case "reorder": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.reorderTitle} hint={t.reorderHint} tiles={step.sentences} need={step.sentences.length}
+      answer={step.sentences} isRight={(c) => c.length === step.sentences.length && c.every((x, k) => x === step.sentences[k])} numbered ltr={speech} energy={energy} outOfEnergy={outOfEnergy} />;
+    case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} source={step.phrase.meaning} hint={step.extra.length ? t.buildHint : t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
       answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} onCantListen={cantListen} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;

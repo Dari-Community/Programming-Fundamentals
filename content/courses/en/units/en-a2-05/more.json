@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "How much is this scarf?",
+      "meaning": {
+        "fa": "این شال چند است؟",
+        "ps": "دا شال په څو دی؟"
+      },
+      "wrong": [
+        "How many is this scarf?",
+        "How lot is this scarf?"
+      ]
+    },
+    {
+      "text": "There isn't much sugar in the kitchen.",
+      "meaning": {
+        "fa": "در آشپزخانه شکر زیادی نیست.",
+        "ps": "په پخلنځي کې ډېره بوره نشته."
+      },
+      "wrong": [
+        "There isn't many sugar in the kitchen.",
+        "There isn't few sugar in the kitchen."
+      ]
+    },
+    {
+      "text": "I would like to order a plate of rice and kebab.",
+      "meaning": {
+        "fa": "می‌خواهم یک بشقاب برنج و کباب فرمایش بدهم.",
+        "ps": "غواړم د وریجو او کباب یوه پلېټ فرمایش کړم."
+      },
+      "wrong": [
+        "I would like to ordering a plate of rice and kebab.",
+        "I would like to ordered a plate of rice and kebab."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Last Friday, Hamid went to a restaurant with his family.",
+      "The waiter brought the menu, and Hamid ordered kabuli palaw for everyone.",
+      "The food was delicious, but the bill was quite expensive.",
+      "Hamid asked for a discount, and the owner gave him ten percent off."
+    ],
+    "questions": [
+      {
+        "prompt": "Who did Hamid go with?",
+        "options": [
+          "His friends",
+          "His family",
+          "His teacher"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What did Hamid order?",
+        "options": [
+          "Kebab",
+          "Mantu",
+          "Kabuli palaw"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What happened when Hamid asked for a discount?",
+        "options": [
+          "The owner said no",
+          "He got ten percent off",
+          "The food was free"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

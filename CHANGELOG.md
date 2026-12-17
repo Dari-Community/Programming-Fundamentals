@@ -4,6 +4,34 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-18
+
+### Added
+- **Difficulty that rises gently through each course.** Units move from words to phrases, short sentences, harder
+  sentences and short texts. In English the step follows the level: A1 and the first A2 section stay exactly as
+  before; short sentences start in later A2 and B1, short texts at B2, and the hardest exercises (typing a whole
+  sentence, putting a text in order) only at C1. The Python, algorithms and data-science courses rise the same way
+  by where a unit sits in the course.
+  - Sentence and text material for harder units lives in a new `more.json` per unit (English A2–C1, plus the
+    Python, algorithms and data-science units), one file for both Dari and Pashto.
+  - New exercises: choose the correct sentence, fill the missing word in a sentence, choose the meaning of an
+    English sentence, build a sentence from word tiles that include wrong words (B2+), read a short text and answer
+    questions about it (B2+), type a whole English sentence from its Dari or Pashto meaning (C1) and put a text's
+    sentences in order (C1).
+  - A typed whole sentence ignores case and punctuation and accepts a small slip.
+  - Unit exams in harder units are mostly sentence and text questions (about 80% at C1); section finals and jump
+    exams keep the share their level asks for. Beginner exams are unchanged.
+  - Generated questions have stable ids, so mistakes on them come back in reviews, and the saved offline copy
+    includes the new material.
+
+### Changed
+- **Tap the card to listen.** Exercises that play English (listening, questions with sound, speaking, flashcards,
+  building a sentence, and the new-words and example cards) no longer have a separate speaker button: tapping
+  anywhere on the card, or Enter / Space when it has focus, plays the sound again. It is announced as a button in
+  Dari or Pashto with the English label. Sound still plays by itself where it did before.
+
+[0.12.0]: https://github.com/Laal-Community/barfi/compare/v0.11.3...v0.12.0
+
 ## [0.11.3] - 2026-12-18
 
 ### Fixed

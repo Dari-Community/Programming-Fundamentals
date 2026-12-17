@@ -1,0 +1,77 @@
+{
+  "sentences": [
+    {
+      "text": "I am writing to apply for the position of teacher.",
+      "meaning": {
+        "fa": "این نامه را برای درخواست بست معلمی می‌نویسم.",
+        "ps": "دا لیک د ښوونکي د دندې د غوښتنې لپاره لیکم."
+      },
+      "wrong": [
+        "I am writing to applying for the position of teacher.",
+        "I am writing to applied for the position of teacher."
+      ]
+    },
+    {
+      "text": "I have worked as a nurse for five years.",
+      "meaning": {
+        "fa": "پنج سال است که به عنوان نرس کار می‌کنم.",
+        "ps": "پنځه کاله کېږي چې د نرس په توګه کار کوم."
+      },
+      "wrong": [
+        "I have worked as a nurse since five years.",
+        "I have worked as a nurse ago five years."
+      ]
+    },
+    {
+      "text": "My goal is to improve my English this year.",
+      "meaning": {
+        "fa": "هدفم این است که امسال انگلیسی‌ام را بهتر کنم.",
+        "ps": "زما موخه دا ده چې سږکال خپله انګلیسي ښه کړم."
+      },
+      "wrong": [
+        "My goal is to improving my English this year.",
+        "My goal is to improved my English this year."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Dear Ms. Ahmadi,",
+      "I am writing to apply for the job of office assistant.",
+      "I have two years of experience in a busy office, and my computer skills are very good.",
+      "I am also learning accounting in the evenings.",
+      "Please find my CV attached.",
+      "I look forward to your reply.",
+      "Kind regards, Sara Rahimi"
+    ],
+    "questions": [
+      {
+        "prompt": "Which job is Sara applying for?",
+        "options": [
+          "Teacher",
+          "Office assistant",
+          "Accountant"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What is Sara learning in the evenings?",
+        "options": [
+          "Accounting",
+          "Computer skills",
+          "English"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What did Sara send with her email?",
+        "options": [
+          "A photo",
+          "Her CV",
+          "A certificate"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

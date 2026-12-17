@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Kabul is bigger than Jalalabad.",
+      "meaning": {
+        "fa": "کابل از جلال‌آباد بزرگ‌تر است.",
+        "ps": "کابل له جلال‌آباد څخه لوی دی."
+      },
+      "wrong": [
+        "Kabul is big than Jalalabad.",
+        "Kabul is biggest than Jalalabad."
+      ]
+    },
+    {
+      "text": "This is the most beautiful garden in the city.",
+      "meaning": {
+        "fa": "این زیباترین باغ شهر است.",
+        "ps": "دا د ښار تر ټولو ښکلی باغ دی."
+      },
+      "wrong": [
+        "This is the more beautiful garden in the city.",
+        "This is the much beautiful garden in the city."
+      ]
+    },
+    {
+      "text": "My sister is taller than me.",
+      "meaning": {
+        "fa": "خواهرم از من قدبلندتر است.",
+        "ps": "زما خور تر ما لوړه ده."
+      },
+      "wrong": [
+        "My sister is tall than me.",
+        "My sister is tallest than me."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Farid and Omid are brothers.",
+      "Farid is older than Omid, but Omid is taller.",
+      "Farid has short black hair.",
+      "Omid has curly hair and is very friendly.",
+      "Both brothers are good students, but Omid is the best student in his class."
+    ],
+    "questions": [
+      {
+        "prompt": "Who is taller?",
+        "options": [
+          "Farid",
+          "Omid",
+          "They are the same height"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What kind of hair does Omid have?",
+        "options": [
+          "Short black hair",
+          "Curly hair",
+          "Long straight hair"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who is older?",
+        "options": [
+          "Omid",
+          "Farid",
+          "They are the same age"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

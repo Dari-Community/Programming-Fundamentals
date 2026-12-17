@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "We are going to visit our grandparents tomorrow.",
+      "meaning": {
+        "fa": "ما فردا به دیدن پدرکلان و مادرکلانمان می‌رویم.",
+        "ps": "موږ سبا د خپل نيکه او انا لیدو ته ځو."
+      },
+      "wrong": [
+        "We are going to visited our grandparents tomorrow.",
+        "We are going to visiting our grandparents tomorrow."
+      ]
+    },
+    {
+      "text": "Would you like to come to my house on Friday?",
+      "meaning": {
+        "fa": "دوست داری جمعه به خانهٔ ما بیایی؟",
+        "ps": "غواړې چې جمعه زموږ کور ته راشې؟"
+      },
+      "wrong": [
+        "Would you like to coming to my house on Friday?",
+        "Would you like to came to my house on Friday?"
+      ]
+    },
+    {
+      "text": "Let's meet outside the library at four o'clock.",
+      "meaning": {
+        "fa": "بیا ساعت چهار، بیرون کتابخانه همدیگر را ببینیم.",
+        "ps": "راځه چې څلور بجې د کتابتون بهر سره ووینو."
+      },
+      "wrong": [
+        "Let's meet outside the library in four o'clock.",
+        "Let's meet outside the library on four o'clock."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Maryam is going to have a small party on Thursday evening.",
+      "She is going to invite five friends from her class.",
+      "Her mother is going to cook mantu.",
+      "Zahra would like to come, but she can't because she has an exam on Friday morning.",
+      "Maryam is going to save some food for her."
+    ],
+    "questions": [
+      {
+        "prompt": "When is the party?",
+        "options": [
+          "On Friday morning",
+          "On Thursday evening",
+          "On Thursday morning"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Why can't Zahra come?",
+        "options": [
+          "She is sick",
+          "She has an exam",
+          "She is travelling"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who is going to cook?",
+        "options": [
+          "Maryam",
+          "Zahra",
+          "Maryam's mother"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

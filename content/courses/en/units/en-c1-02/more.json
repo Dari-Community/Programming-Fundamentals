@@ -1,0 +1,83 @@
+{
+  "sentences": [
+    {
+      "text": "Never have I seen such a beautiful view.",
+      "meaning": {
+        "fa": "هرگز چنین منظرهٔ زیبایی ندیده‌ام.",
+        "ps": "ما هېڅکله داسې ښکلې منظره نه ده لیدلې."
+      },
+      "wrong": [
+        "Never have I saw such a beautiful view.",
+        "Never have I see such a beautiful view."
+      ]
+    },
+    {
+      "text": "Having finished the report, she went home early.",
+      "meaning": {
+        "fa": "گزارش را که تمام کرد، زود به خانه رفت.",
+        "ps": "د راپور له بشپړولو وروسته، هغه وختي کور ته لاړه."
+      },
+      "wrong": [
+        "Have finished the report, she went home early.",
+        "Has finished the report, she went home early."
+      ]
+    },
+    {
+      "text": "If I had studied medicine, I would be a doctor now.",
+      "meaning": {
+        "fa": "اگر طب خوانده بودم، حالا داکتر بودم.",
+        "ps": "که ما طب لوستی وای، اوس به ډاکټر وای."
+      },
+      "wrong": [
+        "If I had studied medicine, I would been a doctor now.",
+        "If I had studied medicine, I would being a doctor now."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Hardly had the research team arrived in Herat when a storm began.",
+      "Having lost two days to the storm, they decided to change their plan.",
+      "Not only did they finish the survey on time, but they also trained ten local volunteers.",
+      "Looking back, the team leader said the delay had made them stronger."
+    ],
+    "questions": [
+      {
+        "prompt": "What happened as soon as the team arrived?",
+        "options": [
+          "The survey started",
+          "A storm began",
+          "They met the volunteers"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How much time did the team lose?",
+        "options": [
+          "Two days",
+          "One week",
+          "Ten hours"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What else did the team do besides finishing the survey?",
+        "options": [
+          "They built a school",
+          "They trained local volunteers",
+          "They returned to Kabul early"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How did the leader see the delay in the end?",
+        "options": [
+          "As a disaster",
+          "As something that made the team stronger",
+          "As the volunteers' fault"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

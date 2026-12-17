@@ -16,6 +16,7 @@ export type Step =
   | { kind: "pairs"; id: string; pairs: [string, string][] }
   | { kind: "arrange"; id: string; phrase: Phrase; words: string[]; extra: string[] }
   | { kind: "listen"; id: string; phrase: Phrase }
+  | { kind: "reorder"; id: string; sentences: string[] }
   | { kind: "speak"; id: string; phrase: Phrase }
   | { kind: "flash"; id: string; front: string; back: string; english?: boolean };
 

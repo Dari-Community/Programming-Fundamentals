@@ -1,7 +1,8 @@
 // Flashcards for practice: flip, then rate how well you knew it (again, hard, good, easy). Each button shows when the
 // card comes back; the spaced-repetition deck (lib/srs.ts) widens the gap for cards you know and brings back the rest.
 import { useState } from "react";
-import { SayButton, useT } from "../components/ui";
+import { useT } from "../components/ui";
+import { say } from "../lib/speech";
 import { useStore } from "../store";
 import { previewGaps, type Grade } from "../lib/srs";
 import { fd } from "../lib/text";
@@ -24,7 +25,7 @@ export function FlashStep({ id, front, back, english, frame, onNext, onRate, ind
   const grades: [Grade, string, string][] = [[0, t.gradeAgain, "again"], [1, t.gradeHard, "hard"], [2, t.gradeGood, "good"], [3, t.gradeEasy, "easy"]];
   return frame(
     <><div className="fc-top"><p className="kicker">{t.modes.flashcards[1]}</p><span className="fc-count">{t.cardOf(fd(index), fd(total))}</span></div>
-      <button type="button" className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => setFlipped((f) => !f)} aria-label={t.flip} aria-pressed={flipped}>
+      <button type="button" className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => { setFlipped((f) => !f); if (english) say(front); }} aria-label={english ? `${t.flip} · ${t.tapToListen}` : t.flip} data-say={english ? "" : undefined} aria-pressed={flipped}>
         <span className="face front">
           <span className={`fc-chip ${!card ? "new" : ""}`}>{state}</span>
           <span className="fc-term" dir={english ? "ltr" : "auto"}>{front}</span>
@@ -36,7 +37,7 @@ export function FlashStep({ id, front, back, english, frame, onNext, onRate, ind
           <small className="fc-term-small" dir={english ? "ltr" : "auto"}>{front}</small>
         </span>
       </button>
-      {english && <p className="center"><SayButton text={front} big /></p>}</>,
+    </>,
     !flipped ? <button className="btn primary wide big-cta" autoFocus onClick={() => setFlipped(true)}>{t.flip}</button>
       : <div className="grade-btns" role="group" aria-label={t.howWell}>
           {grades.map(([g, label, cls]) => (

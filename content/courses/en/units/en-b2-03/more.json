@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Despite the heavy rain, the match continued.",
+      "meaning": {
+        "fa": "با وجود باران شدید، مسابقه ادامه یافت.",
+        "ps": "سره له دې چې سخت باران و، لوبه دوام وکړ."
+      },
+      "wrong": [
+        "Although the heavy rain, the match continued.",
+        "Because the heavy rain, the match continued."
+      ]
+    },
+    {
+      "text": "She told me that she was tired.",
+      "meaning": {
+        "fa": "او به من گفت که خسته است.",
+        "ps": "هغې ماته وویل چې ستړې ده."
+      },
+      "wrong": [
+        "She said me that she was tired.",
+        "She spoke me that she was tired."
+      ]
+    },
+    {
+      "text": "I am looking forward to seeing you next week.",
+      "meaning": {
+        "fa": "بی‌صبرانه منتظر دیدنت در هفتهٔ آینده هستم.",
+        "ps": "راتلونکې اونۍ ستا د لیدو په تمه یم."
+      },
+      "wrong": [
+        "I am looking forward to see you next week.",
+        "I am looking forward to saw you next week."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "The new bus service in our city is cheap.",
+      "Moreover, it is faster than taxis.",
+      "Despite these benefits, some people still prefer to drive.",
+      "My neighbour told me that the buses are often crowded in the morning.",
+      "Therefore, the city has decided to add more buses next month."
+    ],
+    "questions": [
+      {
+        "prompt": "What did the writer's neighbour say?",
+        "options": [
+          "The buses are expensive",
+          "The buses are crowded in the morning",
+          "The buses are slow"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What has the city decided to do?",
+        "options": [
+          "Close the bus service",
+          "Make tickets more expensive",
+          "Add more buses"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Which is true about the bus service?",
+        "options": [
+          "It is cheap and fast",
+          "It is slower than taxis",
+          "It only runs at night"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

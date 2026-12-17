@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "You should see a doctor about your cough.",
+      "meaning": {
+        "fa": "باید برای سرفه‌ات پیش داکتر بروی.",
+        "ps": "باید د خپل ټوخي لپاره ډاکټر ته ورشې."
+      },
+      "wrong": [
+        "You should seeing a doctor about your cough.",
+        "You should sees a doctor about your cough."
+      ]
+    },
+    {
+      "text": "My daughter has a high fever today.",
+      "meaning": {
+        "fa": "دخترم امروز تب بلند دارد.",
+        "ps": "زما لور نن سخته تبه لري."
+      },
+      "wrong": [
+        "My daughter have a high fever today.",
+        "My daughter having a high fever today."
+      ]
+    },
+    {
+      "text": "The bus to Herat leaves at seven in the morning.",
+      "meaning": {
+        "fa": "بس هرات ساعت هفت صبح حرکت می‌کند.",
+        "ps": "د هرات بس سهار اوه بجې ځي."
+      },
+      "wrong": [
+        "The bus to Herat leave at seven in the morning.",
+        "The bus to Herat leaving at seven in the morning."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Nadia was travelling to Bamyan with her cousin.",
+      "On the second day, she had a bad headache and a fever.",
+      "Her cousin took her to a small pharmacy near the hotel.",
+      "The pharmacist gave her some medicine and said, \"You should rest and drink a lot of water.\"",
+      "The next morning, Nadia felt much better."
+    ],
+    "questions": [
+      {
+        "prompt": "Where was Nadia travelling?",
+        "options": [
+          "To Herat",
+          "To Bamyan",
+          "To Mazar"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who took her to the pharmacy?",
+        "options": [
+          "Her cousin",
+          "The hotel manager",
+          "A doctor"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What did the pharmacist tell her to do?",
+        "options": [
+          "Go home at once",
+          "Rest and drink water",
+          "Eat more sugar"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "If I were you, I would accept the offer.",
+      "meaning": {
+        "fa": "اگر جای تو بودم، پیشنهاد را قبول می‌کردم.",
+        "ps": "که زه ستا پر ځای وای، وړاندیز به مې منلی وای."
+      },
+      "wrong": [
+        "If I were you, I will accept the offer.",
+        "If I were you, I am accept the offer."
+      ]
+    },
+    {
+      "text": "I wish I had more free time.",
+      "meaning": {
+        "fa": "ای کاش وقت آزاد بیشتری داشتم.",
+        "ps": "کاشکې ما ډېر وزګار وخت درلودای."
+      },
+      "wrong": [
+        "I wish I have more free time.",
+        "I wish I has more free time."
+      ]
+    },
+    {
+      "text": "If we had left earlier, we would have caught the bus.",
+      "meaning": {
+        "fa": "اگر زودتر راه افتاده بودیم، به بس می‌رسیدیم.",
+        "ps": "که موږ لږ مخکې وتلي وای، بس ته به رسېدلي وو."
+      },
+      "wrong": [
+        "If we had left earlier, we would have catch the bus.",
+        "If we had left earlier, we would have catched the bus."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Ahmad often imagines a different life.",
+      "If he had more money, he would open a small bookshop in his village.",
+      "He wishes he had studied business at university.",
+      "Last year he had a chance to work in a shop in Kabul, but he said no.",
+      "Now he thinks that if he had taken that job, he would have learned a lot."
+    ],
+    "questions": [
+      {
+        "prompt": "What would Ahmad do if he had more money?",
+        "options": [
+          "Buy a car",
+          "Open a bookshop",
+          "Move to Kabul"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does Ahmad wish he had studied?",
+        "options": [
+          "Business",
+          "Medicine",
+          "Engineering"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "How does Ahmad feel about saying no to the job?",
+        "options": [
+          "He is happy about it",
+          "He thinks it was a mistake",
+          "He has forgotten it"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

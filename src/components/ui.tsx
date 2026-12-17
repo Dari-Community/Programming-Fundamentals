@@ -104,14 +104,30 @@ export function Loading({ failed = false, onRetry }: { failed?: boolean; onRetry
 export const mascot = characters.mascot;
 export const mascotImg = (k: keyof typeof mascot.images) => img(mascot.images[k]);
 
-export function SayButton({ text, big = false }: { text: string; big?: boolean }) {
-  const t = useT();
-  return <button type="button" className={`say ${big ? "big" : ""}`} aria-label={t.listen} onClick={(e) => { e.stopPropagation(); say(text); }}><Art name="speaker" /></button>;
+/** The English words for the listening label, read after the Dari or Pashto ones. */
+export const TAP_TO_LISTEN_EN = "Tap to listen";
+
+/**
+ * Props that make a whole card play `text` aloud: a tap anywhere on it, or Enter / Space with the card focused,
+ * plays (or replays) the sound. There is no separate speaker button to find.
+ */
+export function sayCard(text: string, label: string) {
+  const play = () => say(text);
+  return {
+    role: "button", tabIndex: 0, "aria-label": `${label} · ${TAP_TO_LISTEN_EN}: ${text}`, "data-say": "",
+    onClick: (e: { stopPropagation(): void }) => { e.stopPropagation(); play(); },
+    onKeyDown: (e: { key: string; preventDefault(): void; stopPropagation(): void }) => {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); e.stopPropagation(); play(); }
+    },
+  } as const;
 }
 
-export const Speech = ({ image, children, className = "" }: { image: string; children: ReactNode; className?: string }) => (
-  <div className={`speech ${className}`}><Character src={image} /><div className="bubble">{children}</div></div>
-);
+/** The guide and a speech bubble. With `say`, the whole bubble is a card that plays that English text when tapped. */
+export function Speech({ image, children, className = "", say: text }: { image: string; children: ReactNode; className?: string; say?: string }) {
+  const t = useT();
+  return <div className={`speech ${className}`}><Character src={image} />
+    {text ? <div className="bubble say-card" {...sayCard(text, t.tapToListen)}>{children}</div> : <div className="bubble">{children}</div>}</div>;
+}
 
 export function Option({ selected, emoji, title, sub, onClick }: { selected: boolean; emoji: string; title: string; sub?: string; onClick(): void }) {
   return (

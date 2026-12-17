@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "The government should invest more in renewable energy.",
+      "meaning": {
+        "fa": "دولت باید بیشتر در انرژی تجدیدپذیر سرمایه‌گذاری کند.",
+        "ps": "حکومت باید د نوي کېدونکې انرژۍ په برخه کې لا ډېره پانګونه وکړي."
+      },
+      "wrong": [
+        "The government should invests more in renewable energy.",
+        "The government should investing more in renewable energy."
+      ]
+    },
+    {
+      "text": "The study is based on a very small sample.",
+      "meaning": {
+        "fa": "این پژوهش بر یک نمونهٔ بسیار کوچک استوار است.",
+        "ps": "دا څېړنه پر یوې ډېرې کوچنۍ نمونې ولاړه ده."
+      },
+      "wrong": [
+        "The study is based in a very small sample.",
+        "The study is based of a very small sample."
+      ]
+    },
+    {
+      "text": "Always check whether a source is credible.",
+      "meaning": {
+        "fa": "همیشه بررسی کن که آیا منبع معتبر است یا نه.",
+        "ps": "تل وګوره چې سرچینه د باور وړ ده که نه."
+      },
+      "wrong": [
+        "Always checks whether a source is credible.",
+        "Always checking whether a source is credible."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "A popular website recently claimed that drinking tea makes people smarter.",
+      "The headline was shared thousands of times in one day.",
+      "However, a group of students decided to look into the story.",
+      "They found that the study had only twelve participants and no control group.",
+      "As a result, they concluded that the headline was misleading."
+    ],
+    "questions": [
+      {
+        "prompt": "What did the website claim?",
+        "options": [
+          "Tea is bad for health",
+          "Tea makes people smarter",
+          "Tea is too expensive"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What was wrong with the study?",
+        "options": [
+          "It was too old",
+          "It had only twelve participants",
+          "It was written in another language"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What did the students conclude?",
+        "options": [
+          "The headline was misleading",
+          "The study was reliable",
+          "Tea should be banned"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

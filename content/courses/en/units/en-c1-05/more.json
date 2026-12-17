@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Let's move on to the next item on the agenda.",
+      "meaning": {
+        "fa": "بیایید به مورد بعدی دستور جلسه برویم.",
+        "ps": "راځئ د اجنډا بل ټکي ته لاړ شو."
+      },
+      "wrong": [
+        "Let's move in to the next item on the agenda.",
+        "Let's move at to the next item on the agenda."
+      ]
+    },
+    {
+      "text": "Could you send me the minutes of the meeting?",
+      "meaning": {
+        "fa": "می‌توانی صورت‌جلسهٔ نشست را برایم بفرستی؟",
+        "ps": "کولای شې د غونډې صورت‌جلسه راته ولېږې؟"
+      },
+      "wrong": [
+        "Could you sending me the minutes of the meeting?",
+        "Could you sent me the minutes of the meeting?"
+      ]
+    },
+    {
+      "text": "As you can see, sales have doubled this year.",
+      "meaning": {
+        "fa": "همان‌طور که می‌بینید، فروش امسال دو برابر شده است.",
+        "ps": "لکه څنګه چې وینئ، سږکال پلور دوه برابره شوی دی."
+      },
+      "wrong": [
+        "As you can saw, sales have doubled this year.",
+        "As you can seeing, sales have doubled this year."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "The meeting started with a short review of last month's sales.",
+      "Next, the team discussed the new supplier's offer.",
+      "The supplier wanted a higher price, so the manager made a counter-offer of five percent less.",
+      "After a long discussion, both sides agreed to the compromise.",
+      "Finally, the manager promised to send the minutes by email."
+    ],
+    "questions": [
+      {
+        "prompt": "What did the meeting start with?",
+        "options": [
+          "The supplier's offer",
+          "A review of last month's sales",
+          "A presentation on costs"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What did the manager offer?",
+        "options": [
+          "Five percent less",
+          "Ten percent more",
+          "The full price"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What will the manager send by email?",
+        "options": [
+          "The contract",
+          "The minutes",
+          "A new price list"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -40,10 +40,20 @@ export function typoAllowance(answer: string): number {
 export function grade(q: Question, value: string): Grade {
   if (q.type === "mcq") return { correct: Number(value) === q.answer, almost: false };
   if (q.type === "tf") return { correct: String(q.answer) === value, almost: false };
+  if (q.sentence) {
+    // A whole typed sentence: case and punctuation do not matter, and a slip of a few letters is accepted.
+    const v = plainSentence(value);
+    if (q.answer.some((a) => plainSentence(a) === v)) return { correct: true, almost: false };
+    const close = !!v && q.answer.some((a) => { const b = plainSentence(a); const max = b.length <= 20 ? 2 : 3; return levenshtein(b, v, max) <= max; });
+    return { correct: close, almost: close };
+  }
   const v = norm(value);
   if (q.answer.some((a) => norm(a) === v)) return { correct: true, almost: false };
   const close = q.answer.some((a) => { const max = typoAllowance(a); return max > 0 && levenshtein(norm(a), v, max) <= max; });
   return { correct: close, almost: close };
 }
+
+/** A sentence for comparison: lower case, no punctuation, single spaces, curly apostrophes as straight ones. */
+export const plainSentence = (s: string) => norm(s).replace(/[’‘]/g, "'").replace(/[.,!?;:"“”()\-–—…]/g, " ").replace(/\s+/g, " ").trim();
 
 export const isCorrect = (q: Question, value: string) => grade(q, value).correct;

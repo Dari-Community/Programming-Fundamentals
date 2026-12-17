@@ -33,14 +33,17 @@ export function upcomingItems(items: PathItem[], done: (id: string) => boolean, 
 }
 
 /** What one saved copy holds: the lessons and unit files those items need, ready to play. */
-export interface OfflinePack { course: CourseId; lang: Lang; savedAt: number; items: string[]; lessons: Record<string, Lesson>; unitFiles: Record<string, UnitFile> }
+export interface OfflinePack { course: CourseId; lang: Lang; savedAt: number; items: string[]; lessons: Record<string, Lesson>; unitFiles: Record<string, UnitFile>; more?: Course["more"] }
 
 /** Build the saved copy for a loaded course and the learner's completed list. */
 export function buildPack(course: Course, lang: Lang, completed: Iterable<string>, now = Date.now()): OfflinePack {
   const items = pathItems(course);
   const up = upcomingItems(items, doneChecker(items, completed));
-  const lessons: Record<string, Lesson> = {}, unitFiles: Record<string, UnitFile> = {};
+  const lessons: Record<string, Lesson> = {}, unitFiles: Record<string, UnitFile> = {}, more: NonNullable<Course["more"]> = {};
   for (const it of up) {
+    // Lessons and exams of harder units also use the unit's sentence and paragraph material.
+    const extra = course.more?.[course.units[it.unit]?.id ?? ""];
+    if (extra) more[course.units[it.unit].id] = extra;
     if (it.kind === "lesson" && course.lessons[it.id]) lessons[it.id] = course.lessons[it.id];
     // Reviews and exams draw on the chapter's lessons and its unit file.
     if (it.kind !== "lesson") {
@@ -48,11 +51,12 @@ export function buildPack(course: Course, lang: Lang, completed: Iterable<string
         const ch = course.units[u];
         if (!ch) continue;
         if (course.unitFiles[ch.id]) unitFiles[ch.id] = course.unitFiles[ch.id];
+        if (course.more?.[ch.id]) more[ch.id] = course.more[ch.id];
         for (const l of ch.lessons) if (course.lessons[l]) lessons[l] = course.lessons[l];
       }
     }
   }
-  return { course: course.id, lang, savedAt: now, items: up.map((it) => it.id), lessons, unitFiles };
+  return { course: course.id, lang, savedAt: now, items: up.map((it) => it.id), lessons, unitFiles, more };
 }
 
 /** Drop items from the end until the saved copy fits in `maxBytes` (always keeps the first item). */
@@ -139,5 +143,5 @@ export async function prepareOffline(courseId: CourseId, lang: Lang, completed: 
 export async function offlineCourse(outline: Omit<Course, "lessons" | "unitFiles">, courseId: CourseId, lang: Lang): Promise<Course | null> {
   const p = await readPack(courseId, lang);
   if (!p || !Object.keys(p.lessons).length) return null;
-  return { ...outline, lessons: p.lessons, unitFiles: p.unitFiles };
+  return { ...outline, lessons: p.lessons, unitFiles: p.unitFiles, more: p.more ?? {}, lang };
 }
