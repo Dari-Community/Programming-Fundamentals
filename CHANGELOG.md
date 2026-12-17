@@ -4,6 +4,25 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.2] - 2026-12-17
+
+### Fixed
+- **Android: Google sign-in goes back to the app.** On some phones (Xiaomi / MIUI especially) the sign-in finished on
+  the Barfi website in a browser, and the app stayed signed out and asked again after every restart.
+  - The sign-in page is now a verified Android App Link (`/auth/app/` with `/.well-known/assetlinks.json`), so the
+    phone opens the app directly.
+  - The website's service worker no longer answers `/auth/app?code=…` with the website itself (its exclusion did
+    not match addresses with a query), and `/.well-known` is never answered with the app shell.
+  - A sign-in result that still lands on the website is sent on to the bridge page (through `/auth/app/`, which
+    older service workers leave alone, so it cannot loop).
+  - The bridge page's Open Barfi button works where browsers block opening an app by themselves, falls back to the
+    page (offering the app) when the app is missing, and has a plain app link for browsers without `intent://`.
+  - The app opens Google sign-in in a Custom Tab of a browser that supports them (Chrome on most phones), not in a
+    full default browser without Custom Tabs.
+  - The app keeps its session in its own storage as well as the WebView's, so it is not lost when web data is cleared.
+
+[0.11.2]: https://github.com/Laal-Community/barfi/compare/v0.11.0...v0.11.2
+
 ## [0.11.0] - 2026-12-17
 
 ### Added
