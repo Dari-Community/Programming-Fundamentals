@@ -12,9 +12,6 @@ export const MAX_ENERGY_REFILLS = 3;
 export const SHOP: readonly ShopItem[] = [
   { id: "freeze", kind: "freeze", price: 50, icon: "shield" },
   { id: "energy-refill", kind: "energy", price: 40, icon: "bolt" },
-  { id: "theme-sunset", kind: "theme", price: 100, icon: "theme-sunset", value: "sunset" },
-  { id: "theme-night", kind: "theme", price: 100, icon: "theme-night", value: "night" },
-  { id: "theme-garden", kind: "theme", price: 100, icon: "theme-garden", value: "garden" },
   { id: "acc-flower", kind: "accessory", price: 40, icon: "flower", value: 2 },
   { id: "acc-bowtie", kind: "accessory", price: 40, icon: "bow", value: 3 },
   { id: "acc-headphones", kind: "accessory", price: 60, icon: "headphones", value: 1 },
@@ -23,7 +20,7 @@ export const SHOP: readonly ShopItem[] = [
   { id: "frame-gold", kind: "frame", price: 120, icon: "star", value: "gold" },
 ];
 export const itemById = (id: string) => SHOP.find((x) => x.id === id);
-/** Accent themes (the default "barfi" theme is free). */
+/** Accent themes: "barfi" is the default; the others unlock by level (lib/themes.ts), no longer sold here. */
 export const THEMES = ["barfi", "sunset", "night", "garden"] as const;
 export type Theme = (typeof THEMES)[number];
 export const FRAMES = ["none", "snow", "gold"] as const;
