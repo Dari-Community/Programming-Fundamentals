@@ -31,6 +31,8 @@ import { SpeakStep } from "../exercises/Speak";
 import { FlashStep } from "../exercises/Flash";
 import { TraceStep } from "../exercises/Trace";
 import { MeetLetter } from "../exercises/Meet";
+import { CodeStep } from "../exercises/Code";
+import { codeExercises, codeStage } from "../lib/codeExercises";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
 import { runShareMoments } from "../share/milestones";
 import { useBack } from "../lib/back";
@@ -60,7 +62,13 @@ function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly
   if (it.kind === "lesson" && it.index === 0 && course.id === "code") { const html = Interactive.diagram(it.chapter, lang); if (html) steps.push({ kind: "tryit", html, chapter: it.chapter }); }
   if (lesson.demo) { const html = Interactive.demo(lesson.demo, lang); if (html) steps.push({ kind: "tryit", html }); }
   // The exercises: word work early in the course, sentence and text work later (see lib/curve.ts).
-  steps.push(...lessonExercises(course, it.id, it.unit, it.index, { speech: canSpeak(), speaking: canRecognize() }));
+  const exercises = lessonExercises(course, it.id, it.unit, it.index, { speech: canSpeak(), speaking: canRecognize() });
+  // Coding lessons: tap the output, fill a token, build a line and a mini runner, gentler in a section's first units.
+  const code: Step[] = course.id === "code" && it.kind === "lesson"
+    ? codeExercises(it.id, lesson, codeStage(course.sections[it.section]?.units.indexOf(it.unit) ?? 0, it.section)).map((ex): Step => ({ kind: "code", ex }))
+    : [];
+  const mid = Math.ceil(exercises.length / 2);
+  steps.push(...exercises.slice(0, mid), ...code, ...exercises.slice(mid));
   return steps;
 }
 
@@ -327,6 +335,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
     case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} onCantListen={cantListen} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
+    case "code": return <CodeStep key={`${pos}-${round}`} {...common} ex={step.ex} />;
     case "flash": return <FlashStep key={`${pos}-${round}`} {...common} id={step.id} front={step.front} back={step.back} english={step.english} onRate={onRate} index={flashIndex} total={flashTotal} />;
   }
   }

@@ -1,0 +1,76 @@
+/* Interactive code exercises (exercises/Code.tsx). Code reads left to right inside the right-to-left app. */
+.cx-code {
+  direction: ltr; unicode-bidi: isolate; text-align: left;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  font-size: .98rem; line-height: 1.6; font-weight: 600;
+  background: var(--soft); border: 2px solid var(--line); border-radius: var(--radius, 16px);
+  padding: .8rem .9rem; margin: .9rem 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.cx-line { white-space: pre; min-height: 1.6em; display: flex; align-items: center; flex-wrap: nowrap; }
+.cx-code pre, .cx-out pre, .cx-choice pre, pre.cx-inline, code.cx-inline {
+  direction: ltr; unicode-bidi: isolate; text-align: left; margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+}
+code.cx-inline, pre.cx-inline { display: inline-block; font-weight: 700; }
+
+/* Tap the output: monospace answers, big rows. */
+.cx-choice { min-height: 58px; }
+.cx-choice pre { flex: 1; font-size: 1rem; font-weight: 700; }
+
+/* Blanks and slots sit inside the code line. */
+.cx-blank, .cx-slot {
+  font: inherit; font-weight: 800; min-width: 3.2ch; min-height: 44px; margin: 0 .15em; padding: 0 .5em;
+  border-radius: 10px; border: 2px dashed var(--line-d, #c9d0db); background: var(--card); color: var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; white-space: pre;
+}
+.cx-blank.next { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-l); }
+.cx-blank.filled { border-style: solid; border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); }
+.cx-blank.right { border-color: var(--green); background: var(--green-l); color: var(--green-d); }
+.cx-blank.wrong { border-color: var(--red); background: var(--red-l); color: var(--red-d); }
+.cx-slot { border-style: solid; border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); gap: .25em; }
+.cx-slot span { font-size: .7em; opacity: .7; }
+.cx-slot.active { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-l); }
+
+/* Chip bank: big touch targets, code font. */
+.cx-bank { direction: ltr; unicode-bidi: isolate; margin-top: .9rem; }
+.cx-chip {
+  font-family: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+  min-height: 48px; min-width: 48px; justify-content: center; font-size: 1.02rem; white-space: pre; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; touch-action: manipulation;
+}
+.cx-chip.on { border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); }
+.cx-chip.dragging { opacity: .35; }
+.cx-ghost {
+  position: fixed; z-index: 1000; pointer-events: none; transform: translate(-50%, -60%) scale(1.06);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18); background: var(--card); color: var(--ink);
+}
+
+/* Build the line: the drop line inside the code. */
+.cx-drop {
+  flex: 1; min-height: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; padding: .3rem;
+  border: 2px dashed var(--line-d, #c9d0db); border-radius: 12px; background: var(--card); white-space: normal;
+}
+.cx-drop:empty::before { content: attr(data-empty); color: var(--faint, #a3abba); font-family: inherit; font-size: .85rem; font-weight: 700; padding-inline: .4rem; direction: rtl; unicode-bidi: isolate; }
+.cx-drop.over { border-color: var(--blue); background: var(--blue-l); }
+.cx-drop.right { border-style: solid; border-color: var(--green); }
+.cx-drop.wrong { border-style: solid; border-color: var(--red); }
+.cx-drop .cx-chip { min-height: 44px; padding: .3rem .6rem; }
+.cx-drag { touch-action: none; }
+
+/* Output panel (goal or result). */
+.cx-out { margin-top: .9rem; border-radius: var(--radius, 16px); background: #1f2533; color: #e8edf6; padding: .7rem .9rem; }
+.cx-out small { display: block; color: #9aa6bd; font-weight: 800; font-size: .8rem; margin-bottom: .25rem; }
+.cx-out pre { font-size: 1rem; font-weight: 700; color: #e8edf6; }
+.cx-out.goal { background: var(--green-l); color: var(--green-d); }
+.cx-out.goal small, .cx-out.goal pre { color: var(--green-d); }
+.cx-err { margin: .4rem 0 0; display: grid; gap: .15rem; line-height: 1.7; }
+.cx-err b { color: #ff9b94; direction: ltr; unicode-bidi: isolate; text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; word-break: break-word; }
+.cx-err span { color: #ffd9d6; font-size: .92rem; }
+.cx-pick-label { margin: .9rem 0 0; color: var(--muted); font-weight: 800; font-size: .9rem; }
+.cx-run-again { margin-top: .7rem; min-height: 48px; }
+
+@media (max-width: 380px) {
+  .cx-code { font-size: .9rem; padding: .7rem; }
+  .cx-chip { font-size: .95rem; padding: .45rem .7rem; }
+}
+:root[data-theme="dark"] .cx-out:not(.goal) { background: #0f141d; }

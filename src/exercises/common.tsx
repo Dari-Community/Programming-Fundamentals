@@ -8,6 +8,7 @@ import type { Phrase } from "../lib/exercises";
 import { noticesBreak } from "../lib/combo";
 import { Bidi } from "../components/Bidi";
 import { MascotReaction } from "../components/MascotReaction";
+import type { CodeEx } from "../lib/codeExercises";
 
 export type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
@@ -20,10 +21,11 @@ export type Step =
   | { kind: "listen"; id: string; phrase: Phrase }
   | { kind: "reorder"; id: string; sentences: string[] }
   | { kind: "speak"; id: string; phrase: Phrase }
-  | { kind: "flash"; id: string; front: string; back: string; english?: boolean };
+  | { kind: "flash"; id: string; front: string; back: string; english?: boolean }
+  | { kind: "code"; ex: CodeEx };
 
 /** Answers that count for combo, energy and accuracy. */
-export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit"].includes(s.kind);
+export const isExercise = (s: Step) => !["intro", "concept", "section", "tryit"].includes(s.kind) && !(s.kind === "code" && s.ex.type === "run");
 
 export interface StepProps {
   frame(body: ReactNode, footer: ReactNode, opts?: { mood?: "good" | "bad" }): ReactNode;
