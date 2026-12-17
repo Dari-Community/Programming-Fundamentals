@@ -48,7 +48,26 @@ const medal = (c: Stop, dark: string) => lg("a", c) +
 /** A theme swatch: a rounded tile with a little scene. */
 const tile = (c: Stop, dark: string, scene: string) => lg("a", c) + chunky("M10 8h44a4 4 0 014 4v38a4 4 0 01-4 4H10a4 4 0 01-4-4V12a4 4 0 014-4z", dark, "url(#a)") + scene;
 
+/** A course badge: a wide rounded card with a thick pressed base and a glossy top, like a flag on a button. */
+const courseCard = (c: Stop, dark: string, scene: string) => lg("a", c) +
+  `<path d="M9 11h46a7 7 0 017 7v28a7 7 0 01-7 7H9a7 7 0 01-7-7V18a7 7 0 017-7z" fill="${dark}" transform="translate(0 4)"/>` +
+  `<path d="M9 11h46a7 7 0 017 7v28a7 7 0 01-7 7H9a7 7 0 01-7-7V18a7 7 0 017-7z" fill="url(#a)"/>` +
+  shine("M9 13h46a5 5 0 015 5v3c-14 3-42 3-56 0v-3a5 5 0 015-5z", 0.3) + scene +
+  `<path d="M53 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff" opacity=".9"/>`;
+
 const ART = {
+  courseCode: courseCard(["#a07bff", "#5b34d6"], "#3d1f9e",
+    `<path d="M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5" fill="none" stroke="#2a1470" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)" opacity=".35"/>` +
+    line("M19 26l-7 6.5 7 6.5M45 26l7 6.5-7 6.5", "#fff", 5) + line("M36 22l-8 21", "#7dff8a", 5)),
+  courseEn: courseCard(["#6cc8ff", "#1f6fd6"], "#14509e",
+    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#0f3f80" opacity=".3" transform="translate(0 2)"/>` +
+    `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#fff"/>` +
+    line("M21 38.5l5.5-13.5 5.5 13.5M23.2 34h6.6", "#1f6fd6", 3.6) +
+    `<circle cx="39.5" cy="34.5" r="3.8" fill="none" stroke="#e5534b" stroke-width="3.4"/>` + line("M43.3 30.5v8", "#e5534b", 3.4)),
+  courseDs: courseCard(["#5fe0b5", "#14a37a"], "#0b7354",
+    `<path d="M14 45V36M24 45V30M34 45V33M44 45V25" fill="none" stroke="#0a5e45" stroke-width="6" stroke-linecap="round" transform="translate(0 2)" opacity=".3"/>` +
+    line("M14 45V36M24 45V30M34 45V33M44 45V25", "#fff", 6) +
+    line("M13 30l11-7 10 4 13-9", "#ffb020", 3.6) + circle(47, 18, 3.6, "#ffb020", ' stroke="#fff" stroke-width="2"')),
   flame: lg("a", ["#ffb347", "#ff4e1a"]) + lg("b", ["#fff7a8", "#ffc21a"]) + chunky(FLAME, "#c23a0e", "url(#a)") +
     `<path d="M32 28c3 6 8 9 8 17 0 5-4 9-8 9s-8-4-8-9c0-5 4-9 8-17z" fill="url(#b)"/>` + shine("M27 14c-3 5-5 8-6 13 3-2 4-4 6-6z", 0.45),
   "flame-out": lg("a", ["#d5dbe5", "#8a95a8"]) + chunky(FLAME, "#646f82", "url(#a)") + line("M33 20l-5 12 7 4-6 14", "#fff", 3.5),

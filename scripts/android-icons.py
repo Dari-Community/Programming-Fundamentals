@@ -44,8 +44,8 @@ BACKGROUNDS = {"": (247, 249, 252, 255), "night-": (21, 27, 38, 255)}
 for night, bg in BACKGROUNDS.items():
     branding_path = RES / f"drawable-{night}xxhdpi/splash_branding.png"
     branding = Image.open(branding_path).convert("RGBA") if branding_path.exists() else None
-    folders = {f"drawable-{night}port-{n}": (round(320 * k), round(480 * k)) for n, k in DENSITIES.items()}
-    folders.update({f"drawable-{night}land-{n}": (round(480 * k), round(320 * k)) for n, k in DENSITIES.items()})
+    folders = {f"drawable-port-{night}{n}": (round(320 * k), round(480 * k)) for n, k in DENSITIES.items()}
+    folders.update({f"drawable-land-{night}{n}": (round(480 * k), round(320 * k)) for n, k in DENSITIES.items()})
     folders[f"drawable{'-night' if night else ''}"] = (480, 800)
     for folder, size in folders.items():
         p = RES / folder

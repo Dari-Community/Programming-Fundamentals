@@ -755,3 +755,33 @@ html.native input, html.native textarea { -webkit-user-select: text; user-select
 .reminder-ask-card p { margin: 0 0 .4rem; color: var(--muted); }
 .update-prompt { z-index: 80; }
 .update-notes { font-size: .85rem; background: var(--soft); border-radius: 12px; padding: .6rem .75rem; }
+
+/* ---------- v0.11: course badges, sheet spacing, Super badge, sign-in title ---------- */
+.course-ic .art { width: 1.55em; height: 1.55em; vertical-align: middle; }
+.course-ic { width: 44px; }
+.course-ic.big { width: 64px; height: 56px; }
+.course-ic.big .art { width: 1.5em; height: 1.5em; }
+.course-ic.big:not(.active) { filter: grayscale(.25); opacity: .8; }
+.cs-section { display: grid; gap: .75rem; }
+.cs-section + .cs-section { margin-top: .6rem; }
+.cs-section-head { margin-bottom: .1rem; }
+
+/* Super: a shiny, special badge; icon and text sit on one line */
+.ps-tag { display: inline-flex; align-items: center; gap: .35rem; line-height: 1; white-space: nowrap;
+  bottom: -6px; padding: .5rem 1.1rem .5rem 1.2rem; font-size: 1rem; letter-spacing: .02em;
+  background: linear-gradient(120deg, #ffcf3f 0%, #ff8a3d 35%, #ff4f8b 65%, #9a5bff 100%);
+  border: 2px solid rgba(255,255,255,.55); box-shadow: 0 4px 0 #b4386b, 0 8px 22px rgba(255, 79, 139, .45);
+  overflow: hidden; isolation: isolate; text-shadow: 0 1px 0 rgba(0,0,0,.18); }
+.ps-tag .art-lead { margin: 0; width: 1.15em; height: 1.15em; vertical-align: 0; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.2)); }
+.ps-tag::after { content: ""; position: absolute; inset: -40% auto -40% -60%; width: 40%; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent); transform: skewX(-20deg); animation: ps-shine 2.6s ease-in-out infinite; }
+@keyframes ps-shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.ps-art { box-shadow: 0 0 0 6px color-mix(in srgb, #ff4f8b 14%, transparent), 0 0 40px color-mix(in srgb, #9a5bff 25%, transparent); }
+.ps-soon { display: inline-flex; align-items: center; gap: .35rem; line-height: 1; }
+.ps-soon .art-lead { margin: 0; vertical-align: 0; }
+.nav-tag { background: linear-gradient(120deg, #ffcf3f, #ff4f8b 60%, #9a5bff); }
+@media (prefers-reduced-motion: reduce) { .ps-tag::after { animation: none; display: none; } }
+
+/* Sign-in title: icon right next to the word */
+.account-sheet h3 { display: flex; align-items: center; justify-content: center; gap: .4rem; }
+.account-sheet h3 .art-lead { margin: 0; width: 1.25em; height: 1.25em; }
