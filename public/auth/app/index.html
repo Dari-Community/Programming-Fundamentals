@@ -33,6 +33,8 @@
     .open:active { transform: translateY(4px); box-shadow: 0 1px 0 #2c5b94; }
     .open small { display: block; font-size: 14px; font-weight: 600; opacity: .9; margin-top: 2px; }
     .err { color: #c0392b; }
+    .alt { font-size: 15px; margin-top: 8px; }
+    .alt a { color: #3b78c2; font-weight: 700; }
     @media (prefers-color-scheme: dark) {
       body { background: #151b26; color: #e8ecf3; }
       p { color: #a9b2c3; }
@@ -50,38 +52,63 @@
       باز کردن برفی · برفي پرانیزه
       <small dir="ltr" lang="en">Open Barfi</small>
     </a>
+    <p class="alt" id="alt" hidden><a id="scheme" href="#">اگر باز نشد، اینجا بزن · که پرانیستل نه شو، دلته ووهه<br><span dir="ltr" lang="en">Not opening? Tap here</span></a></p>
+    <p class="alt" id="get" hidden><a href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk">دریافت اپ برفی · د برفي اپ ترلاسه کړه<br><span dir="ltr" lang="en">Get the Barfi app</span></a></p>
   </main>
   <script>
     // Google sign-in in the Barfi app (Android, iOS) ends here, on https, because Chrome Custom Tabs will not follow a
-    // server redirect to the app's own scheme (ERR_UNKNOWN_URL_SCHEME). This page hands the sign-in result straight to
-    // the app: af.barfi.app://login-callback?<the same parameters>. The code is never logged, stored or sent anywhere else.
+    // server redirect to the app's own scheme (ERR_UNKNOWN_URL_SCHEME). On Android this address is a verified App Link
+    // (/.well-known/assetlinks.json), so the phone normally opens the app before this page even loads. Where it does
+    // not (link not verified yet, or a browser that ignores App Links), this page hands the sign-in result to the app:
+    // af.barfi.app://login-callback?<the same parameters>, as an intent:// link on Android. Some browsers (Mi Browser on
+    // Xiaomi phones, for one) block a page from opening an app by itself, so the big button does it with a tap.
+    // The code is never logged, stored or sent anywhere else.
     (function () {
       var SCHEME = "af.barfi.app", PACKAGE = "af.barfi.app", HOST = "login-callback";
       var params = new URLSearchParams(location.search);
       // Errors (and any tokens) can come back in the fragment instead of the query.
       new URLSearchParams(location.hash.replace(/^#/, "")).forEach(function (v, k) { if (!params.has(k)) params.set(k, v); });
+      // Back from the intent:// link with no Barfi app on this phone: offer the app.
+      var noApp = params.has("noapp");
+      params.delete("noapp");
       var query = params.toString();
       // Take the code out of the address bar (and history) now that it is held in memory.
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
 
+      var $ = function (id) { return document.getElementById(id); };
       var android = /Android/i.test(navigator.userAgent);
+      var schemeUrl = SCHEME + "://" + HOST + "?" + query;
+      // Without the app, the browser comes back here (without the code) instead of showing an error.
+      var fallback = location.origin + location.pathname.replace(/\/?$/, "/") + "#noapp";
       var target = android
-        ? "intent://" + HOST + "?" + query + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE + ";end"
-        : SCHEME + "://" + HOST + "?" + query;
+        ? "intent://" + HOST + "?" + query + "#Intent;scheme=" + SCHEME + ";package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end"
+        : schemeUrl;
 
+      if (noApp) {
+        $("title").textContent = "اپ برفی پیدا نشد";
+        $("fa").textContent = "اپ برفی روی این گوشی نصب نیست یا قدیمی است. آن را نصب کن و دوباره وارد شو.";
+        $("ps").textContent = "د برفي اپ په دې ګوشي کې نشته یا زوړ دی. ویې لګوه او بیا ننوځه.";
+        $("en").textContent = "The Barfi app is not installed on this phone, or it is out of date. Install it and sign in again.";
+        $("open").hidden = true;
+        $("get").hidden = false;
+        return;
+      }
       if (params.has("error") || params.has("error_description")) {
-        document.getElementById("title").textContent = "ورود تمام نشد";
-        document.getElementById("fa").textContent = "ورود با گوگل تمام نشد. به برفی برگرد و دوباره امتحان کن.";
-        document.getElementById("ps").textContent = "د ګوګل ننوتل بشپړ نه شو. برفي ته ورشه او بیا هڅه وکړه.";
-        document.getElementById("en").textContent = "Google sign-in did not finish. Go back to Barfi and try again.";
-        document.getElementById("title").className = "err";
+        $("title").textContent = "ورود تمام نشد";
+        $("fa").textContent = "ورود با گوگل تمام نشد. به برفی برگرد و دوباره امتحان کن.";
+        $("ps").textContent = "د ګوګل ننوتل بشپړ نه شو. برفي ته ورشه او بیا هڅه وکړه.";
+        $("en").textContent = "Google sign-in did not finish. Go back to Barfi and try again.";
+        $("title").className = "err";
       }
 
       var go = function () { location.href = target; };
-      var btn = document.getElementById("open");
+      var btn = $("open");
       btn.setAttribute("href", target);
       btn.addEventListener("click", function (e) { e.preventDefault(); go(); });
-      // Try right away; Chrome may want a tap first, which the button gives.
+      // The plain app link, for browsers that do not understand intent:// links.
+      if (android) { $("scheme").setAttribute("href", schemeUrl); $("alt").hidden = false; }
+      // Try right away (Chrome allows it after the sign-in tap); where the browser wants a tap first, the button gives it.
       go();
     })();
   </script>

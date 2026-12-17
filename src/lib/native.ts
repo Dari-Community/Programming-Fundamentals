@@ -5,7 +5,7 @@ import { StatusBar, Style } from "@capacitor/status-bar";
 import { Network } from "@capacitor/network";
 import { handleBack } from "./back";
 import { useNet } from "./net";
-import { NATIVE_AUTH_CALLBACK } from "./platform";
+import { isAuthReturnUrl } from "./platform";
 
 /** What the app screen does on a back press with no layer open: go back a screen (true) or nothing to go back to (false). */
 let navigateBack: () => boolean = () => false;
@@ -19,9 +19,9 @@ export async function themeStatusBar(dark: boolean) {
   } catch { /* edge-to-edge Android ignores the colour; the page draws behind the bar */ }
 }
 
-/** A sign-in link came back into the app (Google): finish signing in. */
+/** A sign-in link came back into the app (Google), by its scheme or the verified https App Link: finish signing in. */
 async function openUrl(url: string) {
-  if (!url.startsWith(NATIVE_AUTH_CALLBACK)) return;
+  if (!isAuthReturnUrl(url)) return;
   const { finishNativeSignIn } = await import("./sync");
   await finishNativeSignIn(url);
 }

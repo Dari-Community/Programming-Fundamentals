@@ -24,8 +24,23 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Google sign-in comes back here: af.barfi.app://login-callback, opened by https://barfiaf.vercel.app/auth/app
-                 (see docs/ANDROID.md). The scheme is written out: a string resource here is not matched by every browser. -->
+            <!-- Google sign-in comes back here as a verified App Link: Supabase sends the browser tab to
+                 https://barfiaf.vercel.app/auth/app/?code=…, and Android opens the app instead of the page once
+                 https://barfiaf.vercel.app/.well-known/assetlinks.json vouches for this app's signing key (see docs/ANDROID.md).
+                 Only the bridge page: every other link of the website stays in the browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="barfiaf.vercel.app" />
+                <data android:path="/auth/app" />
+                <data android:path="/auth/app/" />
+            </intent-filter>
+
+            <!-- Where the App Link is not verified (or the browser ignores it), the bridge page opens
+                 af.barfi.app://login-callback (intent:// on Android). The scheme is written out: a string resource here is
+                 not matched by every browser. -->
             <intent-filter android:autoVerify="false">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

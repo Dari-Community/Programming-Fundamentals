@@ -61,6 +61,8 @@ dependencies {
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    // Custom Tabs for Google sign-in (BarfiAuthTabPlugin), the same library @capacitor/browser uses.
+    implementation "androidx.browser:browser:${rootProject.ext.androidxBrowserVersion}"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
