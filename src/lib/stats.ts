@@ -37,7 +37,17 @@ export function achievementStats(s: SyncedProgress): AchStats {
     codeCoursesComplete: code.filter((c) => c.complete).length,
     perfectWeek: hasPerfectWeek(s.history ?? {}, GOAL_XP[s.profile?.goal ?? 1] ?? 20),
     questsClaimed: s.questsClaimed ?? 0,
+    ...sectionLessons(s.completed ?? [], "code", "python", s.language ?? "fa", "python"),
   };
+}
+
+/** Finished and total lessons of one section of a course (by section id), as `<name>Done` / `<name>Total`. */
+function sectionLessons(completed: readonly string[], course: CourseId, section: string, lang: Lang, name: "python") {
+  const c = getOutline(course, lang);
+  const units = new Set(c.sections.find((x) => x.id === section)?.units ?? []);
+  const ids = c.units.filter((_, i) => units.has(i)).flatMap((u) => u.lessons);
+  const done = new Set(completed);
+  return { [`${name}Done`]: ids.filter((x) => done.has(x)).length, [`${name}Total`]: ids.length } as { pythonDone: number; pythonTotal: number };
 }
 
 /** Finished sections ("course:index", courses with more than one section) and finished courses, for feed posts. */

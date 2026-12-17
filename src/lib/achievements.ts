@@ -6,12 +6,21 @@ export interface AchStats {
   lessons: number; perfectLessons: number; xp: number; level: number; bestStreak: number; bestCombo: number;
   examsPassed: number; coursesTouched: number; coursesComplete: number; words: number;
   codeLessons: number; codeCoursesComplete: number; perfectWeek: boolean; questsClaimed: number;
+  /** Lessons finished in the programming course's Python section, and how many it has. */
+  pythonDone?: number; pythonTotal?: number;
 }
-export interface Achievement { id: string; icon: ArtName; gems: number; check(s: AchStats): boolean; /** progress 0..1 for the gallery */ progress(s: AchStats): number }
+export interface Achievement {
+  id: string; icon: ArtName; gems: number; check(s: AchStats): boolean;
+  /** progress 0..1 for the gallery */ progress(s: AchStats): number;
+  /** Where the learner is on the way to it ("6 of 14"), for the badge grid. */
+  goal(s: AchStats): { value: number; target: number };
+}
 
-const at = (v: number, n: number) => Math.min(1, v / n);
-const a = (id: string, icon: ArtName, gems: number, value: (s: AchStats) => number, target: number): Achievement =>
-  ({ id, icon, gems, check: (s) => value(s) >= target, progress: (s) => at(value(s), target) });
+const at = (v: number, n: number) => (n > 0 ? Math.min(1, v / n) : 0);
+const a = (id: string, icon: ArtName, gems: number, value: (s: AchStats) => number, target: number | ((s: AchStats) => number)): Achievement => {
+  const goal = (s: AchStats) => { const t = typeof target === "number" ? target : target(s); return { value: Math.min(Math.max(0, Math.floor(value(s))), t), target: t }; };
+  return { id, icon, gems, goal, check: (s) => { const g = goal(s); return g.target > 0 && g.value >= g.target; }, progress: (s) => { const g = goal(s); return at(g.value, g.target); } };
+};
 
 export const ACHIEVEMENTS: readonly Achievement[] = [
   a("first-lesson", "paw", 5, (s) => s.lessons, 1),
@@ -32,6 +41,11 @@ export const ACHIEVEMENTS: readonly Achievement[] = [
   a("streak30", "volcano", 40, (s) => s.bestStreak, 30),
   a("graduate", "gradcap", 50, (s) => s.coursesComplete, 1),
   a("code-expert", "brain", 40, (s) => s.codeCoursesComplete, 1),
+  // v0.13: more goals along the way, all from progress the app already keeps.
+  a("streak14", "flame", 20, (s) => s.bestStreak, 14),
+  a("lessons50", "notebook", 30, (s) => s.lessons, 50),
+  a("perfect10", "star", 20, (s) => s.perfectLessons, 10),
+  a("python-done", "rocket", 30, (s) => s.pythonDone ?? 0, (s) => s.pythonTotal ?? 0),
 ];
 export const achievementById = (id: string) => ACHIEVEMENTS.find((x) => x.id === id);
 

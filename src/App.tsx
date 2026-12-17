@@ -16,6 +16,7 @@ import { useProgressWatchers } from "./lib/appWatchers";
 import { ReminderAsk } from "./components/ReminderAsk";
 import { InstallPrompt } from "./components/InstallPrompt";
 import { detectKeyboard } from "./lib/keys";
+import { StreakSheets } from "./components/StreakSheets";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -122,5 +123,5 @@ export default function App() {
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<PasswordRecovery /></>;
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<PasswordRecovery /></>;
 }
