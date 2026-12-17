@@ -31,7 +31,7 @@ jobs:
             echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/barfi.jks"
             echo "file=$RUNNER_TEMP/barfi.jks" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::No BARFI_KEYSTORE_BASE64 secret: building debug-signed (Chrome will show its URL bar)."
+            echo "::warning::No BARFI_KEYSTORE_BASE64 secret: signing with the public test key (android-twa/test-key.p12), for testing only."
           fi
       - name: Build
         working-directory: android-twa
@@ -42,8 +42,8 @@ jobs:
           BARFI_KEY_PASSWORD: ${{ secrets.BARFI_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          if [ -n "$BARFI_KEYSTORE_FILE" ]; then ./gradlew assembleRelease; cp app/build/outputs/apk/release/*.apk ../barfi-twa.apk
-          else ./gradlew assembleDebug; cp app/build/outputs/apk/debug/*.apk ../barfi-twa.apk; fi
+          ./gradlew assembleRelease
+          cp app/build/outputs/apk/release/*.apk ../barfi-twa.apk
       - name: Signing fingerprint and assetlinks.json
         run: |
           APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)

@@ -7,8 +7,14 @@ plugins { id "com.android.application" }
 def pkg = new JsonSlurper().parse(file("../../package.json"))
 def (major, minor, patch) = pkg.version.tokenize(".").collect { it.replaceAll("[^0-9].*", "") as int }
 
-// Signing comes from the environment (CI secrets) so the key never lives in the repo.
-def ks = System.getenv("BARFI_KEYSTORE_FILE")
+// Signing: the release key from the environment (CI secrets). Without it, the public test key in this folder
+// (test-key.p12, password barfi-test) so test builds keep one fingerprint and the site can vouch for them.
+// The test key is public: never ship a store build with it.
+def envKs = System.getenv("BARFI_KEYSTORE_FILE")
+def ks = envKs ?: file("../test-key.p12").path
+def ksPass = envKs ? System.getenv("BARFI_KEYSTORE_PASSWORD") : "barfi-test"
+def ksAlias = envKs ? System.getenv("BARFI_KEY_ALIAS") : "barfi-test"
+def keyPass = envKs ? System.getenv("BARFI_KEY_PASSWORD") : "barfi-test"
 
 android {
     namespace "af.barfi.twa"
@@ -36,18 +42,17 @@ android {
     }
 
     signingConfigs {
-        if (ks) {
-            release {
-                storeFile file(ks)
-                storePassword System.getenv("BARFI_KEYSTORE_PASSWORD")
-                keyAlias System.getenv("BARFI_KEY_ALIAS")
-                keyPassword System.getenv("BARFI_KEY_PASSWORD")
-            }
+        release {
+            storeFile file(ks)
+            if (ks.endsWith(".p12")) storeType "pkcs12"
+            storePassword ksPass
+            keyAlias ksAlias
+            keyPassword keyPass
         }
     }
     buildTypes {
         release {
-            if (ks) signingConfig signingConfigs.release
+            signingConfig signingConfigs.release
             minifyEnabled false
         }
     }

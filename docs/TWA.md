@@ -8,7 +8,12 @@ Chrome hides its bar only when the site vouches for the app: `public/.well-known
 list the app's package (`af.barfi.twa`) and the SHA-256 of the key that signed the APK. A debug-signed APK always shows the bar.
 If a store (MyAppKhana) re-signs the APK, add the store's SHA-256 to the same list.
 
-## One-time setup
+## Testing without a key
+With no secrets, CI signs with `android-twa/test-key.p12` (public, password `barfi-test`, SHA-256
+`D6:63:5D:2F:C4:25:C6:48:21:49:4A:12:A8:3A:77:C8:48:DE:97:6C:53:82:6F:60:42:70:17:DC:4B:B0:78:35`), which the site's
+assetlinks.json lists for `af.barfi.twa`. Fine for testing; a store build must use the release key below.
+
+## One-time setup (release)
 1. Make a release key (keep it and its passwords forever; losing it means users must uninstall to update):
    `keytool -genkeypair -v -keystore barfi-release.jks -alias barfi -keyalg RSA -keysize 2048 -validity 10000`
 2. Repo → Settings → Secrets and variables → Actions, add:
