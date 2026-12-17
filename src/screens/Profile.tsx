@@ -14,6 +14,7 @@ import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
+import { listVoices, say, canSpeak, type Voice } from "../lib/speech";
 import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
 import { characters, groupOf, img } from "../content";
@@ -292,6 +293,7 @@ function Settings({ onBack }: { onBack(): void }) {
         <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong><Art name="speaker" className="art-lead" />{t.soundOn}</strong></button>
         <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong><Art name="speaker-off" className="art-lead" />{t.soundOff}</strong></button>
       </div>
+      <VoicePicker />
       {typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && <>
         <h3 className="sub-title">{t.haptics}</h3>
         <div className="goal-chips two">
@@ -384,4 +386,29 @@ function Backup() {
       </div>
     </>
   );
+}
+
+/** The English reading voice: every English voice the phone or browser offers, the choice kept on this device. */
+function VoicePicker() {
+  const t = useT(), voice = useStore((s) => s.voice ?? ""), setVoice = useStore((s) => s.setVoice);
+  const [voices, setVoices] = useState<Voice[] | null>(null);
+  useEffect(() => { let on = true; void listVoices().then((v) => on && setVoices(v)); return () => { on = false; }; }, []);
+  if (!voices || voices.length < 1 || !canSpeak()) return null;
+  const pick = (id: string) => { setVoice(id); say(t.voiceSample, "en-US"); };
+  return <>
+    <h3 className="sub-title">{t.voiceTitle}</h3>
+    <p className="hint-line">{t.voiceHint}</p>
+    <div className="voice-list" role="radiogroup" aria-label={t.voiceTitle}>
+      <button role="radio" aria-checked={!voice} className={`voice-row ${!voice ? "active" : ""}`} onClick={() => pick("")}>
+        <Art name="phone" className="voice-ic" /><span className="voice-name">{t.voiceDefault}</span><span className="voice-dot" aria-hidden="true" />
+      </button>
+      {voices.map((v) => (
+        <button key={v.id} role="radio" aria-checked={voice === v.id} className={`voice-row ${voice === v.id ? "active" : ""}`} onClick={() => pick(v.id)}>
+          <Art name="speaker" className="voice-ic" />
+          <span className="voice-name" dir="ltr">{v.name}<small>{v.lang}{!v.local ? ` · ${t.voiceOnline}` : ""}</small></span>
+          <span className="voice-dot" aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  </>;
 }

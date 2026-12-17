@@ -785,3 +785,44 @@ html.native input, html.native textarea { -webkit-user-select: text; user-select
 /* Sign-in title: icon right next to the word */
 .account-sheet h3 { display: flex; align-items: center; justify-content: center; gap: .4rem; }
 .account-sheet h3 .art-lead { margin: 0; width: 1.25em; height: 1.25em; }
+
+/* ---------- v0.11.1: desktop rail stats, custom scrollbars, sheet close, appearance chips, voice picker ---------- */
+/* Desktop rail: the course badges get their own row so the stats never overflow (which scrolled the whole page sideways). */
+.rail .stats { flex-wrap: wrap; row-gap: .7rem; min-width: 0; }
+.rail .stats .course-pick { order: -1; flex: 1 1 100%; justify-content: space-between; }
+.rail .stats .course-pick .course-ic { flex: 1; width: auto; }
+html, body { overflow-x: clip; }
+
+/* Custom scrollbars everywhere (thin, rounded, theme coloured) */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--blue) 45%, var(--line-d)) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--blue) 40%, var(--line-d)); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--blue); }
+::-webkit-scrollbar-corner { background: transparent; }
+.sheet { scrollbar-gutter: stable; }
+.sheet::-webkit-scrollbar { width: 8px; }
+.sheet::-webkit-scrollbar-thumb { border-width: 2px; }
+
+/* Sheet close: the × exactly in the middle of its circle */
+.cs-close { display: grid; place-items: center; padding: 0; line-height: 0; flex: none; }
+.cs-close .icon { width: 18px; height: 18px; display: block; margin: 0; }
+.cs-close svg { display: block; }
+
+/* Appearance: three equal tiles, icon above a one-line label */
+.goal-chips.three .chip-btn { min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: .6rem .3rem; }
+.goal-chips.three .chip-btn strong { display: flex; flex-direction: column; align-items: center; gap: .35rem; white-space: nowrap; font-size: .92rem; line-height: 1.2; }
+.goal-chips.three .chip-btn .art-lead { margin: 0; width: 1.7em; height: 1.7em; }
+.goal-chips.three > * { min-width: 0; }
+
+/* Voice picker */
+.voice-list { display: grid; gap: .45rem; max-height: 300px; overflow: auto; padding: 2px; }
+.voice-row { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .6rem .8rem; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--card); color: inherit; font: inherit; font-weight: 800; text-align: start; cursor: pointer; }
+.voice-row.active { border-color: #a9cdf2; background: var(--blue-l); color: var(--blue-d); }
+.voice-ic { width: 1.4em; height: 1.4em; flex: none; }
+.voice-name { flex: 1; min-width: 0; display: grid; gap: .1rem; overflow-wrap: anywhere; }
+.voice-name small { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.voice-dot { width: 20px; height: 20px; flex: none; border-radius: 50%; border: 2px solid var(--line-d); }
+.voice-row.active .voice-dot { border-color: var(--blue); background: radial-gradient(circle, var(--blue) 45%, transparent 50%); }
+.rail .stats .course-pick .course-ic { height: 44px; }
+.rail .stats .course-pick .course-ic .art { width: 2em; height: 2em; }

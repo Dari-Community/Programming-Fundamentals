@@ -7,6 +7,7 @@ import { addMistake, removeMistake } from "./lib/mistakes";
 import { DEFAULT_AVATAR, type AvatarConfig } from "./components/Avatar";
 import { setSoundEnabled } from "./lib/sound";
 import { setHapticsEnabled } from "./lib/haptics";
+import { setPreferredVoice } from "./lib/speech";
 import { XP } from "./lib/config";
 import { energyAt, fullEnergy, gainEnergy, refillEnergy, spendEnergy as spend, finishBonus, plusActive, MAX_ENERGY, ENERGY_BONUS_CAP, type EnergyState } from "./lib/energy";
 import { levelOf } from "./lib/levels";
@@ -81,6 +82,8 @@ export type ThemeMode = "system" | "light" | "dark";
 interface Device {
   sound: boolean;
   haptics: boolean;
+  /** The English reading voice chosen in settings (its voiceURI), or "" for the device default. Kept on this device. */
+  voice?: string;
   themeMode: ThemeMode;
   reminders: boolean;
   /** Ids of recently finished runs, so a finish can never be counted twice. */
@@ -137,6 +140,7 @@ interface Actions {
   setAvatar(a: AvatarConfig): void;
   setSound(on: boolean): void;
   setHaptics(on: boolean): void;
+  setVoice(id: string): void;
   setThemeMode(m: ThemeMode): void;
   setReminders(on: boolean): void;
   finishOnboarding(p: Profile, course: CourseId, skip: string[]): void;
@@ -305,6 +309,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     setAvatar: (avatar) => set((s) => ({ profile: s.profile ? { ...s.profile, avatar } : s.profile, ...touch() })),
     setSound: (sound) => { setSoundEnabled(sound); set({ sound }); },
     setHaptics: (haptics) => { setHapticsEnabled(haptics); set({ haptics }); },
+    setVoice: (voice) => { setPreferredVoice(voice); set({ voice }); },
     setThemeMode: (themeMode) => set({ themeMode }),
     setReminders: (reminders) => set({ reminders }),
     setGoal: (goal) => set((s) => ({ profile: s.profile ? { ...s.profile, goal } : s.profile, ...touch() })),
@@ -496,7 +501,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
     },
     checkAchievements: (silent = false) => unlock(silent),
     applyProgress: (p) => set(syncedOf(p)),
-    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, streakShown: s.streakShown, ...touch() }); },
+    reset: () => { const s = get(); set({ ...fresh(), energy: fullEnergy(), sound: s.sound, haptics: s.haptics, voice: s.voice, themeMode: s.themeMode, sessions: s.sessions, paid: s.paid, streakShown: s.streakShown, ...touch() }); },
   };
 }, {
   name: "barfi-progress", version: 3, storage: createJSONStorage(() => progressStorage),
@@ -505,7 +510,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
   // Saves from before these fields existed simply get the defaults.
   merge: (persisted, current) => withCourse({ ...current, ...fresh(), energy: fullEnergy(), ...(persisted as Partial<Progress>) }),
   partialize: (s) => Object.fromEntries(Object.entries(s).filter(([, v]) => typeof v !== "function")) as Progress,
-  onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); } },
+  onRehydrateStorage: () => (s) => { if (s) { setSoundEnabled(s.sound !== false); setHapticsEnabled(s.haptics !== false); setPreferredVoice(s.voice ?? ""); } },
 }));
 
 export const avatarOf = (s: Progress) => s.profile?.avatar ?? DEFAULT_AVATAR;
