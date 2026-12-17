@@ -8,9 +8,10 @@ The iOS app is a [Capacitor](https://capacitorjs.com/) shell (`ios/`) around the
 - iOS / iPadOS 16.0 and newer (the lowest Capacitor 9 supports).
 - iPhone and iPad, every orientation.
 - The whole web build ships inside the app, so lessons open with no network.
-- Google sign-in opens in an in-app Safari sheet and returns to the app through `af.barfi.app://login-callback`
-  (URL scheme `af.barfi.app`, `CFBundleURLTypes` in `ios/App/App/Info.plist`). The callback must be listed in Supabase →
-  Authentication → URL Configuration → Redirect URLs (the same entry the Android app uses).
+- Google sign-in opens in an in-app Safari sheet, comes back to `https://barfiaf.vercel.app/auth/app` and returns to the
+  app through `af.barfi.app://login-callback` (URL scheme `af.barfi.app`, `CFBundleURLTypes` in
+  `ios/App/App/Info.plist`). That https page must be listed in Supabase → Authentication → URL Configuration → Redirect
+  URLs (the same entry the Android app uses).
 - Native plugins: haptics, text-to-speech, status bar, splash screen, app (sign-in links, resume) and browser. The Android
   back button, exiting the app and the status bar colour are Android-only and are skipped on iOS (`src/lib/native.ts`).
 - No in-app purchases: buying stays on the website, as on Android.
