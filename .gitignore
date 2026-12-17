@@ -80,6 +80,8 @@ node_modules/
 coverage/
 dist/
 build/
+# build-step source (not output)
+!src/build/
 out/
 .next/
 .nuxt/
