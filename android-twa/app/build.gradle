@@ -17,7 +17,7 @@ android {
     defaultConfig {
         // Test package, installs beside the Capacitor app. Switch to af.barfi.app (same key as MyAppKhana) to replace it.
         applicationId "af.barfi.twa"
-        minSdk 23
+        minSdk 26
         targetSdk 37
         versionCode major * 10000 + minor * 100 + patch
         versionName pkg.version
