@@ -1,7 +1,7 @@
 {
   "name": "barfi",
   "private": true,
-  "version": "0.11.1",
+  "version": "0.11.0",
   "type": "module",
   "description": "Barfi: learn programming and English in Persian and Pashto, one short lesson at a time.",
   "scripts": {

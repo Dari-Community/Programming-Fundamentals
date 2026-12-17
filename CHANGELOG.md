@@ -4,14 +4,6 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.11.1] - 2026-12-17
-
-### Fixed
-- **Android: Google sign-in now stays in the app.** When the sign-in result came back to the website, it stayed in a
-  browser tab (with the browser bar on top) and the app itself stayed signed out, asking to sign in every time it was
-  opened. The website now hands that result back to the app.
-- Android: the app keeps its sign-in in the app's own storage as well, so it is not lost when Android clears web data.
-
 ## [0.11.0] - 2026-12-17
 
 ### Added
