@@ -5,6 +5,9 @@ import { fd } from "../lib/text";
 import { grade } from "../lib/grading";
 import { say } from "../lib/speech";
 import { Feedback, useEnter, type Step, type StepProps } from "./common";
+import { Bidi } from "../components/Bidi";
+import { haptic } from "../lib/haptics";
+import { isTyping, optionForKey } from "../lib/keys";
 
 /** One English letter, or one picture (an emoji). */
 export const BIG_CHOICE = /^(?:[A-Za-z]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
@@ -21,9 +24,11 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   useEffect(() => {
     if ((q.type !== "mcq" && q.type !== "tf") || ok !== null) return;
     const h = (e: KeyboardEvent) => {
-      const n = Number(e.key);
-      if (q.type === "mcq" && n >= 1 && n <= q.options.length) setValue(String(n - 1));
-      if (q.type === "tf" && (n === 1 || n === 2)) setValue(n === 1 ? "true" : "false");
+      if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = optionForKey(e.key, q.type === "mcq" ? q.options.length : 2);
+      if (k === null) return;
+      haptic.tap();
+      setValue(q.type === "mcq" ? String(k) : k === 0 ? "true" : "false");
     };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [q, ok]);
@@ -34,16 +39,16 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   // Choices that are one letter or one picture (the children's alphabet) are shown as big tiles.
   const big = q.type === "mcq" && q.options.every((o) => BIG_CHOICE.test(o.trim()));
   let control: ReactNode;
-  if (q.type === "mcq") control = <div className={`choices${big ? " big" : ""}`}>{q.options.map((o, i) => <button key={i} className={cls(String(i))} style={{ "--d": `${i * 45}ms` } as React.CSSProperties} aria-pressed={value === String(i)} disabled={ok !== null} onClick={() => setValue(String(i))}><span className="key">{fd(i + 1)}</span><span dir="auto">{o}</span></button>)}</div>;
+  if (q.type === "mcq") control = <div className={`choices${big ? " big" : ""}`}>{q.options.map((o, i) => <button key={i} className={cls(String(i))} style={{ "--d": `${i * 45}ms` } as React.CSSProperties} aria-pressed={value === String(i)} disabled={ok !== null} onClick={() => { haptic.tap(); setValue(String(i)); }}><span className="key">{fd(i + 1)}</span><span dir="auto"><Bidi text={o} /></span></button>)}</div>;
   else if (q.type === "tf") control = <div className="choices tf">
-    <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => setValue("true")}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
-    <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => setValue("false")}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
+    <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => { haptic.tap(); setValue("true"); }}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
+    <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => { haptic.tap(); setValue("false"); }}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
   else control = <input className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? "en" : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
   return frame(
     <><p className="kicker">{heading}</p>
       {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}
       <Speech image={step.exam ? mascotImg("wave") : guide.image} say={q.speak}>
-        {q.intro && <small dir="auto">{q.intro}</small>}<strong className="q">{q.prompt}</strong>
+        {q.intro && <small dir="auto"><Bidi text={q.intro} /></small>}<strong className="q"><Bidi text={q.prompt} /></strong>
       </Speech>
       {q.quote && <p className={`q-quote${big ? " big" : ""}${big && q.speak ? " say-card" : ""}`} dir="auto" data-testid="quote" {...(big && q.speak ? sayCard(q.speak, t.tapToListen) : {})}>{q.quote}</p>}
       {control}</>,

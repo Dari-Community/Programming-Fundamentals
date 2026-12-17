@@ -9,6 +9,7 @@ import "./game.css";
 import "./energy.css";
 import "./social.css";
 import "./art.css";
+import "./polish.css";
 import App from "./App";
 import { Toasts } from "./components/Celebrate";
 import { UpdatePrompt } from "./components/UpdatePrompt";
