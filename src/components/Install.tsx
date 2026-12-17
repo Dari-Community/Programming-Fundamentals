@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useT, Art } from "./ui";
 import { isNative } from "../lib/platform";
 import { useBack } from "../lib/back";
+import { INSTALLED_KEY } from "../lib/installPrompt";
 
 interface BeforeInstallPromptEvent extends Event { prompt(): Promise<void>; userChoice: Promise<{ outcome: string }> }
 let deferred: BeforeInstallPromptEvent | null = null;
@@ -13,7 +14,7 @@ if (typeof window !== "undefined") {
   if (standalone()) markInstalled();
 }
 // Remembered once the app was installed (or opened as the installed app), so the browser tab stops offering it.
-const INSTALLED_KEY = "barfi-installed";
+// The same flag hides the website's install popup (lib/installPrompt.ts).
 function markInstalled() { try { localStorage.setItem(INSTALLED_KEY, "1"); } catch { /* storage off */ } }
 const knownInstalled = () => { try { return localStorage.getItem(INSTALLED_KEY) === "1"; } catch { return false; } };
 function useInstallState() {

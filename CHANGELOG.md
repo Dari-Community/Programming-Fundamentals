@@ -4,6 +4,16 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **Install popup on the website** (phone browsers only, a few seconds after the home screen opens, never during a
+  lesson): Android browsers are offered the Android app from MyAppKhana, with a direct APK download from the latest
+  GitHub release as a second option; iPhones and iPads get illustrated Add to Home Screen steps, adjusted for Safari,
+  other iOS browsers (Share icon elsewhere; Safari only before iOS 16.4) and in-app browsers such as Instagram and
+  Facebook (open in Safari first). Not shown on computers, inside the Android app or the TWA, or when Barfi already
+  runs as the installed web app. "Not now" hides it for 14 days. In Dari, Pashto and English.
+
 ## [0.12.0] - 2026-12-18
 
 ### Added

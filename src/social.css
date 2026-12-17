@@ -154,3 +154,33 @@ strong.fc-name { cursor: default; }
 .fs-wait { font-size: .85rem; }
 .fs-start { display: flex; flex-direction: column; align-items: center; gap: .35rem; margin-top: .5rem; }
 .fs-has { display: flex; align-items: center; justify-content: center; }
+
+/* Website install popup: Android app from MyAppKhana / APK, or "Add to Home Screen" steps on iPhone and iPad. */
+.install-prompt { z-index: 70; animation: install-prompt-fade .25s ease-out; }
+.install-prompt-card { position: relative; max-height: calc(100dvh - 2rem); overflow-y: auto; animation: install-prompt-up .3s cubic-bezier(.2, .9, .3, 1.2); }
+.install-prompt-x { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.install-prompt-x:hover { background: var(--soft); }
+.install-prompt-x svg { width: 20px; height: 20px; }
+.install-prompt-hero { position: relative; display: inline-block; }
+.install-prompt-card .install-prompt-hero > img { width: 88px; height: 88px; object-fit: contain; }
+.install-prompt-badge { position: absolute; inset-block-end: -2px; inset-inline-end: -10px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--card); color: var(--blue); box-shadow: 0 2px 0 var(--line-d), 0 0 0 2px var(--line); }
+.install-prompt-card .install-prompt-badge svg, .install-prompt-card .install-prompt-badge .art { width: 24px; height: 24px; }
+.install-prompt-card a.btn { text-decoration: none; display: flex; align-items: center; justify-content: center; }
+.install-prompt-apk { display: inline-flex; align-items: center; gap: .35rem; color: var(--blue-d); font-weight: 800; text-decoration: none; padding: .25rem .5rem; }
+.install-prompt-apk svg { width: 20px; height: 20px; }
+.install-prompt-hint { color: var(--muted); font-size: .8rem; line-height: 1.6; margin-top: -.35rem; }
+.install-prompt-steps { list-style: none; margin: 0 0 .4rem; padding: 0; width: 100%; display: flex; flex-direction: column; gap: .5rem; text-align: start; }
+.install-prompt-steps li { display: flex; align-items: center; gap: .6rem; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: 14px; background: var(--card); line-height: 1.7; font-size: .92rem; }
+.install-prompt-num { flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--blue-l); color: var(--blue-d); font-weight: 900; font-size: .8rem; }
+.install-prompt-icon { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--soft); color: #0a84ff; }
+.install-prompt-icon svg { width: 24px; height: 24px; }
+/* Button names as iOS shows them (English), kept on one line and in their own direction inside Dari/Pashto text. */
+.install-prompt-term { unicode-bidi: isolate; white-space: nowrap; font-weight: 800; }
+.install-prompt-add { font: 700 .95rem -apple-system, system-ui, sans-serif; color: #0a84ff; direction: ltr; }
+.install-prompt-lead { width: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .6rem .7rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); text-align: start; }
+.install-prompt-lead > svg { flex: none; width: 28px; height: 28px; color: #0a84ff; }
+.install-prompt-lead p { flex: 1 1 12rem; margin: 0; color: inherit; font-size: .88rem; line-height: 1.7; }
+.install-prompt-lead .btn { margin-inline-start: auto; }
+@keyframes install-prompt-fade { from { opacity: 0; } }
+@keyframes install-prompt-up { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .install-prompt, .install-prompt-card { animation: none; } }
