@@ -4,6 +4,27 @@ All notable changes to Barfi are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Barfi uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-16
+
+### Added
+- **Android app** (Android 8.0 and newer, phones and tablets): a native shell around Barfi with the hardware back
+  button, haptics, native text-to-speech, a themed status bar and rotation support. It works on devices without
+  Google services. See [docs/ANDROID.md](docs/ANDROID.md).
+- **Offline lessons**: courses are downloaded ahead of time so lessons keep working without a connection.
+- **Offline streak sync**: lessons finished offline are queued and merged into cloud save when the connection
+  returns, without losing streak days.
+- **Daily streak screen**: a celebration moment after the first lesson of the day.
+- **Splash screen** with the Laal Community badge and "made with ❤️ by Laal Community", on the web and in the app.
+- Google sign-in in the Android app through a browser tab that returns to the app.
+- The app version is shown at the bottom of the Profile screen.
+
+### Changed
+- The premium plan is now called **سوپر** (Barfi Super) everywhere in the app.
+- Refreshed the names of the characters in lessons.
+- Older browsers and WebViews get plain CSS colour fallbacks; the Android build also ships transpiled legacy chunks.
+
+[0.9.0]: https://github.com/Laal-Community/barfi/compare/v0.8.1...v0.9.0
+
 ## [0.8.1] - 2026-12-16
 
 ### Fixed
