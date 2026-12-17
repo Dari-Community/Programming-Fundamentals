@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "We need to make a decision before Friday.",
+      "meaning": {
+        "fa": "باید پیش از جمعه تصمیم بگیریم.",
+        "ps": "باید د جمعې تر مخه پرېکړه وکړو."
+      },
+      "wrong": [
+        "We need to do a decision before Friday.",
+        "We need to build a decision before Friday."
+      ]
+    },
+    {
+      "text": "She came up with a clever solution to the problem.",
+      "meaning": {
+        "fa": "او برای مشکل یک راه‌حل هوشمندانه پیدا کرد.",
+        "ps": "هغې د ستونزې لپاره یوه هوښیارانه حللاره وموندله."
+      },
+      "wrong": [
+        "She came up for a clever solution to the problem.",
+        "She came up of a clever solution to the problem."
+      ]
+    },
+    {
+      "text": "The campaign helped to raise awareness about clean water.",
+      "meaning": {
+        "fa": "این کمپاین به بالا بردن آگاهی دربارهٔ آب پاک کمک کرد.",
+        "ps": "دې کمپاین د پاکو اوبو په اړه د پوهاوي په لوړولو کې مرسته وکړه."
+      },
+      "wrong": [
+        "The campaign helped to rise awareness about clean water.",
+        "The campaign helped to grow awareness about clean water."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "At first, our school had a problem with litter in the yard.",
+      "Then the students came up with a plan to raise awareness.",
+      "They put up posters and held a short meeting every Monday.",
+      "Within a month, the yard was clean, and other schools began to follow their example."
+    ],
+    "questions": [
+      {
+        "prompt": "What was the problem at the school?",
+        "options": [
+          "Too many students",
+          "Litter in the yard",
+          "Not enough teachers"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How did the students raise awareness?",
+        "options": [
+          "With posters and weekly meetings",
+          "By closing the yard",
+          "By asking parents for money"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What happened after a month?",
+        "options": [
+          "The yard was still dirty",
+          "The yard was clean",
+          "The school closed"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import type { CourseId, CourseMeta, Lang, Lesson, UnitFile, Characters } from "./schema";
+import type { CourseId, CourseMeta, Lang, Lesson, UnitFile, UnitMoreText, Characters } from "./schema";
 import type { Pack } from "./packs/collect";
 import charactersJson from "../../content/characters.json";
 import demoStringsJson from "../../content/demo-strings.json";
@@ -18,6 +18,9 @@ export interface CourseOutline { id: CourseId; name: string; speech?: string; un
 export interface Course extends CourseOutline {
   lessons: Record<string, Lesson>;
   unitFiles: Record<string, UnitFile>;
+  /** Sentence and paragraph material per unit, in the course's language (see UnitMoreSchema). */
+  more?: Record<string, UnitMoreText>;
+  lang?: Lang;
 }
 
 const metas = Object.values(courseFiles);
@@ -72,7 +75,7 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
       if (!saved) throw e;
       const stub: Lesson = { title: "", duration: "", lead: "", concept: [], sections: [], practice: [] };
       const lessons = Object.fromEntries(outline.units.flatMap((u) => u.lessons).map((l) => [l, saved.lessons[l] ?? stub]));
-      return { ...saved, lessons }; // not cached: the full file loads next time the connection is back
+      return { ...saved, lessons, lang }; // not cached: the full file loads next time the connection is back
     }).finally(() => pending.delete(k)));
   }
   return pending.get(k)!;

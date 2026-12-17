@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "If it rains tomorrow, we will stay at home.",
+      "meaning": {
+        "fa": "اگر فردا باران ببارد، در خانه می‌مانیم.",
+        "ps": "که سبا باران وشي، موږ به په کور کې پاتې شو."
+      },
+      "wrong": [
+        "If it rains tomorrow, we will stays at home.",
+        "If it rains tomorrow, we will staying at home."
+      ]
+    },
+    {
+      "text": "The phone rang while I was cooking dinner.",
+      "meaning": {
+        "fa": "وقتی داشتم شام می‌پختم، تلفن زنگ زد.",
+        "ps": "کله چې ما د ماښام ډوډۍ پخوله، ټیلیفون زنګ وواهه."
+      },
+      "wrong": [
+        "The phone rang while I were cooking dinner.",
+        "The phone rang while I am cooking dinner."
+      ]
+    },
+    {
+      "text": "This mosque was built five hundred years ago.",
+      "meaning": {
+        "fa": "این مسجد پانصد سال پیش ساخته شد.",
+        "ps": "دا جومات پنځه سوه کاله وړاندې جوړ شوی و."
+      },
+      "wrong": [
+        "This mosque was build five hundred years ago.",
+        "This mosque was builded five hundred years ago."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Last winter, I was walking home from work when it suddenly started to snow.",
+      "In a few minutes, the roads were covered in snow.",
+      "While I was waiting for a taxi, my phone rang.",
+      "It was my brother, and he said, \"If you wait there, I will come and pick you up.\"",
+      "Ten minutes later, he arrived in his car."
+    ],
+    "questions": [
+      {
+        "prompt": "What was the writer doing when it started to snow?",
+        "options": [
+          "Driving to work",
+          "Walking home",
+          "Waiting at the bank"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "Who called the writer?",
+        "options": [
+          "A taxi driver",
+          "The writer's brother",
+          "A friend from work"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How did the writer get home?",
+        "options": [
+          "By taxi",
+          "On foot",
+          "In the brother's car"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

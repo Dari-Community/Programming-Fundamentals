@@ -1,0 +1,74 @@
+{
+  "sentences": [
+    {
+      "text": "Furthermore, the cost of the project is very low.",
+      "meaning": {
+        "fa": "افزون بر این، هزینهٔ پروژه بسیار کم است.",
+        "ps": "سربېره پر دې، د پروژې لګښت ډېر لږ دی."
+      },
+      "wrong": [
+        "Furthermore, the cost of the project are very low.",
+        "Furthermore, the cost of the project be very low."
+      ]
+    },
+    {
+      "text": "Critics claim that the new tax hurts poor families.",
+      "meaning": {
+        "fa": "منتقدان ادعا می‌کنند که مالیات جدید به خانواده‌های فقیر آسیب می‌زند.",
+        "ps": "نیوکه کوونکي ادعا کوي چې نوې مالیه بې‌وزلو کورنیو ته زیان رسوي."
+      },
+      "wrong": [
+        "Critics claims that the new tax hurts poor families.",
+        "Critics claiming that the new tax hurts poor families."
+      ]
+    },
+    {
+      "text": "On the whole, the results were better than expected.",
+      "meaning": {
+        "fa": "روی هم رفته، نتیجه‌ها بهتر از انتظار بود.",
+        "ps": "په ټوله کې، پایلې تر تمې ښې وې."
+      },
+      "wrong": [
+        "On the whole, the results was better than expected.",
+        "On the whole, the results be better than expected."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Some people believe that homework should be banned in primary schools.",
+      "Proponents argue that young children need more time to play and rest.",
+      "Critics, on the other hand, claim that homework teaches discipline.",
+      "In conclusion, a small amount of homework seems to be the best solution."
+    ],
+    "questions": [
+      {
+        "prompt": "What do people who want to ban homework argue?",
+        "options": [
+          "Children need time to play and rest",
+          "Homework is too easy",
+          "Teachers are too busy"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What do critics say homework teaches?",
+        "options": [
+          "Creativity",
+          "Discipline",
+          "Teamwork"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What is the writer's conclusion?",
+        "options": [
+          "Ban all homework",
+          "Give a lot of homework",
+          "Give a small amount of homework"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "I stayed at home because it was raining.",
+      "meaning": {
+        "fa": "من در خانه ماندم چون باران می‌بارید.",
+        "ps": "زه په کور کې پاتې شوم ځکه چې باران ورېده."
+      },
+      "wrong": [
+        "I stayed at home because it were raining.",
+        "I stayed at home because it be raining."
+      ]
+    },
+    {
+      "text": "In my opinion, the city needs more parks.",
+      "meaning": {
+        "fa": "به نظر من، شهر به پارک‌های بیشتری نیاز دارد.",
+        "ps": "زما په نظر، ښار نورو پارکونو ته اړتیا لري."
+      },
+      "wrong": [
+        "In my opinion, the city need more parks.",
+        "In my opinion, the city needing more parks."
+      ]
+    },
+    {
+      "text": "How about going to the museum on Saturday?",
+      "meaning": {
+        "fa": "نظرت چیست، شنبه به موزیم برویم؟",
+        "ps": "څه وايې، شنبه موزیم ته لاړ شو؟"
+      },
+      "wrong": [
+        "How about go to the museum on Saturday?",
+        "How about went to the museum on Saturday?"
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Many students in our class want to learn English online.",
+      "In my opinion, online lessons are useful because you can study at any time.",
+      "However, some students disagree.",
+      "They think that it is hard to stay focused at home.",
+      "So our teacher suggested a mix: two online lessons and one class lesson every week."
+    ],
+    "questions": [
+      {
+        "prompt": "Why does the writer like online lessons?",
+        "options": [
+          "They are free",
+          "You can study at any time",
+          "The teacher is better"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What do some students think?",
+        "options": [
+          "It is hard to focus at home",
+          "Online lessons are too short",
+          "English is not important"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What did the teacher suggest?",
+        "options": [
+          "Only online lessons",
+          "Only class lessons",
+          "A mix of both"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 // Put pieces in order: unit-review order lists (existing) and English word arrangement from lesson phrases.
 import { useState } from "react";
-import { Speech, SayButton, useT } from "../components/ui";
+import { Speech, useT } from "../components/ui";
 import { fd, shuffle } from "../lib/text";
 import { say } from "../lib/speech";
 import { Feedback, useEnter, type StepProps } from "./common";
@@ -38,7 +38,7 @@ export function ArrangeStep(p: Props) {
   const next = ok || !p.retryUntilRight ? p.onNext : retry;
   return p.frame(
     <><p className="kicker">{p.kicker}</p>{p.title && <h1 className="step-title" dir="auto">{p.title}</h1>}
-      <Speech image={p.guide.image}>{p.say && ok !== null && <SayButton text={p.say} />}{p.hint}</Speech>
+      <Speech image={p.guide.image} say={p.say && ok !== null ? p.say : undefined}>{p.hint}</Speech>
       {p.source && <p className="arrange-source" dir="auto" data-testid="arrange-source">{p.source}</p>}
       <div className={`answer-line ${p.numbered ? "column" : "row"} ${ok === true ? "solved" : ok === false ? "failed" : ""}`} dir={dir}>
         {chosen.map((i, k) => <button key={`${i}:${p.tiles[i]}`} className="chip pop-in" disabled={ok !== null} onClick={() => setChosen(chosen.filter((x) => x !== i))}>{p.numbered && <b>{fd(k + 1)}</b>}{p.tiles[i]}</button>)}

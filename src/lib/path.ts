@@ -1,6 +1,6 @@
 import type { CourseOutline, Course } from "../content";
 import type { Question } from "../content/schema";
-import { questionId } from "./mistakes";
+import { shapeExam, tierOf, TIER_RULES, unitExam } from "./curve";
 
 // The learning path: every unit (chapter) is its lessons, then a review, then an exam. Every section
 // (a level such as English A1) ends with a final exam over the whole section; the next section stays
@@ -95,19 +95,21 @@ function spread<T>(list: T[], n: number): T[] {
 }
 
 /**
- * The questions of an exam. A unit exam asks its own questions; a section final and a jump exam draw from
- * the exams of every unit they cover, spread evenly so each unit is tested. Final-exam questions keep the
- * unit question ids (mistakes come back in reviews); jump questions have none, so failing a jump changes nothing.
+ * The questions of an exam. A unit exam asks its unit's questions (lib/curve: harder units mostly ask sentence and
+ * text questions); a section final and a jump exam draw from the exams of every unit they cover, spread evenly so each
+ * unit is tested, and keep the share of sentence questions the section's level asks for. Final-exam questions keep
+ * their ids (mistakes come back in reviews); jump questions have none, so failing a jump changes nothing.
  */
 export function examQuestions(course: Course, it: PathItem): { q: Question; id?: string }[] {
   if (it.kind !== "exam") return [];
-  if (!it.scope) return (course.unitFiles[it.chapter]?.exam ?? []).map((q, i) => ({ q, id: questionId(it.id, i) }));
+  if (!it.scope) return unitExam(course, it.unit);
   const units = it.units ?? [it.unit];
   // Round-robin over the units so every unit gets at least one question before any unit gets a second.
-  const perUnit = units.map((u) => (course.unitFiles[course.units[u].id]?.exam ?? []).map((q, i) => ({ q, id: questionId(`exam-${course.units[u].id}`, i) })));
+  const perUnit = units.map((u) => unitExam(course, u));
   const pool: { q: Question; id?: string }[] = [];
   for (let round = 0; perUnit.some((qs) => qs.length > round); round++) for (const qs of perUnit) if (qs[round]) pool.push(qs[round]);
   const n = it.scope === "final" ? FINAL_QUESTIONS : JUMP_QUESTIONS;
-  const picked = units.length >= n ? spread(perUnit.map((qs) => qs[0]).filter(Boolean), n) : pool.slice(0, n);
+  const share = TIER_RULES[tierOf(course, units[units.length - 1])].examShare;
+  const picked = units.length >= n ? spread(perUnit.map((qs) => (share > 0 ? qs[qs.length - 1] : qs[0])).filter(Boolean), n) : shapeExam(pool, n, share);
   return it.scope === "jump" ? picked.map(({ q }) => ({ q })) : picked;
 }

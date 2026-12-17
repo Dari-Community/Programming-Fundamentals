@@ -1,6 +1,6 @@
 // Multiple choice, true/false and typed answers (the existing question types of every course).
 import { useEffect, useState, type ReactNode } from "react";
-import { Icon, SayButton, Speech, useT, mascotImg } from "../components/ui";
+import { Icon, Speech, useT, mascotImg } from "../components/ui";
 import { fd } from "../lib/text";
 import { grade } from "../lib/grading";
 import { say } from "../lib/speech";
@@ -24,7 +24,7 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
     };
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [q, ok]);
-  const heading = q.type === "tf" ? t.trueOrFalse : q.type === "fill" ? t.fillBlank : t.chooseAnswer;
+  const heading = q.passage ? t.readTitle : q.type === "tf" ? t.trueOrFalse : q.type === "fill" ? t.fillBlank : t.chooseAnswer;
   const answerText = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.answer[0];
   const cls = (v: string) => `choice ${value === v ? "selected" : ""} ${ok !== null && value === v ? (ok ? "right" : "wrong") : ""} ${ok === false && isAnswer(v) ? "reveal" : ""}`;
   const isAnswer = (v: string) => (q.type === "mcq" ? v === String(q.answer) : q.type === "tf" ? v === String(q.answer) : false);
@@ -33,13 +33,15 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => setValue("true")}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => setValue("false")}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
-  else control = <input className={`answer-input ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir="auto" placeholder={t.typeAnswer} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
+  else control = <input className={`answer-input${q.sentence ? " sentence" : ""} ${ok === null ? "" : ok ? "right" : "wrong"}`} aria-label={t.typeAnswer} type="text" autoComplete="off" autoCapitalize="off" spellCheck={false} autoFocus dir={q.sentence ? "ltr" : "auto"} placeholder={t.typeAnswer} lang={q.sentence ? "en" : undefined} disabled={ok !== null} value={value ?? ""} onChange={(e) => setValue(e.target.value)} />;
   return frame(
     <><p className="kicker">{heading}</p>
-      <Speech image={step.exam ? mascotImg("wave") : guide.image}>
-        {q.speak && <SayButton text={q.speak} big />}
-        {q.intro && <small>{q.intro}</small>}<strong className="q">{q.prompt}</strong>
-      </Speech>{control}</>,
+      {q.passage && <div className="passage" data-testid="passage">{q.passage.map((line, i) => <span key={i} dir="auto">{line} </span>)}</div>}
+      <Speech image={step.exam ? mascotImg("wave") : guide.image} say={q.speak}>
+        {q.intro && <small dir="auto">{q.intro}</small>}<strong className="q">{q.prompt}</strong>
+      </Speech>
+      {q.quote && <p className="q-quote" dir="auto" data-testid="quote">{q.quote}</p>}
+      {control}</>,
     ok === null ? <button className="btn primary wide big-cta" disabled={value === null || (q.type === "fill" && !value.trim())} onClick={check}>{t.check}</button>
       : <Feedback ok={ok} message={ok ? q.success : answerText} hint={ok ? undefined : q.retry} almost={almost ? answerText : undefined} broke={broke} onNext={onNext} />,
     ok === null ? undefined : { mood: ok ? "good" : "bad" },

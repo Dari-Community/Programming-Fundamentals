@@ -7,7 +7,15 @@ export type Lang = (typeof LANGS)[number];
 const text = z.string().trim().min(1);
 const both = z.object({ fa: text, ps: text });
 
-const feedback = { prompt: text, intro: text.optional(), success: text.optional(), retry: text.optional(), speak: text.optional() };
+const feedback = {
+  prompt: text, intro: text.optional(), success: text.optional(), retry: text.optional(), speak: text.optional(),
+  /** The sentence the question is about, shown on its own line (its own text direction, so English stays LTR in a Dari or Pashto question). */
+  quote: text.optional(),
+  /** A short text to read before answering (reading comprehension). */
+  passage: z.array(text).min(1).optional(),
+  /** A typed whole-sentence answer: punctuation and case do not matter and a small slip is accepted. */
+  sentence: z.boolean().optional(),
+};
 export const McqSchema = z.object({ type: z.literal("mcq"), ...feedback, options: z.array(text).min(2).max(5), answer: z.number().int().min(0) })
   .refine((q) => q.answer < q.options.length, { message: "answer must point at one of the options" });
 export const TfSchema = z.object({ type: z.literal("tf"), ...feedback, answer: z.boolean() });
@@ -42,6 +50,24 @@ export const UnitFileSchema = z.object({
   }),
   exam: z.array(QuestionSchema).min(3),
 });
+
+// Sentence and paragraph material for a unit's harder exercises (content/courses/<course>/units/<unit>/more.json).
+// One file serves both languages: a plain string is the same in every language (English text), {fa, ps} is translated.
+const loc = z.union([text, both]);
+export const UnitMoreSchema = z.object({
+  /** Sentences with wrong versions. In English courses every wrong version changes exactly one word of the right one. */
+  sentences: z.array(z.object({ text: loc, meaning: both.optional(), wrong: z.array(loc).min(2).max(3) })).optional(),
+  /** A short text (one sentence per entry, in reading order) and questions about it. */
+  reading: z.object({
+    passage: z.array(loc).min(3).max(7),
+    questions: z.array(z.object({ prompt: loc, options: z.array(loc).min(2).max(4), answer: z.number().int().min(0) })
+      .refine((q) => q.answer < q.options.length, { message: "answer must point at one of the options" })).min(2).max(4),
+  }).optional(),
+});
+export type UnitMore = z.infer<typeof UnitMoreSchema>;
+type L<T> = T extends string | { fa: string; ps: string } ? string : T extends (infer U)[] ? L<U>[] : T extends object ? { [K in keyof T]: L<T[K]> } : T;
+/** A unit's extra material with every text in one language. */
+export type UnitMoreText = L<UnitMore>;
 
 export const COURSE_ID_LIST = ["code", "en", "ds"] as const;
 

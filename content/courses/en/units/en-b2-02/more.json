@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "Air pollution has become a serious problem in big cities.",
+      "meaning": {
+        "fa": "آلودگی هوا در شهرهای بزرگ به یک مشکل جدی تبدیل شده است.",
+        "ps": "د هوا ککړتیا په لویو ښارونو کې یوه جدي ستونزه ګرځېدلې ده."
+      },
+      "wrong": [
+        "Air pollution has became a serious problem in big cities.",
+        "Air pollution has becoming a serious problem in big cities."
+      ]
+    },
+    {
+      "text": "Never share your password with people you don't know.",
+      "meaning": {
+        "fa": "هرگز رمزت را با کسانی که نمی‌شناسی شریک نکن.",
+        "ps": "هېڅکله خپل پټنوم له هغو کسانو سره مه شریکوه چې نه یې پېژنې."
+      },
+      "wrong": [
+        "Never sharing your password with people you don't know.",
+        "Never shares your password with people you don't know."
+      ]
+    },
+    {
+      "text": "According to the report, food prices are rising.",
+      "meaning": {
+        "fa": "طبق گزارش، قیمت مواد غذایی بالا می‌رود.",
+        "ps": "د راپور له مخې، د خوړو بیې لوړېږي."
+      },
+      "wrong": [
+        "According of the report, food prices are rising.",
+        "According for the report, food prices are rising."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Yesterday, Laila received a message that said she had won a new phone.",
+      "To get the prize, she had to send her bank details.",
+      "The message looked strange, so she checked the company's official website.",
+      "There was a warning about this exact scam.",
+      "Laila deleted the message and told her friends to be careful."
+    ],
+    "questions": [
+      {
+        "prompt": "What did the message say?",
+        "options": [
+          "Laila had won a phone",
+          "Laila's bank was closed",
+          "Laila had a new job"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Why did Laila check the website?",
+        "options": [
+          "She wanted to buy a phone",
+          "The message looked strange",
+          "Her friend asked her to"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What did Laila do in the end?",
+        "options": [
+          "She sent her bank details",
+          "She deleted the message",
+          "She called the company"
+        ],
+        "answer": 1
+      }
+    ]
+  }
+}

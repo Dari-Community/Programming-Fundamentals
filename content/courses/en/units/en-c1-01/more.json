@@ -1,0 +1,84 @@
+{
+  "sentences": [
+    {
+      "text": "It seems that the new policy has not worked.",
+      "meaning": {
+        "fa": "به نظر می‌رسد که سیاست جدید نتیجه نداده است.",
+        "ps": "داسې ښکاري چې نوې پالیسي اغېز نه دی کړی."
+      },
+      "wrong": [
+        "It seem that the new policy has not worked.",
+        "It seeming that the new policy has not worked."
+      ]
+    },
+    {
+      "text": "Would you mind sending me the report today?",
+      "meaning": {
+        "fa": "ممکن است گزارش را امروز برایم بفرستی؟",
+        "ps": "که زحمت نه وي، نن راپور راته ولېږې؟"
+      },
+      "wrong": [
+        "Would you mind send me the report today?",
+        "Would you mind sent me the report today?"
+      ]
+    },
+    {
+      "text": "What we need is more time to prepare.",
+      "meaning": {
+        "fa": "چیزی که نیاز داریم، وقت بیشتر برای آماده شدن است.",
+        "ps": "هغه څه چې موږ ورته اړتیا لرو، د چمتووالي لپاره ډېر وخت دی."
+      },
+      "wrong": [
+        "What we need be more time to prepare.",
+        "What we need am more time to prepare."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Thank you for your proposal.",
+      "To some extent, we agree that the office needs new computers.",
+      "However, I'm afraid the budget for this year is already quite tight.",
+      "What we would suggest is buying ten computers now and the rest next spring.",
+      "Would you mind sending us a new price for ten?"
+    ],
+    "questions": [
+      {
+        "prompt": "Does the writer agree that new computers are needed?",
+        "options": [
+          "Yes, completely",
+          "Partly",
+          "No, not at all"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What is the problem?",
+        "options": [
+          "The computers are old",
+          "The budget is tight",
+          "The office is closed"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does the writer suggest?",
+        "options": [
+          "Buying all the computers now",
+          "Buying ten now and the rest later",
+          "Not buying any computers"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "What does the writer ask for at the end?",
+        "options": [
+          "A new price for ten computers",
+          "A meeting next spring",
+          "A bigger budget"
+        ],
+        "answer": 0
+      }
+    ]
+  }
+}

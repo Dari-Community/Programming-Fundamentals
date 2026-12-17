@@ -1,0 +1,75 @@
+{
+  "sentences": [
+    {
+      "text": "I have never been to Herat.",
+      "meaning": {
+        "fa": "من هرگز به هرات نرفته‌ام.",
+        "ps": "زه هېڅکله هرات ته نه یم تللی."
+      },
+      "wrong": [
+        "I have never went to Herat.",
+        "I have never go to Herat."
+      ]
+    },
+    {
+      "text": "She has lived in Kabul since 2018.",
+      "meaning": {
+        "fa": "او از سال ۲۰۱۸ در کابل زندگی می‌کند.",
+        "ps": "هغه له ۲۰۱۸ کال راهیسې په کابل کې اوسېږي."
+      },
+      "wrong": [
+        "She has lived in Kabul for 2018.",
+        "She has lived in Kabul ago 2018."
+      ]
+    },
+    {
+      "text": "We have already eaten lunch.",
+      "meaning": {
+        "fa": "ما نان چاشت را خورده‌ایم.",
+        "ps": "موږ دمخه د غرمې ډوډۍ خوړلې ده."
+      },
+      "wrong": [
+        "We have already ate lunch.",
+        "We have already eat lunch."
+      ]
+    }
+  ],
+  "reading": {
+    "passage": [
+      "Karim was born in Kandahar in 1995.",
+      "He moved to Kabul when he was eighteen and studied engineering there.",
+      "He has worked for a building company since 2019.",
+      "He has visited many provinces, but he has never been to Badakhshan.",
+      "He hopes to go there next summer."
+    ],
+    "questions": [
+      {
+        "prompt": "Where was Karim born?",
+        "options": [
+          "Kabul",
+          "Kandahar",
+          "Badakhshan"
+        ],
+        "answer": 1
+      },
+      {
+        "prompt": "How long has he worked for the building company?",
+        "options": [
+          "Since 2019",
+          "Since 1995",
+          "For eighteen years"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Which province has Karim never visited?",
+        "options": [
+          "Kandahar",
+          "Kabul",
+          "Badakhshan"
+        ],
+        "answer": 2
+      }
+    ]
+  }
+}

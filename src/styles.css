@@ -463,3 +463,16 @@ img { max-width: 100%; }
 .legal-links { margin-top: 1rem; text-align: center; font-size: .8rem; color: var(--muted); }
 .legal-links a { color: var(--muted); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .legal-links a:hover { color: var(--blue); }
+
+/* Sentence and reading exercises (harder units). Each line keeps its own direction: English LTR, Dari and Pashto RTL. */
+.passage { background: var(--card); border: 2px solid var(--line, #e5e5e5); border-radius: 16px; padding: .85rem 1rem; margin: .5rem 0 .75rem; line-height: 1.75; font-size: 1.05rem; max-height: 40vh; overflow-y: auto; unicode-bidi: plaintext; text-align: start; }
+.passage span { unicode-bidi: isolate; }
+.q-quote { font-size: 1.2rem; font-weight: 800; line-height: 1.6; margin: .5rem 0 .75rem; padding: .6rem .9rem; border-radius: 14px; background: var(--card); border: 2px dashed var(--line, #e5e5e5); unicode-bidi: plaintext; text-align: start; overflow-wrap: anywhere; }
+.answer-input.sentence { text-align: left; }
+.answer-line.column .chip, .bank .chip { white-space: normal; text-align: start; }
+
+/* Cards that play their English aloud: tap anywhere on the card (or Enter / Space) to hear it again. */
+.say-card { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .08s ease, box-shadow .15s ease; }
+.say-card:active { transform: scale(.98); }
+.say-card:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.listen-row { margin: 0 0 .6rem; }

@@ -1,6 +1,7 @@
 // Questions the learner got wrong, so reviews can bring them back first.
 import type { Course } from "../content";
 import type { Question } from "../content/schema";
+import { generatedQuestions } from "./curve";
 
 export const MAX_MISTAKES = 200;
 
@@ -16,7 +17,7 @@ export function removeMistake(list: readonly string[], id: string): string[] {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list];
 }
 
-/** Every question of one unit (lessons and exam), by question id. */
+/** Every question of one unit (lessons, exam and the curve's sentence questions), by question id. */
 export function unitQuestions(course: Course, unit: number): Map<string, Question> {
   const u = course.units[unit], out = new Map<string, Question>();
   for (const id of u.lessons) {
@@ -26,6 +27,8 @@ export function unitQuestions(course: Course, unit: number): Map<string, Questio
     l.practice.forEach((q, i) => out.set(questionId(id, i), q));
   }
   course.unitFiles[u.id]?.exam.forEach((q, i) => out.set(questionId(`exam-${u.id}`, i), q));
+  // Sentence and text questions the difficulty curve adds to harder units (lib/curve).
+  for (const g of generatedQuestions(course, unit)) out.set(g.id, g.q);
   return out;
 }
 
