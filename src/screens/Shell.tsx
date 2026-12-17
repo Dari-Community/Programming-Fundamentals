@@ -22,6 +22,7 @@ import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { useOffline } from "../lib/offline";
 import { useBack } from "../lib/back";
+import { closeOnScroll } from "../lib/dismiss";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -256,7 +257,9 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
     const key = (e: KeyboardEvent) => e.key === "Escape" && close();
     const id = setTimeout(() => document.addEventListener("click", close), 0);
     document.addEventListener("keydown", key);
-    return () => { clearTimeout(id); document.removeEventListener("click", close); document.removeEventListener("keydown", key); };
+    // The popover sits in the page, below the sticky top bar: close it when the path scrolls instead of letting it slide under.
+    const stopScroll = closeOnScroll(close);
+    return () => { clearTimeout(id); document.removeEventListener("click", close); document.removeEventListener("keydown", key); stopScroll(); };
   }, [pop]);
 
   const title = (it: PathItem) => (it.kind === "lesson" ? course.lessons[it.id].title : it.kind === "review" ? t.review : it.scope === "final" ? t.finalExam : t.exam);
@@ -410,7 +413,7 @@ function Popover({ it, rect, title, sub, locked, isDone, replayPaid, color, onSt
       style={{ top: rect.bottom + window.scrollY + 12, left, width: w, "--unit": locked ? "var(--line)" : color, "--arrow": `${rect.left + rect.width / 2 - left}px` } as React.CSSProperties}>
       <strong>{title}</strong><p>{locked ? t.lockedHint : sub}</p>
       {locked ? <button className="btn" disabled>{t.locked}</button>
-        : <button className="btn white" autoFocus onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
+        : <button className="btn white" ref={(b) => b?.focus({ preventScroll: true })} onClick={onStart}>{isDone ? t.practice : t.start} +{fd(xp)} XP</button>}
     </div>
   );
 }
