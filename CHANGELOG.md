@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - Each call to the app's storage falls back to the WebView's localStorage after 1.5 seconds.
   - The app opens after at most 5 seconds even if the saved session was not read by then; a session found later
     still signs in.
+- **Recent achievements on a learner's page have space between them.** The cards under "Recent achievements" (opened
+  from the Feed tab) touched each other; they now use the same gap as the Feed list.
 
 [0.11.3]: https://github.com/Laal-Community/barfi/compare/v0.11.2...v0.11.3
 
