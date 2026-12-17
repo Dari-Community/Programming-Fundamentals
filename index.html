@@ -4,19 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3b78c2">
-  <script>
-    // Google sign-in started in the Android app must finish in the app. If the sign-in comes back to this website
-    // (a one-time ?code= that this browser never asked for: its PKCE verifier lives in the app), hand it to the app
-    // through the bridge page, so the learner is not left signed in inside a browser tab while the app stays signed out.
-    (function () {
-      try {
-        var q = new URLSearchParams(location.search);
-        if (!(q.has("code") || q.has("error_description")) || /^(localhost|127\.)/.test(location.hostname) && location.protocol === "https:" && !location.port) return;
-        if (localStorage.getItem("barfi-auth-code-verifier")) return;
-        location.replace("%BASE_URL%auth/app" + location.search + location.hash);
-      } catch (e) {}
-    })();
-  </script>
   <meta name="description" content="برفی: برنامه‌نویسی و زبان انگلیسی را به فارسی یا پښتو، با درس‌های کوتاه و بازی‌گونه یاد بگیر.">
   <title>برفی · Barfi — برنامه‌نویسی و انگلیسی به فارسی و پښتو</title>
   <!-- Link previews (WhatsApp, Telegram, Facebook, X). %BASE_URL% is "/" on Vercel and "/barfi/" on GitHub Pages. -->
