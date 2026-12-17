@@ -873,3 +873,31 @@ html, body { overflow-x: clip; }
   .follow-card { grid-template-columns: 1fr 1fr 1.4fr; }
   .follow-card .btn { grid-column: auto; }
 }
+
+/* ---------- v0.11.4 ---------- */
+.cant-listen { display: inline-flex; align-items: center; gap: .4rem; justify-self: center; margin: .9rem auto 0; padding: .5rem .9rem; border: 0; border-radius: 12px; background: none; color: var(--blue-d); font: inherit; font-weight: 800; font-size: .92rem; cursor: pointer; }
+.cant-listen:hover { background: var(--blue-l); }
+/* Own profile: followers · following · courses in one row, Find friends and sharing under it */
+.follow-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; padding: .6rem; }
+@media (min-width: 560px) { .follow-card { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.follow-card > button:not(.btn) { width: 100%; min-height: 64px; padding: .55rem .3rem; border-radius: 14px; }
+.follow-card > button:not(.btn) span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.find-friends-btn { display: flex; justify-content: center; width: 100%; margin-top: .75rem; }
+.share-card { margin-top: .75rem; display: grid; gap: .8rem; }
+.share-head { display: flex; align-items: center; gap: .75rem; }
+.share-head h3 { margin: 0; font-size: 1.05rem; font-weight: 900; }
+.share-head p { margin: .15rem 0 0; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+.share-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--blue-l); }
+.share-ic .art { width: 30px; height: 30px; }
+.share-link { display: flex; gap: .5rem; align-items: stretch; }
+.share-link input { flex: 1; min-width: 0; padding: .55rem .7rem; border: 2px solid var(--line); border-radius: 12px; background: var(--soft); color: var(--ink); font: inherit; font-size: .82rem; text-overflow: ellipsis; }
+.share-link .btn { flex: none; white-space: nowrap; }
+.share-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: .5rem; }
+.share-app { display: grid; justify-items: center; gap: .3rem; padding: .55rem .2rem; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: .74rem; font-weight: 800; cursor: pointer; }
+.share-app span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; font-size: 1.1rem; font-weight: 900; font-family: system-ui, sans-serif; }
+.share-app.sys span { background: var(--blue); }
+.share-app.wa span { background: #25d366; }
+.share-app.tg span { background: #2aa3df; }
+.share-app.x span { background: #111; }
+.share-app.fb span { background: #1877f2; }
+.share-app:active { transform: translateY(2px); border-bottom-width: 2px; }

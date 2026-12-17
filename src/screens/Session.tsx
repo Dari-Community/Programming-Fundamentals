@@ -12,7 +12,8 @@ import { comboHit, comboMiss, startCombo, celebrates, celebrationLevel, noticesB
 import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
 import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
-import { deriveExercises, arrangementCorrect } from "../lib/exercises";
+import { deriveExercises, arrangementCorrect, phrasesOf, wordsOf, type Phrase } from "../lib/exercises";
+import { alternativeFor, listenOff, muteListening } from "../exercises/alternatives";
 import { buildPractice, type PracticeMode } from "../lib/practice";
 import { guideFor, reviewGuide, type GuideView } from "../guides";
 import { Interactive } from "../interactive";
@@ -61,6 +62,14 @@ function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly
   return steps;
 }
 
+/** English phrases near a lesson (its own first, then its neighbours), for asking a listening phrase another way. */
+function phrasePool(course: Course, stepId: string): Phrase[] {
+  const keys = Object.keys(course.lessons);
+  const at = Math.max(0, keys.indexOf(stepId.split("#")[0]));
+  const near = [at, at - 1, at + 1, at - 2, at + 2].filter((i) => i >= 0 && i < keys.length);
+  return near.flatMap((i) => phrasesOf(course.lessons[keys[i]])).filter((p) => { const n = wordsOf(p.text).length; return n >= 1 && n <= 9; });
+}
+
 const newSessionId = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
 interface Props { run: Run; onExit(): void; onRestart(): void; onAskTeacher?(draft: string): void }
@@ -79,11 +88,18 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   // Resolved once: a jump exam's list of skipped items must not change while it runs.
   const [it] = useState(() => run.type === "path" ? findItem(course, items, run.itemId, doneChecker(items, useStore.getState().completed)) : null);
   const [alreadyDone] = useState(() => !!it && useStore.getState().completed.includes(it.id));
+  const altText = { writeIntro: t.altWrite, chooseIntro: t.altChoose };
   const [steps, setSteps] = useState<Step[]>(() => {
     const s = useStore.getState();
-    if (run.type === "practice") return buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA"));
-    return it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    const built = run.type === "practice" ? buildPractice(run.mode, course, s, new Date().toLocaleDateString("en-CA")) : it ? buildSteps(course, it, lang, s.mistakes ?? []) : [];
+    // "I can't listen now" was pressed a few minutes ago: ask listening steps another way.
+    return listenOff() ? built.map((st) => (st.kind === "listen" ? alternativeFor(st, phrasePool(course, st.id), altText) : st)) : built;
   });
+  const cantListen = () => {
+    muteListening();
+    setSteps((all) => all.map((st, i) => (i >= pos && st.kind === "listen" ? alternativeFor(st, phrasePool(course, st.id), altText) : st)));
+    toast({ kind: "text", icon: "speaker-off", text: t.listenOffFor });
+  };
   const [pos, setPos] = useState(0);
   const stats = useRef(startStats(Date.now()));
   const combo = useRef<Combo>(startCombo());
@@ -286,7 +302,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       answer={step.data.order} isRight={(c) => c.every((x, k) => x === step.data.order[k]) && c.length === step.data.order.length} retryUntilRight numbered ltr={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "arrange": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.arrangeTitle} source={step.phrase.meaning} hint={t.orderHint} tiles={[...step.words, ...step.extra]} need={step.words.length}
       answer={step.words} isRight={(c) => arrangementCorrect(c, step.phrase.text)} ltr say={step.phrase.text} energy={energy} outOfEnergy={outOfEnergy} />;
-    case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
+    case "listen": return <ListenStep key={`${pos}-${round}`} {...common} phrase={step.phrase} onCantListen={cantListen} />;
     case "speak": return <SpeakStep key={`${pos}-${round}`} {...common} phrase={step.phrase} />;
     case "flash": return <FlashStep key={`${pos}-${round}`} {...common} front={step.front} back={step.back} english={step.english} />;
   }

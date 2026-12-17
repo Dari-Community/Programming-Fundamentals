@@ -29,6 +29,7 @@ import { StreakCalendar, WeekChart } from "../components/StreakCalendar";
 import { enableReminders, notificationsSupported, startReminders } from "../lib/reminders";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { isNative } from "../lib/platform";
+import { profileLink } from "../lib/profileLink";
 import type { PeoplePage } from "../lib/socialStore";
 
 type Page = "main" | "friends" | "badges" | "settings" | "admin";
@@ -41,8 +42,8 @@ export default function Profile({ page, go, onPeople }: { page: Page; go: Go; on
   return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
 }
 
-/** Followers and following (signed-in learners with cloud save), and the way to find friends. */
-function FollowCard({ onPeople }: { onPeople(p: PeoplePage): void }) {
+/** Followers, following and courses in one row, then Find friends and sharing the profile (signed-in learners). */
+function FollowCard({ onPeople, courses }: { onPeople(p: PeoplePage): void; courses: number }) {
   const t = useT();
   const me = useCloud((c) => c.user?.id ?? null);
   const [counts, setCounts] = useState<{ followers: number; following: number } | null>(null);
@@ -55,11 +56,56 @@ function FollowCard({ onPeople }: { onPeople(p: PeoplePage): void }) {
   if (!cloudEnabled || !me) return null;
   const n = (v: number | undefined) => (v === undefined ? "–" : fd(v));
   return (
-    <div className="card follow-card">
-      <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "followers" })}><strong>{n(counts?.followers)}</strong><span>{t.social.followers}</span></button>
-      <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "following" })}><strong>{n(counts?.following)}</strong><span>{t.social.following}</span></button>
-      <button type="button" className="btn primary small" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>
-    </div>
+    <>
+      <div className="card follow-card">
+        <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "followers" })}><strong>{n(counts?.followers)}</strong><span>{t.social.followers}</span></button>
+        <button type="button" onClick={() => onPeople({ kind: "list", id: me, which: "following" })}><strong>{n(counts?.following)}</strong><span>{t.social.following}</span></button>
+        <button type="button" onClick={() => document.getElementById("my-courses")?.scrollIntoView({ behavior: "smooth", block: "start" })}><strong>{fd(courses)}</strong><span>{t.coursesCount}</span></button>
+      </div>
+      <button type="button" className="btn primary wide find-friends-btn" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>
+      <ShareProfile id={me} />
+    </>
+  );
+}
+
+/** The learner's public profile link, shared through the phone's share sheet or straight to a messenger. */
+function ShareProfile({ id }: { id: string }) {
+  const t = useT();
+  const s = useStore();
+  const [copied, setCopied] = useState(false);
+  const url = profileLink(id);
+  const lvl = levelOf(s.xp).level, streak = streakNow(s);
+  const text = t.shareText(s.profile?.name ?? "", fd(lvl), fd(streak));
+  const open = (href: string) => {
+    if (isNative()) void import("@capacitor/browser").then(({ Browser }) => Browser.open({ url: href })).catch(() => window.open(href, "_blank"));
+    else window.open(href, "_blank", "noopener");
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); } catch {
+      const el = document.createElement("textarea"); el.value = url; document.body.appendChild(el); el.select(); document.execCommand("copy"); el.remove();
+    }
+    setCopied(true); haptic.tap(); setTimeout(() => setCopied(false), 1800);
+  };
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const enc = encodeURIComponent;
+  return (
+    <section className="card share-card" aria-labelledby="share-title">
+      <div className="share-head">
+        <span className="share-ic" aria-hidden="true"><Art name="rocket" /></span>
+        <div><h3 id="share-title">{t.shareTitle}</h3><p>{t.shareSub}</p></div>
+      </div>
+      <div className="share-link">
+        <input readOnly dir="ltr" value={url} aria-label={t.shareTitle} onFocus={(e) => e.currentTarget.select()} />
+        <button type="button" className={`btn small ${copied ? "primary" : ""}`} onClick={() => void copy()}>{copied ? t.copied : t.copyLink}</button>
+      </div>
+      <div className="share-apps">
+        {canShare && <button type="button" className="share-app sys" onClick={() => void navigator.share({ title: "Barfi", text, url }).catch(() => {})}><span>⤴</span>{t.shareMore}</button>}
+        <button type="button" className="share-app wa" onClick={() => open(`https://wa.me/?text=${enc(`${text}\n${url}`)}`)}><span>W</span>WhatsApp</button>
+        <button type="button" className="share-app tg" onClick={() => open(`https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`)}><span>✈</span>Telegram</button>
+        <button type="button" className="share-app x" onClick={() => open(`https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`)}><span>𝕏</span>X</button>
+        <button type="button" className="share-app fb" onClick={() => open(`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`)}><span>f</span>Facebook</button>
+      </div>
+    </section>
   );
 }
 
@@ -118,7 +164,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         </div>
       </div>
 
-      {onPeople && <FollowCard onPeople={onPeople} />}
+      {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
       {onPeople && cloudEnabled && <FriendStreaksLine onOpen={() => onPeople({ kind: "find" })} />}
 
       <h2 className="section-title">{t.stats}</h2>
@@ -132,7 +178,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       <h2 className="section-title">{t.calendar}</h2>
       <StreakCalendar />
 
-      <h2 className="section-title">{t.progress}</h2>
+      <h2 className="section-title" id="my-courses">{t.progress}</h2>
       <div className="card course-progress">
         {courses.map((c) => (
           <button key={c.id} className="cp-row" onClick={() => s.setCourse(c.id)}>

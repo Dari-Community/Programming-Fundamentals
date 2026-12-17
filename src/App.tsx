@@ -18,6 +18,7 @@ import { ReminderAsk } from "./components/ReminderAsk";
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
 import { ResetUndoBar } from "./components/ResetUndo";
+import { sharedProfileId } from "./lib/profileLink";
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -63,6 +64,13 @@ export default function App() {
   const authChecked = useCloud((c) => c.checked);
   // A home-screen shortcut opens the app on a tab (?view=profile).
   const [view, setView] = useState<View>(() => {
+    // A shared profile link (?u=<id>) opens that learner's profile.
+    const shared = sharedProfileId(location.search);
+    if (shared) {
+      useSocial.getState().openPeople({ kind: "learner", id: shared }, true);
+      const url = new URL(location.href); url.searchParams.delete("u"); history.replaceState(history.state, "", url);
+      return "people";
+    }
     const v = new URLSearchParams(location.search).get("view");
     return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : "learn";
   });
