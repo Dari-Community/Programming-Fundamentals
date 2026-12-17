@@ -88,7 +88,8 @@ questions.
 - Canvas particles (`lib/fx.ts`), count-up numbers and animated bars (`components/motion.tsx`), haptics (`lib/haptics.ts`).
 - Daily quests and weekly challenges (`lib/quests.ts`, `components/QuestList.tsx`, `screens/Quests.tsx`).
 - Practice hub (`lib/practice.ts`, `screens/Practice.tsx`) with spaced repetition (`lib/srs.ts`).
-- Gems and the shop (`lib/shop.ts`, `screens/Shop.tsx`): streak shield, energy refill (was heart refill), 3 accent themes, 4 avatar accessories, 2 frames.
+- Gems and the shop (`lib/shop.ts`, `screens/Shop.tsx`): streak shield, energy refill (was heart refill), 4 avatar accessories, 2 frames.
+- Accent themes unlock by level (v0.10.0, `lib/themes.ts`): Kabul Sunset at level 3, Pamir Night at 6, Babur Garden at 10. Themes bought with gems before v0.10.0 stay owned.
 - Leagues (`lib/league.ts`, `lib/leaderboard.ts`, `screens/Leaderboard.tsx`, `supabase/migrations/0002_gamification.sql`).
 - Profile stats (`screens/Profile.tsx`, `components/StreakCalendar.tsx`): level, totals, highest combo, words, weekly chart, calendar, gallery.
 - AI teacher (`api/teacher.ts`, `lib/teacher.ts`, `screens/Teacher.tsx`).
@@ -135,8 +136,8 @@ All rules are pure functions in `src/lib/energy.ts` (tests: `src/lib/energy.test
 | Rule | Value |
 |---|---|
 | Full energy | 30 (`MAX_ENERGY`) |
-| Regeneration | +1 every 4 minutes below full (`REGEN_MS`), so 0 → 30 takes exactly 2 hours. Worked out from timestamps (`energy: { value, at }`), so it refills while Barfi is closed or offline. Partial progress toward the next point is kept when energy is spent. A clock that jumps backwards or a future timestamp never creates energy. |
-| Cost | Each answered exercise costs 1; a wrong answer costs 2 in all. Match-the-pairs charges only mistakes (1 per wrong match), so a pairs step is not 5× the price of a question. Flashcards, intro/concept/try-it steps and skipped speaking steps are free. |
+| Regeneration | +1 every 12 minutes below full (`REGEN_MS` = `FULL_REFILL_MS` / 30), so 0 → 30 takes exactly 6 hours (v0.10.0; was 2 hours). Worked out from timestamps (`energy: { value, at }`), so it refills while Barfi is closed or offline. Partial progress toward the next point is kept when energy is spent. A clock that jumps backwards or a future timestamp never creates energy. |
+| Cost | Starting a lesson, review or exam costs 1 (`LESSON_START_COST`, paid once when it opens; v0.10.0). Each answered exercise costs 1; a wrong answer costs 2 in all. Match-the-pairs charges only mistakes (1 per wrong match), so a pairs step is not 5× the price of a question. Flashcards, intro/concept/try-it steps and skipped speaking steps are free. |
 | Combo | Every 5 right in a row gives +1, even above full, up to 35 (`ENERGY_BONUS_CAP`). Nothing regenerates above 30. |
 | Finishing | A passed lesson / review / exam gives +1; a perfect one +2 more (never above 30). Practice gives none. |
 | Out of energy | The session pauses before the next exercise (nothing is lost). The screen shows a live countdown to the next point and to full, a stored energy refill if the learner has one, "refill for 40 gems" otherwise, and Barfi Super when checkout is configured. When a point comes back, "Continue" appears. A match/order step interrupted by 0 energy starts again. |

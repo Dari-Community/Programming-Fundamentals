@@ -2,7 +2,8 @@
 // and of the store so they can be tested and tuned in one place.
 //
 // - Full energy is MAX_ENERGY (30). Each answered exercise costs 1; a wrong answer costs 1 more (2 in all).
-// - Below full, energy comes back by itself: +1 every REGEN_MS (4 minutes), so 0 → 30 takes 2 hours.
+// - Starting a lesson, review or exam costs LESSON_START_COST (1) on top of its answers (practice is free).
+// - Below full, energy comes back by itself: +1 every REGEN_MS (12 minutes), so 0 → 30 takes 6 hours.
 //   It is worked out from timestamps, so it refills while the app is closed or offline.
 // - Combos (every 5 right in a row) give +1, even above full, up to ENERGY_BONUS_CAP (35).
 // - Finishing a lesson, review or exam gives a small bonus (never above full).
@@ -12,11 +13,19 @@
 export const MAX_ENERGY = 30;
 /** Combo rewards may lift energy above full, up to this. */
 export const ENERGY_BONUS_CAP = 35;
-/** One energy comes back every 4 minutes: 30 energy in 120 minutes. */
-export const REGEN_MS = 4 * 60 * 1000;
+/** Time for a full refill from 0, spread evenly over every point. */
+export const FULL_REFILL_MS = 6 * 60 * 60 * 1000;
+/** One energy comes back every 12 minutes: 30 energy in 6 hours. */
+export const REGEN_MS = FULL_REFILL_MS / MAX_ENERGY;
 /** Cost of an answered exercise, and the extra cost of a wrong one. */
 export const ANSWER_COST = 1;
 export const MISTAKE_COST = 1;
+/**
+ * Cost of starting a lesson / review / exam, paid once when it opens (on top of the answers). One point is enough
+ * to make lessons count without punishing a learner who opens a lesson to read: a typical lesson of 8 to 10
+ * answers now costs about 10 instead of 9, so a full bar lasts roughly 3 lessons instead of a little more.
+ */
+export const LESSON_START_COST = 1;
 /** Bonus for finishing a lesson / review / exam, and the extra for a perfect one (capped at full). */
 export const FINISH_BONUS = 1;
 export const PERFECT_BONUS = 2;

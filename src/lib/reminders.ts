@@ -1,17 +1,20 @@
-// Daily streak reminder with the Notifications API. Barfi has no push server, so the reminder can only be
-// shown while the app is open, in a background tab or installed and running: honest about that in the UI.
+// Daily streak reminder. On the website: the Notifications API, which Barfi (with no push server) can only use while
+// the site is open, in a background tab or installed and running: honest about that in the UI.
+// In the Android app: real local notifications that fire while Barfi is closed (lib/localReminders.ts).
 import { useStore, xpToday, streakNow } from "../store";
 import { UI } from "../i18n/ui";
 import { today } from "./text";
+import { isNative } from "./platform";
 
 const SENT = "barfi-reminder-sent";
 const HOUR = 18;
 let timer: ReturnType<typeof setInterval> | undefined;
 
-export const notificationsSupported = () => typeof window !== "undefined" && "Notification" in window;
+export const notificationsSupported = () => isNative() || (typeof window !== "undefined" && "Notification" in window);
 
 /** Ask for permission; resolves to whether reminders can be shown. */
 export async function enableReminders(): Promise<"granted" | "denied" | "unsupported"> {
+  if (isNative()) return (await import("./localReminders")).askNotificationPermission();
   if (!notificationsSupported()) return "unsupported";
   const p = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
   return p === "granted" ? "granted" : "denied";
@@ -19,6 +22,7 @@ export async function enableReminders(): Promise<"granted" | "denied" | "unsuppo
 
 async function check() {
   const s = useStore.getState();
+  if (isNative()) return;
   if (!s.reminders || !notificationsSupported() || Notification.permission !== "granted") return;
   if (new Date().getHours() < HOUR || xpToday(s) > 0) return;
   const d = today();
@@ -35,6 +39,7 @@ async function check() {
 
 /** Check now and every 10 minutes while Barfi is running. */
 export function startReminders() {
+  if (isNative()) { void import("./localReminders").then((m) => m.syncLocalReminders()); return; }
   if (timer || typeof window === "undefined") return;
   void check();
   timer = setInterval(() => void check(), 10 * 60 * 1000);

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">روزهای پیاپی برفی</string>
+    <string name="widget_description">روزهای پیاپی‌ات، بزرگ و روشن، و بهترین کمبوی تو. برای باز کردن برفی بزن.</string>
+    <string name="widget_streak_label">روز پیاپی</string>
+    <string name="widget_combo_label">کمبو</string>
+    <string name="widget_open">باز کردن برفی</string>
+</resources>

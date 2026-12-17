@@ -24,6 +24,8 @@ const config: CapacitorConfig = {
     StatusBar: { backgroundColor: "#ffffff", style: "LIGHT" },
     // The page draws edge to edge (viewport-fit=cover) and pads itself with env(safe-area-inset-*).
     SystemBars: { insetsHandling: "css", initialViewportFitValueHint: "cover" },
+    // Streak reminders (src/lib/localReminders.ts): Barfi's white flame in the status bar, tinted Barfi blue.
+    LocalNotifications: { smallIcon: "ic_stat_barfi", iconColor: "#3B78C2" },
   },
 };
 

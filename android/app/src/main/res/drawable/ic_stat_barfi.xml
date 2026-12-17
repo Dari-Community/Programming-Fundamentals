@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Small notification icon for streak reminders: a white flame (Android tints it). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M32 4c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-19c0-8 4-13 8-17 0 6 2 10 5 11-1-9 1-19 3-27z" />
+</vector>

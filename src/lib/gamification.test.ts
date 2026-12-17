@@ -213,7 +213,8 @@ describe("shop rules", () => {
     expect(buyProblem({ ...w, freezes: MAX_FREEZES }, "freeze")).toBe("full");
     expect(buyProblem({ ...w, gems: 10 }, "energy-refill")).toBe("gems");
     expect(buyProblem({ ...w, energyRefills: 3 }, "energy-refill")).toBe("full");
-    expect(buyProblem({ ...w, owned: ["theme-night"] }, "theme-night")).toBe("owned");
+    expect(buyProblem({ ...w, owned: ["acc-medal"] }, "acc-medal")).toBe("owned");
+    expect(buyProblem(w, "theme-night")).toBe("unknown"); // themes unlock by level since v0.10.0
     expect(buyProblem(w, "nope")).toBe("unknown");
     expect(ownedAccessories(["acc-medal"])).toEqual([0, 4]);
   });

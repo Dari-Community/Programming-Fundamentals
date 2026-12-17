@@ -1,4 +1,4 @@
-// The shop: gems buy streak shields, energy refills, themes, character accessories and profile frames.
+// The shop: gems buy streak shields, energy refills, character accessories and profile frames (themes unlock by level).
 // "Buy" (100 gems, Barfi Super) uses real money through HesabPay and only appears when the server has checkout set up.
 import { useEffect, useRef, useState } from "react";
 import { useStore, gemsOf, energyRefillsOf, avatarOf, plusOf, type Paid } from "../store";
@@ -13,7 +13,7 @@ import { fd } from "../lib/text";
 import { checkPayConfigured, refreshEntitlements, startCheckout, usePay, PAY_PRICES, type CheckoutProblem, type PayProduct } from "../lib/pay";
 
 const GROUPS: { key: "power" | "themes" | "accessories" | "frames"; kinds: ItemKind[] }[] = [
-  { key: "power", kinds: ["freeze", "energy"] }, { key: "themes", kinds: ["theme"] }, { key: "accessories", kinds: ["accessory"] }, { key: "frames", kinds: ["frame"] },
+  { key: "power", kinds: ["freeze", "energy"] }, { key: "accessories", kinds: ["accessory"] }, { key: "frames", kinds: ["frame"] },
 ];
 
 export default function Shop({ onBack }: { onBack(): void }) {
