@@ -38,6 +38,18 @@
                 <data android:path="/auth/app/" />
             </intent-filter>
 
+            <!-- Study buddy invite links (https://barfiaf.vercel.app/i/CODE) open the app when it is installed; the
+                 same assetlinks.json vouches for the host. Without the app the link opens the website, which keeps
+                 the invite through sign-in. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="barfiaf.vercel.app" />
+                <data android:pathPrefix="/i/" />
+            </intent-filter>
+
             <!-- Where the App Link is not verified (or the browser ignores it), the bridge page opens
                  af.barfi.app://login-callback (intent:// on Android). The scheme is written out: a string resource here is
                  not matched by every browser. -->

@@ -8,6 +8,8 @@ import { Avatar } from "../components/Avatar";
 import { AccountSheet } from "../components/Account";
 import { CountUp } from "../components/motion";
 import { LEAGUES, LEAGUE_ICONS, zones, moveFor, type League } from "../lib/league";
+import { cohortZones, cohortMove } from "../lib/cohorts";
+import { CohortNote } from "../components/CohortNote";
 import { addDays, daysBetween, fd, today, weekStart } from "../lib/text";
 import type { LeagueResult } from "../lib/leaderboard";
 import { useNet } from "../lib/net";
@@ -69,14 +71,16 @@ export default function Leaderboard({ onLearner }: { onLearner?(id: string): voi
       </>
     );
   }
-  const z = zones(res.rows.length, res.league);
+  const z = res.cohort ? cohortZones(res.rows.length, res.league) : zones(res.rows.length, res.league);
+  const moveOf = res.cohort ? cohortMove : moveFor;
   return (
     <PullToRefresh onRefresh={() => load(true)} label={t.refresh}>
       {header(res.league)}
       {moved > 0 && <p className="rank-moved" role="status"><Art name="arrow-up" className="art-lead" />{t.rankMoved(fd(moved))}</p>}
+      {res.cohort && <CohortNote size={res.rows.length} />}
       <ol className="card league-table">
         {res.rows.map((r, i) => {
-          const move = moveFor(r.rank, res.rows.length, res.league, r.xp);
+          const move = moveOf(r.rank, res.rows.length, res.league, r.xp);
           return (
             <Fragment key={r.user_id}>
             {i === z.promote && z.promote > 0 && i > 0 && <li className="zone-line up" aria-hidden="true"><span>▲ {t.promoteZone}</span></li>}

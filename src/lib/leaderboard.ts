@@ -12,7 +12,7 @@ import { useSocial } from "./socialStore";
 
 export interface LeagueRow { user_id: string; xp: number; rank: number; name: string; avatar: AvatarConfig | null; level: number; me: boolean }
 export type LeagueResult =
-  | { status: "ok"; league: League; week: string; rows: LeagueRow[]; myRank: number }
+  | { status: "ok"; league: League; week: string; rows: LeagueRow[]; myRank: number; /** The rows are the learner's cohort (0009_league_cohorts.sql). */ cohort?: boolean }
   | { status: "nocloud" | "signedout" | "notready" | "error" };
 
 const SENT_KEY = (week: string) => `barfi-weekly-sent:${week}`;
@@ -23,6 +23,12 @@ type LastWeek = { league: League; rank: number; size: number; xp: number; week: 
 /** The league for a new week, from how the learner finished last week (also returned, for the feed). */
 async function leagueForNewWeek(sb: SupabaseClient, userId: string, week: string): Promise<{ league: League; last: LastWeek | null }> {
   const prev = addDays(week, -7);
+  // With league cohorts, last week's result comes from the learner's own group (same rules on the server).
+  const res = await sb.rpc("league_my_result", { p_week: prev });
+  const r = (res.data as { league: string; rank: number; size: number; xp: number; next_league: string }[] | null)?.[0];
+  if (!res.error && r && isLeague(r.league) && isLeague(r.next_league)) {
+    return { league: r.next_league, last: { league: r.league, rank: r.rank, size: Math.max(1, r.size), xp: r.xp ?? 0, week: prev } };
+  }
   const { data: mine } = await sb.from("weekly_xp").select("league, xp").eq("user_id", userId).eq("week_start", prev).maybeSingle();
   if (!mine || !isLeague(mine.league)) return { league: "bronze", last: null };
   const { data: table } = await sb.from("weekly_xp").select("user_id, xp").eq("week_start", prev).eq("league", mine.league).limit(500);
@@ -74,6 +80,8 @@ export async function loadLeague(): Promise<LeagueResult> {
     const pushed = await pushGameData();
     if (!pushed.ok) return { status: pushed.notReady ? "notready" : "error" };
     const week = weekStart(today()), league = pushed.league!;
+    const cohort = await loadCohort(sb, user.id, week, league);
+    if (cohort) return cohort;
     const { data, error } = await sb.from("weekly_xp").select("user_id, xp").eq("week_start", week).eq("league", league).order("xp", { ascending: false }).limit(100);
     if (error) return { status: missingTable(error) ? "notready" : "error" };
     const ranked = rankRows((data ?? []) as { user_id: string; xp: number }[]);
@@ -88,4 +96,21 @@ export async function loadLeague(): Promise<LeagueResult> {
   } catch {
     return { status: "error" };
   }
+}
+
+type CohortRow = { cohort_id: string; user_id: string; xp: number; display_name: string; avatar: AvatarConfig | null; level: number };
+/** The learner's cohort table this week, or null when cohorts are not set up (then the whole league is shown). */
+async function loadCohort(sb: SupabaseClient, me: string, week: string, league: League): Promise<LeagueResult | null> {
+  try {
+    const { data, error } = await sb.rpc("league_my_cohort", { p_week: week });
+    if (error || !Array.isArray(data) || !data.length) return null;
+    return cohortResult(data as CohortRow[], me, week, league);
+  } catch { return null; }
+}
+
+/** Cohort rows from the server as the league table (ranked the same way on every device). */
+export function cohortResult(data: readonly CohortRow[], me: string, week: string, league: League): LeagueResult {
+  const ranked = rankRows(data.map((r) => ({ ...r, xp: Math.max(0, Number(r.xp) || 0) })));
+  const rows: LeagueRow[] = ranked.map((r) => ({ user_id: r.user_id, xp: r.xp, rank: r.rank, name: r.display_name || "—", avatar: r.avatar ?? null, level: r.level ?? 1, me: r.user_id === me }));
+  return { status: "ok", league, week, rows, myRank: rows.find((r) => r.me)?.rank ?? rows.length, cohort: true };
 }

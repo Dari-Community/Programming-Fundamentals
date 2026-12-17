@@ -10,6 +10,7 @@ import { FeedCard, type CardPost } from "../components/FeedCard";
 import { FollowButton, LearnerAvatar, LearnerItem, ReactorsSheet, problemText } from "../components/SocialBits";
 import { fd } from "../lib/text";
 import { FriendStreaksSection, StartFriendStreak } from "../components/FriendStreaks";
+import { StudyBuddiesSection } from "../components/StudyBuddies";
 import type { FeedPost, Learner, LearnerProfile, SocialProblem, SocialResult } from "../lib/social";
 
 const social = () => import("../lib/social");
@@ -73,6 +74,7 @@ function Find({ onOpen }: { onOpen(id: string): void }) {
   return (
     <>
       <h1 className="page-title">{t.social.findFriends}</h1>
+      <StudyBuddiesSection onOpen={onOpen} />
       <FriendStreaksSection onOpen={onOpen} />
       <UsernameCard />
       <form className="people-search" role="search" onSubmit={search}>

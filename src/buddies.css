@@ -1,0 +1,41 @@
+/* Study buddies, nudges, the invite popup and league cohorts (v0.12.0). Logical properties only, so RTL and LTR both work. */
+.study-buddies { margin-bottom: 1rem; }
+.invite-card { display: grid; gap: .5rem; margin-top: .5rem; }
+.ic-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.ic-row > span:first-child { display: grid; }
+.ic-row small { color: var(--muted); font-weight: 700; }
+.ic-code { font-size: 1.5rem; font-weight: 900; letter-spacing: .18em; color: var(--green-d); font-variant-numeric: tabular-nums; }
+.ic-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.ic-link { margin: 0; font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
+.ic-prize { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem .7rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); }
+.ic-prize > span { display: grid; }
+.ic-prize small { color: var(--muted); font-weight: 600; }
+.ic-prize svg, .ic-prize img { width: 1.6em; height: 1.6em; flex: none; }
+.buddy-code-form { margin-top: .6rem; }
+.buddy-code-form input { letter-spacing: .08em; text-transform: uppercase; }
+.buddy-code-form input::placeholder { text-transform: none; letter-spacing: normal; }
+.buddy-list { padding-block: .2rem; }
+.buddy-row { display: flex; align-items: center; gap: .5rem .75rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.buddy-row:last-child { border-bottom: 0; }
+.buddy-name { display: grid; min-width: 0; font-weight: 800; }
+.buddy-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buddy-name small { display: inline-flex; align-items: center; gap: .2rem; color: var(--orange); font-weight: 800; }
+.buddy-name small svg, .buddy-name small img { width: 1.1em; height: 1.1em; }
+.buddy-done { font-size: .8rem; font-weight: 800; color: var(--green-d); white-space: nowrap; }
+.buddy-sent { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.buddy-nudge { --c: var(--gold); --s: var(--gold-d); --t: #fff; white-space: nowrap; }
+.sheet-modal .buddy-sheet { position: relative; width: min(520px, 100%); margin: 0; border-radius: 26px 26px 0 0; padding: 1.4rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom)); text-align: start; display: grid; gap: .7rem; animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
+.buddy-sheet h3 { margin: 0; padding-inline-end: 2rem; }
+.buddy-sheet p { margin: 0; line-height: 1.8; }
+.buddy-sheet-who { display: flex; align-items: center; gap: .8rem; }
+.buddy-sheet-actions { display: flex; gap: .5rem; }
+.buddy-sheet-actions .btn { flex: 1; }
+.invite-popup { text-align: center; justify-items: center; }
+.invite-popup .invite-card { width: 100%; text-align: start; }
+.ip-art svg, .ip-art img { width: 4rem; height: 4rem; }
+@media (min-width: 700px) { .sheet-modal .buddy-sheet { border-radius: 26px; } }
+.nudge-inbox { position: fixed; z-index: 60; inset-inline: .75rem; bottom: calc(5.2rem + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto; display: flex; align-items: center; gap: .6rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .18); animation: sheet-up .28s cubic-bezier(.2, .9, .3, 1.1) both; }
+.ni-text { display: grid; flex: 1; min-width: 0; }
+.ni-text small { color: var(--muted); }
+.cohort-note { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; padding: .55rem .8rem; border-radius: 14px; background: var(--blue-l); color: var(--blue-d); font-size: .88rem; }
+.cohort-note strong { white-space: nowrap; }
