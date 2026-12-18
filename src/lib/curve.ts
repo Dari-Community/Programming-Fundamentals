@@ -95,6 +95,7 @@ const sizeOfWords = (n: number): Size => (n >= 4 ? "sentence" : n >= 2 ? "phrase
 /** How long a question's material is: a reading text is a paragraph, otherwise the longest sentence it shows or asks for. */
 export function sizeOfQuestion(q: Question): Size {
   if (q.passage?.length) return "paragraph";
+  if (q.type === "trace") return "word"; // one letter, drawn with a finger
   const inPrompt = quoted(q.prompt);
   const texts = [q.quote, ...(inPrompt.length || q.quote ? inPrompt : [q.prompt.replace(/[؟?]\s*$/, "")])];
   if (q.type === "mcq") texts.push(...q.options);

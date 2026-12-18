@@ -74,8 +74,9 @@ export function msToFull(e: Partial<EnergyState> | null | undefined, now = Date.
 }
 
 /** What an answer costs: 1, or 2 when wrong. Pair matching charges only mistakes (a right match is free). */
-export const answerCost = (ok: boolean, opts: { pairMatch?: boolean } = {}) =>
-  opts.pairMatch ? (ok ? 0 : MISTAKE_COST) : ANSWER_COST + (ok ? 0 : MISTAKE_COST);
+export const answerCost = (ok: boolean, opts: { pairMatch?: boolean; tracing?: boolean } = {}) =>
+  // Tracing a letter (children's alphabet) is always free: a miss only shows the demo again.
+  opts.tracing ? 0 : opts.pairMatch ? (ok ? 0 : MISTAKE_COST) : ANSWER_COST + (ok ? 0 : MISTAKE_COST);
 
 /** Spend energy (never below 0). With Plus, nothing is spent. */
 export function spendEnergy(e: Partial<EnergyState> | null | undefined, cost: number, now = Date.now(), plus = false): EnergyState {

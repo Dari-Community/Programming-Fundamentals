@@ -56,6 +56,10 @@ content/courses/<course>/units/<unit-id>/ps.json
 - `answer` for `mcq` is the **index** of the right option, starting at 0.
 - `fill` answers ignore case, extra spaces, ZWNJ, and Persian vs. English digits.
 - Add `"speak": "English text"` to a question to have it read aloud (English course).
+- Children's alphabet only: `{ "type": "trace", "prompt": "…", "letter": "A", "level": 1, "speak": "A", "emoji": "🍎" }`
+  has the child draw the letter with a finger (strokes in `src/lib/strokes.ts`); `level` 1 is full help (grey
+  letter, numbered start dot, arrows, dotted guide, a demo), 2 a faint outline and the start dot, 3 no help. A section
+  with `"letter": { "upper": "A", "lower": "a", "word": "apple", "emoji": "🍎" }` is shown as "meet the letter".
 - Keep the **same number of practice questions** in `fa.json` and `ps.json`.
 
 4. Run `npm run check:content`. The error message names the file and the field to fix.

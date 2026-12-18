@@ -54,6 +54,7 @@ nothing fake (no simulated users, no placeholder buttons, no invented AI replies
 | Listening | English | a lesson `phrase` read by the device voice (speechSynthesis), type what you heard |
 | Speaking | English | a lesson `phrase`, checked with SpeechRecognition where the browser has it; the step is left out otherwise and can always be skipped without spending energy |
 | Order steps | all | unit reviews' `order` lists (existing) |
+| Letter tracing | children's alphabet | `trace` questions in the lessons: the letter's stroke data (`lib/strokes.ts`), checked by `lib/trace.ts`; never costs energy |
 
 Not added: predict-the-output, find-the-error, complete-the-code, arrange-code-blocks and coding
 problems as separate exercise types. They need new, carefully checked programming content in both

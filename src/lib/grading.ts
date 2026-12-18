@@ -40,6 +40,8 @@ export function typoAllowance(answer: string): number {
 export function grade(q: Question, value: string): Grade {
   if (q.type === "mcq") return { correct: Number(value) === q.answer, almost: false };
   if (q.type === "tf") return { correct: String(q.answer) === value, almost: false };
+  // A traced letter is checked stroke by stroke while it is drawn (lib/trace); the step reports "done" when it is.
+  if (q.type === "trace") return { correct: value === "done", almost: false };
   if (q.sentence) {
     // A whole typed sentence: case and punctuation do not matter, and a slip of a few letters is accepted.
     const v = plainSentence(value);

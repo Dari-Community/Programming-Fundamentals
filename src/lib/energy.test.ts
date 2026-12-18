@@ -50,6 +50,11 @@ describe("energy rules", () => {
     expect(answerCost(false, { pairMatch: true })).toBe(1);
   });
 
+  it("never charges for tracing a letter (children's alphabet), right or wrong", () => {
+    expect(answerCost(true, { tracing: true })).toBe(0);
+    expect(answerCost(false, { tracing: true })).toBe(0);
+  });
+
   it("combo of 5 in a row gives +1, even above full, up to 35", () => {
     expect(ENERGY_BONUS_CAP).toBe(35);
     expect(winsEnergy(5, 10)).toBe(true);

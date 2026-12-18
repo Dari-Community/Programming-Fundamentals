@@ -29,6 +29,8 @@ import { ArrangeStep } from "../exercises/Arrange";
 import { ListenStep } from "../exercises/Listen";
 import { SpeakStep } from "../exercises/Speak";
 import { FlashStep } from "../exercises/Flash";
+import { TraceStep } from "../exercises/Trace";
+import { MeetLetter } from "../exercises/Meet";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
 import { useBack } from "../lib/back";
 import type { Course } from "../content";
@@ -45,7 +47,9 @@ function buildSteps(course: Course, it: PathItem, lang: Lang, mistakes: readonly
   }
   if (it.kind === "exam") return examQuestions(course, it).map(({ q, id }) => ({ kind: "question", q, id, exam: true }));
   const lesson = course.lessons[it.id];
-  const steps: Step[] = [{ kind: "intro", lesson }];
+  // A children's letter lesson opens straight on meeting its letter (the big letter, read aloud with its picture).
+  const meets = lesson.sections.some((s) => !!s.letter);
+  const steps: Step[] = meets ? [] : [{ kind: "intro", lesson }];
   if (lesson.concept.length) steps.push({ kind: "concept", lesson });
   lesson.sections.forEach((section) => steps.push({ kind: "section", section }));
   if (it.kind === "lesson" && it.index === 0 && course.id === "code") { const html = Interactive.diagram(it.chapter, lang); if (html) steps.push({ kind: "tryit", html, chapter: it.chapter }); }
@@ -126,7 +130,9 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     const isQuestion = step?.kind === "question";
     const r = recordAnswer(stats.current, ok, { question: isQuestion && !practice, exam: (isQuestion && step.exam) || practice });
     stats.current = r.stats;
-    const cost = free ? 0 : answerCost(ok, { pairMatch: step?.kind === "match" || step?.kind === "pairs" });
+    // Tracing never costs energy: a child's miss only replays the demo (see exercises/Trace).
+    const tracing = isQuestion && step.q.type === "trace";
+    const cost = free ? 0 : answerCost(ok, { pairMatch: step?.kind === "match" || step?.kind === "pairs", tracing });
     const left = cost ? store.spendEnergy(cost) : energyOf(useStore.getState());
     if (ok) {
       const before = combo.current.bonus;
@@ -155,7 +161,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       if (noticesBreak(b)) setTimeout(() => sfx.comboBreak(), 260);
       if (isQuestion) {
         const q = step.q;
-        const ans = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.answer[0];
+        const ans = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.type === "fill" ? q.answer[0] : q.letter;
         wrongs.current.push(`${q.prompt} → ${ans}`);
       }
     }
@@ -285,6 +291,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         ))}</div></>, cont);
     case "section": {
       const s = step.section;
+      if (s.letter) return <MeetLetter key={pos} section={s} frame={frame} guide={guide} footer={cont} />;
       return frame(<><h1 className="step-title">{s.title}</h1>
         <Speech image={guide.image}>{s.text}</Speech>
         {(s.steps?.length || s.phrases?.length) ? (
@@ -296,7 +303,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
           </div>) : null}</>, cont);
     }
     case "tryit": return frame(<><p className="kicker">{t.tryIt}</p><TryIt html={step.html} chapter={step.chapter} lang={lang} /></>, cont);
-    case "question": return <QuestionStep key={`${pos}-${round}`} step={step} {...common} />;
+    case "question": if (step.q.type === "trace") return <TraceStep key={`${pos}-${round}`} step={step} {...common} />;
+      return <QuestionStep key={`${pos}-${round}`} step={step} {...common} />;
     case "match": return <PairsStep key={`${pos}-${round}`} {...common} kicker={step.data.title} title={t.matchTitle} pairs={step.data.pairs} done={step.data.intro} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "pairs": return <PairsStep key={`${pos}-${round}`} {...common} title={t.pairsTitle} kicker={t.newWords} pairs={step.pairs} ltrLeft={speech} energy={energy} outOfEnergy={outOfEnergy} />;
     case "order": return <ArrangeStep key={`${pos}-${round}`} {...common} kicker={t.orderTitle} source={step.data.orderTitle} hint={t.orderHint} tiles={step.data.order} need={step.data.order.length}

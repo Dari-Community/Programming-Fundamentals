@@ -20,7 +20,17 @@ export const McqSchema = z.object({ type: z.literal("mcq"), ...feedback, options
   .refine((q) => q.answer < q.options.length, { message: "answer must point at one of the options" });
 export const TfSchema = z.object({ type: z.literal("tf"), ...feedback, answer: z.boolean() });
 export const FillSchema = z.object({ type: z.literal("fill"), ...feedback, answer: z.array(text).min(1) });
-export const QuestionSchema = z.union([McqSchema, TfSchema, FillSchema]);
+/**
+ * Letter tracing (children's alphabet): the child draws `letter` with a finger, stroke by stroke (lib/strokes).
+ * Help goes down with `level`: 1 full help (grey letter, numbered start, arrows, dotted guide, a demo to replay),
+ * 2 some help (faint outline and the start dot), 3 no help (an empty box with its handwriting lines).
+ * `speak` is read aloud (the letter's name); `emoji` is the letter's picture word, shown as a hint.
+ */
+export const TraceSchema = z.object({
+  type: z.literal("trace"), ...feedback,
+  letter: z.string().regex(/^[A-Za-z]$/), level: z.union([z.literal(1), z.literal(2), z.literal(3)]), emoji: text.optional(),
+});
+export const QuestionSchema = z.union([McqSchema, TfSchema, FillSchema, TraceSchema]);
 
 export const DemoSchema = z.object({
   type: z.enum(["variable", "types", "calculator", "sequence"]),
@@ -31,6 +41,8 @@ export const SectionSchema = z.object({
   title: text, text: text, exampleTitle: text.optional(),
   steps: z.array(text).optional(),
   phrases: z.array(z.object({ text: text, meaning: text })).optional(),
+  /** Meet a letter (children's alphabet): the big and small letter, read aloud with one picture word. */
+  letter: z.object({ upper: z.string().regex(/^[A-Z]$/), lower: z.string().regex(/^[a-z]$/), word: text, emoji: text }).optional(),
 });
 
 export const LessonSchema = z.object({
@@ -96,6 +108,7 @@ export const CharactersSchema = z.object({
 });
 
 export type Question = z.infer<typeof QuestionSchema>;
+export type TraceQuestion = z.infer<typeof TraceSchema>;
 export type Lesson = z.infer<typeof LessonSchema>;
 export type UnitFile = z.infer<typeof UnitFileSchema>;
 export type CourseMeta = z.infer<typeof CourseSchema>;

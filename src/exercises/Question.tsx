@@ -1,10 +1,13 @@
 // Multiple choice, true/false and typed answers (the existing question types of every course).
 import { useEffect, useState, type ReactNode } from "react";
-import { Icon, Speech, useT, mascotImg } from "../components/ui";
+import { Icon, Speech, useT, mascotImg, sayCard } from "../components/ui";
 import { fd } from "../lib/text";
 import { grade } from "../lib/grading";
 import { say } from "../lib/speech";
 import { Feedback, useEnter, type Step, type StepProps } from "./common";
+
+/** One English letter, or one picture (an emoji). */
+export const BIG_CHOICE = /^(?:[A-Za-z]|\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D]*)$/u;
 
 export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: StepProps & { step: Extract<Step, { kind: "question" }> }) {
   const t = useT();
@@ -25,11 +28,13 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
     window.addEventListener("keydown", h); return () => window.removeEventListener("keydown", h);
   }, [q, ok]);
   const heading = q.passage ? t.readTitle : q.type === "tf" ? t.trueOrFalse : q.type === "fill" ? t.fillBlank : t.chooseAnswer;
-  const answerText = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.answer[0];
+  const answerText = q.type === "mcq" ? q.options[q.answer] : q.type === "tf" ? (q.answer ? t.true : t.false) : q.type === "fill" ? q.answer[0] : q.letter;
   const cls = (v: string) => `choice ${value === v ? "selected" : ""} ${ok !== null && value === v ? (ok ? "right" : "wrong") : ""} ${ok === false && isAnswer(v) ? "reveal" : ""}`;
   const isAnswer = (v: string) => (q.type === "mcq" ? v === String(q.answer) : q.type === "tf" ? v === String(q.answer) : false);
+  // Choices that are one letter or one picture (the children's alphabet) are shown as big tiles.
+  const big = q.type === "mcq" && q.options.every((o) => BIG_CHOICE.test(o.trim()));
   let control: ReactNode;
-  if (q.type === "mcq") control = <div className="choices">{q.options.map((o, i) => <button key={i} className={cls(String(i))} style={{ "--d": `${i * 45}ms` } as React.CSSProperties} aria-pressed={value === String(i)} disabled={ok !== null} onClick={() => setValue(String(i))}><span className="key">{fd(i + 1)}</span><span dir="auto">{o}</span></button>)}</div>;
+  if (q.type === "mcq") control = <div className={`choices${big ? " big" : ""}`}>{q.options.map((o, i) => <button key={i} className={cls(String(i))} style={{ "--d": `${i * 45}ms` } as React.CSSProperties} aria-pressed={value === String(i)} disabled={ok !== null} onClick={() => setValue(String(i))}><span className="key">{fd(i + 1)}</span><span dir="auto">{o}</span></button>)}</div>;
   else if (q.type === "tf") control = <div className="choices tf">
     <button className={cls("true")} aria-pressed={value === "true"} disabled={ok !== null} onClick={() => setValue("true")}><span className="tf-ic ok"><Icon name="check" /></span>{t.true}</button>
     <button className={cls("false")} aria-pressed={value === "false"} disabled={ok !== null} onClick={() => setValue("false")}><span className="tf-ic no"><Icon name="close" /></span>{t.false}</button></div>;
@@ -40,7 +45,7 @@ export function QuestionStep({ step, frame, guide, onAnswer, onNext, broke }: St
       <Speech image={step.exam ? mascotImg("wave") : guide.image} say={q.speak}>
         {q.intro && <small dir="auto">{q.intro}</small>}<strong className="q">{q.prompt}</strong>
       </Speech>
-      {q.quote && <p className="q-quote" dir="auto" data-testid="quote">{q.quote}</p>}
+      {q.quote && <p className={`q-quote${big ? " big" : ""}${big && q.speak ? " say-card" : ""}`} dir="auto" data-testid="quote" {...(big && q.speak ? sayCard(q.speak, t.tapToListen) : {})}>{q.quote}</p>}
       {control}</>,
     ok === null ? <button className="btn primary wide big-cta" disabled={value === null || (q.type === "fill" && !value.trim())} onClick={check}>{t.check}</button>
       : <Feedback ok={ok} message={ok ? q.success : answerText} hint={ok ? undefined : q.retry} almost={almost ? answerText : undefined} broke={broke} onNext={onNext} />,
