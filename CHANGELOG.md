@@ -6,6 +6,58 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-19
+
+**به دری:**
+- **الفبای انگلیسی برای کودکان، این بار خیلی ساده‌تر، برای کودکان زیر ۶ سال.** هر درس فقط یک حرف دارد (۲۶ درس)،
+  در شش بخش کوچک (A تا D، E تا H، I تا L، M تا P، Q تا U، V تا Z) و یک بخش آخر برای همهٔ الفبا. هر درس با دیدن
+  حرف بزرگ و کوچک و یک تصویر شروع می‌شود (مثل A — apple 🍎) و نام حرف و کلمه بلند خوانده می‌شود. بعد فقط
+  بازی‌های ساده: بشنو و حرف را بزن (دو گزینه)، تصویرِ حرف را بزن، حرف کوچکش را بزن. دیگر هیچ تمرینی خواندن کلمه،
+  نوشتن با کیبورد، درست و نادرست یا معنی دری و پشتو نمی‌خواهد. حرف‌هایی که شبیه هم‌اند (مثل b و d) تا بخش آخر کنار
+  هم نمی‌آیند.
+- **تمرین تازه: نوشتن حرف با انگشت.** کودک حرف را روی صفحه با انگشت می‌کشد: اول با کمک زیاد (حرف خاکستری، نقطهٔ
+  شروع با شماره، تیرهای جهت، خط‌چین و نمایشی که می‌شود دوباره دید)، بعد با کمک کم (سایهٔ کم‌رنگ و نقطهٔ شروع) و
+  در آخر بدون کمک. هر حرف بزرگ و کوچک دست‌کم سه بار نوشته می‌شود. اشتباه در نوشتن هیچ انرژی‌ای کم نمی‌کند؛ فقط
+  نمایش دوباره پخش می‌شود.
+
+### Changed
+- **English alphabet for children, rebuilt for children under 6.** One letter per lesson (26 letter lessons) in six
+  small units (A–D, E–H, I–L, M–P, Q–U, V–Z), each closed by a short play lesson that writes the unit's big letters
+  without help, then a final unit over the whole alphabet (small letters written without help, a few easy taps):
+  7 units, 38 lessons.
+  - Every letter lesson opens on meeting the letter: the big and small letter with ONE picture word (A — apple 🍎),
+    read aloud (tap the card to hear it again). Then about seven short steps: tap the letter you hear (2 choices,
+    3 from unit 4), trace the big letter with full help, tap the letter's picture (2 pictures), trace it with some
+    help, tap its small letter (2 choices), trace the small letter with full and then some help.
+  - Removed everything a small child cannot do: matching English words with Dari or Pashto meanings, typing, true or
+    false sentences, reading words, letter sounds written in Dari or Pashto. Instructions are a few words with an
+    icon, and every question has something to hear.
+  - Letters that look alike (b d p q, m n w, E F, …) or whose names rhyme (bee, dee, …) are never offered together
+    until the final unit. Big letters always come before small ones. Choices that are one letter or one picture are
+    shown as big tiles.
+  - Reviews and exams are short and gentle: letters matched to their pictures, four neighbouring letters in order,
+    and five or six two-choice taps.
+  - The course stays at letter level on the difficulty curve (Pre-A1, tier 0, nothing generated).
+
+### Added
+- **Letter tracing**, a new exercise type (`"type": "trace"`): the child draws the letter with a finger (touch, pen or
+  mouse, the page does not scroll while drawing), stroke by stroke. Three help levels: 1 full help (grey letter,
+  numbered start dot, direction arrows, a dotted guide for the current stroke and an animated demo to replay),
+  2 some help (faint outline and the start dot), 3 no help (an empty box with its handwriting lines). Each letter is
+  traced at least three times, going down the levels across its lesson, its unit's play lesson and the final unit.
+  - Stroke data for all 26 big and 26 small letters in a kid-friendly order (`src/lib/strokes.ts`), and a forgiving
+    checker (`src/lib/trace.ts`): checkpoints along each stroke must be passed in order and in the right direction,
+    with a wider tolerance at level 1; without help, the next stroke also counts.
+  - A miss never costs energy and is never a wrong answer: the stroke is cleared and the demo plays again (after two
+    misses the start dot and guide come back). Success uses the usual feedback, sound and combo. Respects reduced
+    motion. New text in Dari and Pashto.
+  - Tests for the stroke data, the checker (accepts a wobbly correct trace, rejects backwards strokes, other letters
+    and scribbles), the tracing step on screen, and the course (levels go down for every letter, final unit without
+    help, no look-alike letters together).
+- Version 0.14.0 (Android versionCode 1400 follows package.json).
+
+[0.14.0]: https://github.com/Laal-Community/barfi/compare/v0.13.0...v0.14.0
+
 ## [0.13.0] - 2026-12-18
 
 **به دری:**
