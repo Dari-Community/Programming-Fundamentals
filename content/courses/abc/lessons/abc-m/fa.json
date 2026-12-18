@@ -1,0 +1,92 @@
+{
+  "title": "حرف M",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "M 🌙",
+  "concept": [],
+  "sections": [
+    {
+      "title": "M m",
+      "text": "این M است. M مثلِ moon 🌙",
+      "letter": {
+        "upper": "M",
+        "lower": "m",
+        "word": "moon",
+        "emoji": "🌙"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "M",
+      "options": [
+        "M",
+        "K",
+        "I"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف M را بنویس ✍️",
+      "letter": "M",
+      "level": 1,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ M را بزن 👆",
+      "quote": "M",
+      "speak": "M",
+      "options": [
+        "🌙",
+        "🦁"
+      ],
+      "answer": 0,
+      "success": "🌙 moon",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف M را بنویس ✍️",
+      "letter": "M",
+      "level": 2,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "M",
+      "speak": "M",
+      "options": [
+        "l",
+        "m"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف m را بنویس ✍️",
+      "letter": "m",
+      "level": 1,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف m را بنویس ✍️",
+      "letter": "m",
+      "level": 2,
+      "speak": "M",
+      "emoji": "🌙"
+    }
+  ]
+}

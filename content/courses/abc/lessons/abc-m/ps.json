@@ -1,0 +1,92 @@
+{
+  "title": "M توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "M 🌙",
+  "concept": [],
+  "sections": [
+    {
+      "title": "M m",
+      "text": "دا M دی. M لکه moon 🌙",
+      "letter": {
+        "upper": "M",
+        "lower": "m",
+        "word": "moon",
+        "emoji": "🌙"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "M",
+      "options": [
+        "M",
+        "K",
+        "I"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "M توری ولیکه ✍️",
+      "letter": "M",
+      "level": 1,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د M انځور ټک کړه 👆",
+      "quote": "M",
+      "speak": "M",
+      "options": [
+        "🌙",
+        "🦁"
+      ],
+      "answer": 0,
+      "success": "🌙 moon",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "M توری ولیکه ✍️",
+      "letter": "M",
+      "level": 2,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "M",
+      "speak": "M",
+      "options": [
+        "l",
+        "m"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "m توری ولیکه ✍️",
+      "letter": "m",
+      "level": 1,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "trace",
+      "prompt": "m توری ولیکه ✍️",
+      "letter": "m",
+      "level": 2,
+      "speak": "M",
+      "emoji": "🌙"
+    }
+  ]
+}

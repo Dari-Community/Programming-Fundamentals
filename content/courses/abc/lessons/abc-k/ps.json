@@ -1,0 +1,91 @@
+{
+  "title": "K توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "K 🔑",
+  "concept": [],
+  "sections": [
+    {
+      "title": "K k",
+      "text": "دا K دی. K لکه key 🔑",
+      "letter": {
+        "upper": "K",
+        "lower": "k",
+        "word": "key",
+        "emoji": "🔑"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "K",
+      "options": [
+        "I",
+        "K"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "K توری ولیکه ✍️",
+      "letter": "K",
+      "level": 1,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د K انځور ټک کړه 👆",
+      "quote": "K",
+      "speak": "K",
+      "options": [
+        "🧃",
+        "🔑"
+      ],
+      "answer": 1,
+      "success": "🔑 key",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "K توری ولیکه ✍️",
+      "letter": "K",
+      "level": 2,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "K",
+      "speak": "K",
+      "options": [
+        "j",
+        "k"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "k توری ولیکه ✍️",
+      "letter": "k",
+      "level": 1,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "trace",
+      "prompt": "k توری ولیکه ✍️",
+      "letter": "k",
+      "level": 2,
+      "speak": "K",
+      "emoji": "🔑"
+    }
+  ]
+}

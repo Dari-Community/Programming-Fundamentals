@@ -1,0 +1,92 @@
+{
+  "title": "حرف V",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "V 🎻",
+  "concept": [],
+  "sections": [
+    {
+      "title": "V v",
+      "text": "این V است. V مثلِ violin 🎻",
+      "letter": {
+        "upper": "V",
+        "lower": "v",
+        "word": "violin",
+        "emoji": "🎻"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "V",
+      "options": [
+        "V",
+        "S",
+        "R"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف V را بنویس ✍️",
+      "letter": "V",
+      "level": 1,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ V را بزن 👆",
+      "quote": "V",
+      "speak": "V",
+      "options": [
+        "🌳",
+        "🎻"
+      ],
+      "answer": 1,
+      "success": "🎻 violin",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف V را بنویس ✍️",
+      "letter": "V",
+      "level": 2,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "V",
+      "speak": "V",
+      "options": [
+        "u",
+        "v"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف v را بنویس ✍️",
+      "letter": "v",
+      "level": 1,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف v را بنویس ✍️",
+      "letter": "v",
+      "level": 2,
+      "speak": "V",
+      "emoji": "🎻"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "بازی: A تا D",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "A",
+      "options": [
+        "D",
+        "A"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "A",
+      "level": 3,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "A→B→?",
+      "speak": "A, B",
+      "options": [
+        "I",
+        "C"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "B",
+      "level": 3,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ C را بزن 👆",
+      "quote": "C",
+      "speak": "C",
+      "options": [
+        "⚽",
+        "🐱"
+      ],
+      "answer": 1,
+      "success": "🐱 cat",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "C",
+      "level": 3,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "d",
+      "speak": "D",
+      "options": [
+        "A",
+        "D"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "D",
+      "level": 3,
+      "speak": "D",
+      "emoji": "🐶"
+    }
+  ]
+}

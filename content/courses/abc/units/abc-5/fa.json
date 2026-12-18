@@ -1,164 +1,104 @@
 {
   "review": {
-    "title": "مرور: U تا Z",
-    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "title": "مرور: Q تا U",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
     "pairs": [
+      [
+        "Q",
+        "👸"
+      ],
+      [
+        "R",
+        "🐰"
+      ],
+      [
+        "S",
+        "☀️"
+      ],
+      [
+        "T",
+        "🌳"
+      ],
       [
         "U",
         "☂️"
-      ],
-      [
-        "V",
-        "🏺"
-      ],
-      [
-        "W",
-        "💧"
-      ],
-      [
-        "X",
-        "🦊"
-      ],
-      [
-        "Y",
-        "🪀"
-      ],
-      [
-        "Z",
-        "🦓"
       ]
     ],
-    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: U تا Z",
+    "orderTitle": "به ترتیب بچین: Q … T",
     "order": [
-      "U",
-      "V",
-      "W",
-      "X",
-      "Y",
-      "Z"
+      "Q",
+      "R",
+      "S",
+      "T"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کدام یک با «U» شروع می‌شود؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "Q",
       "options": [
-        "👨 uncle",
-        "🏺 vase",
-        "🎻 violin"
+        "Q",
+        "T"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کدام یک با «V» شروع می‌شود؟",
-      "options": [
-        "☂️ umbrella",
-        "🥦 vegetables",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «W» شروع می‌شود؟",
-      "options": [
-        "🪟 window",
-        "☂️ umbrella",
-        "⬆️ up"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "در کدام یک حرف «x» هست؟",
-      "options": [
-        "☂️ umbrella",
-        "📦 box",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «Y» شروع می‌شود؟",
-      "options": [
-        "🥣 yogurt",
-        "☂️ umbrella",
-        "⬆️ up"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «Z» شروع می‌شود؟",
-      "options": [
-        "☂️ umbrella",
-        "0️⃣ zero",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«V» بزرگ است. کوچکش کدام است؟",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "R",
+      "speak": "R",
       "options": [
         "u",
-        "w",
-        "v"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«y» کوچک است. بزرگش کدام است؟",
-      "options": [
-        "V",
-        "Y",
-        "X"
+        "r"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Z» چه صدایی می‌دهد؟",
+      "prompt": "تصویرِ S را بزن 👆",
+      "quote": "S",
+      "speak": "S",
       "options": [
-        "س",
-        "ج",
-        "ز"
+        "☀️",
+        "☂️"
       ],
-      "answer": 2
+      "answer": 0,
+      "success": "☀️ sun"
     },
     {
       "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "speak": "W",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "t",
+      "speak": "T",
       "options": [
-        "V",
-        "X",
-        "W"
+        "U",
+        "T"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "بعد از «U» کدام حرف می‌آید؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "U",
       "options": [
-        "V",
         "T",
-        "W"
+        "U"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "پیش از «Z» کدام حرف می‌آید؟",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "Q→R→?",
+      "speak": "Q, R",
       "options": [
-        "X",
-        "W",
-        "Y"
+        "U",
+        "S"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

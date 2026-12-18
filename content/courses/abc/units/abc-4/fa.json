@@ -1,149 +1,89 @@
 {
   "review": {
-    "title": "مرور: P تا T",
-    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "title": "مرور: M تا P",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
     "pairs": [
+      [
+        "M",
+        "🌙"
+      ],
+      [
+        "N",
+        "👃"
+      ],
+      [
+        "O",
+        "🐙"
+      ],
       [
         "P",
         "✏️"
-      ],
-      [
-        "Q",
-        "👸"
-      ],
-      [
-        "R",
-        "🐰"
-      ],
-      [
-        "S",
-        "☀️"
-      ],
-      [
-        "T",
-        "🌳"
       ]
     ],
-    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: P تا T",
+    "orderTitle": "به ترتیب بچین: M … P",
     "order": [
-      "P",
-      "Q",
-      "R",
-      "S",
-      "T"
+      "M",
+      "N",
+      "O",
+      "P"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کدام یک با «P» شروع می‌شود؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "M",
       "options": [
-        "👸 queen",
-        "❓ question",
-        "🍐 pear"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «Q» شروع می‌شود؟",
-      "options": [
-        "✏️ pencil",
-        "🤫 quiet",
-        "🦜 parrot"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «R» شروع می‌شود؟",
-      "options": [
-        "🤖 robot",
-        "✏️ pencil",
-        "🦜 parrot"
+        "M",
+        "P"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کدام یک با «S» شروع می‌شود؟",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "N",
+      "speak": "N",
       "options": [
-        "🐍 snake",
-        "✏️ pencil",
-        "🦜 parrot"
+        "n",
+        "p"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کدام یک با «T» شروع می‌شود؟",
+      "prompt": "تصویرِ O را بزن 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
-        "✏️ pencil",
-        "🚂 train",
-        "🦜 parrot"
+        "✏️",
+        "🐙"
       ],
-      "answer": 1
+      "answer": 1,
+      "success": "🐙 octopus"
     },
     {
       "type": "mcq",
-      "prompt": "«Q» بزرگ است. کوچکش کدام است؟",
-      "options": [
-        "p",
-        "q",
-        "g"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«s» کوچک است. بزرگش کدام است؟",
-      "options": [
-        "Z",
-        "S",
-        "C"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«T» چه صدایی می‌دهد؟",
-      "options": [
-        "د",
-        "س",
-        "ت"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "speak": "R",
-      "options": [
-        "P",
-        "Q",
-        "R"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "بعد از «P» کدام حرف می‌آید؟",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "p",
+      "speak": "P",
       "options": [
         "O",
-        "R",
-        "Q"
+        "P"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "پیش از «T» کدام حرف می‌آید؟",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "M→N→?",
+      "speak": "M, N",
       "options": [
-        "U",
-        "R",
-        "S"
+        "P",
+        "O"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

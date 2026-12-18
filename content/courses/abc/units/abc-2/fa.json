@@ -1,135 +1,74 @@
 {
   "review": {
-    "title": "مرور: F تا J",
-    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "title": "مرور: E تا H",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
     "pairs": [
+      [
+        "E",
+        "🥚"
+      ],
       [
         "F",
         "🐟"
       ],
       [
         "G",
-        "🐐"
+        "🍇"
       ],
       [
         "H",
-        "👒"
-      ],
-      [
-        "I",
-        "🐛"
-      ],
-      [
-        "J",
-        "🧥"
+        "🏠"
       ]
     ],
-    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: F تا J",
+    "orderTitle": "به ترتیب بچین: E … H",
     "order": [
+      "E",
       "F",
       "G",
-      "H",
-      "I",
-      "J"
+      "H"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کدام یک با «F» شروع می‌شود؟",
-      "options": [
-        "🐐 goat",
-        "🍇 grapes",
-        "🌸 flower"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «G» شروع می‌شود؟",
-      "options": [
-        "🐟 fish",
-        "🐸 frog",
-        "🎁 gift"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «H» شروع می‌شود؟",
-      "options": [
-        "🐟 fish",
-        "🏠 house",
-        "🐸 frog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «I» شروع می‌شود؟",
-      "options": [
-        "🍦 ice cream",
-        "🐟 fish",
-        "🐸 frog"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «J» شروع می‌شود؟",
-      "options": [
-        "🐟 fish",
-        "🚙 jeep",
-        "🐸 frog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«G» بزرگ است. کوچکش کدام است؟",
-      "options": [
-        "q",
-        "g",
-        "j"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«i» کوچک است. بزرگش کدام است؟",
-      "options": [
-        "L",
-        "J",
-        "I"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«J» چه صدایی می‌دهد؟",
-      "options": [
-        "ج",
-        "ز",
-        "گ"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "speak": "H",
-      "options": [
-        "F",
-        "G",
-        "H"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "بعد از «F» کدام حرف می‌آید؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "E",
       "options": [
         "E",
+        "H"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "h",
+        "f"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ G را بزن 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "🍇",
+        "🏠"
+      ],
+      "answer": 0,
+      "success": "🍇 grapes"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "h",
+      "speak": "H",
+      "options": [
         "G",
         "H"
       ],
@@ -137,13 +76,14 @@
     },
     {
       "type": "mcq",
-      "prompt": "پیش از «J» کدام حرف می‌آید؟",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "E→F→?",
+      "speak": "E, F",
       "options": [
-        "K",
         "H",
-        "I"
+        "G"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

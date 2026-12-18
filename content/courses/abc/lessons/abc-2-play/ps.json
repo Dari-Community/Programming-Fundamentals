@@ -1,0 +1,93 @@
+{
+  "title": "لوبه: له E تر H",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "راځه لوبه وکړو! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "E",
+      "options": [
+        "H",
+        "E"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "E",
+      "level": 3,
+      "speak": "E",
+      "emoji": "🥚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "E→F→?",
+      "speak": "E, F",
+      "options": [
+        "H",
+        "G"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "F",
+      "level": 3,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د G انځور ټک کړه 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "🏠",
+        "🍇"
+      ],
+      "answer": 1,
+      "success": "🍇 grapes",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "G",
+      "level": 3,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "h",
+      "speak": "H",
+      "options": [
+        "G",
+        "H"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "H",
+      "level": 3,
+      "speak": "H",
+      "emoji": "🏠"
+    }
+  ]
+}

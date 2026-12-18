@@ -1,0 +1,92 @@
+{
+  "title": "حرف R",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "R 🐰",
+  "concept": [],
+  "sections": [
+    {
+      "title": "R r",
+      "text": "این R است. R مثلِ rabbit 🐰",
+      "letter": {
+        "upper": "R",
+        "lower": "r",
+        "word": "rabbit",
+        "emoji": "🐰"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "R",
+      "options": [
+        "R",
+        "Q",
+        "N"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف R را بنویس ✍️",
+      "letter": "R",
+      "level": 1,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ R را بزن 👆",
+      "quote": "R",
+      "speak": "R",
+      "options": [
+        "👸",
+        "🐰"
+      ],
+      "answer": 1,
+      "success": "🐰 rabbit",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف R را بنویس ✍️",
+      "letter": "R",
+      "level": 2,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "R",
+      "speak": "R",
+      "options": [
+        "r",
+        "q"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف r را بنویس ✍️",
+      "letter": "r",
+      "level": 1,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف r را بنویس ✍️",
+      "letter": "r",
+      "level": 2,
+      "speak": "R",
+      "emoji": "🐰"
+    }
+  ]
+}

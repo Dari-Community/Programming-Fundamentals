@@ -1,0 +1,92 @@
+{
+  "title": "X توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "X 🦊",
+  "concept": [],
+  "sections": [
+    {
+      "title": "X x",
+      "text": "دا X دی. X لکه fox 🦊",
+      "letter": {
+        "upper": "X",
+        "lower": "x",
+        "word": "fox",
+        "emoji": "🦊"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "X",
+      "options": [
+        "W",
+        "X",
+        "V"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "X توری ولیکه ✍️",
+      "letter": "X",
+      "level": 1,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د X انځور ټک کړه 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "⌚",
+        "🦊"
+      ],
+      "answer": 1,
+      "success": "🦊 fox",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "X توری ولیکه ✍️",
+      "letter": "X",
+      "level": 2,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "w",
+        "x"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "x توری ولیکه ✍️",
+      "letter": "x",
+      "level": 1,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "trace",
+      "prompt": "x توری ولیکه ✍️",
+      "letter": "x",
+      "level": 2,
+      "speak": "X",
+      "emoji": "🦊"
+    }
+  ]
+}

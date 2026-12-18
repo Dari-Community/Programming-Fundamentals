@@ -1,0 +1,92 @@
+{
+  "title": "حرف P",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "P ✏️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "P p",
+      "text": "این P است. P مثلِ pencil ✏️",
+      "letter": {
+        "upper": "P",
+        "lower": "p",
+        "word": "pencil",
+        "emoji": "✏️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "P",
+      "options": [
+        "O",
+        "N",
+        "P"
+      ],
+      "answer": 2,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف P را بنویس ✍️",
+      "letter": "P",
+      "level": 1,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ P را بزن 👆",
+      "quote": "P",
+      "speak": "P",
+      "options": [
+        "✏️",
+        "🐙"
+      ],
+      "answer": 0,
+      "success": "✏️ pencil",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف P را بنویس ✍️",
+      "letter": "P",
+      "level": 2,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "P",
+      "speak": "P",
+      "options": [
+        "p",
+        "o"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف p را بنویس ✍️",
+      "letter": "p",
+      "level": 1,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف p را بنویس ✍️",
+      "letter": "p",
+      "level": 2,
+      "speak": "P",
+      "emoji": "✏️"
+    }
+  ]
+}

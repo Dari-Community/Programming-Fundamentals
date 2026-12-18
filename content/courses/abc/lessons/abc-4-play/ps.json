@@ -1,0 +1,94 @@
+{
+  "title": "لوبه: له M تر P",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "راځه لوبه وکړو! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "M",
+      "options": [
+        "P",
+        "M",
+        "O"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "M",
+      "level": 3,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "M→N→?",
+      "speak": "M, N",
+      "options": [
+        "P",
+        "O"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "N",
+      "level": 3,
+      "speak": "N",
+      "emoji": "👃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د O انځور ټک کړه 👆",
+      "quote": "O",
+      "speak": "O",
+      "options": [
+        "✏️",
+        "🐙"
+      ],
+      "answer": 1,
+      "success": "🐙 octopus",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "O",
+      "level": 3,
+      "speak": "O",
+      "emoji": "🐙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "p",
+      "speak": "P",
+      "options": [
+        "O",
+        "P"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "P",
+      "level": 3,
+      "speak": "P",
+      "emoji": "✏️"
+    }
+  ]
+}

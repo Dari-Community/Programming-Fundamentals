@@ -1,0 +1,91 @@
+{
+  "title": "حرف H",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "H 🏠",
+  "concept": [],
+  "sections": [
+    {
+      "title": "H h",
+      "text": "این H است. H مثلِ house 🏠",
+      "letter": {
+        "upper": "H",
+        "lower": "h",
+        "word": "house",
+        "emoji": "🏠"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "H",
+      "options": [
+        "G",
+        "H"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف H را بنویس ✍️",
+      "letter": "H",
+      "level": 1,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ H را بزن 👆",
+      "quote": "H",
+      "speak": "H",
+      "options": [
+        "🏠",
+        "🍇"
+      ],
+      "answer": 0,
+      "success": "🏠 house",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف H را بنویس ✍️",
+      "letter": "H",
+      "level": 2,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "H",
+      "speak": "H",
+      "options": [
+        "g",
+        "h"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف h را بنویس ✍️",
+      "letter": "h",
+      "level": 1,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف h را بنویس ✍️",
+      "letter": "h",
+      "level": 2,
+      "speak": "H",
+      "emoji": "🏠"
+    }
+  ]
+}

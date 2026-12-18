@@ -1,0 +1,92 @@
+{
+  "title": "حرف N",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "N 👃",
+  "concept": [],
+  "sections": [
+    {
+      "title": "N n",
+      "text": "این N است. N مثلِ nose 👃",
+      "letter": {
+        "upper": "N",
+        "lower": "n",
+        "word": "nose",
+        "emoji": "👃"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "N",
+      "options": [
+        "N",
+        "K",
+        "I"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف N را بنویس ✍️",
+      "letter": "N",
+      "level": 1,
+      "speak": "N",
+      "emoji": "👃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ N را بزن 👆",
+      "quote": "N",
+      "speak": "N",
+      "options": [
+        "👃",
+        "🦁"
+      ],
+      "answer": 0,
+      "success": "👃 nose",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف N را بنویس ✍️",
+      "letter": "N",
+      "level": 2,
+      "speak": "N",
+      "emoji": "👃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "N",
+      "speak": "N",
+      "options": [
+        "l",
+        "n"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف n را بنویس ✍️",
+      "letter": "n",
+      "level": 1,
+      "speak": "N",
+      "emoji": "👃"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف n را بنویس ✍️",
+      "letter": "n",
+      "level": 2,
+      "speak": "N",
+      "emoji": "👃"
+    }
+  ]
+}

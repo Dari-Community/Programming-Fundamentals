@@ -1,0 +1,91 @@
+{
+  "title": "G توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "G 🍇",
+  "concept": [],
+  "sections": [
+    {
+      "title": "G g",
+      "text": "دا G دی. G لکه grapes 🍇",
+      "letter": {
+        "upper": "G",
+        "lower": "g",
+        "word": "grapes",
+        "emoji": "🍇"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "G",
+      "options": [
+        "F",
+        "G"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "G توری ولیکه ✍️",
+      "letter": "G",
+      "level": 1,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د G انځور ټک کړه 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "🐟",
+        "🍇"
+      ],
+      "answer": 1,
+      "success": "🍇 grapes",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "G توری ولیکه ✍️",
+      "letter": "G",
+      "level": 2,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "f",
+        "g"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "g توری ولیکه ✍️",
+      "letter": "g",
+      "level": 1,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "trace",
+      "prompt": "g توری ولیکه ✍️",
+      "letter": "g",
+      "level": 2,
+      "speak": "G",
+      "emoji": "🍇"
+    }
+  ]
+}

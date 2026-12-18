@@ -1,135 +1,74 @@
 {
   "review": {
-    "title": "بیاکتنه: له F تر J",
-    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "title": "بیاکتنه: له E تر H",
+    "intro": "هر توری له خپل انځور سره وتړه 🔗",
     "pairs": [
+      [
+        "E",
+        "🥚"
+      ],
       [
         "F",
         "🐟"
       ],
       [
         "G",
-        "🐐"
+        "🍇"
       ],
       [
         "H",
-        "👒"
-      ],
-      [
-        "I",
-        "🐛"
-      ],
-      [
-        "J",
-        "🧥"
+        "🏠"
       ]
     ],
-    "orderTitle": "توري د الفبا په ترتیب کېږده: له F تر J",
+    "orderTitle": "په ترتیب یې کېږده: E … H",
     "order": [
+      "E",
       "F",
       "G",
-      "H",
-      "I",
-      "J"
+      "H"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کوم یو په «F» پیل کېږي؟",
-      "options": [
-        "🐐 goat",
-        "🍇 grapes",
-        "🌸 flower"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «G» پیل کېږي؟",
-      "options": [
-        "🐟 fish",
-        "🐸 frog",
-        "🎁 gift"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «H» پیل کېږي؟",
-      "options": [
-        "🐟 fish",
-        "🏠 house",
-        "🐸 frog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «I» پیل کېږي؟",
-      "options": [
-        "🍦 ice cream",
-        "🐟 fish",
-        "🐸 frog"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «J» پیل کېږي؟",
-      "options": [
-        "🐟 fish",
-        "🚙 jeep",
-        "🐸 frog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«G» لوی توری دی. کوچنی یې کوم دی؟",
-      "options": [
-        "q",
-        "g",
-        "j"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«i» کوچنی توری دی. لوی یې کوم دی؟",
-      "options": [
-        "L",
-        "J",
-        "I"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«J» څه غږ کوي؟",
-      "options": [
-        "ج",
-        "ز",
-        "ګ"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "speak": "H",
-      "options": [
-        "F",
-        "G",
-        "H"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "له «F» وروسته کوم توری راځي؟",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "E",
       "options": [
         "E",
+        "H"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "h",
+        "f"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "د G انځور ټک کړه 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "🍇",
+        "🏠"
+      ],
+      "answer": 0,
+      "success": "🍇 grapes"
+    },
+    {
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "h",
+      "speak": "H",
+      "options": [
         "G",
         "H"
       ],
@@ -137,13 +76,14 @@
     },
     {
       "type": "mcq",
-      "prompt": "له «J» مخکې کوم توری راځي؟",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "E→F→?",
+      "speak": "E, F",
       "options": [
-        "K",
         "H",
-        "I"
+        "G"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

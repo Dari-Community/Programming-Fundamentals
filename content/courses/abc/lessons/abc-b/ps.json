@@ -1,0 +1,91 @@
+{
+  "title": "B توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "B ⚽",
+  "concept": [],
+  "sections": [
+    {
+      "title": "B b",
+      "text": "دا B دی. B لکه ball ⚽",
+      "letter": {
+        "upper": "B",
+        "lower": "b",
+        "word": "ball",
+        "emoji": "⚽"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "B",
+      "options": [
+        "A",
+        "B"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "B توری ولیکه ✍️",
+      "letter": "B",
+      "level": 1,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د B انځور ټک کړه 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "🍎",
+        "⚽"
+      ],
+      "answer": 1,
+      "success": "⚽ ball",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "B توری ولیکه ✍️",
+      "letter": "B",
+      "level": 2,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "b توری ولیکه ✍️",
+      "letter": "b",
+      "level": 1,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "trace",
+      "prompt": "b توری ولیکه ✍️",
+      "letter": "b",
+      "level": 2,
+      "speak": "B",
+      "emoji": "⚽"
+    }
+  ]
+}

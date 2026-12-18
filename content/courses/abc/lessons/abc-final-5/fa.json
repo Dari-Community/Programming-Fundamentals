@@ -1,0 +1,102 @@
+{
+  "title": "نوشتن q تا u",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "R",
+      "options": [
+        "R",
+        "Z",
+        "Y"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "q",
+      "level": 3,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "Q",
+      "speak": "Q",
+      "options": [
+        "q",
+        "p"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "r",
+      "level": 3,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "R→S→?",
+      "speak": "R, S",
+      "options": [
+        "Y",
+        "T"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "s",
+      "level": 3,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ U را بزن 👆",
+      "quote": "U",
+      "speak": "U",
+      "options": [
+        "☂️",
+        "🦓"
+      ],
+      "answer": 0,
+      "success": "☂️ umbrella",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "t",
+      "level": 3,
+      "speak": "T",
+      "emoji": "🌳"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "u",
+      "level": 3,
+      "speak": "U",
+      "emoji": "☂️"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "title": "نوشتن v تا z",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "W",
+      "options": [
+        "Z",
+        "Y",
+        "W"
+      ],
+      "answer": 2,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "v",
+      "level": 3,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "V",
+      "speak": "V",
+      "options": [
+        "z",
+        "v"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "w",
+      "level": 3,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "W→X→?",
+      "speak": "W, X",
+      "options": [
+        "Z",
+        "Y"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "x",
+      "level": 3,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ Z را بزن 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "🦓",
+        "💛"
+      ],
+      "answer": 0,
+      "success": "🦓 zebra",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "y",
+      "level": 3,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "z",
+      "level": 3,
+      "speak": "Z",
+      "emoji": "🦓"
+    }
+  ]
+}

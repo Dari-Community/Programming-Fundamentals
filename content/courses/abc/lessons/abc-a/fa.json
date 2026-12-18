@@ -1,0 +1,91 @@
+{
+  "title": "حرف A",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "A 🍎",
+  "concept": [],
+  "sections": [
+    {
+      "title": "A a",
+      "text": "این A است. A مثلِ apple 🍎",
+      "letter": {
+        "upper": "A",
+        "lower": "a",
+        "word": "apple",
+        "emoji": "🍎"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "A",
+      "options": [
+        "G",
+        "A"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف A را بنویس ✍️",
+      "letter": "A",
+      "level": 1,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ A را بزن 👆",
+      "quote": "A",
+      "speak": "A",
+      "options": [
+        "🍇",
+        "🍎"
+      ],
+      "answer": 1,
+      "success": "🍎 apple",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف A را بنویس ✍️",
+      "letter": "A",
+      "level": 2,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "A",
+      "speak": "A",
+      "options": [
+        "a",
+        "g"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف a را بنویس ✍️",
+      "letter": "a",
+      "level": 1,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف a را بنویس ✍️",
+      "letter": "a",
+      "level": 2,
+      "speak": "A",
+      "emoji": "🍎"
+    }
+  ]
+}

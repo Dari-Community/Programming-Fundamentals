@@ -1,0 +1,104 @@
+{
+  "review": {
+    "title": "بیاکتنه: له V تر Z",
+    "intro": "هر توری له خپل انځور سره وتړه 🔗",
+    "pairs": [
+      [
+        "V",
+        "🎻"
+      ],
+      [
+        "W",
+        "⌚"
+      ],
+      [
+        "X",
+        "🦊"
+      ],
+      [
+        "Y",
+        "💛"
+      ],
+      [
+        "Z",
+        "🦓"
+      ]
+    ],
+    "orderTitle": "په ترتیب یې کېږده: V … Y",
+    "order": [
+      "V",
+      "W",
+      "X",
+      "Y"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "V",
+      "options": [
+        "V",
+        "X"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "w",
+        "z"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "د X انځور ټک کړه 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "🦓",
+        "🦊"
+      ],
+      "answer": 1,
+      "success": "🦊 fox"
+    },
+    {
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "y",
+      "speak": "Y",
+      "options": [
+        "Z",
+        "Y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Z",
+      "options": [
+        "Y",
+        "Z"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "V→W→?",
+      "speak": "V, W",
+      "options": [
+        "Z",
+        "X"
+      ],
+      "answer": 1
+    }
+  ]
+}

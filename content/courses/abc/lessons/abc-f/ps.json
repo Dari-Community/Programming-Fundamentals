@@ -1,0 +1,91 @@
+{
+  "title": "F توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "F 🐟",
+  "concept": [],
+  "sections": [
+    {
+      "title": "F f",
+      "text": "دا F دی. F لکه fish 🐟",
+      "letter": {
+        "upper": "F",
+        "lower": "f",
+        "word": "fish",
+        "emoji": "🐟"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "F",
+      "options": [
+        "F",
+        "D"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "F توری ولیکه ✍️",
+      "letter": "F",
+      "level": 1,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د F انځور ټک کړه 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "🐟",
+        "🐶"
+      ],
+      "answer": 0,
+      "success": "🐟 fish",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "F توری ولیکه ✍️",
+      "letter": "F",
+      "level": 2,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "e",
+        "f"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "f توری ولیکه ✍️",
+      "letter": "f",
+      "level": 1,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "trace",
+      "prompt": "f توری ولیکه ✍️",
+      "letter": "f",
+      "level": 2,
+      "speak": "F",
+      "emoji": "🐟"
+    }
+  ]
+}

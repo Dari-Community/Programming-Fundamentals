@@ -1,0 +1,92 @@
+{
+  "title": "Q توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "Q 👸",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Q q",
+      "text": "دا Q دی. Q لکه queen 👸",
+      "letter": {
+        "upper": "Q",
+        "lower": "q",
+        "word": "queen",
+        "emoji": "👸"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Q",
+      "options": [
+        "Q",
+        "P",
+        "N"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Q توری ولیکه ✍️",
+      "letter": "Q",
+      "level": 1,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د Q انځور ټک کړه 👆",
+      "quote": "Q",
+      "speak": "Q",
+      "options": [
+        "✏️",
+        "👸"
+      ],
+      "answer": 1,
+      "success": "👸 queen",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Q توری ولیکه ✍️",
+      "letter": "Q",
+      "level": 2,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "Q",
+      "speak": "Q",
+      "options": [
+        "q",
+        "o"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "q توری ولیکه ✍️",
+      "letter": "q",
+      "level": 1,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "trace",
+      "prompt": "q توری ولیکه ✍️",
+      "letter": "q",
+      "level": 2,
+      "speak": "Q",
+      "emoji": "👸"
+    }
+  ]
+}

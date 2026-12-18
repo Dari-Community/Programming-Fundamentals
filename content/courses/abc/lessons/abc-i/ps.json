@@ -1,0 +1,91 @@
+{
+  "title": "I توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "I 🐛",
+  "concept": [],
+  "sections": [
+    {
+      "title": "I i",
+      "text": "دا I دی. I لکه insect 🐛",
+      "letter": {
+        "upper": "I",
+        "lower": "i",
+        "word": "insect",
+        "emoji": "🐛"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "I",
+      "options": [
+        "H",
+        "I"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "I توری ولیکه ✍️",
+      "letter": "I",
+      "level": 1,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د I انځور ټک کړه 👆",
+      "quote": "I",
+      "speak": "I",
+      "options": [
+        "🐛",
+        "🏠"
+      ],
+      "answer": 0,
+      "success": "🐛 insect",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "I توری ولیکه ✍️",
+      "letter": "I",
+      "level": 2,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "I",
+      "speak": "I",
+      "options": [
+        "i",
+        "h"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "i توری ولیکه ✍️",
+      "letter": "i",
+      "level": 1,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "trace",
+      "prompt": "i توری ولیکه ✍️",
+      "letter": "i",
+      "level": 2,
+      "speak": "I",
+      "emoji": "🐛"
+    }
+  ]
+}

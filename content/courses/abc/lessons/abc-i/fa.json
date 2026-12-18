@@ -1,0 +1,91 @@
+{
+  "title": "حرف I",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "I 🐛",
+  "concept": [],
+  "sections": [
+    {
+      "title": "I i",
+      "text": "این I است. I مثلِ insect 🐛",
+      "letter": {
+        "upper": "I",
+        "lower": "i",
+        "word": "insect",
+        "emoji": "🐛"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "I",
+      "options": [
+        "H",
+        "I"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف I را بنویس ✍️",
+      "letter": "I",
+      "level": 1,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ I را بزن 👆",
+      "quote": "I",
+      "speak": "I",
+      "options": [
+        "🐛",
+        "🏠"
+      ],
+      "answer": 0,
+      "success": "🐛 insect",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف I را بنویس ✍️",
+      "letter": "I",
+      "level": 2,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "I",
+      "speak": "I",
+      "options": [
+        "i",
+        "h"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف i را بنویس ✍️",
+      "letter": "i",
+      "level": 1,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف i را بنویس ✍️",
+      "letter": "i",
+      "level": 2,
+      "speak": "I",
+      "emoji": "🐛"
+    }
+  ]
+}

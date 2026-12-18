@@ -1,0 +1,91 @@
+{
+  "title": "حرف C",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "C 🐱",
+  "concept": [],
+  "sections": [
+    {
+      "title": "C c",
+      "text": "این C است. C مثلِ cat 🐱",
+      "letter": {
+        "upper": "C",
+        "lower": "c",
+        "word": "cat",
+        "emoji": "🐱"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "C",
+      "options": [
+        "A",
+        "C"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف C را بنویس ✍️",
+      "letter": "C",
+      "level": 1,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ C را بزن 👆",
+      "quote": "C",
+      "speak": "C",
+      "options": [
+        "🐱",
+        "⚽"
+      ],
+      "answer": 0,
+      "success": "🐱 cat",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف C را بنویس ✍️",
+      "letter": "C",
+      "level": 2,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "C",
+      "speak": "C",
+      "options": [
+        "c",
+        "b"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف c را بنویس ✍️",
+      "letter": "c",
+      "level": 1,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف c را بنویس ✍️",
+      "letter": "c",
+      "level": 2,
+      "speak": "C",
+      "emoji": "🐱"
+    }
+  ]
+}

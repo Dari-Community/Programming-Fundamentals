@@ -1,0 +1,91 @@
+{
+  "title": "حرف B",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "B ⚽",
+  "concept": [],
+  "sections": [
+    {
+      "title": "B b",
+      "text": "این B است. B مثلِ ball ⚽",
+      "letter": {
+        "upper": "B",
+        "lower": "b",
+        "word": "ball",
+        "emoji": "⚽"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "B",
+      "options": [
+        "A",
+        "B"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف B را بنویس ✍️",
+      "letter": "B",
+      "level": 1,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ B را بزن 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "🍎",
+        "⚽"
+      ],
+      "answer": 1,
+      "success": "⚽ ball",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف B را بنویس ✍️",
+      "letter": "B",
+      "level": 2,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "a",
+        "b"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف b را بنویس ✍️",
+      "letter": "b",
+      "level": 1,
+      "speak": "B",
+      "emoji": "⚽"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف b را بنویس ✍️",
+      "letter": "b",
+      "level": 2,
+      "speak": "B",
+      "emoji": "⚽"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "S توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "S ☀️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "S s",
+      "text": "دا S دی. S لکه sun ☀️",
+      "letter": {
+        "upper": "S",
+        "lower": "s",
+        "word": "sun",
+        "emoji": "☀️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "S",
+      "options": [
+        "S",
+        "R",
+        "Q"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "S توری ولیکه ✍️",
+      "letter": "S",
+      "level": 1,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د S انځور ټک کړه 👆",
+      "quote": "S",
+      "speak": "S",
+      "options": [
+        "🐰",
+        "☀️"
+      ],
+      "answer": 1,
+      "success": "☀️ sun",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "S توری ولیکه ✍️",
+      "letter": "S",
+      "level": 2,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "S",
+      "speak": "S",
+      "options": [
+        "r",
+        "s"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "s توری ولیکه ✍️",
+      "letter": "s",
+      "level": 1,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "trace",
+      "prompt": "s توری ولیکه ✍️",
+      "letter": "s",
+      "level": 2,
+      "speak": "S",
+      "emoji": "☀️"
+    }
+  ]
+}

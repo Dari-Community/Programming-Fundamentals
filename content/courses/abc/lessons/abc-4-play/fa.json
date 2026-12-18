@@ -1,0 +1,94 @@
+{
+  "title": "بازی: M تا P",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "M",
+      "options": [
+        "P",
+        "M",
+        "O"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "M",
+      "level": 3,
+      "speak": "M",
+      "emoji": "🌙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "M→N→?",
+      "speak": "M, N",
+      "options": [
+        "P",
+        "O"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "N",
+      "level": 3,
+      "speak": "N",
+      "emoji": "👃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ O را بزن 👆",
+      "quote": "O",
+      "speak": "O",
+      "options": [
+        "✏️",
+        "🐙"
+      ],
+      "answer": 1,
+      "success": "🐙 octopus",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "O",
+      "level": 3,
+      "speak": "O",
+      "emoji": "🐙"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "p",
+      "speak": "P",
+      "options": [
+        "O",
+        "P"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "P",
+      "level": 3,
+      "speak": "P",
+      "emoji": "✏️"
+    }
+  ]
+}

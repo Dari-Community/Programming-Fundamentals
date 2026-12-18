@@ -1,0 +1,91 @@
+{
+  "title": "حرف G",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "G 🍇",
+  "concept": [],
+  "sections": [
+    {
+      "title": "G g",
+      "text": "این G است. G مثلِ grapes 🍇",
+      "letter": {
+        "upper": "G",
+        "lower": "g",
+        "word": "grapes",
+        "emoji": "🍇"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "G",
+      "options": [
+        "F",
+        "G"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف G را بنویس ✍️",
+      "letter": "G",
+      "level": 1,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ G را بزن 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "🐟",
+        "🍇"
+      ],
+      "answer": 1,
+      "success": "🍇 grapes",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف G را بنویس ✍️",
+      "letter": "G",
+      "level": 2,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "G",
+      "speak": "G",
+      "options": [
+        "f",
+        "g"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف g را بنویس ✍️",
+      "letter": "g",
+      "level": 1,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف g را بنویس ✍️",
+      "letter": "g",
+      "level": 2,
+      "speak": "G",
+      "emoji": "🍇"
+    }
+  ]
+}

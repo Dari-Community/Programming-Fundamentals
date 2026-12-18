@@ -1,0 +1,92 @@
+{
+  "title": "Z توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "Z 🦓",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Z z",
+      "text": "دا Z دی. Z لکه zebra 🦓",
+      "letter": {
+        "upper": "Z",
+        "lower": "z",
+        "word": "zebra",
+        "emoji": "🦓"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Z",
+      "options": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "answer": 2,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Z توری ولیکه ✍️",
+      "letter": "Z",
+      "level": 1,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د Z انځور ټک کړه 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "🦓",
+        "💛"
+      ],
+      "answer": 0,
+      "success": "🦓 zebra",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Z توری ولیکه ✍️",
+      "letter": "Z",
+      "level": 2,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "z",
+        "y"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "z توری ولیکه ✍️",
+      "letter": "z",
+      "level": 1,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "trace",
+      "prompt": "z توری ولیکه ✍️",
+      "letter": "z",
+      "level": 2,
+      "speak": "Z",
+      "emoji": "🦓"
+    }
+  ]
+}

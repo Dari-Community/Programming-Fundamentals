@@ -1,0 +1,92 @@
+{
+  "title": "حرف Y",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "Y 💛",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Y y",
+      "text": "این Y است. Y مثلِ yellow 💛",
+      "letter": {
+        "upper": "Y",
+        "lower": "y",
+        "word": "yellow",
+        "emoji": "💛"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "Y",
+      "options": [
+        "Y",
+        "X",
+        "W"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Y را بنویس ✍️",
+      "letter": "Y",
+      "level": 1,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ Y را بزن 👆",
+      "quote": "Y",
+      "speak": "Y",
+      "options": [
+        "🦊",
+        "💛"
+      ],
+      "answer": 1,
+      "success": "💛 yellow",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Y را بنویس ✍️",
+      "letter": "Y",
+      "level": 2,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "Y",
+      "speak": "Y",
+      "options": [
+        "x",
+        "y"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف y را بنویس ✍️",
+      "letter": "y",
+      "level": 1,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف y را بنویس ✍️",
+      "letter": "y",
+      "level": 2,
+      "speak": "Y",
+      "emoji": "💛"
+    }
+  ]
+}

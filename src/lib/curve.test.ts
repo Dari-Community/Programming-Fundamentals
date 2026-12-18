@@ -32,7 +32,7 @@ function before(c: Course, lessonId: string, o: { speech: boolean; speaking: boo
   return steps;
 }
 const isGenerated = (s: Step) => ("id" in s && typeof s.id === "string" && s.id.includes("~")) || s.kind === "reorder"
-  || (s.kind === "question" && (!!s.q.passage || !!s.q.sentence || !!s.q.quote)) || (s.kind === "arrange" && s.extra.length > 0);
+  || (s.kind === "question" && !s.id?.includes("#") && (!!s.q.passage || !!s.q.sentence || !!s.q.quote)) || (s.kind === "arrange" && s.extra.length > 0);
 
 describe("beginners stay easy (tiers 0 and 1)", { timeout: 60_000 }, () => {
   for (const id of [...COURSES, "abc"] as const) for (const lang of LANGS) {

@@ -1,0 +1,91 @@
+{
+  "title": "L توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "L 🦁",
+  "concept": [],
+  "sections": [
+    {
+      "title": "L l",
+      "text": "دا L دی. L لکه lion 🦁",
+      "letter": {
+        "upper": "L",
+        "lower": "l",
+        "word": "lion",
+        "emoji": "🦁"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "L",
+      "options": [
+        "L",
+        "K"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "L توری ولیکه ✍️",
+      "letter": "L",
+      "level": 1,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د L انځور ټک کړه 👆",
+      "quote": "L",
+      "speak": "L",
+      "options": [
+        "🔑",
+        "🦁"
+      ],
+      "answer": 1,
+      "success": "🦁 lion",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "L توری ولیکه ✍️",
+      "letter": "L",
+      "level": 2,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "L",
+      "speak": "L",
+      "options": [
+        "l",
+        "k"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "l توری ولیکه ✍️",
+      "letter": "l",
+      "level": 1,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "trace",
+      "prompt": "l توری ولیکه ✍️",
+      "letter": "l",
+      "level": 2,
+      "speak": "L",
+      "emoji": "🦁"
+    }
+  ]
+}

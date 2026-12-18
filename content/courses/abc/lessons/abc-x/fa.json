@@ -1,0 +1,92 @@
+{
+  "title": "حرف X",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "X 🦊",
+  "concept": [],
+  "sections": [
+    {
+      "title": "X x",
+      "text": "این X است. X مثلِ fox 🦊",
+      "letter": {
+        "upper": "X",
+        "lower": "x",
+        "word": "fox",
+        "emoji": "🦊"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "X",
+      "options": [
+        "W",
+        "X",
+        "V"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف X را بنویس ✍️",
+      "letter": "X",
+      "level": 1,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ X را بزن 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "⌚",
+        "🦊"
+      ],
+      "answer": 1,
+      "success": "🦊 fox",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف X را بنویس ✍️",
+      "letter": "X",
+      "level": 2,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "w",
+        "x"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف x را بنویس ✍️",
+      "letter": "x",
+      "level": 1,
+      "speak": "X",
+      "emoji": "🦊"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف x را بنویس ✍️",
+      "letter": "x",
+      "level": 2,
+      "speak": "X",
+      "emoji": "🦊"
+    }
+  ]
+}

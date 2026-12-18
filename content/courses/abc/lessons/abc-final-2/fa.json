@@ -1,0 +1,94 @@
+{
+  "title": "نوشتن e تا h",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "F",
+      "options": [
+        "Z",
+        "Y",
+        "F"
+      ],
+      "answer": 2,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "e",
+      "level": 3,
+      "speak": "E",
+      "emoji": "🥚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "E",
+      "speak": "E",
+      "options": [
+        "e",
+        "z"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "f",
+      "level": 3,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "F→G→?",
+      "speak": "F, G",
+      "options": [
+        "H",
+        "Z"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "g",
+      "level": 3,
+      "speak": "G",
+      "emoji": "🍇"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ H را بزن 👆",
+      "quote": "H",
+      "speak": "H",
+      "options": [
+        "🏠",
+        "🦓"
+      ],
+      "answer": 0,
+      "success": "🏠 house",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "h",
+      "level": 3,
+      "speak": "H",
+      "emoji": "🏠"
+    }
+  ]
+}

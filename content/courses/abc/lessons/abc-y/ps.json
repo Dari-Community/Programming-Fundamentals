@@ -1,0 +1,92 @@
+{
+  "title": "Y توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "Y 💛",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Y y",
+      "text": "دا Y دی. Y لکه yellow 💛",
+      "letter": {
+        "upper": "Y",
+        "lower": "y",
+        "word": "yellow",
+        "emoji": "💛"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Y",
+      "options": [
+        "Y",
+        "X",
+        "W"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Y توری ولیکه ✍️",
+      "letter": "Y",
+      "level": 1,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د Y انځور ټک کړه 👆",
+      "quote": "Y",
+      "speak": "Y",
+      "options": [
+        "🦊",
+        "💛"
+      ],
+      "answer": 1,
+      "success": "💛 yellow",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "Y توری ولیکه ✍️",
+      "letter": "Y",
+      "level": 2,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "Y",
+      "speak": "Y",
+      "options": [
+        "x",
+        "y"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "y توری ولیکه ✍️",
+      "letter": "y",
+      "level": 1,
+      "speak": "Y",
+      "emoji": "💛"
+    },
+    {
+      "type": "trace",
+      "prompt": "y توری ولیکه ✍️",
+      "letter": "y",
+      "level": 2,
+      "speak": "Y",
+      "emoji": "💛"
+    }
+  ]
+}

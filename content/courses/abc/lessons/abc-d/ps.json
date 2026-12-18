@@ -1,0 +1,91 @@
+{
+  "title": "D توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "D 🐶",
+  "concept": [],
+  "sections": [
+    {
+      "title": "D d",
+      "text": "دا D دی. D لکه dog 🐶",
+      "letter": {
+        "upper": "D",
+        "lower": "d",
+        "word": "dog",
+        "emoji": "🐶"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "D",
+      "options": [
+        "A",
+        "D"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "D توری ولیکه ✍️",
+      "letter": "D",
+      "level": 1,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د D انځور ټک کړه 👆",
+      "quote": "D",
+      "speak": "D",
+      "options": [
+        "🍎",
+        "🐶"
+      ],
+      "answer": 1,
+      "success": "🐶 dog",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "D توری ولیکه ✍️",
+      "letter": "D",
+      "level": 2,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "D",
+      "speak": "D",
+      "options": [
+        "j",
+        "d"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "d توری ولیکه ✍️",
+      "letter": "d",
+      "level": 1,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "trace",
+      "prompt": "d توری ولیکه ✍️",
+      "letter": "d",
+      "level": 2,
+      "speak": "D",
+      "emoji": "🐶"
+    }
+  ]
+}

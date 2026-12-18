@@ -1,0 +1,92 @@
+{
+  "title": "R توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "R 🐰",
+  "concept": [],
+  "sections": [
+    {
+      "title": "R r",
+      "text": "دا R دی. R لکه rabbit 🐰",
+      "letter": {
+        "upper": "R",
+        "lower": "r",
+        "word": "rabbit",
+        "emoji": "🐰"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "R",
+      "options": [
+        "R",
+        "Q",
+        "N"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "R توری ولیکه ✍️",
+      "letter": "R",
+      "level": 1,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د R انځور ټک کړه 👆",
+      "quote": "R",
+      "speak": "R",
+      "options": [
+        "👸",
+        "🐰"
+      ],
+      "answer": 1,
+      "success": "🐰 rabbit",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "R توری ولیکه ✍️",
+      "letter": "R",
+      "level": 2,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "R",
+      "speak": "R",
+      "options": [
+        "r",
+        "q"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "r توری ولیکه ✍️",
+      "letter": "r",
+      "level": 1,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "trace",
+      "prompt": "r توری ولیکه ✍️",
+      "letter": "r",
+      "level": 2,
+      "speak": "R",
+      "emoji": "🐰"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "title": "حرف F",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "F 🐟",
+  "concept": [],
+  "sections": [
+    {
+      "title": "F f",
+      "text": "این F است. F مثلِ fish 🐟",
+      "letter": {
+        "upper": "F",
+        "lower": "f",
+        "word": "fish",
+        "emoji": "🐟"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "F",
+      "options": [
+        "F",
+        "D"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف F را بنویس ✍️",
+      "letter": "F",
+      "level": 1,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ F را بزن 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "🐟",
+        "🐶"
+      ],
+      "answer": 0,
+      "success": "🐟 fish",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف F را بنویس ✍️",
+      "letter": "F",
+      "level": 2,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "F",
+      "speak": "F",
+      "options": [
+        "e",
+        "f"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف f را بنویس ✍️",
+      "letter": "f",
+      "level": 1,
+      "speak": "F",
+      "emoji": "🐟"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف f را بنویس ✍️",
+      "letter": "f",
+      "level": 2,
+      "speak": "F",
+      "emoji": "🐟"
+    }
+  ]
+}

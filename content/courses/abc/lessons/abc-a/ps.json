@@ -1,0 +1,91 @@
+{
+  "title": "A توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "A 🍎",
+  "concept": [],
+  "sections": [
+    {
+      "title": "A a",
+      "text": "دا A دی. A لکه apple 🍎",
+      "letter": {
+        "upper": "A",
+        "lower": "a",
+        "word": "apple",
+        "emoji": "🍎"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "A",
+      "options": [
+        "G",
+        "A"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "A توری ولیکه ✍️",
+      "letter": "A",
+      "level": 1,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د A انځور ټک کړه 👆",
+      "quote": "A",
+      "speak": "A",
+      "options": [
+        "🍇",
+        "🍎"
+      ],
+      "answer": 1,
+      "success": "🍎 apple",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "A توری ولیکه ✍️",
+      "letter": "A",
+      "level": 2,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "A",
+      "speak": "A",
+      "options": [
+        "a",
+        "g"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "a توری ولیکه ✍️",
+      "letter": "a",
+      "level": 1,
+      "speak": "A",
+      "emoji": "🍎"
+    },
+    {
+      "type": "trace",
+      "prompt": "a توری ولیکه ✍️",
+      "letter": "a",
+      "level": 2,
+      "speak": "A",
+      "emoji": "🍎"
+    }
+  ]
+}

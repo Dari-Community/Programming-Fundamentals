@@ -1,212 +1,91 @@
 {
-  "title": "E توری او له A تر E بیاکتنه",
-  "duration": "۳ تر ۵ دقیقې",
-  "lead": "سلام! نن E زده کوو. 🥚",
-  "concept": [
-    {
-      "emoji": "🥚",
-      "term": "egg",
-      "meaning": "هګۍ"
-    },
-    {
-      "emoji": "🐘",
-      "term": "elephant",
-      "meaning": "فیل"
-    },
-    {
-      "emoji": "✉️",
-      "term": "envelope",
-      "meaning": "لفافه"
-    }
-  ],
+  "title": "E توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "E 🥚",
+  "concept": [],
   "sections": [
     {
       "title": "E e",
-      "text": "دا E توری دی. لوی: E، کوچنی: e. غږ یې «اې» دی، لکه د egg په پیل کې. په کارتونو ټک وکړه او واوره!",
-      "exampleTitle": "E توری او د هغه کلمې",
-      "phrases": [
-        {
-          "text": "E",
-          "meaning": "E توری (کوچنی یې: e)"
-        },
-        {
-          "text": "egg",
-          "meaning": "🥚 هګۍ"
-        },
-        {
-          "text": "elephant",
-          "meaning": "🐘 فیل"
-        },
-        {
-          "text": "envelope",
-          "meaning": "✉️ لفافه"
-        }
-      ]
-    },
-    {
-      "title": "ټول یو ځای: له A تر E",
-      "text": "اوس له A تر E ټول توري په ترتیب وګوره او واوره.",
-      "exampleTitle": "د الفبا په ترتیب",
-      "phrases": [
-        {
-          "text": "A",
-          "meaning": "A a · 🍎 apple"
-        },
-        {
-          "text": "B",
-          "meaning": "B b · ⚽ ball"
-        },
-        {
-          "text": "C",
-          "meaning": "C c · 🐱 cat"
-        },
-        {
-          "text": "D",
-          "meaning": "D d · 🐶 dog"
-        },
-        {
-          "text": "E",
-          "meaning": "E e · 🥚 egg"
-        }
-      ]
+      "text": "دا E دی. E لکه egg 🥚",
+      "letter": {
+        "upper": "E",
+        "lower": "e",
+        "word": "egg",
+        "emoji": "🥚"
+      }
     }
   ],
-  "challenge": {
-    "type": "mcq",
-    "prompt": "«E» توری کوم یو دی؟",
-    "success": "شاباس! 🌟",
-    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-    "options": [
-      "F",
-      "B",
-      "E"
-    ],
-    "answer": 2
-  },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "کوم یو په «E» پیل کېږي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "E",
       "options": [
-        "🍎 apple",
-        "🐜 ant",
-        "🥚 egg"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! دا کوم یو دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "elephant",
-      "options": [
-        "🍎",
-        "🐘",
-        "🐜"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«E» لوی توری دی. کوچنی یې کوم دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "options": [
-        "a",
-        "e",
-        "c"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«envelope» څه مانا لري؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "envelope",
-      "options": [
-        "لفافه",
-        "مڼه",
-        "مېږی"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "tf",
-      "prompt": "«✉️ envelope» په «E» پیل کېږي.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "envelope",
-      "answer": true
-    },
-    {
-      "type": "tf",
-      "prompt": "«🐶 dog» په «E» پیل کېږي.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "dog",
-      "answer": false
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "A",
-      "options": [
-        "B",
-        "F",
+        "E",
         "A"
       ],
-      "answer": 2
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "E توری ولیکه ✍️",
+      "letter": "E",
+      "level": 1,
+      "speak": "E",
+      "emoji": "🥚"
     },
     {
       "type": "mcq",
-      "prompt": "«b» کوچنی توری دی. لوی یې کوم دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "prompt": "د E انځور ټک کړه 👆",
+      "quote": "E",
+      "speak": "E",
       "options": [
-        "B",
-        "D",
-        "P"
+        "🥚",
+        "🐶"
       ],
-      "answer": 0
+      "answer": 0,
+      "success": "🥚 egg",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "E توری ولیکه ✍️",
+      "letter": "E",
+      "level": 2,
+      "speak": "E",
+      "emoji": "🥚"
     },
     {
       "type": "mcq",
-      "prompt": "له «B» وروسته کوم توری راځي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "E",
+      "speak": "E",
       "options": [
-        "A",
-        "C",
-        "D"
+        "b",
+        "e"
       ],
-      "answer": 1
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
     },
     {
-      "type": "mcq",
-      "prompt": "له «E» مخکې کوم توری راځي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "options": [
-        "D",
-        "F",
-        "C"
-      ],
-      "answer": 0
+      "type": "trace",
+      "prompt": "e توری ولیکه ✍️",
+      "letter": "e",
+      "level": 1,
+      "speak": "E",
+      "emoji": "🥚"
     },
     {
-      "type": "fill",
-      "prompt": "د «🐱 cat» لومړی توری ولیکه.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "answer": [
-        "c"
-      ]
+      "type": "trace",
+      "prompt": "e توری ولیکه ✍️",
+      "letter": "e",
+      "level": 2,
+      "speak": "E",
+      "emoji": "🥚"
     }
   ]
 }

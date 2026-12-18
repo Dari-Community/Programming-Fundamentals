@@ -1,0 +1,102 @@
+{
+  "title": "لوبه: له Q تر U",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "راځه لوبه وکړو! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Q",
+      "options": [
+        "T",
+        "Q",
+        "S"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "Q",
+      "level": 3,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "Q→R→?",
+      "speak": "Q, R",
+      "options": [
+        "S",
+        "U"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "R",
+      "level": 3,
+      "speak": "R",
+      "emoji": "🐰"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د S انځور ټک کړه 👆",
+      "quote": "S",
+      "speak": "S",
+      "options": [
+        "☀️",
+        "☂️"
+      ],
+      "answer": 0,
+      "success": "☀️ sun",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "S",
+      "level": 3,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "t",
+      "speak": "T",
+      "options": [
+        "T",
+        "U"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "T",
+      "level": 3,
+      "speak": "T",
+      "emoji": "🌳"
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "U",
+      "level": 3,
+      "speak": "U",
+      "emoji": "☂️"
+    }
+  ]
+}

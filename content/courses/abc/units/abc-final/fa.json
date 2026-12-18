@@ -1,15 +1,15 @@
 {
   "review": {
-    "title": "مرور: A تا Z",
-    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "title": "مرور: G تا Z",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
     "pairs": [
       [
         "G",
-        "🐐"
+        "🍇"
       ],
       [
         "K",
-        "🪁"
+        "🔑"
       ],
       [
         "M",
@@ -28,150 +28,105 @@
         "🦓"
       ]
     ],
-    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: L تا P",
+    "orderTitle": "به ترتیب بچین: L … O",
     "order": [
       "L",
       "M",
       "N",
-      "O",
-      "P"
+      "O"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "حرف «H» کدام است؟",
-      "options": [
-        "H",
-        "N",
-        "A"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «C» شروع می‌شود؟",
-      "options": [
-        "🍎 apple",
-        "🚗 car",
-        "🐶 dog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «U» شروع می‌شود؟",
-      "options": [
-        "☂️ umbrella",
-        "⚽ ball",
-        "👃 nose"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«G» بزرگ است. کوچکش کدام است؟",
-      "options": [
-        "g",
-        "q",
-        "j"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«n» کوچک است. بزرگش کدام است؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "M",
       "options": [
         "M",
-        "N",
-        "H"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«J» چه صدایی می‌دهد؟",
-      "options": [
-        "ز",
-        "گ",
-        "ج"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«V» چه صدایی می‌دهد؟",
-      "options": [
-        "ف",
-        "و",
-        "ب"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! این کدام است؟",
-      "speak": "zebra",
-      "options": [
-        "🪁",
-        "🦓",
-        "🐙"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "speak": "F",
-      "options": [
-        "A",
-        "B",
-        "F"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "speak": "Q",
-      "options": [
-        "Q",
-        "A",
-        "B"
+        "Z"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "بعد از «P» کدام حرف می‌آید؟",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "G",
+      "speak": "G",
       "options": [
-        "O",
-        "Q",
-        "R"
+        "z",
+        "g"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "پیش از «E» کدام حرف می‌آید؟",
+      "prompt": "تصویرِ S را بزن 👆",
+      "quote": "S",
+      "speak": "S",
       "options": [
-        "F",
-        "D",
-        "C"
+        "💛",
+        "☀️"
       ],
-      "answer": 1
+      "answer": 1,
+      "success": "☀️ sun"
     },
     {
-      "type": "tf",
-      "prompt": "در «🦊 fox» حرف «x» هست.",
-      "speak": "fox",
-      "answer": true
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "r",
+      "speak": "R",
+      "options": [
+        "R",
+        "Z"
+      ],
+      "answer": 0
     },
     {
-      "type": "tf",
-      "prompt": "«🦁 lion» با «I» شروع می‌شود.",
-      "speak": "lion",
-      "answer": false
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "J→K→?",
+      "speak": "J, K",
+      "options": [
+        "L",
+        "Z"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "W",
+      "options": [
+        "W",
+        "Z",
+        "Y"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ Z را بزن 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "🦓",
+        "💛"
+      ],
+      "answer": 0,
+      "success": "🦓 zebra"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "b",
+        "d"
+      ],
+      "answer": 0
     }
   ]
 }

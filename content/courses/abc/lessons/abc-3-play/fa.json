@@ -1,0 +1,93 @@
+{
+  "title": "بازی: I تا L",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "بیا بازی کنیم! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "I",
+      "options": [
+        "K",
+        "I"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "I",
+      "level": 3,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "I→J→?",
+      "speak": "I, J",
+      "options": [
+        "H",
+        "K"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "J",
+      "level": 3,
+      "speak": "J",
+      "emoji": "🧃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ K را بزن 👆",
+      "quote": "K",
+      "speak": "K",
+      "options": [
+        "🔑",
+        "🦁"
+      ],
+      "answer": 0,
+      "success": "🔑 key",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "K",
+      "level": 3,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "l",
+      "speak": "L",
+      "options": [
+        "L",
+        "K"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرفی را که شنیدی بنویس ✍️",
+      "letter": "L",
+      "level": 3,
+      "speak": "L",
+      "emoji": "🦁"
+    }
+  ]
+}

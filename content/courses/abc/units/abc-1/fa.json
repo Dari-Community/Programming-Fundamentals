@@ -1,7 +1,7 @@
 {
   "review": {
-    "title": "مرور: A تا E",
-    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "title": "مرور: A تا D",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
     "pairs": [
       [
         "A",
@@ -18,132 +18,72 @@
       [
         "D",
         "🐶"
-      ],
-      [
-        "E",
-        "🥚"
       ]
     ],
-    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: A تا E",
+    "orderTitle": "به ترتیب بچین: A … D",
     "order": [
       "A",
       "B",
       "C",
-      "D",
-      "E"
+      "D"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کدام یک با «A» شروع می‌شود؟",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "A",
       "options": [
-        "⚽ ball",
-        "🐻 bear",
-        "🐊 alligator"
+        "A",
+        "D"
       ],
-      "answer": 2
+      "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کدام یک با «B» شروع می‌شود؟",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "B",
+      "speak": "B",
       "options": [
-        "🍎 apple",
-        "🍌 banana",
-        "🐜 ant"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «C» شروع می‌شود؟",
-      "options": [
-        "🍎 apple",
-        "🐜 ant",
-        "🚗 car"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «D» شروع می‌شود؟",
-      "options": [
-        "🍎 apple",
-        "🐜 ant",
-        "🥁 drum"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کدام یک با «E» شروع می‌شود؟",
-      "options": [
-        "🍎 apple",
-        "✉️ envelope",
-        "🐜 ant"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«B» بزرگ است. کوچکش کدام است؟",
-      "options": [
-        "d",
-        "p",
+        "c",
         "b"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«d» کوچک است. بزرگش کدام است؟",
-      "options": [
-        "B",
-        "O",
-        "D"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«D» چه صدایی می‌دهد؟",
-      "options": [
-        "د",
-        "ب",
-        "ت"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "prompt": "تصویرِ C را بزن 👆",
+      "quote": "C",
       "speak": "C",
       "options": [
-        "C",
+        "⚽",
+        "🐱"
+      ],
+      "answer": 1,
+      "success": "🐱 cat"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "d",
+      "speak": "D",
+      "options": [
         "A",
-        "F"
+        "D"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "بعد از «A» کدام حرف می‌آید؟",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "A→B→?",
+      "speak": "A, B",
       "options": [
-        "B",
-        "C",
-        "D"
+        "I",
+        "C"
       ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "پیش از «E» کدام حرف می‌آید؟",
-      "options": [
-        "F",
-        "C",
-        "D"
-      ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

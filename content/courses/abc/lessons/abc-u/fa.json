@@ -1,0 +1,92 @@
+{
+  "title": "حرف U",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "U ☂️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "U u",
+      "text": "این U است. U مثلِ umbrella ☂️",
+      "letter": {
+        "upper": "U",
+        "lower": "u",
+        "word": "umbrella",
+        "emoji": "☂️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "U",
+      "options": [
+        "T",
+        "S",
+        "U"
+      ],
+      "answer": 2,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف U را بنویس ✍️",
+      "letter": "U",
+      "level": 1,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ U را بزن 👆",
+      "quote": "U",
+      "speak": "U",
+      "options": [
+        "☂️",
+        "🌳"
+      ],
+      "answer": 0,
+      "success": "☂️ umbrella",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف U را بنویس ✍️",
+      "letter": "U",
+      "level": 2,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "U",
+      "speak": "U",
+      "options": [
+        "t",
+        "u"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف u را بنویس ✍️",
+      "letter": "u",
+      "level": 1,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف u را بنویس ✍️",
+      "letter": "u",
+      "level": 2,
+      "speak": "U",
+      "emoji": "☂️"
+    }
+  ]
+}

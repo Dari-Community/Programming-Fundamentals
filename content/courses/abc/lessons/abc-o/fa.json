@@ -1,212 +1,92 @@
 {
-  "title": "حرف O و مرور K تا O",
-  "duration": "۳ تا ۵ دقیقه",
-  "lead": "سلام! امروز O را یاد می‌گیریم. 🐙",
-  "concept": [
-    {
-      "emoji": "🐙",
-      "term": "octopus",
-      "meaning": "اختاپوس"
-    },
-    {
-      "emoji": "🍊",
-      "term": "orange",
-      "meaning": "مالته"
-    },
-    {
-      "emoji": "🫒",
-      "term": "olive",
-      "meaning": "زیتون"
-    }
-  ],
+  "title": "حرف O",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "O 🐙",
+  "concept": [],
   "sections": [
     {
       "title": "O o",
-      "text": "این حرف O است. بزرگ: O، کوچک: o. صدایش «آ» است، مثل اولِ octopus. روی کارت‌ها بزن و گوش کن!",
-      "exampleTitle": "حرف O و کلمه‌هایش",
-      "phrases": [
-        {
-          "text": "O",
-          "meaning": "حرف O (کوچکش: o)"
-        },
-        {
-          "text": "octopus",
-          "meaning": "🐙 اختاپوس"
-        },
-        {
-          "text": "orange",
-          "meaning": "🍊 مالته"
-        },
-        {
-          "text": "olive",
-          "meaning": "🫒 زیتون"
-        }
-      ]
-    },
-    {
-      "title": "همه با هم: K تا O",
-      "text": "حالا همهٔ حرف‌های K تا O را به ترتیب ببین و بشنو.",
-      "exampleTitle": "به ترتیب الفبا",
-      "phrases": [
-        {
-          "text": "K",
-          "meaning": "K k · 🪁 kite"
-        },
-        {
-          "text": "L",
-          "meaning": "L l · 🦁 lion"
-        },
-        {
-          "text": "M",
-          "meaning": "M m · 🌙 moon"
-        },
-        {
-          "text": "N",
-          "meaning": "N n · 👃 nose"
-        },
-        {
-          "text": "O",
-          "meaning": "O o · 🐙 octopus"
-        }
-      ]
+      "text": "این O است. O مثلِ octopus 🐙",
+      "letter": {
+        "upper": "O",
+        "lower": "o",
+        "word": "octopus",
+        "emoji": "🐙"
+      }
     }
   ],
-  "challenge": {
-    "type": "mcq",
-    "prompt": "حرف «O» کدام است؟",
-    "success": "آفرین! 🌟",
-    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-    "options": [
-      "Q",
-      "C",
-      "O"
-    ],
-    "answer": 2
-  },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "کدام یک با «O» شروع می‌شود؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "O",
       "options": [
-        "🪁 kite",
-        "🐙 octopus",
-        "🔑 key"
+        "O",
+        "N",
+        "K"
       ],
-      "answer": 1
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف O را بنویس ✍️",
+      "letter": "O",
+      "level": 1,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
       "type": "mcq",
-      "prompt": "گوش کن! این کدام است؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "speak": "orange",
+      "prompt": "تصویرِ O را بزن 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
-        "🍊",
-        "🪁",
-        "🔑"
+        "👃",
+        "🐙"
       ],
-      "answer": 0
+      "answer": 1,
+      "success": "🐙 octopus",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف O را بنویس ✍️",
+      "letter": "O",
+      "level": 2,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
       "type": "mcq",
-      "prompt": "«O» بزرگ است. کوچکش کدام است؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
         "o",
-        "c",
-        "a"
+        "n"
       ],
-      "answer": 0
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
     },
     {
-      "type": "mcq",
-      "prompt": "«olive» یعنی چه؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "speak": "olive",
-      "options": [
-        "گُدی‌پران",
-        "زیتون",
-        "کلید"
-      ],
-      "answer": 1
+      "type": "trace",
+      "prompt": "حرف o را بنویس ✍️",
+      "letter": "o",
+      "level": 1,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
-      "type": "tf",
-      "prompt": "«🫒 olive» با «O» شروع می‌شود.",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "speak": "olive",
-      "answer": true
-    },
-    {
-      "type": "tf",
-      "prompt": "«👃 nose» با «O» شروع می‌شود.",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "speak": "nose",
-      "answer": false
-    },
-    {
-      "type": "mcq",
-      "prompt": "گوش کن! کدام حرف را شنیدی؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "speak": "K",
-      "options": [
-        "K",
-        "B",
-        "F"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«l» کوچک است. بزرگش کدام است؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "options": [
-        "I",
-        "J",
-        "L"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "بعد از «L» کدام حرف می‌آید؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "options": [
-        "M",
-        "K",
-        "N"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "پیش از «O» کدام حرف می‌آید؟",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "options": [
-        "N",
-        "P",
-        "M"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "fill",
-      "prompt": "اولین حرفِ «🌙 moon» را بنویس.",
-      "success": "آفرین! 🌟",
-      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
-      "answer": [
-        "m"
-      ]
+      "type": "trace",
+      "prompt": "حرف o را بنویس ✍️",
+      "letter": "o",
+      "level": 2,
+      "speak": "O",
+      "emoji": "🐙"
     }
   ]
 }

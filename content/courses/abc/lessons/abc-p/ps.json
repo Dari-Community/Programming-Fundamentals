@@ -1,0 +1,92 @@
+{
+  "title": "P توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "P ✏️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "P p",
+      "text": "دا P دی. P لکه pencil ✏️",
+      "letter": {
+        "upper": "P",
+        "lower": "p",
+        "word": "pencil",
+        "emoji": "✏️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "P",
+      "options": [
+        "O",
+        "N",
+        "P"
+      ],
+      "answer": 2,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "P توری ولیکه ✍️",
+      "letter": "P",
+      "level": 1,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د P انځور ټک کړه 👆",
+      "quote": "P",
+      "speak": "P",
+      "options": [
+        "✏️",
+        "🐙"
+      ],
+      "answer": 0,
+      "success": "✏️ pencil",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "P توری ولیکه ✍️",
+      "letter": "P",
+      "level": 2,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "P",
+      "speak": "P",
+      "options": [
+        "p",
+        "o"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "p توری ولیکه ✍️",
+      "letter": "p",
+      "level": 1,
+      "speak": "P",
+      "emoji": "✏️"
+    },
+    {
+      "type": "trace",
+      "prompt": "p توری ولیکه ✍️",
+      "letter": "p",
+      "level": 2,
+      "speak": "P",
+      "emoji": "✏️"
+    }
+  ]
+}

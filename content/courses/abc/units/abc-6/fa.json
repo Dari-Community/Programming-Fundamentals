@@ -1,0 +1,104 @@
+{
+  "review": {
+    "title": "مرور: V تا Z",
+    "intro": "هر حرف را به تصویرش وصل کن 🔗",
+    "pairs": [
+      [
+        "V",
+        "🎻"
+      ],
+      [
+        "W",
+        "⌚"
+      ],
+      [
+        "X",
+        "🦊"
+      ],
+      [
+        "Y",
+        "💛"
+      ],
+      [
+        "Z",
+        "🦓"
+      ]
+    ],
+    "orderTitle": "به ترتیب بچین: V … Y",
+    "order": [
+      "V",
+      "W",
+      "X",
+      "Y"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "V",
+      "options": [
+        "V",
+        "X"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "w",
+        "z"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ X را بزن 👆",
+      "quote": "X",
+      "speak": "X",
+      "options": [
+        "🦓",
+        "🦊"
+      ],
+      "answer": 1,
+      "success": "🦊 fox"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف بزرگش را بزن 👆",
+      "quote": "y",
+      "speak": "Y",
+      "options": [
+        "Z",
+        "Y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "Z",
+      "options": [
+        "Y",
+        "Z"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعدی کدام است؟ 👆",
+      "quote": "V→W→?",
+      "speak": "V, W",
+      "options": [
+        "Z",
+        "X"
+      ],
+      "answer": 1
+    }
+  ]
+}

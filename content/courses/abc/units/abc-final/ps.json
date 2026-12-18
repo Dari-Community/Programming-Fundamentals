@@ -1,15 +1,15 @@
 {
   "review": {
-    "title": "بیاکتنه: له A تر Z",
-    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "title": "بیاکتنه: له G تر Z",
+    "intro": "هر توری له خپل انځور سره وتړه 🔗",
     "pairs": [
       [
         "G",
-        "🐐"
+        "🍇"
       ],
       [
         "K",
-        "🪁"
+        "🔑"
       ],
       [
         "M",
@@ -28,150 +28,105 @@
         "🦓"
       ]
     ],
-    "orderTitle": "توري د الفبا په ترتیب کېږده: له L تر P",
+    "orderTitle": "په ترتیب یې کېږده: L … O",
     "order": [
       "L",
       "M",
       "N",
-      "O",
-      "P"
+      "O"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "«H» توری کوم یو دی؟",
-      "options": [
-        "H",
-        "N",
-        "A"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «C» پیل کېږي؟",
-      "options": [
-        "🍎 apple",
-        "🚗 car",
-        "🐶 dog"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «U» پیل کېږي؟",
-      "options": [
-        "☂️ umbrella",
-        "⚽ ball",
-        "👃 nose"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«G» لوی توری دی. کوچنی یې کوم دی؟",
-      "options": [
-        "g",
-        "q",
-        "j"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«n» کوچنی توری دی. لوی یې کوم دی؟",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "M",
       "options": [
         "M",
-        "N",
-        "H"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«J» څه غږ کوي؟",
-      "options": [
-        "ز",
-        "ګ",
-        "ج"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«V» څه غږ کوي؟",
-      "options": [
-        "ف",
-        "و",
-        "ب"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! دا کوم یو دی؟",
-      "speak": "zebra",
-      "options": [
-        "🪁",
-        "🦓",
-        "🐙"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "speak": "F",
-      "options": [
-        "A",
-        "B",
-        "F"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "speak": "Q",
-      "options": [
-        "Q",
-        "A",
-        "B"
+        "Z"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "له «P» وروسته کوم توری راځي؟",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "G",
+      "speak": "G",
       "options": [
-        "O",
-        "Q",
-        "R"
+        "z",
+        "g"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "له «E» مخکې کوم توری راځي؟",
+      "prompt": "د S انځور ټک کړه 👆",
+      "quote": "S",
+      "speak": "S",
       "options": [
-        "F",
-        "D",
-        "C"
+        "💛",
+        "☀️"
       ],
-      "answer": 1
+      "answer": 1,
+      "success": "☀️ sun"
     },
     {
-      "type": "tf",
-      "prompt": "په «🦊 fox» کې «x» توری شته.",
-      "speak": "fox",
-      "answer": true
+      "type": "mcq",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "r",
+      "speak": "R",
+      "options": [
+        "R",
+        "Z"
+      ],
+      "answer": 0
     },
     {
-      "type": "tf",
-      "prompt": "«🦁 lion» په «I» پیل کېږي.",
-      "speak": "lion",
-      "answer": false
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "J→K→?",
+      "speak": "J, K",
+      "options": [
+        "L",
+        "Z"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "W",
+      "options": [
+        "W",
+        "Z",
+        "Y"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "د Z انځور ټک کړه 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "🦓",
+        "💛"
+      ],
+      "answer": 0,
+      "success": "🦓 zebra"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "B",
+      "speak": "B",
+      "options": [
+        "b",
+        "d"
+      ],
+      "answer": 0
     }
   ]
 }

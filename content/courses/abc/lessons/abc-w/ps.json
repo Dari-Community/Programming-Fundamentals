@@ -1,0 +1,92 @@
+{
+  "title": "W توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "W ⌚",
+  "concept": [],
+  "sections": [
+    {
+      "title": "W w",
+      "text": "دا W دی. W لکه watch ⌚",
+      "letter": {
+        "upper": "W",
+        "lower": "w",
+        "word": "watch",
+        "emoji": "⌚"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "W",
+      "options": [
+        "V",
+        "W",
+        "S"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "W توری ولیکه ✍️",
+      "letter": "W",
+      "level": 1,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د W انځور ټک کړه 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "🎻",
+        "⌚"
+      ],
+      "answer": 1,
+      "success": "⌚ watch",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "W توری ولیکه ✍️",
+      "letter": "W",
+      "level": 2,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "u",
+        "w"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "w توری ولیکه ✍️",
+      "letter": "w",
+      "level": 1,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "trace",
+      "prompt": "w توری ولیکه ✍️",
+      "letter": "w",
+      "level": 2,
+      "speak": "W",
+      "emoji": "⌚"
+    }
+  ]
+}

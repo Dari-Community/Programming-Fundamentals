@@ -1,0 +1,92 @@
+{
+  "title": "حرف W",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "W ⌚",
+  "concept": [],
+  "sections": [
+    {
+      "title": "W w",
+      "text": "این W است. W مثلِ watch ⌚",
+      "letter": {
+        "upper": "W",
+        "lower": "w",
+        "word": "watch",
+        "emoji": "⌚"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "W",
+      "options": [
+        "V",
+        "W",
+        "S"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف W را بنویس ✍️",
+      "letter": "W",
+      "level": 1,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ W را بزن 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "🎻",
+        "⌚"
+      ],
+      "answer": 1,
+      "success": "⌚ watch",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف W را بنویس ✍️",
+      "letter": "W",
+      "level": 2,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "W",
+      "speak": "W",
+      "options": [
+        "u",
+        "w"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف w را بنویس ✍️",
+      "letter": "w",
+      "level": 1,
+      "speak": "W",
+      "emoji": "⌚"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف w را بنویس ✍️",
+      "letter": "w",
+      "level": 2,
+      "speak": "W",
+      "emoji": "⌚"
+    }
+  ]
+}

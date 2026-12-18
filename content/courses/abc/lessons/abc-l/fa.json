@@ -1,0 +1,91 @@
+{
+  "title": "حرف L",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "L 🦁",
+  "concept": [],
+  "sections": [
+    {
+      "title": "L l",
+      "text": "این L است. L مثلِ lion 🦁",
+      "letter": {
+        "upper": "L",
+        "lower": "l",
+        "word": "lion",
+        "emoji": "🦁"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "L",
+      "options": [
+        "L",
+        "K"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف L را بنویس ✍️",
+      "letter": "L",
+      "level": 1,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ L را بزن 👆",
+      "quote": "L",
+      "speak": "L",
+      "options": [
+        "🔑",
+        "🦁"
+      ],
+      "answer": 1,
+      "success": "🦁 lion",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف L را بنویس ✍️",
+      "letter": "L",
+      "level": 2,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "L",
+      "speak": "L",
+      "options": [
+        "l",
+        "k"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف l را بنویس ✍️",
+      "letter": "l",
+      "level": 1,
+      "speak": "L",
+      "emoji": "🦁"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف l را بنویس ✍️",
+      "letter": "l",
+      "level": 2,
+      "speak": "L",
+      "emoji": "🦁"
+    }
+  ]
+}

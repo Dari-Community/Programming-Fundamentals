@@ -1,164 +1,104 @@
 {
   "review": {
-    "title": "بیاکتنه: له U تر Z",
-    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "title": "بیاکتنه: له Q تر U",
+    "intro": "هر توری له خپل انځور سره وتړه 🔗",
     "pairs": [
+      [
+        "Q",
+        "👸"
+      ],
+      [
+        "R",
+        "🐰"
+      ],
+      [
+        "S",
+        "☀️"
+      ],
+      [
+        "T",
+        "🌳"
+      ],
       [
         "U",
         "☂️"
-      ],
-      [
-        "V",
-        "🏺"
-      ],
-      [
-        "W",
-        "💧"
-      ],
-      [
-        "X",
-        "🦊"
-      ],
-      [
-        "Y",
-        "🪀"
-      ],
-      [
-        "Z",
-        "🦓"
       ]
     ],
-    "orderTitle": "توري د الفبا په ترتیب کېږده: له U تر Z",
+    "orderTitle": "په ترتیب یې کېږده: Q … T",
     "order": [
-      "U",
-      "V",
-      "W",
-      "X",
-      "Y",
-      "Z"
+      "Q",
+      "R",
+      "S",
+      "T"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کوم یو په «U» پیل کېږي؟",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "Q",
       "options": [
-        "👨 uncle",
-        "🏺 vase",
-        "🎻 violin"
+        "Q",
+        "T"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کوم یو په «V» پیل کېږي؟",
-      "options": [
-        "☂️ umbrella",
-        "🥦 vegetables",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «W» پیل کېږي؟",
-      "options": [
-        "🪟 window",
-        "☂️ umbrella",
-        "⬆️ up"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "په کوم یو کې «x» توری شته؟",
-      "options": [
-        "☂️ umbrella",
-        "📦 box",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «Y» پیل کېږي؟",
-      "options": [
-        "🥣 yogurt",
-        "☂️ umbrella",
-        "⬆️ up"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «Z» پیل کېږي؟",
-      "options": [
-        "☂️ umbrella",
-        "0️⃣ zero",
-        "⬆️ up"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«V» لوی توری دی. کوچنی یې کوم دی؟",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "R",
+      "speak": "R",
       "options": [
         "u",
-        "w",
-        "v"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "«y» کوچنی توری دی. لوی یې کوم دی؟",
-      "options": [
-        "V",
-        "Y",
-        "X"
+        "r"
       ],
       "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "«Z» څه غږ کوي؟",
+      "prompt": "د S انځور ټک کړه 👆",
+      "quote": "S",
+      "speak": "S",
       "options": [
-        "س",
-        "ج",
-        "ز"
+        "☀️",
+        "☂️"
       ],
-      "answer": 2
+      "answer": 0,
+      "success": "☀️ sun"
     },
     {
       "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "speak": "W",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "t",
+      "speak": "T",
       "options": [
-        "V",
-        "X",
-        "W"
+        "U",
+        "T"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "له «U» وروسته کوم توری راځي؟",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "U",
       "options": [
-        "V",
         "T",
-        "W"
+        "U"
       ],
-      "answer": 0
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "له «Z» مخکې کوم توری راځي؟",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "Q→R→?",
+      "speak": "Q, R",
       "options": [
-        "X",
-        "W",
-        "Y"
+        "U",
+        "S"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

@@ -1,0 +1,91 @@
+{
+  "title": "حرف K",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "K 🔑",
+  "concept": [],
+  "sections": [
+    {
+      "title": "K k",
+      "text": "این K است. K مثلِ key 🔑",
+      "letter": {
+        "upper": "K",
+        "lower": "k",
+        "word": "key",
+        "emoji": "🔑"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "K",
+      "options": [
+        "I",
+        "K"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف K را بنویس ✍️",
+      "letter": "K",
+      "level": 1,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ K را بزن 👆",
+      "quote": "K",
+      "speak": "K",
+      "options": [
+        "🧃",
+        "🔑"
+      ],
+      "answer": 1,
+      "success": "🔑 key",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف K را بنویس ✍️",
+      "letter": "K",
+      "level": 2,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "K",
+      "speak": "K",
+      "options": [
+        "j",
+        "k"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف k را بنویس ✍️",
+      "letter": "k",
+      "level": 1,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف k را بنویس ✍️",
+      "letter": "k",
+      "level": 2,
+      "speak": "K",
+      "emoji": "🔑"
+    }
+  ]
+}

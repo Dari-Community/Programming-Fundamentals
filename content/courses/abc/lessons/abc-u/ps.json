@@ -1,0 +1,92 @@
+{
+  "title": "U توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "U ☂️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "U u",
+      "text": "دا U دی. U لکه umbrella ☂️",
+      "letter": {
+        "upper": "U",
+        "lower": "u",
+        "word": "umbrella",
+        "emoji": "☂️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "U",
+      "options": [
+        "T",
+        "S",
+        "U"
+      ],
+      "answer": 2,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "U توری ولیکه ✍️",
+      "letter": "U",
+      "level": 1,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د U انځور ټک کړه 👆",
+      "quote": "U",
+      "speak": "U",
+      "options": [
+        "☂️",
+        "🌳"
+      ],
+      "answer": 0,
+      "success": "☂️ umbrella",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "U توری ولیکه ✍️",
+      "letter": "U",
+      "level": 2,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "U",
+      "speak": "U",
+      "options": [
+        "t",
+        "u"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "u توری ولیکه ✍️",
+      "letter": "u",
+      "level": 1,
+      "speak": "U",
+      "emoji": "☂️"
+    },
+    {
+      "type": "trace",
+      "prompt": "u توری ولیکه ✍️",
+      "letter": "u",
+      "level": 2,
+      "speak": "U",
+      "emoji": "☂️"
+    }
+  ]
+}

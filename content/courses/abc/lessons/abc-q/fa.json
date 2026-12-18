@@ -1,0 +1,92 @@
+{
+  "title": "حرف Q",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "Q 👸",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Q q",
+      "text": "این Q است. Q مثلِ queen 👸",
+      "letter": {
+        "upper": "Q",
+        "lower": "q",
+        "word": "queen",
+        "emoji": "👸"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "Q",
+      "options": [
+        "Q",
+        "P",
+        "N"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Q را بنویس ✍️",
+      "letter": "Q",
+      "level": 1,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ Q را بزن 👆",
+      "quote": "Q",
+      "speak": "Q",
+      "options": [
+        "✏️",
+        "👸"
+      ],
+      "answer": 1,
+      "success": "👸 queen",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Q را بنویس ✍️",
+      "letter": "Q",
+      "level": 2,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "Q",
+      "speak": "Q",
+      "options": [
+        "q",
+        "o"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف q را بنویس ✍️",
+      "letter": "q",
+      "level": 1,
+      "speak": "Q",
+      "emoji": "👸"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف q را بنویس ✍️",
+      "letter": "q",
+      "level": 2,
+      "speak": "Q",
+      "emoji": "👸"
+    }
+  ]
+}

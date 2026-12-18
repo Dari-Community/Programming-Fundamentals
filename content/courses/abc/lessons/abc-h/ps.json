@@ -1,0 +1,91 @@
+{
+  "title": "H توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "H 🏠",
+  "concept": [],
+  "sections": [
+    {
+      "title": "H h",
+      "text": "دا H دی. H لکه house 🏠",
+      "letter": {
+        "upper": "H",
+        "lower": "h",
+        "word": "house",
+        "emoji": "🏠"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "H",
+      "options": [
+        "G",
+        "H"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "H توری ولیکه ✍️",
+      "letter": "H",
+      "level": 1,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د H انځور ټک کړه 👆",
+      "quote": "H",
+      "speak": "H",
+      "options": [
+        "🏠",
+        "🍇"
+      ],
+      "answer": 0,
+      "success": "🏠 house",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "H توری ولیکه ✍️",
+      "letter": "H",
+      "level": 2,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "H",
+      "speak": "H",
+      "options": [
+        "g",
+        "h"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "h توری ولیکه ✍️",
+      "letter": "h",
+      "level": 1,
+      "speak": "H",
+      "emoji": "🏠"
+    },
+    {
+      "type": "trace",
+      "prompt": "h توری ولیکه ✍️",
+      "letter": "h",
+      "level": 2,
+      "speak": "H",
+      "emoji": "🏠"
+    }
+  ]
+}

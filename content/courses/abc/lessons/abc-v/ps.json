@@ -1,0 +1,92 @@
+{
+  "title": "V توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "V 🎻",
+  "concept": [],
+  "sections": [
+    {
+      "title": "V v",
+      "text": "دا V دی. V لکه violin 🎻",
+      "letter": {
+        "upper": "V",
+        "lower": "v",
+        "word": "violin",
+        "emoji": "🎻"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "V",
+      "options": [
+        "V",
+        "S",
+        "R"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "V توری ولیکه ✍️",
+      "letter": "V",
+      "level": 1,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د V انځور ټک کړه 👆",
+      "quote": "V",
+      "speak": "V",
+      "options": [
+        "🌳",
+        "🎻"
+      ],
+      "answer": 1,
+      "success": "🎻 violin",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "V توری ولیکه ✍️",
+      "letter": "V",
+      "level": 2,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "V",
+      "speak": "V",
+      "options": [
+        "u",
+        "v"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "v توری ولیکه ✍️",
+      "letter": "v",
+      "level": 1,
+      "speak": "V",
+      "emoji": "🎻"
+    },
+    {
+      "type": "trace",
+      "prompt": "v توری ولیکه ✍️",
+      "letter": "v",
+      "level": 2,
+      "speak": "V",
+      "emoji": "🎻"
+    }
+  ]
+}

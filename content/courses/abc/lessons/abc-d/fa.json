@@ -1,0 +1,91 @@
+{
+  "title": "حرف D",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "D 🐶",
+  "concept": [],
+  "sections": [
+    {
+      "title": "D d",
+      "text": "این D است. D مثلِ dog 🐶",
+      "letter": {
+        "upper": "D",
+        "lower": "d",
+        "word": "dog",
+        "emoji": "🐶"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "D",
+      "options": [
+        "A",
+        "D"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف D را بنویس ✍️",
+      "letter": "D",
+      "level": 1,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ D را بزن 👆",
+      "quote": "D",
+      "speak": "D",
+      "options": [
+        "🍎",
+        "🐶"
+      ],
+      "answer": 1,
+      "success": "🐶 dog",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف D را بنویس ✍️",
+      "letter": "D",
+      "level": 2,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "D",
+      "speak": "D",
+      "options": [
+        "j",
+        "d"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف d را بنویس ✍️",
+      "letter": "d",
+      "level": 1,
+      "speak": "D",
+      "emoji": "🐶"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف d را بنویس ✍️",
+      "letter": "d",
+      "level": 2,
+      "speak": "D",
+      "emoji": "🐶"
+    }
+  ]
+}

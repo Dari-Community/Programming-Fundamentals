@@ -1,149 +1,89 @@
 {
   "review": {
-    "title": "بیاکتنه: له P تر T",
-    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "title": "بیاکتنه: له M تر P",
+    "intro": "هر توری له خپل انځور سره وتړه 🔗",
     "pairs": [
+      [
+        "M",
+        "🌙"
+      ],
+      [
+        "N",
+        "👃"
+      ],
+      [
+        "O",
+        "🐙"
+      ],
       [
         "P",
         "✏️"
-      ],
-      [
-        "Q",
-        "👸"
-      ],
-      [
-        "R",
-        "🐰"
-      ],
-      [
-        "S",
-        "☀️"
-      ],
-      [
-        "T",
-        "🌳"
       ]
     ],
-    "orderTitle": "توري د الفبا په ترتیب کېږده: له P تر T",
+    "orderTitle": "په ترتیب یې کېږده: M … P",
     "order": [
-      "P",
-      "Q",
-      "R",
-      "S",
-      "T"
+      "M",
+      "N",
+      "O",
+      "P"
     ]
   },
   "exam": [
     {
       "type": "mcq",
-      "prompt": "کوم یو په «P» پیل کېږي؟",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "M",
       "options": [
-        "👸 queen",
-        "❓ question",
-        "🍐 pear"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «Q» پیل کېږي؟",
-      "options": [
-        "✏️ pencil",
-        "🤫 quiet",
-        "🦜 parrot"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "کوم یو په «R» پیل کېږي؟",
-      "options": [
-        "🤖 robot",
-        "✏️ pencil",
-        "🦜 parrot"
+        "M",
+        "P"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کوم یو په «S» پیل کېږي؟",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "N",
+      "speak": "N",
       "options": [
-        "🐍 snake",
-        "✏️ pencil",
-        "🦜 parrot"
+        "n",
+        "p"
       ],
       "answer": 0
     },
     {
       "type": "mcq",
-      "prompt": "کوم یو په «T» پیل کېږي؟",
+      "prompt": "د O انځور ټک کړه 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
-        "✏️ pencil",
-        "🚂 train",
-        "🦜 parrot"
+        "✏️",
+        "🐙"
       ],
-      "answer": 1
+      "answer": 1,
+      "success": "🐙 octopus"
     },
     {
       "type": "mcq",
-      "prompt": "«Q» لوی توری دی. کوچنی یې کوم دی؟",
-      "options": [
-        "p",
-        "q",
-        "g"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«s» کوچنی توری دی. لوی یې کوم دی؟",
-      "options": [
-        "Z",
-        "S",
-        "C"
-      ],
-      "answer": 1
-    },
-    {
-      "type": "mcq",
-      "prompt": "«T» څه غږ کوي؟",
-      "options": [
-        "ډ",
-        "س",
-        "ټ"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "speak": "R",
-      "options": [
-        "P",
-        "Q",
-        "R"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "له «P» وروسته کوم توری راځي؟",
+      "prompt": "لوی توری یې ټک کړه 👆",
+      "quote": "p",
+      "speak": "P",
       "options": [
         "O",
-        "R",
-        "Q"
+        "P"
       ],
-      "answer": 2
+      "answer": 1
     },
     {
       "type": "mcq",
-      "prompt": "له «T» مخکې کوم توری راځي؟",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "M→N→?",
+      "speak": "M, N",
       "options": [
-        "U",
-        "R",
-        "S"
+        "P",
+        "O"
       ],
-      "answer": 2
+      "answer": 1
     }
   ]
 }

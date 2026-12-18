@@ -1,212 +1,92 @@
 {
-  "title": "O توری او له K تر O بیاکتنه",
-  "duration": "۳ تر ۵ دقیقې",
-  "lead": "سلام! نن O زده کوو. 🐙",
-  "concept": [
-    {
-      "emoji": "🐙",
-      "term": "octopus",
-      "meaning": "اختاپوس"
-    },
-    {
-      "emoji": "🍊",
-      "term": "orange",
-      "meaning": "مالټه"
-    },
-    {
-      "emoji": "🫒",
-      "term": "olive",
-      "meaning": "زیتون"
-    }
-  ],
+  "title": "O توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "O 🐙",
+  "concept": [],
   "sections": [
     {
       "title": "O o",
-      "text": "دا O توری دی. لوی: O، کوچنی: o. غږ یې «آ» دی، لکه د octopus په پیل کې. په کارتونو ټک وکړه او واوره!",
-      "exampleTitle": "O توری او د هغه کلمې",
-      "phrases": [
-        {
-          "text": "O",
-          "meaning": "O توری (کوچنی یې: o)"
-        },
-        {
-          "text": "octopus",
-          "meaning": "🐙 اختاپوس"
-        },
-        {
-          "text": "orange",
-          "meaning": "🍊 مالټه"
-        },
-        {
-          "text": "olive",
-          "meaning": "🫒 زیتون"
-        }
-      ]
-    },
-    {
-      "title": "ټول یو ځای: له K تر O",
-      "text": "اوس له K تر O ټول توري په ترتیب وګوره او واوره.",
-      "exampleTitle": "د الفبا په ترتیب",
-      "phrases": [
-        {
-          "text": "K",
-          "meaning": "K k · 🪁 kite"
-        },
-        {
-          "text": "L",
-          "meaning": "L l · 🦁 lion"
-        },
-        {
-          "text": "M",
-          "meaning": "M m · 🌙 moon"
-        },
-        {
-          "text": "N",
-          "meaning": "N n · 👃 nose"
-        },
-        {
-          "text": "O",
-          "meaning": "O o · 🐙 octopus"
-        }
-      ]
+      "text": "دا O دی. O لکه octopus 🐙",
+      "letter": {
+        "upper": "O",
+        "lower": "o",
+        "word": "octopus",
+        "emoji": "🐙"
+      }
     }
   ],
-  "challenge": {
-    "type": "mcq",
-    "prompt": "«O» توری کوم یو دی؟",
-    "success": "شاباس! 🌟",
-    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-    "options": [
-      "Q",
-      "C",
-      "O"
-    ],
-    "answer": 2
-  },
   "practice": [
     {
       "type": "mcq",
-      "prompt": "کوم یو په «O» پیل کېږي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "O",
       "options": [
-        "🪁 kite",
-        "🐙 octopus",
-        "🔑 key"
+        "O",
+        "N",
+        "K"
       ],
-      "answer": 1
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "O توری ولیکه ✍️",
+      "letter": "O",
+      "level": 1,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
       "type": "mcq",
-      "prompt": "واوره! دا کوم یو دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "orange",
+      "prompt": "د O انځور ټک کړه 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
-        "🍊",
-        "🪁",
-        "🔑"
+        "👃",
+        "🐙"
       ],
-      "answer": 0
+      "answer": 1,
+      "success": "🐙 octopus",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "O توری ولیکه ✍️",
+      "letter": "O",
+      "level": 2,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
       "type": "mcq",
-      "prompt": "«O» لوی توری دی. کوچنی یې کوم دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "O",
+      "speak": "O",
       "options": [
         "o",
-        "c",
-        "a"
+        "n"
       ],
-      "answer": 0
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
     },
     {
-      "type": "mcq",
-      "prompt": "«olive» څه مانا لري؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "olive",
-      "options": [
-        "پتنګ",
-        "زیتون",
-        "کیلي"
-      ],
-      "answer": 1
+      "type": "trace",
+      "prompt": "o توری ولیکه ✍️",
+      "letter": "o",
+      "level": 1,
+      "speak": "O",
+      "emoji": "🐙"
     },
     {
-      "type": "tf",
-      "prompt": "«🫒 olive» په «O» پیل کېږي.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "olive",
-      "answer": true
-    },
-    {
-      "type": "tf",
-      "prompt": "«👃 nose» په «O» پیل کېږي.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "nose",
-      "answer": false
-    },
-    {
-      "type": "mcq",
-      "prompt": "واوره! کوم توری دې واورېد؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "speak": "K",
-      "options": [
-        "K",
-        "B",
-        "F"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "«l» کوچنی توری دی. لوی یې کوم دی؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "options": [
-        "I",
-        "J",
-        "L"
-      ],
-      "answer": 2
-    },
-    {
-      "type": "mcq",
-      "prompt": "له «L» وروسته کوم توری راځي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "options": [
-        "M",
-        "K",
-        "N"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "mcq",
-      "prompt": "له «O» مخکې کوم توری راځي؟",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "options": [
-        "N",
-        "P",
-        "M"
-      ],
-      "answer": 0
-    },
-    {
-      "type": "fill",
-      "prompt": "د «🌙 moon» لومړی توری ولیکه.",
-      "success": "شاباس! 🌟",
-      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
-      "answer": [
-        "m"
-      ]
+      "type": "trace",
+      "prompt": "o توری ولیکه ✍️",
+      "letter": "o",
+      "level": 2,
+      "speak": "O",
+      "emoji": "🐙"
     }
   ]
 }

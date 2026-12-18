@@ -1,0 +1,94 @@
+{
+  "title": "له i تر l لیکل",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "راځه لوبه وکړو! 🎈",
+  "concept": [],
+  "sections": [],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "J",
+      "options": [
+        "Z",
+        "Y",
+        "J"
+      ],
+      "answer": 2,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "i",
+      "level": 3,
+      "speak": "I",
+      "emoji": "🐛"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "I",
+      "speak": "I",
+      "options": [
+        "z",
+        "i"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "j",
+      "level": 3,
+      "speak": "J",
+      "emoji": "🧃"
+    },
+    {
+      "type": "mcq",
+      "prompt": "بل کوم دی؟ 👆",
+      "quote": "J→K→?",
+      "speak": "J, K",
+      "options": [
+        "Z",
+        "L"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "k",
+      "level": 3,
+      "speak": "K",
+      "emoji": "🔑"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د L انځور ټک کړه 👆",
+      "quote": "L",
+      "speak": "L",
+      "options": [
+        "🦁",
+        "🦓"
+      ],
+      "answer": 0,
+      "success": "🦁 lion",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "هغه توری چې واورېد ولیکه ✍️",
+      "letter": "l",
+      "level": 3,
+      "speak": "L",
+      "emoji": "🦁"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "حرف S",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "S ☀️",
+  "concept": [],
+  "sections": [
+    {
+      "title": "S s",
+      "text": "این S است. S مثلِ sun ☀️",
+      "letter": {
+        "upper": "S",
+        "lower": "s",
+        "word": "sun",
+        "emoji": "☀️"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "S",
+      "options": [
+        "S",
+        "R",
+        "Q"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف S را بنویس ✍️",
+      "letter": "S",
+      "level": 1,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ S را بزن 👆",
+      "quote": "S",
+      "speak": "S",
+      "options": [
+        "🐰",
+        "☀️"
+      ],
+      "answer": 1,
+      "success": "☀️ sun",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف S را بنویس ✍️",
+      "letter": "S",
+      "level": 2,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "S",
+      "speak": "S",
+      "options": [
+        "r",
+        "s"
+      ],
+      "answer": 1,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف s را بنویس ✍️",
+      "letter": "s",
+      "level": 1,
+      "speak": "S",
+      "emoji": "☀️"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف s را بنویس ✍️",
+      "letter": "s",
+      "level": 2,
+      "speak": "S",
+      "emoji": "☀️"
+    }
+  ]
+}

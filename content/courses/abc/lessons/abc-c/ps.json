@@ -1,0 +1,91 @@
+{
+  "title": "C توری",
+  "duration": "۲ تر ۳ دقیقې",
+  "lead": "C 🐱",
+  "concept": [],
+  "sections": [
+    {
+      "title": "C c",
+      "text": "دا C دی. C لکه cat 🐱",
+      "letter": {
+        "upper": "C",
+        "lower": "c",
+        "word": "cat",
+        "emoji": "🐱"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "واوره او توری ټک کړه 👆",
+      "quote": "👂",
+      "speak": "C",
+      "options": [
+        "A",
+        "C"
+      ],
+      "answer": 1,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "C توری ولیکه ✍️",
+      "letter": "C",
+      "level": 1,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "mcq",
+      "prompt": "د C انځور ټک کړه 👆",
+      "quote": "C",
+      "speak": "C",
+      "options": [
+        "🐱",
+        "⚽"
+      ],
+      "answer": 0,
+      "success": "🐱 cat",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "C توری ولیکه ✍️",
+      "letter": "C",
+      "level": 2,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوچنی توری یې ټک کړه 👆",
+      "quote": "C",
+      "speak": "C",
+      "options": [
+        "c",
+        "b"
+      ],
+      "answer": 0,
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! بیا یې هڅه وکړه."
+    },
+    {
+      "type": "trace",
+      "prompt": "c توری ولیکه ✍️",
+      "letter": "c",
+      "level": 1,
+      "speak": "C",
+      "emoji": "🐱"
+    },
+    {
+      "type": "trace",
+      "prompt": "c توری ولیکه ✍️",
+      "letter": "c",
+      "level": 2,
+      "speak": "C",
+      "emoji": "🐱"
+    }
+  ]
+}

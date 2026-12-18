@@ -1,0 +1,92 @@
+{
+  "title": "حرف Z",
+  "duration": "۲ تا ۳ دقیقه",
+  "lead": "Z 🦓",
+  "concept": [],
+  "sections": [
+    {
+      "title": "Z z",
+      "text": "این Z است. Z مثلِ zebra 🦓",
+      "letter": {
+        "upper": "Z",
+        "lower": "z",
+        "word": "zebra",
+        "emoji": "🦓"
+      }
+    }
+  ],
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "بشنو و حرف را بزن 👆",
+      "quote": "👂",
+      "speak": "Z",
+      "options": [
+        "Y",
+        "X",
+        "Z"
+      ],
+      "answer": 2,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Z را بنویس ✍️",
+      "letter": "Z",
+      "level": 1,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "mcq",
+      "prompt": "تصویرِ Z را بزن 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "🦓",
+        "💛"
+      ],
+      "answer": 0,
+      "success": "🦓 zebra",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف Z را بنویس ✍️",
+      "letter": "Z",
+      "level": 2,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف کوچکش را بزن 👆",
+      "quote": "Z",
+      "speak": "Z",
+      "options": [
+        "z",
+        "y"
+      ],
+      "answer": 0,
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! باز هم امتحان کن."
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف z را بنویس ✍️",
+      "letter": "z",
+      "level": 1,
+      "speak": "Z",
+      "emoji": "🦓"
+    },
+    {
+      "type": "trace",
+      "prompt": "حرف z را بنویس ✍️",
+      "letter": "z",
+      "level": 2,
+      "speak": "Z",
+      "emoji": "🦓"
+    }
+  ]
+}

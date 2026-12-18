@@ -22,8 +22,11 @@ for (const course of courses) {
       const ids = meta.units.flatMap((u) => [u.id, ...u.lessons]);
       expect(new Set(ids).size).toBe(ids.length);
     });
-    it("has exactly three lessons before every checkpoint", () => {
-      for (const unit of meta.units) expect(unit.lessons.length, unit.id).toBe(3);
+    it("has exactly three lessons before every checkpoint (the children's alphabet: one letter per lesson)", () => {
+      for (const unit of meta.units) {
+        if (course === "abc") { expect(unit.lessons.length, unit.id).toBeGreaterThanOrEqual(5); expect(unit.lessons.length, unit.id).toBeLessThanOrEqual(6); }
+        else expect(unit.lessons.length, unit.id).toBe(3);
+      }
     });
     for (const unit of meta.units) {
       for (const lang of LANGS) {
