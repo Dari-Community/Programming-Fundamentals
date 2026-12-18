@@ -1,0 +1,212 @@
+{
+  "title": "حرف E و مرور A تا E",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز E را یاد می‌گیریم. 🥚",
+  "concept": [
+    {
+      "emoji": "🥚",
+      "term": "egg",
+      "meaning": "تخم"
+    },
+    {
+      "emoji": "🐘",
+      "term": "elephant",
+      "meaning": "فیل"
+    },
+    {
+      "emoji": "✉️",
+      "term": "envelope",
+      "meaning": "پاکت"
+    }
+  ],
+  "sections": [
+    {
+      "title": "E e",
+      "text": "این حرف E است. بزرگ: E، کوچک: e. صدایش «اِ» است، مثل اولِ egg. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف E و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "E",
+          "meaning": "حرف E (کوچکش: e)"
+        },
+        {
+          "text": "egg",
+          "meaning": "🥚 تخم"
+        },
+        {
+          "text": "elephant",
+          "meaning": "🐘 فیل"
+        },
+        {
+          "text": "envelope",
+          "meaning": "✉️ پاکت"
+        }
+      ]
+    },
+    {
+      "title": "همه با هم: A تا E",
+      "text": "حالا همهٔ حرف‌های A تا E را به ترتیب ببین و بشنو.",
+      "exampleTitle": "به ترتیب الفبا",
+      "phrases": [
+        {
+          "text": "A",
+          "meaning": "A a · 🍎 apple"
+        },
+        {
+          "text": "B",
+          "meaning": "B b · ⚽ ball"
+        },
+        {
+          "text": "C",
+          "meaning": "C c · 🐱 cat"
+        },
+        {
+          "text": "D",
+          "meaning": "D d · 🐶 dog"
+        },
+        {
+          "text": "E",
+          "meaning": "E e · 🥚 egg"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «E» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "F",
+      "B",
+      "E"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «E» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🍎 apple",
+        "🐜 ant",
+        "🥚 egg"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "elephant",
+      "options": [
+        "🍎",
+        "🐘",
+        "🐜"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«E» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "a",
+        "e",
+        "c"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«envelope» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "envelope",
+      "options": [
+        "پاکت",
+        "سیب",
+        "مورچه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«✉️ envelope» با «E» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "envelope",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐶 dog» با «E» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "dog",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "A",
+      "options": [
+        "B",
+        "F",
+        "A"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«b» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "B",
+        "D",
+        "P"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «B» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "A",
+        "C",
+        "D"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «E» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "D",
+        "F",
+        "C"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین حرفِ «🐱 cat» را بنویس.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "answer": [
+        "c"
+      ]
+    }
+  ]
+}

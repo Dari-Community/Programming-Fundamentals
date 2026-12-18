@@ -81,7 +81,7 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
   return pending.get(k)!;
 }
 
-export const COURSE_IDS: CourseId[] = ["code", "en", "ds"];
+export const COURSE_IDS: CourseId[] = ["code", "en", "ds", "abc"];
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
 /** The section a chapter belongs to. */

@@ -1,0 +1,224 @@
+{
+  "title": "حرف J و مرور F تا J",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز J را یاد می‌گیریم. 🧥",
+  "concept": [
+    {
+      "emoji": "🧥",
+      "term": "jacket",
+      "meaning": "جاکت"
+    },
+    {
+      "emoji": "🧃",
+      "term": "juice",
+      "meaning": "آب میوه"
+    },
+    {
+      "emoji": "🚙",
+      "term": "jeep",
+      "meaning": "جیپ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "J j",
+      "text": "این حرف J است. بزرگ: J، کوچک: j. صدایش «ج» است، مثل اولِ jacket. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف J و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "J",
+          "meaning": "حرف J (کوچکش: j)"
+        },
+        {
+          "text": "jacket",
+          "meaning": "🧥 جاکت"
+        },
+        {
+          "text": "juice",
+          "meaning": "🧃 آب میوه"
+        },
+        {
+          "text": "jeep",
+          "meaning": "🚙 جیپ"
+        }
+      ]
+    },
+    {
+      "title": "همه با هم: F تا J",
+      "text": "حالا همهٔ حرف‌های F تا J را به ترتیب ببین و بشنو.",
+      "exampleTitle": "به ترتیب الفبا",
+      "phrases": [
+        {
+          "text": "F",
+          "meaning": "F f · 🐟 fish"
+        },
+        {
+          "text": "G",
+          "meaning": "G g · 🐐 goat"
+        },
+        {
+          "text": "H",
+          "meaning": "H h · 👒 hat"
+        },
+        {
+          "text": "I",
+          "meaning": "I i · 🐛 insect"
+        },
+        {
+          "text": "J",
+          "meaning": "J j · 🧥 jacket"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «J» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "I",
+      "J",
+      "L"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «J» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐟 fish",
+        "🧥 jacket",
+        "🐸 frog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "juice",
+      "options": [
+        "🧃",
+        "🐟",
+        "🐸"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "j",
+        "i",
+        "g"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ج",
+        "ز",
+        "گ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«jeep» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "jeep",
+      "options": [
+        "ماهی",
+        "جیپ",
+        "بقه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🚙 jeep» با «J» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "jeep",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐛 insect» با «J» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "insect",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "F",
+      "options": [
+        "A",
+        "B",
+        "F"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«g» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "C",
+        "G",
+        "Q"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «G» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "H",
+        "F",
+        "I"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «J» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "I",
+        "K",
+        "H"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین حرفِ «👒 hat» را بنویس.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "answer": [
+        "h"
+      ]
+    }
+  ]
+}

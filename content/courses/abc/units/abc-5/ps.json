@@ -1,0 +1,164 @@
+{
+  "review": {
+    "title": "بیاکتنه: له U تر Z",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "U",
+        "☂️"
+      ],
+      [
+        "V",
+        "🏺"
+      ],
+      [
+        "W",
+        "💧"
+      ],
+      [
+        "X",
+        "🦊"
+      ],
+      [
+        "Y",
+        "🪀"
+      ],
+      [
+        "Z",
+        "🦓"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له U تر Z",
+    "order": [
+      "U",
+      "V",
+      "W",
+      "X",
+      "Y",
+      "Z"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «U» پیل کېږي؟",
+      "options": [
+        "👨 uncle",
+        "🏺 vase",
+        "🎻 violin"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «V» پیل کېږي؟",
+      "options": [
+        "☂️ umbrella",
+        "🥦 vegetables",
+        "⬆️ up"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «W» پیل کېږي؟",
+      "options": [
+        "🪟 window",
+        "☂️ umbrella",
+        "⬆️ up"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "په کوم یو کې «x» توری شته؟",
+      "options": [
+        "☂️ umbrella",
+        "📦 box",
+        "⬆️ up"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «Y» پیل کېږي؟",
+      "options": [
+        "🥣 yogurt",
+        "☂️ umbrella",
+        "⬆️ up"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «Z» پیل کېږي؟",
+      "options": [
+        "☂️ umbrella",
+        "0️⃣ zero",
+        "⬆️ up"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«V» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "u",
+        "w",
+        "v"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«y» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "V",
+        "Y",
+        "X"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z» څه غږ کوي؟",
+      "options": [
+        "س",
+        "ج",
+        "ز"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "W",
+      "options": [
+        "V",
+        "X",
+        "W"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «U» وروسته کوم توری راځي؟",
+      "options": [
+        "V",
+        "T",
+        "W"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «Z» مخکې کوم توری راځي؟",
+      "options": [
+        "X",
+        "W",
+        "Y"
+      ],
+      "answer": 2
+    }
+  ]
+}

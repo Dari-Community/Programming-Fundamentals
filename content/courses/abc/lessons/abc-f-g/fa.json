@@ -1,0 +1,251 @@
+{
+  "title": "حرف‌های F و G",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز F و G را یاد می‌گیریم. 🐟 🐐",
+  "concept": [
+    {
+      "emoji": "🐟",
+      "term": "fish",
+      "meaning": "ماهی"
+    },
+    {
+      "emoji": "🐸",
+      "term": "frog",
+      "meaning": "بقه"
+    },
+    {
+      "emoji": "🌸",
+      "term": "flower",
+      "meaning": "گل"
+    },
+    {
+      "emoji": "🐐",
+      "term": "goat",
+      "meaning": "بز"
+    },
+    {
+      "emoji": "🍇",
+      "term": "grapes",
+      "meaning": "انگور"
+    },
+    {
+      "emoji": "🎁",
+      "term": "gift",
+      "meaning": "تحفه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "F f",
+      "text": "این حرف F است. بزرگ: F، کوچک: f. صدایش «ف» است، مثل اولِ fish. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف F و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "F",
+          "meaning": "حرف F (کوچکش: f)"
+        },
+        {
+          "text": "fish",
+          "meaning": "🐟 ماهی"
+        },
+        {
+          "text": "frog",
+          "meaning": "🐸 بقه"
+        },
+        {
+          "text": "flower",
+          "meaning": "🌸 گل"
+        }
+      ]
+    },
+    {
+      "title": "G g",
+      "text": "این حرف G است. بزرگ: G، کوچک: g. صدایش «گ» است، مثل اولِ goat. گاهی هم صدای «ج» می‌دهد، اما بیشتر «گ». روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف G و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "G",
+          "meaning": "حرف G (کوچکش: g)"
+        },
+        {
+          "text": "goat",
+          "meaning": "🐐 بز"
+        },
+        {
+          "text": "grapes",
+          "meaning": "🍇 انگور"
+        },
+        {
+          "text": "gift",
+          "meaning": "🎁 تحفه"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «F» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "E",
+      "P",
+      "F"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «F» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐐 goat",
+        "🍇 grapes",
+        "🐟 fish"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «G» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "C",
+        "G",
+        "Q"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «G» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐟 fish",
+        "🐸 frog",
+        "🐐 goat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "frog",
+      "options": [
+        "🐸",
+        "🐐",
+        "🍇"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "t",
+        "f",
+        "l"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "q",
+        "g",
+        "j"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "grapes",
+      "options": [
+        "🍇",
+        "🐟",
+        "🐸"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ف",
+        "و",
+        "پ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "گ",
+        "ک",
+        "د"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gift» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "gift",
+      "options": [
+        "تحفه",
+        "ماهی",
+        "بقه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«🌸 flower» با «F» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "flower",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🥚 egg» با «F» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "egg",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "G",
+      "options": [
+        "G",
+        "F",
+        "H"
+      ],
+      "answer": 0
+    }
+  ]
+}

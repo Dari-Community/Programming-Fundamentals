@@ -1,0 +1,268 @@
+{
+  "title": "له A تر M بیاکتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "راځه له A تر M ټول توري یو ځای تمرین کړو! 🎉",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "apple",
+      "meaning": "مڼه"
+    },
+    {
+      "emoji": "🐱",
+      "term": "cat",
+      "meaning": "پیشو"
+    },
+    {
+      "emoji": "🥚",
+      "term": "egg",
+      "meaning": "هګۍ"
+    },
+    {
+      "emoji": "🐐",
+      "term": "goat",
+      "meaning": "وزه"
+    },
+    {
+      "emoji": "🐛",
+      "term": "insect",
+      "meaning": "حشره"
+    },
+    {
+      "emoji": "🪁",
+      "term": "kite",
+      "meaning": "پتنګ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "له A تر M",
+      "text": "هر توری وګوره، په هغه ټک وکړه او نوم یې واوره.",
+      "exampleTitle": "توري په ترتیب",
+      "phrases": [
+        {
+          "text": "A",
+          "meaning": "A a · 🍎 apple"
+        },
+        {
+          "text": "B",
+          "meaning": "B b · ⚽ ball"
+        },
+        {
+          "text": "C",
+          "meaning": "C c · 🐱 cat"
+        },
+        {
+          "text": "D",
+          "meaning": "D d · 🐶 dog"
+        },
+        {
+          "text": "E",
+          "meaning": "E e · 🥚 egg"
+        },
+        {
+          "text": "F",
+          "meaning": "F f · 🐟 fish"
+        },
+        {
+          "text": "G",
+          "meaning": "G g · 🐐 goat"
+        },
+        {
+          "text": "H",
+          "meaning": "H h · 👒 hat"
+        },
+        {
+          "text": "I",
+          "meaning": "I i · 🐛 insect"
+        },
+        {
+          "text": "J",
+          "meaning": "J j · 🧥 jacket"
+        },
+        {
+          "text": "K",
+          "meaning": "K k · 🪁 kite"
+        },
+        {
+          "text": "L",
+          "meaning": "L l · 🦁 lion"
+        },
+        {
+          "text": "M",
+          "meaning": "M m · 🌙 moon"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کوم یو په «A» پیل کېږي؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "⚽ ball",
+      "🍎 apple",
+      "🐱 cat"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«A» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "H",
+        "V",
+        "A"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «B» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐱 cat",
+        "🐻 bear",
+        "🐶 dog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "e",
+        "o",
+        "c"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "D",
+      "options": [
+        "D",
+        "A",
+        "F"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "elephant",
+      "options": [
+        "🐘",
+        "🐜",
+        "🐻"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«f» کوچنی توری دی. لوی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "F",
+        "E",
+        "P"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "grapes",
+      "options": [
+        "🐜",
+        "🐻",
+        "🍇"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «H» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐴 horse",
+        "🐛 insect",
+        "🧥 jacket"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«I» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "i",
+        "j",
+        "l"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ز",
+        "ګ",
+        "ج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "K",
+      "options": [
+        "B",
+        "K",
+        "F"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «L» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "K",
+        "N",
+        "M"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐒 monkey» په «M» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "monkey",
+      "answer": true
+    }
+  ]
+}

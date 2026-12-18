@@ -1,0 +1,149 @@
+{
+  "review": {
+    "title": "بیاکتنه: له P تر T",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "P",
+        "✏️"
+      ],
+      [
+        "Q",
+        "👸"
+      ],
+      [
+        "R",
+        "🐰"
+      ],
+      [
+        "S",
+        "☀️"
+      ],
+      [
+        "T",
+        "🌳"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له P تر T",
+    "order": [
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «P» پیل کېږي؟",
+      "options": [
+        "👸 queen",
+        "❓ question",
+        "🍐 pear"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «Q» پیل کېږي؟",
+      "options": [
+        "✏️ pencil",
+        "🤫 quiet",
+        "🦜 parrot"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «R» پیل کېږي؟",
+      "options": [
+        "🤖 robot",
+        "✏️ pencil",
+        "🦜 parrot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «S» پیل کېږي؟",
+      "options": [
+        "🐍 snake",
+        "✏️ pencil",
+        "🦜 parrot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «T» پیل کېږي؟",
+      "options": [
+        "✏️ pencil",
+        "🚂 train",
+        "🦜 parrot"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "p",
+        "q",
+        "g"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«s» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "Z",
+        "S",
+        "C"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«T» څه غږ کوي؟",
+      "options": [
+        "ډ",
+        "س",
+        "ټ"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "R",
+      "options": [
+        "P",
+        "Q",
+        "R"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «P» وروسته کوم توری راځي؟",
+      "options": [
+        "O",
+        "R",
+        "Q"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «T» مخکې کوم توری راځي؟",
+      "options": [
+        "U",
+        "R",
+        "S"
+      ],
+      "answer": 2
+    }
+  ]
+}

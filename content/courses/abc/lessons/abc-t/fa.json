@@ -1,0 +1,224 @@
+{
+  "title": "حرف T و مرور P تا T",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز T را یاد می‌گیریم. 🌳",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "tree",
+      "meaning": "درخت"
+    },
+    {
+      "emoji": "🍅",
+      "term": "tomato",
+      "meaning": "بادنجان رومی"
+    },
+    {
+      "emoji": "🚂",
+      "term": "train",
+      "meaning": "ریل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "T t",
+      "text": "این حرف T است. بزرگ: T، کوچک: t. صدایش «ت» است، مثل اولِ tree. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف T و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "T",
+          "meaning": "حرف T (کوچکش: t)"
+        },
+        {
+          "text": "tree",
+          "meaning": "🌳 درخت"
+        },
+        {
+          "text": "tomato",
+          "meaning": "🍅 بادنجان رومی"
+        },
+        {
+          "text": "train",
+          "meaning": "🚂 ریل"
+        }
+      ]
+    },
+    {
+      "title": "همه با هم: P تا T",
+      "text": "حالا همهٔ حرف‌های P تا T را به ترتیب ببین و بشنو.",
+      "exampleTitle": "به ترتیب الفبا",
+      "phrases": [
+        {
+          "text": "P",
+          "meaning": "P p · ✏️ pencil"
+        },
+        {
+          "text": "Q",
+          "meaning": "Q q · 👸 queen"
+        },
+        {
+          "text": "R",
+          "meaning": "R r · 🐰 rabbit"
+        },
+        {
+          "text": "S",
+          "meaning": "S s · ☀️ sun"
+        },
+        {
+          "text": "T",
+          "meaning": "T t · 🌳 tree"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «T» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "F",
+      "T",
+      "I"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «T» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🌳 tree",
+        "✏️ pencil",
+        "🦜 parrot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "tomato",
+      "options": [
+        "🍅",
+        "✏️",
+        "🦜"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«T» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "f",
+        "t",
+        "l"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«T» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "د",
+        "ت",
+        "س"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«train» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "train",
+      "options": [
+        "پنسل",
+        "ریل",
+        "طوطی"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🚂 train» با «T» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "train",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«☀️ sun» با «T» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "sun",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "P",
+      "options": [
+        "A",
+        "P",
+        "F"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«q» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "O",
+        "Q",
+        "G"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «Q» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "P",
+        "R",
+        "S"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «T» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "S",
+        "U",
+        "R"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین حرفِ «🐰 rabbit» را بنویس.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "answer": [
+        "r"
+      ]
+    }
+  ]
+}

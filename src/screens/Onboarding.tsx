@@ -47,8 +47,9 @@ export function Onboarding() {
   if (key === "name") { q = ob.nameQ; ready = !!o.name.trim(); body = <input className="answer-input name-input" aria-label={ob.namePh} maxLength={24} autoComplete="given-name" placeholder={ob.namePh} value={o.name} dir="auto" autoFocus onChange={(e) => set({ name: e.target.value })} onKeyDown={(e) => { if (e.key === "Enter" && o.name.trim()) next(); }} />; }
   if (key === "avatar") { q = t.avatarQ; body = <AvatarBuilder value={o.avatar} onChange={(avatar) => set({ avatar })} />; }
   if (key === "level") {
-    // Each course asks about its own subject: English, data science, or programming.
-    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "ds" ? [t.levelQDs, t.levelsDs] : [ob.levelQ, ob.levels];
+    // Each course asks about its own subject: English, data science, the English alphabet, or programming.
+    const [lq, levels] = o.course === "en" ? [t.levelQEn, t.levelsEn] : o.course === "ds" ? [t.levelQDs, t.levelsDs]
+      : o.course === "abc" ? [t.levelQAbc, t.levelsAbc] : [ob.levelQ, ob.levels];
     q = lq(o.name); ready = o.level !== null; body = <div className="choices">{levels.map(([e, ti, sub], i) => <Option key={i} selected={o.level === i} emoji={e} title={ti} sub={sub} onClick={() => set({ level: i })} />)}</div>; }
   if (key === "reason") { q = ob.reasonQ; ready = o.reason !== null; body = <div className="choices">{ob.reasons.map(([e, ti], i) => <Option key={i} selected={o.reason === i} emoji={e} title={ti} onClick={() => set({ reason: i })} />)}</div>; }
   if (key === "goal") { q = ob.goalQ; body = <div className="choices">{GOALS.map((g, i) => <button key={i} className={`choice opt goal-opt ${o.goal === i ? "selected" : ""}`} aria-pressed={o.goal === i} onClick={() => set({ goal: i })}><strong>{ob.minutes(fd(g.min))}</strong><small>{ob.goals[i]}</small></button>)}</div>; }

@@ -21,7 +21,7 @@ export function courseStats(completed: readonly string[], lang: Lang = "fa"): Co
 
 export function achievementStats(s: SyncedProgress): AchStats {
   const courses = courseStats(s.completed ?? [], s.language ?? "fa");
-  const code = courses.filter((c) => c.id !== "en");
+  const code = courses.filter((c) => c.id === "code" || c.id === "ds");
   return {
     lessons: courses.reduce((n, c) => n + c.done, 0),
     perfectLessons: s.perfectLessons ?? 0,

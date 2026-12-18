@@ -1,0 +1,251 @@
+{
+  "title": "حرف‌های R و S",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز R و S را یاد می‌گیریم. 🐰 ☀️",
+  "concept": [
+    {
+      "emoji": "🐰",
+      "term": "rabbit",
+      "meaning": "خرگوش"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "rain",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "🤖",
+      "term": "robot",
+      "meaning": "ربات"
+    },
+    {
+      "emoji": "☀️",
+      "term": "sun",
+      "meaning": "آفتاب"
+    },
+    {
+      "emoji": "⭐",
+      "term": "star",
+      "meaning": "ستاره"
+    },
+    {
+      "emoji": "🐍",
+      "term": "snake",
+      "meaning": "مار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "R r",
+      "text": "این حرف R است. بزرگ: R، کوچک: r. صدایش «ر» است، مثل اولِ rabbit. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف R و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "R",
+          "meaning": "حرف R (کوچکش: r)"
+        },
+        {
+          "text": "rabbit",
+          "meaning": "🐰 خرگوش"
+        },
+        {
+          "text": "rain",
+          "meaning": "🌧️ باران"
+        },
+        {
+          "text": "robot",
+          "meaning": "🤖 ربات"
+        }
+      ]
+    },
+    {
+      "title": "S s",
+      "text": "این حرف S است. بزرگ: S، کوچک: s. صدایش «س» است، مثل اولِ sun. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف S و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "S",
+          "meaning": "حرف S (کوچکش: s)"
+        },
+        {
+          "text": "sun",
+          "meaning": "☀️ آفتاب"
+        },
+        {
+          "text": "star",
+          "meaning": "⭐ ستاره"
+        },
+        {
+          "text": "snake",
+          "meaning": "🐍 مار"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «R» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "R",
+      "P",
+      "K"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «R» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "☀️ sun",
+        "🐰 rabbit",
+        "⭐ star"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «S» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "Z",
+        "S",
+        "C"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «S» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐰 rabbit",
+        "☀️ sun",
+        "🌧️ rain"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "rain",
+      "options": [
+        "☀️",
+        "⭐",
+        "🌧️"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "n",
+        "r",
+        "v"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "s",
+        "z",
+        "c"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "star",
+      "options": [
+        "⭐",
+        "🐰",
+        "🌧️"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ل",
+        "د",
+        "ر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ز",
+        "ت",
+        "س"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«snake» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "snake",
+      "options": [
+        "خرگوش",
+        "مار",
+        "باران"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🤖 robot» با «R» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "robot",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«👸 queen» با «R» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "queen",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "S",
+      "options": [
+        "S",
+        "P",
+        "Q"
+      ],
+      "answer": 0
+    }
+  ]
+}

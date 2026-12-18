@@ -1,0 +1,251 @@
+{
+  "title": "W او X توري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن W او X زده کوو. 💧 🎶",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "water",
+      "meaning": "اوبه"
+    },
+    {
+      "emoji": "⌚",
+      "term": "watch",
+      "meaning": "ګړۍ"
+    },
+    {
+      "emoji": "🪟",
+      "term": "window",
+      "meaning": "کړکۍ"
+    },
+    {
+      "emoji": "🎶",
+      "term": "xylophone",
+      "meaning": "زایلوفون"
+    },
+    {
+      "emoji": "🦊",
+      "term": "fox",
+      "meaning": "ګیدړ"
+    },
+    {
+      "emoji": "📦",
+      "term": "box",
+      "meaning": "بکس"
+    }
+  ],
+  "sections": [
+    {
+      "title": "W w",
+      "text": "دا W توری دی. لوی: W، کوچنی: w. غږ یې «و» دی، لکه د water په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "W توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "W",
+          "meaning": "W توری (کوچنی یې: w)"
+        },
+        {
+          "text": "water",
+          "meaning": "💧 اوبه"
+        },
+        {
+          "text": "watch",
+          "meaning": "⌚ ګړۍ"
+        },
+        {
+          "text": "window",
+          "meaning": "🪟 کړکۍ"
+        }
+      ]
+    },
+    {
+      "title": "X x",
+      "text": "دا X توری دی. لوی: X، کوچنی: x. غږ یې «کس» دی، لکه د fox په پای کې. X ډېری وخت د کلمې په پای کې راځي، لکه fox او box. د کلمې په پیل کې «ز» غږ کوي، لکه xylophone. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "X توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "X",
+          "meaning": "X توری (کوچنی یې: x)"
+        },
+        {
+          "text": "xylophone",
+          "meaning": "🎶 زایلوفون"
+        },
+        {
+          "text": "fox",
+          "meaning": "🦊 ګیدړ"
+        },
+        {
+          "text": "box",
+          "meaning": "📦 بکس"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«W» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "W",
+      "M",
+      "V"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «W» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🎶 xylophone",
+        "🦊 fox",
+        "💧 water"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«X» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "K",
+        "Y",
+        "X"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "په کوم یو کې «x» توری شته؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "💧 water",
+        "⌚ watch",
+        "🎶 xylophone"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "watch",
+      "options": [
+        "⌚",
+        "🎶",
+        "🦊"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«W» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "m",
+        "w",
+        "v"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«X» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "k",
+        "x",
+        "y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "fox",
+      "options": [
+        "💧",
+        "🦊",
+        "⌚"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«W» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "م",
+        "ر",
+        "و"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«X» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "س",
+        "ز",
+        "کس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«box» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "box",
+      "options": [
+        "اوبه",
+        "ګړۍ",
+        "بکس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«🪟 window» په «W» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "window",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🏺 vase» په «W» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "vase",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "X",
+      "options": [
+        "U",
+        "X",
+        "V"
+      ],
+      "answer": 1
+    }
+  ]
+}

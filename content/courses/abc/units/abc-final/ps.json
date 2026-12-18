@@ -1,0 +1,177 @@
+{
+  "review": {
+    "title": "بیاکتنه: له A تر Z",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "G",
+        "🐐"
+      ],
+      [
+        "K",
+        "🪁"
+      ],
+      [
+        "M",
+        "🌙"
+      ],
+      [
+        "Q",
+        "👸"
+      ],
+      [
+        "S",
+        "☀️"
+      ],
+      [
+        "Z",
+        "🦓"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له L تر P",
+    "order": [
+      "L",
+      "M",
+      "N",
+      "O",
+      "P"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "«H» توری کوم یو دی؟",
+      "options": [
+        "H",
+        "N",
+        "A"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «C» پیل کېږي؟",
+      "options": [
+        "🍎 apple",
+        "🚗 car",
+        "🐶 dog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «U» پیل کېږي؟",
+      "options": [
+        "☂️ umbrella",
+        "⚽ ball",
+        "👃 nose"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "g",
+        "q",
+        "j"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«n» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "M",
+        "N",
+        "H"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» څه غږ کوي؟",
+      "options": [
+        "ز",
+        "ګ",
+        "ج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«V» څه غږ کوي؟",
+      "options": [
+        "ف",
+        "و",
+        "ب"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "speak": "zebra",
+      "options": [
+        "🪁",
+        "🦓",
+        "🐙"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "F",
+      "options": [
+        "A",
+        "B",
+        "F"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "Q",
+      "options": [
+        "Q",
+        "A",
+        "B"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «P» وروسته کوم توری راځي؟",
+      "options": [
+        "O",
+        "Q",
+        "R"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «E» مخکې کوم توری راځي؟",
+      "options": [
+        "F",
+        "D",
+        "C"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "په «🦊 fox» کې «x» توری شته.",
+      "speak": "fox",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🦁 lion» په «I» پیل کېږي.",
+      "speak": "lion",
+      "answer": false
+    }
+  ]
+}

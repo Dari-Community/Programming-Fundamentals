@@ -1,0 +1,149 @@
+{
+  "review": {
+    "title": "مرور: K تا O",
+    "intro": "هر حرف را به تصویرش وصل کن، بعد حرف‌ها را به ترتیب بچین.",
+    "pairs": [
+      [
+        "K",
+        "🪁"
+      ],
+      [
+        "L",
+        "🦁"
+      ],
+      [
+        "M",
+        "🌙"
+      ],
+      [
+        "N",
+        "👃"
+      ],
+      [
+        "O",
+        "🐙"
+      ]
+    ],
+    "orderTitle": "حرف‌ها را به ترتیب الفبا بچین: K تا O",
+    "order": [
+      "K",
+      "L",
+      "M",
+      "N",
+      "O"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «K» شروع می‌شود؟",
+      "options": [
+        "🦁 lion",
+        "🍋 lemon",
+        "🤴 king"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «L» شروع می‌شود؟",
+      "options": [
+        "🪁 kite",
+        "🍃 leaf",
+        "🔑 key"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «M» شروع می‌شود؟",
+      "options": [
+        "🪁 kite",
+        "🔑 key",
+        "🐭 mouse"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «N» شروع می‌شود؟",
+      "options": [
+        "🪁 kite",
+        "📓 notebook",
+        "🔑 key"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «O» شروع می‌شود؟",
+      "options": [
+        "🪁 kite",
+        "🔑 key",
+        "🫒 olive"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«L» بزرگ است. کوچکش کدام است؟",
+      "options": [
+        "i",
+        "t",
+        "l"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«n» کوچک است. بزرگش کدام است؟",
+      "options": [
+        "M",
+        "H",
+        "N"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» چه صدایی می‌دهد؟",
+      "options": [
+        "م",
+        "ن",
+        "ل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "speak": "M",
+      "options": [
+        "K",
+        "O",
+        "M"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «K» کدام حرف می‌آید؟",
+      "options": [
+        "L",
+        "J",
+        "M"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «O» کدام حرف می‌آید؟",
+      "options": [
+        "P",
+        "N",
+        "M"
+      ],
+      "answer": 1
+    }
+  ]
+}

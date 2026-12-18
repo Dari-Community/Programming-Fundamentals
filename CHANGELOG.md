@@ -6,13 +6,38 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-18
+
+**به دری:**
+- **دورهٔ تازه: آموزش الفبای انگلیسی برای کودکان.** ۲۶ حرف از A تا Z در پنج بخش (A تا E، F تا J، K تا O، P تا T،
+  U تا Z) و یک آزمون آخر برای همهٔ الفبا؛ ۶ بخش و ۱۸ درس کوتاه. هر حرف بزرگ و کوچک، با صدایش و سه کلمهٔ تصویری
+  (مثل apple، ant، alligator) و معنی دری و پشتو. تمرین‌ها: شناختن حرف، حرف و تصویر، حرف بزرگ و کوچک، صدای حرف،
+  ترتیب الفبا و گوش دادن و انتخاب کردن. فقط کلمه و حرف، بدون دستور زبان و جمله. روی کارت بزن تا تلفظ را بشنوی.
+- **پیام نصب در وب‌سایت** (فقط در مرورگر گوشی): برنامهٔ اندروید یا افزودن به صفحهٔ اصلی در آیفون.
+
 ### Added
+- **New course: English alphabet for children** (آموزش الفبای انگلیسی برای کودکان / د ماشومانو لپاره د انګلیسي
+  الفبا زده کړه), in Dari and Pashto. Five letter units (A–E, F–J, K–O, P–T, U–Z), each with three short lessons, a
+  review (match each letter to its picture, put the letters in alphabet order) and an exam, then a final unit over
+  the whole alphabet: 6 units, 18 lessons.
+  - Every letter big and small, its common sound written in Dari or Pashto, and three picture words with emoji and
+    their Dari and Pashto meaning (apple, ant, alligator; ball, bear, banana; … fox, box, xylophone; zebra, zoo, zero).
+  - Exercises the app already has: recognise the letter, letter to picture word, big and small letters, letter to
+    sound, the next or previous letter, listen and pick (the letter or the picture is read aloud; tap the card to
+    listen again), true or false, and typing one first letter. Words and letters only, no grammar or sentences.
+  - Within a unit the lessons move from seeing a letter to its pictures, big and small letters, sounds, listening and
+    the order of the alphabet. The course is marked Pre-A1, so the difficulty curve keeps every unit at word level.
+  - Its own course icon (three toy blocks) and an onboarding question about how many letters the learner knows.
+  - Content built by `scripts/build_abc.py`; `src/content/abc.test.ts` checks every letter has its big and small form
+    and three picture words, that nothing is longer than three words, and that the final unit covers all 26 letters.
 - **Install popup on the website** (phone browsers only, a few seconds after the home screen opens, never during a
   lesson): Android browsers are offered the Android app from MyAppKhana, with a direct APK download from the latest
   GitHub release as a second option; iPhones and iPads get illustrated Add to Home Screen steps, adjusted for Safari,
   other iOS browsers (Share icon elsewhere; Safari only before iOS 16.4) and in-app browsers such as Instagram and
   Facebook (open in Safari first). Not shown on computers, inside the Android app or the TWA, or when Barfi already
   runs as the installed web app. "Not now" hides it for 14 days. In Dari, Pashto and English.
+
+[0.13.0]: https://github.com/Laal-Community/barfi/compare/v0.12.0...v0.13.0
 
 ## [0.12.0] - 2026-12-18
 

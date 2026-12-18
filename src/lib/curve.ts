@@ -69,13 +69,15 @@ export function courseProgress(course: CourseOutline, unit: number): number {
 const levelName = (l: unknown) => (typeof l === "string" ? l : l && typeof l === "object" ? String(Object.values(l)[0] ?? "") : "").trim().toUpperCase();
 
 /**
- * The tier of a unit. Courses with language levels (A1 … C1) follow the level: A1 0, the first A2 section 1, the rest
- * of A2 and B1 2, B2 3, C1 and up 4. Other courses are cut into five equal stretches, so difficulty rises steadily.
+ * The tier of a unit. Courses with language levels (Pre-A1, A1 … C1) follow the level: Pre-A1 and A1 0, the first A2
+ * section 1, the rest of A2 and B1 2, B2 3, C1 and up 4. Other courses are cut into five equal stretches, so difficulty rises steadily.
  */
 export function tierOf(course: CourseOutline, unit: number): Tier {
   const secs = course.sections ?? [];
   const si = secs.findIndex((s) => s.units.includes(unit));
   const level = si >= 0 ? levelName(secs[si].level) : "";
+  // Young learners (the children's alphabet course) stay with words: no sentences or texts in any unit.
+  if (level === "PRE-A1") return 0;
   if (/^[ABC][12]$/.test(level)) {
     if (level === "A1") return 0;
     if (level === "A2") return secs.findIndex((s) => levelName(s.level) === "A2") === si ? 1 : 2;

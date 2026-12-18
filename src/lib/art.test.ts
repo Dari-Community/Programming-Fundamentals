@@ -23,7 +23,7 @@ describe("illustrated icons", () => {
   it("menu choices in both languages use real icons", () => {
     for (const t of Object.values(UI)) {
       const firsts = [
-        ...Object.values(t.courses), ...t.onb.levels, ...t.onb.reasons, ...t.onb.starts, ...t.levelsEn,
+        ...Object.values(t.courses), ...t.onb.levels, ...t.onb.reasons, ...t.onb.starts, ...t.levelsEn, ...t.levelsAbc,
         ...Object.values(t.modes), ...t.teacherChips,
       ].map((x) => x[0]);
       for (const f of firsts) expect(isArt(f), f).toBe(true);

@@ -1,0 +1,315 @@
+{
+  "title": "حرف‌های Y و Z",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز Y و Z را یاد می‌گیریم. 🪀 🦓",
+  "concept": [
+    {
+      "emoji": "🪀",
+      "term": "yo-yo",
+      "meaning": "یویو"
+    },
+    {
+      "emoji": "💛",
+      "term": "yellow",
+      "meaning": "زرد"
+    },
+    {
+      "emoji": "🥣",
+      "term": "yogurt",
+      "meaning": "ماست"
+    },
+    {
+      "emoji": "🦓",
+      "term": "zebra",
+      "meaning": "گورخر"
+    },
+    {
+      "emoji": "🦒",
+      "term": "zoo",
+      "meaning": "باغ وحش"
+    },
+    {
+      "emoji": "0️⃣",
+      "term": "zero",
+      "meaning": "صفر"
+    }
+  ],
+  "sections": [
+    {
+      "title": "Y y",
+      "text": "این حرف Y است. بزرگ: Y، کوچک: y. صدایش «ی» است، مثل اولِ yo-yo. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف Y و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "Y",
+          "meaning": "حرف Y (کوچکش: y)"
+        },
+        {
+          "text": "yo-yo",
+          "meaning": "🪀 یویو"
+        },
+        {
+          "text": "yellow",
+          "meaning": "💛 زرد"
+        },
+        {
+          "text": "yogurt",
+          "meaning": "🥣 ماست"
+        }
+      ]
+    },
+    {
+      "title": "Z z",
+      "text": "این حرف Z است. بزرگ: Z، کوچک: z. صدایش «ز» است، مثل اولِ zebra. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف Z و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "Z",
+          "meaning": "حرف Z (کوچکش: z)"
+        },
+        {
+          "text": "zebra",
+          "meaning": "🦓 گورخر"
+        },
+        {
+          "text": "zoo",
+          "meaning": "🦒 باغ وحش"
+        },
+        {
+          "text": "zero",
+          "meaning": "0️⃣ صفر"
+        }
+      ]
+    },
+    {
+      "title": "همه با هم: U تا Z",
+      "text": "حالا همهٔ حرف‌های U تا Z را به ترتیب ببین و بشنو.",
+      "exampleTitle": "به ترتیب الفبا",
+      "phrases": [
+        {
+          "text": "U",
+          "meaning": "U u · ☂️ umbrella"
+        },
+        {
+          "text": "V",
+          "meaning": "V v · 🏺 vase"
+        },
+        {
+          "text": "W",
+          "meaning": "W w · 💧 water"
+        },
+        {
+          "text": "X",
+          "meaning": "X x · 🎶 xylophone"
+        },
+        {
+          "text": "Y",
+          "meaning": "Y y · 🪀 yo-yo"
+        },
+        {
+          "text": "Z",
+          "meaning": "Z z · 🦓 zebra"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «Y» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "Y",
+      "V",
+      "X"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «Y» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🦓 zebra",
+        "🦒 zoo",
+        "🪀 yo-yo"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «Z» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "S",
+        "N",
+        "Z"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «Z» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🪀 yo-yo",
+        "🦓 zebra",
+        "💛 yellow"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "yellow",
+      "options": [
+        "🦓",
+        "💛",
+        "🦒"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Y» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "v",
+        "y",
+        "g"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "z",
+        "s",
+        "x"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "zoo",
+      "options": [
+        "🪀",
+        "💛",
+        "🦒"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Y» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ج",
+        "ل",
+        "ی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Z» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ز",
+        "س",
+        "ج"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«zero» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "zero",
+      "options": [
+        "یویو",
+        "صفر",
+        "زرد"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🥣 yogurt» با «Y» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "yogurt",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🎶 xylophone» با «Y» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "xylophone",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "U",
+      "options": [
+        "U",
+        "A",
+        "B"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«v» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "V",
+        "U",
+        "W"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «V» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "U",
+        "W",
+        "X"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین حرفِ «💧 water» را بنویس.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "answer": [
+        "w"
+      ]
+    }
+  ]
+}

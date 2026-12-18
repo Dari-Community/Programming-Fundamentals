@@ -1,0 +1,149 @@
+{
+  "review": {
+    "title": "بیاکتنه: له A تر E",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "A",
+        "🍎"
+      ],
+      [
+        "B",
+        "⚽"
+      ],
+      [
+        "C",
+        "🐱"
+      ],
+      [
+        "D",
+        "🐶"
+      ],
+      [
+        "E",
+        "🥚"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له A تر E",
+    "order": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «A» پیل کېږي؟",
+      "options": [
+        "⚽ ball",
+        "🐻 bear",
+        "🐊 alligator"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «B» پیل کېږي؟",
+      "options": [
+        "🍎 apple",
+        "🍌 banana",
+        "🐜 ant"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «C» پیل کېږي؟",
+      "options": [
+        "🍎 apple",
+        "🐜 ant",
+        "🚗 car"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «D» پیل کېږي؟",
+      "options": [
+        "🍎 apple",
+        "🐜 ant",
+        "🥁 drum"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «E» پیل کېږي؟",
+      "options": [
+        "🍎 apple",
+        "✉️ envelope",
+        "🐜 ant"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«B» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "d",
+        "p",
+        "b"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«d» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "B",
+        "O",
+        "D"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«D» څه غږ کوي؟",
+      "options": [
+        "ډ",
+        "ب",
+        "ټ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "C",
+      "options": [
+        "C",
+        "A",
+        "F"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «A» وروسته کوم توری راځي؟",
+      "options": [
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «E» مخکې کوم توری راځي؟",
+      "options": [
+        "F",
+        "C",
+        "D"
+      ],
+      "answer": 2
+    }
+  ]
+}

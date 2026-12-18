@@ -69,7 +69,7 @@ type L<T> = T extends string | { fa: string; ps: string } ? string : T extends (
 /** A unit's extra material with every text in one language. */
 export type UnitMoreText = L<UnitMore>;
 
-export const COURSE_ID_LIST = ["code", "en", "ds"] as const;
+export const COURSE_ID_LIST = ["code", "en", "ds", "abc"] as const;
 
 // A course's units are its chapters (each with lessons, a review and an exam). Optional groups show
 // several chapters together as one big unit on the path, for example programming and DSA in one course.

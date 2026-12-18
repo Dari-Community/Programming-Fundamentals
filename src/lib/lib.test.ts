@@ -19,7 +19,7 @@ describe("answers", () => {
 
 describe("path", () => {
   it("builds lessons, review and exam for each unit and unlocks in order", async () => {
-    for (const id of ["code", "en", "ds"] as const) {
+    for (const id of ["code", "en", "ds", "abc"] as const) {
       const c = await loadCourse(id, "fa");
       expect(pathItems(getOutline(id, "fa")).map((x) => x.id)).toEqual(pathItems(c).map((x) => x.id));
       const items = pathItems(c);

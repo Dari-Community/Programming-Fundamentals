@@ -1,0 +1,193 @@
+{
+  "title": "ټوله الفبا: له A تر Z",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "شاباس! اوس ټول ۲۶ توري پېژنې. راځه یو ځل بیا یې تمرین کړو! 🏆",
+  "concept": [
+    {
+      "emoji": "🍌",
+      "term": "banana",
+      "meaning": "کېله"
+    },
+    {
+      "emoji": "🌸",
+      "term": "flower",
+      "meaning": "ګل"
+    },
+    {
+      "emoji": "🤴",
+      "term": "king",
+      "meaning": "پاچا"
+    },
+    {
+      "emoji": "🍐",
+      "term": "pear",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "🐍",
+      "term": "snake",
+      "meaning": "مار"
+    },
+    {
+      "emoji": "🪟",
+      "term": "window",
+      "meaning": "کړکۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "انګلیسي الفبا",
+      "text": "انګلیسي الفبا ۲۶ توري لري، له A تر Z. هر توری یو لوی او یو کوچنی شکل لري.",
+      "exampleTitle": "لوی او کوچنی",
+      "steps": [
+        "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm",
+        "Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«Z» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "Z",
+      "S",
+      "N"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«b» کوچنی توری دی. لوی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "B",
+        "D",
+        "P"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "p",
+        "g",
+        "q"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «G» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "F",
+        "I",
+        "H"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «K» مخکې کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "J",
+        "L",
+        "I"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "R",
+      "options": [
+        "A",
+        "B",
+        "R"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«d» کوچنی توری دی. لوی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "B",
+        "O",
+        "D"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «M» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "N",
+        "L",
+        "O"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «T» مخکې کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "S",
+        "U",
+        "R"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "Y",
+      "options": [
+        "A",
+        "Y",
+        "B"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «W» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "V",
+        "X",
+        "Y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "د «🏠 house» لومړی توری ولیکه.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "answer": [
+        "h"
+      ]
+    }
+  ]
+}

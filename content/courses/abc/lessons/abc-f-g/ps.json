@@ -1,0 +1,251 @@
+{
+  "title": "F او G توري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن F او G زده کوو. 🐟 🐐",
+  "concept": [
+    {
+      "emoji": "🐟",
+      "term": "fish",
+      "meaning": "کب"
+    },
+    {
+      "emoji": "🐸",
+      "term": "frog",
+      "meaning": "چونګښه"
+    },
+    {
+      "emoji": "🌸",
+      "term": "flower",
+      "meaning": "ګل"
+    },
+    {
+      "emoji": "🐐",
+      "term": "goat",
+      "meaning": "وزه"
+    },
+    {
+      "emoji": "🍇",
+      "term": "grapes",
+      "meaning": "انګور"
+    },
+    {
+      "emoji": "🎁",
+      "term": "gift",
+      "meaning": "ډالۍ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "F f",
+      "text": "دا F توری دی. لوی: F، کوچنی: f. غږ یې «ف» دی، لکه د fish په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "F توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "F",
+          "meaning": "F توری (کوچنی یې: f)"
+        },
+        {
+          "text": "fish",
+          "meaning": "🐟 کب"
+        },
+        {
+          "text": "frog",
+          "meaning": "🐸 چونګښه"
+        },
+        {
+          "text": "flower",
+          "meaning": "🌸 ګل"
+        }
+      ]
+    },
+    {
+      "title": "G g",
+      "text": "دا G توری دی. لوی: G، کوچنی: g. غږ یې «ګ» دی، لکه د goat په پیل کې. کله کله «ج» غږ هم کوي، خو ډېری وخت «ګ». په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "G توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "G",
+          "meaning": "G توری (کوچنی یې: g)"
+        },
+        {
+          "text": "goat",
+          "meaning": "🐐 وزه"
+        },
+        {
+          "text": "grapes",
+          "meaning": "🍇 انګور"
+        },
+        {
+          "text": "gift",
+          "meaning": "🎁 ډالۍ"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«F» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "E",
+      "P",
+      "F"
+    ],
+    "answer": 2
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «F» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐐 goat",
+        "🍇 grapes",
+        "🐟 fish"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "C",
+        "G",
+        "Q"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «G» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐟 fish",
+        "🐸 frog",
+        "🐐 goat"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "frog",
+      "options": [
+        "🐸",
+        "🐐",
+        "🍇"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "t",
+        "f",
+        "l"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "q",
+        "g",
+        "j"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "grapes",
+      "options": [
+        "🍇",
+        "🐟",
+        "🐸"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«F» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ف",
+        "و",
+        "پ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ګ",
+        "ک",
+        "ډ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«gift» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "gift",
+      "options": [
+        "ډالۍ",
+        "کب",
+        "چونګښه"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«🌸 flower» په «F» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "flower",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🥚 egg» په «F» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "egg",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "G",
+      "options": [
+        "G",
+        "F",
+        "H"
+      ],
+      "answer": 0
+    }
+  ]
+}

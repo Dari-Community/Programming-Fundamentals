@@ -1,0 +1,251 @@
+{
+  "title": "R او S توري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن R او S زده کوو. 🐰 ☀️",
+  "concept": [
+    {
+      "emoji": "🐰",
+      "term": "rabbit",
+      "meaning": "سوی"
+    },
+    {
+      "emoji": "🌧️",
+      "term": "rain",
+      "meaning": "باران"
+    },
+    {
+      "emoji": "🤖",
+      "term": "robot",
+      "meaning": "روبوټ"
+    },
+    {
+      "emoji": "☀️",
+      "term": "sun",
+      "meaning": "لمر"
+    },
+    {
+      "emoji": "⭐",
+      "term": "star",
+      "meaning": "ستوری"
+    },
+    {
+      "emoji": "🐍",
+      "term": "snake",
+      "meaning": "مار"
+    }
+  ],
+  "sections": [
+    {
+      "title": "R r",
+      "text": "دا R توری دی. لوی: R، کوچنی: r. غږ یې «ر» دی، لکه د rabbit په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "R توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "R",
+          "meaning": "R توری (کوچنی یې: r)"
+        },
+        {
+          "text": "rabbit",
+          "meaning": "🐰 سوی"
+        },
+        {
+          "text": "rain",
+          "meaning": "🌧️ باران"
+        },
+        {
+          "text": "robot",
+          "meaning": "🤖 روبوټ"
+        }
+      ]
+    },
+    {
+      "title": "S s",
+      "text": "دا S توری دی. لوی: S، کوچنی: s. غږ یې «س» دی، لکه د sun په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "S توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "S",
+          "meaning": "S توری (کوچنی یې: s)"
+        },
+        {
+          "text": "sun",
+          "meaning": "☀️ لمر"
+        },
+        {
+          "text": "star",
+          "meaning": "⭐ ستوری"
+        },
+        {
+          "text": "snake",
+          "meaning": "🐍 مار"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«R» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "R",
+      "P",
+      "K"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «R» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "☀️ sun",
+        "🐰 rabbit",
+        "⭐ star"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "Z",
+        "S",
+        "C"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «S» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐰 rabbit",
+        "☀️ sun",
+        "🌧️ rain"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "rain",
+      "options": [
+        "☀️",
+        "⭐",
+        "🌧️"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "n",
+        "r",
+        "v"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "s",
+        "z",
+        "c"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "star",
+      "options": [
+        "⭐",
+        "🐰",
+        "🌧️"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«R» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ل",
+        "ډ",
+        "ر"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«S» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ز",
+        "ټ",
+        "س"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«snake» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "snake",
+      "options": [
+        "سوی",
+        "مار",
+        "باران"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🤖 robot» په «R» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "robot",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«👸 queen» په «R» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "queen",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "S",
+      "options": [
+        "S",
+        "P",
+        "Q"
+      ],
+      "answer": 0
+    }
+  ]
+}

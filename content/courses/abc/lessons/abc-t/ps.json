@@ -1,0 +1,224 @@
+{
+  "title": "T توری او له P تر T بیاکتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن T زده کوو. 🌳",
+  "concept": [
+    {
+      "emoji": "🌳",
+      "term": "tree",
+      "meaning": "ونه"
+    },
+    {
+      "emoji": "🍅",
+      "term": "tomato",
+      "meaning": "رومي بانجان"
+    },
+    {
+      "emoji": "🚂",
+      "term": "train",
+      "meaning": "اورګاډی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "T t",
+      "text": "دا T توری دی. لوی: T، کوچنی: t. غږ یې «ټ» دی، لکه د tree په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "T توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "T",
+          "meaning": "T توری (کوچنی یې: t)"
+        },
+        {
+          "text": "tree",
+          "meaning": "🌳 ونه"
+        },
+        {
+          "text": "tomato",
+          "meaning": "🍅 رومي بانجان"
+        },
+        {
+          "text": "train",
+          "meaning": "🚂 اورګاډی"
+        }
+      ]
+    },
+    {
+      "title": "ټول یو ځای: له P تر T",
+      "text": "اوس له P تر T ټول توري په ترتیب وګوره او واوره.",
+      "exampleTitle": "د الفبا په ترتیب",
+      "phrases": [
+        {
+          "text": "P",
+          "meaning": "P p · ✏️ pencil"
+        },
+        {
+          "text": "Q",
+          "meaning": "Q q · 👸 queen"
+        },
+        {
+          "text": "R",
+          "meaning": "R r · 🐰 rabbit"
+        },
+        {
+          "text": "S",
+          "meaning": "S s · ☀️ sun"
+        },
+        {
+          "text": "T",
+          "meaning": "T t · 🌳 tree"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«T» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "F",
+      "T",
+      "I"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «T» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🌳 tree",
+        "✏️ pencil",
+        "🦜 parrot"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "tomato",
+      "options": [
+        "🍅",
+        "✏️",
+        "🦜"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«T» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "f",
+        "t",
+        "l"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«T» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ډ",
+        "ټ",
+        "س"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«train» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "train",
+      "options": [
+        "پنسل",
+        "اورګاډی",
+        "طوطي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🚂 train» په «T» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "train",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«☀️ sun» په «T» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "sun",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "P",
+      "options": [
+        "A",
+        "P",
+        "F"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«q» کوچنی توری دی. لوی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "O",
+        "Q",
+        "G"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «Q» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "P",
+        "R",
+        "S"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «T» مخکې کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "S",
+        "U",
+        "R"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د «🐰 rabbit» لومړی توری ولیکه.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "answer": [
+        "r"
+      ]
+    }
+  ]
+}

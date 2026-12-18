@@ -1,0 +1,193 @@
+{
+  "title": "همهٔ الفبا: A تا Z",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "آفرین! حالا همهٔ ۲۶ حرف را می‌شناسی. بیا یک بار دیگر تمرین کنیم! 🏆",
+  "concept": [
+    {
+      "emoji": "🍌",
+      "term": "banana",
+      "meaning": "کیله"
+    },
+    {
+      "emoji": "🌸",
+      "term": "flower",
+      "meaning": "گل"
+    },
+    {
+      "emoji": "🤴",
+      "term": "king",
+      "meaning": "پادشاه"
+    },
+    {
+      "emoji": "🍐",
+      "term": "pear",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "🐍",
+      "term": "snake",
+      "meaning": "مار"
+    },
+    {
+      "emoji": "🪟",
+      "term": "window",
+      "meaning": "کلکین"
+    }
+  ],
+  "sections": [
+    {
+      "title": "الفبای انگلیسی",
+      "text": "الفبای انگلیسی ۲۶ حرف دارد، از A تا Z. هر حرف یک شکل بزرگ و یک شکل کوچک دارد.",
+      "exampleTitle": "بزرگ و کوچک",
+      "steps": [
+        "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm",
+        "Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz"
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «Z» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "Z",
+      "S",
+      "N"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "«b» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "B",
+        "D",
+        "P"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "p",
+        "g",
+        "q"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «G» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "F",
+        "I",
+        "H"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «K» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "J",
+        "L",
+        "I"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "R",
+      "options": [
+        "A",
+        "B",
+        "R"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«d» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "B",
+        "O",
+        "D"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «M» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "N",
+        "L",
+        "O"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "پیش از «T» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "S",
+        "U",
+        "R"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "Y",
+      "options": [
+        "A",
+        "Y",
+        "B"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «W» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "V",
+        "X",
+        "Y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "fill",
+      "prompt": "اولین حرفِ «🏠 house» را بنویس.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "answer": [
+        "h"
+      ]
+    }
+  ]
+}

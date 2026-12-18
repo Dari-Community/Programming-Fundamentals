@@ -1,0 +1,251 @@
+{
+  "title": "M او N توري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن M او N زده کوو. 🌙 👃",
+  "concept": [
+    {
+      "emoji": "🌙",
+      "term": "moon",
+      "meaning": "سپوږمۍ"
+    },
+    {
+      "emoji": "🐒",
+      "term": "monkey",
+      "meaning": "بیزو"
+    },
+    {
+      "emoji": "🐭",
+      "term": "mouse",
+      "meaning": "موږک"
+    },
+    {
+      "emoji": "👃",
+      "term": "nose",
+      "meaning": "پوزه"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "nine",
+      "meaning": "نهه"
+    },
+    {
+      "emoji": "📓",
+      "term": "notebook",
+      "meaning": "کتابچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "M m",
+      "text": "دا M توری دی. لوی: M، کوچنی: m. غږ یې «م» دی، لکه د moon په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "M توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "M",
+          "meaning": "M توری (کوچنی یې: m)"
+        },
+        {
+          "text": "moon",
+          "meaning": "🌙 سپوږمۍ"
+        },
+        {
+          "text": "monkey",
+          "meaning": "🐒 بیزو"
+        },
+        {
+          "text": "mouse",
+          "meaning": "🐭 موږک"
+        }
+      ]
+    },
+    {
+      "title": "N n",
+      "text": "دا N توری دی. لوی: N، کوچنی: n. غږ یې «ن» دی، لکه د nose په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "N توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "N",
+          "meaning": "N توری (کوچنی یې: n)"
+        },
+        {
+          "text": "nose",
+          "meaning": "👃 پوزه"
+        },
+        {
+          "text": "nine",
+          "meaning": "9️⃣ نهه"
+        },
+        {
+          "text": "notebook",
+          "meaning": "📓 کتابچه"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«M» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "N",
+      "M",
+      "W"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «M» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "👃 nose",
+        "🌙 moon",
+        "9️⃣ nine"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "M",
+        "N",
+        "H"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «N» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "👃 nose",
+        "🌙 moon",
+        "🐒 monkey"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "monkey",
+      "options": [
+        "👃",
+        "9️⃣",
+        "🐒"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "m",
+        "n",
+        "w"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "m",
+        "n",
+        "h"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "nine",
+      "options": [
+        "9️⃣",
+        "🌙",
+        "🐒"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "م",
+        "ن",
+        "ب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "م",
+        "ل",
+        "ن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«notebook» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "notebook",
+      "options": [
+        "کتابچه",
+        "سپوږمۍ",
+        "بیزو"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐭 mouse» په «M» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "mouse",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🦁 lion» په «M» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "lion",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "N",
+      "options": [
+        "K",
+        "O",
+        "N"
+      ],
+      "answer": 2
+    }
+  ]
+}

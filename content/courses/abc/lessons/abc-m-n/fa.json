@@ -1,0 +1,251 @@
+{
+  "title": "حرف‌های M و N",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز M و N را یاد می‌گیریم. 🌙 👃",
+  "concept": [
+    {
+      "emoji": "🌙",
+      "term": "moon",
+      "meaning": "مهتاب"
+    },
+    {
+      "emoji": "🐒",
+      "term": "monkey",
+      "meaning": "شادی"
+    },
+    {
+      "emoji": "🐭",
+      "term": "mouse",
+      "meaning": "موش"
+    },
+    {
+      "emoji": "👃",
+      "term": "nose",
+      "meaning": "بینی"
+    },
+    {
+      "emoji": "9️⃣",
+      "term": "nine",
+      "meaning": "نُه"
+    },
+    {
+      "emoji": "📓",
+      "term": "notebook",
+      "meaning": "کتابچه"
+    }
+  ],
+  "sections": [
+    {
+      "title": "M m",
+      "text": "این حرف M است. بزرگ: M، کوچک: m. صدایش «م» است، مثل اولِ moon. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف M و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "M",
+          "meaning": "حرف M (کوچکش: m)"
+        },
+        {
+          "text": "moon",
+          "meaning": "🌙 مهتاب"
+        },
+        {
+          "text": "monkey",
+          "meaning": "🐒 شادی"
+        },
+        {
+          "text": "mouse",
+          "meaning": "🐭 موش"
+        }
+      ]
+    },
+    {
+      "title": "N n",
+      "text": "این حرف N است. بزرگ: N، کوچک: n. صدایش «ن» است، مثل اولِ nose. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف N و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "N",
+          "meaning": "حرف N (کوچکش: n)"
+        },
+        {
+          "text": "nose",
+          "meaning": "👃 بینی"
+        },
+        {
+          "text": "nine",
+          "meaning": "9️⃣ نُه"
+        },
+        {
+          "text": "notebook",
+          "meaning": "📓 کتابچه"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «M» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "N",
+      "M",
+      "W"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «M» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "👃 nose",
+        "🌙 moon",
+        "9️⃣ nine"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «N» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "M",
+        "N",
+        "H"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «N» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "👃 nose",
+        "🌙 moon",
+        "🐒 monkey"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "monkey",
+      "options": [
+        "👃",
+        "9️⃣",
+        "🐒"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "m",
+        "n",
+        "w"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "m",
+        "n",
+        "h"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "nine",
+      "options": [
+        "9️⃣",
+        "🌙",
+        "🐒"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«M» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "م",
+        "ن",
+        "ب"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "م",
+        "ل",
+        "ن"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«notebook» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "notebook",
+      "options": [
+        "کتابچه",
+        "مهتاب",
+        "شادی"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐭 mouse» با «M» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "mouse",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🦁 lion» با «M» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "lion",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "N",
+      "options": [
+        "K",
+        "O",
+        "N"
+      ],
+      "answer": 2
+    }
+  ]
+}

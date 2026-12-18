@@ -35,7 +35,7 @@ const isGenerated = (s: Step) => ("id" in s && typeof s.id === "string" && s.id.
   || (s.kind === "question" && (!!s.q.passage || !!s.q.sentence || !!s.q.quote)) || (s.kind === "arrange" && s.extra.length > 0);
 
 describe("beginners stay easy (tiers 0 and 1)", { timeout: 60_000 }, () => {
-  for (const id of COURSES) for (const lang of LANGS) {
+  for (const id of [...COURSES, "abc"] as const) for (const lang of LANGS) {
     it(`${id} (${lang}): lessons and exams are exactly as before, with nothing generated`, async () => {
       const c = await loadCourse(id, lang);
       const easy = c.units.map((_, i) => i).filter((i) => tierOf(c, i) <= 1);
@@ -74,6 +74,18 @@ describe("beginners stay easy (tiers 0 and 1)", { timeout: 60_000 }, () => {
       }
     }
     expect(tierOf(c, c.sections.find((s) => s.level === "A2")!.units[0])).toBe(1);
+  });
+});
+
+describe("children's alphabet (Pre-A1)", () => {
+  it("every unit stays at words: tier 0, nothing generated, the unit's own exams", async () => {
+    for (const lang of LANGS) {
+      const c = await loadCourse("abc", lang);
+      c.units.forEach((u, i) => {
+        expect(tierOf(c, i), u.id).toBe(0);
+        expect(unitGenerated(c, i).questions.length + unitGenerated(c, i).steps.length, u.id).toBe(0);
+      });
+    }
   });
 });
 

@@ -50,4 +50,8 @@ them. Exercises are original and are checked by `src/content/solvable.test.ts` a
 - Data science: `scripts/build_ds.py` with `scripts/ds_data_1.py` (data basics, statistics), `scripts/ds_data_2.py`
   (NumPy, pandas, plots, machine learning basics) and `scripts/ds_data_3.py` (charts, more probability, more pandas,
   model evaluation: one more chapter in every section); shared helpers in `scripts/lesson_kit.py`.
+- English alphabet for children: `scripts/build_abc.py` with `scripts/abc_data.py` (letters, sounds, picture words,
+  look-alike letters). Written for young learners: words and letters only, no grammar or sentences; the letter
+  sounds are a Dari or Pashto spelling guide (vowels only approximately), and the picture words are everyday
+  objects and animals shown with emoji.
 - Every chapter has exactly three lessons, then a review and an exam; every section ends with a final exam.

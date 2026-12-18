@@ -1,0 +1,251 @@
+{
+  "title": "P او Q توري",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن P او Q زده کوو. ✏️ 👸",
+  "concept": [
+    {
+      "emoji": "✏️",
+      "term": "pencil",
+      "meaning": "پنسل"
+    },
+    {
+      "emoji": "🦜",
+      "term": "parrot",
+      "meaning": "طوطي"
+    },
+    {
+      "emoji": "🍐",
+      "term": "pear",
+      "meaning": "ناک"
+    },
+    {
+      "emoji": "👸",
+      "term": "queen",
+      "meaning": "ملکه"
+    },
+    {
+      "emoji": "❓",
+      "term": "question",
+      "meaning": "پوښتنه"
+    },
+    {
+      "emoji": "🤫",
+      "term": "quiet",
+      "meaning": "چوپ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "P p",
+      "text": "دا P توری دی. لوی: P، کوچنی: p. غږ یې «پ» دی، لکه د pencil په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "P توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "P",
+          "meaning": "P توری (کوچنی یې: p)"
+        },
+        {
+          "text": "pencil",
+          "meaning": "✏️ پنسل"
+        },
+        {
+          "text": "parrot",
+          "meaning": "🦜 طوطي"
+        },
+        {
+          "text": "pear",
+          "meaning": "🍐 ناک"
+        }
+      ]
+    },
+    {
+      "title": "Q q",
+      "text": "دا Q توری دی. لوی: Q، کوچنی: q. غږ یې «کو» دی، لکه د queen په پیل کې. Q تقریباً تل له u سره راځي: qu. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "Q توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "Q",
+          "meaning": "Q توری (کوچنی یې: q)"
+        },
+        {
+          "text": "queen",
+          "meaning": "👸 ملکه"
+        },
+        {
+          "text": "question",
+          "meaning": "❓ پوښتنه"
+        },
+        {
+          "text": "quiet",
+          "meaning": "🤫 چوپ"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«P» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "P",
+      "R",
+      "B"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «P» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "👸 queen",
+        "❓ question",
+        "✏️ pencil"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» توری کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "Q",
+        "O",
+        "G"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «Q» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "✏️ pencil",
+        "👸 queen",
+        "🦜 parrot"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "parrot",
+      "options": [
+        "🦜",
+        "👸",
+        "❓"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«P» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "q",
+        "p",
+        "b"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "q",
+        "p",
+        "g"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "question",
+      "options": [
+        "✏️",
+        "🦜",
+        "❓"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«P» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ب",
+        "پ",
+        "ف"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«Q» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "م",
+        "کو",
+        "س"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«quiet» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "quiet",
+      "options": [
+        "پنسل",
+        "چوپ",
+        "طوطي"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🍐 pear» په «P» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "pear",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐙 octopus» په «P» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "octopus",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "Q",
+      "options": [
+        "Q",
+        "P",
+        "R"
+      ],
+      "answer": 0
+    }
+  ]
+}

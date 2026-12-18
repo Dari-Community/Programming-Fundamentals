@@ -1,0 +1,224 @@
+{
+  "title": "J توری او له F تر J بیاکتنه",
+  "duration": "۳ تر ۵ دقیقې",
+  "lead": "سلام! نن J زده کوو. 🧥",
+  "concept": [
+    {
+      "emoji": "🧥",
+      "term": "jacket",
+      "meaning": "جاکټ"
+    },
+    {
+      "emoji": "🧃",
+      "term": "juice",
+      "meaning": "جوس"
+    },
+    {
+      "emoji": "🚙",
+      "term": "jeep",
+      "meaning": "جیپ"
+    }
+  ],
+  "sections": [
+    {
+      "title": "J j",
+      "text": "دا J توری دی. لوی: J، کوچنی: j. غږ یې «ج» دی، لکه د jacket په پیل کې. په کارتونو ټک وکړه او واوره!",
+      "exampleTitle": "J توری او د هغه کلمې",
+      "phrases": [
+        {
+          "text": "J",
+          "meaning": "J توری (کوچنی یې: j)"
+        },
+        {
+          "text": "jacket",
+          "meaning": "🧥 جاکټ"
+        },
+        {
+          "text": "juice",
+          "meaning": "🧃 جوس"
+        },
+        {
+          "text": "jeep",
+          "meaning": "🚙 جیپ"
+        }
+      ]
+    },
+    {
+      "title": "ټول یو ځای: له F تر J",
+      "text": "اوس له F تر J ټول توري په ترتیب وګوره او واوره.",
+      "exampleTitle": "د الفبا په ترتیب",
+      "phrases": [
+        {
+          "text": "F",
+          "meaning": "F f · 🐟 fish"
+        },
+        {
+          "text": "G",
+          "meaning": "G g · 🐐 goat"
+        },
+        {
+          "text": "H",
+          "meaning": "H h · 👒 hat"
+        },
+        {
+          "text": "I",
+          "meaning": "I i · 🐛 insect"
+        },
+        {
+          "text": "J",
+          "meaning": "J j · 🧥 jacket"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "«J» توری کوم یو دی؟",
+    "success": "شاباس! 🌟",
+    "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+    "options": [
+      "I",
+      "J",
+      "L"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «J» پیل کېږي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "🐟 fish",
+        "🧥 jacket",
+        "🐸 frog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! دا کوم یو دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "juice",
+      "options": [
+        "🧃",
+        "🐟",
+        "🐸"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» لوی توری دی. کوچنی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "j",
+        "i",
+        "g"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» څه غږ کوي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "ج",
+        "ز",
+        "ګ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«jeep» څه مانا لري؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "jeep",
+      "options": [
+        "کب",
+        "جیپ",
+        "چونګښه"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🚙 jeep» په «J» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "jeep",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐛 insect» په «J» پیل کېږي.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "insect",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "speak": "F",
+      "options": [
+        "A",
+        "B",
+        "F"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«g» کوچنی توری دی. لوی یې کوم دی؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "C",
+        "G",
+        "Q"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «G» وروسته کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "H",
+        "F",
+        "I"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «J» مخکې کوم توری راځي؟",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "options": [
+        "I",
+        "K",
+        "H"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "fill",
+      "prompt": "د «👒 hat» لومړی توری ولیکه.",
+      "success": "شاباس! 🌟",
+      "retry": "خبره نشته! یو ځل بیا یې وګوره.",
+      "answer": [
+        "h"
+      ]
+    }
+  ]
+}

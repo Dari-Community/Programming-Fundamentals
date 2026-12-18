@@ -1,0 +1,149 @@
+{
+  "review": {
+    "title": "بیاکتنه: له K تر O",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "K",
+        "🪁"
+      ],
+      [
+        "L",
+        "🦁"
+      ],
+      [
+        "M",
+        "🌙"
+      ],
+      [
+        "N",
+        "👃"
+      ],
+      [
+        "O",
+        "🐙"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له K تر O",
+    "order": [
+      "K",
+      "L",
+      "M",
+      "N",
+      "O"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «K» پیل کېږي؟",
+      "options": [
+        "🦁 lion",
+        "🍋 lemon",
+        "🤴 king"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «L» پیل کېږي؟",
+      "options": [
+        "🪁 kite",
+        "🍃 leaf",
+        "🔑 key"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «M» پیل کېږي؟",
+      "options": [
+        "🪁 kite",
+        "🔑 key",
+        "🐭 mouse"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «N» پیل کېږي؟",
+      "options": [
+        "🪁 kite",
+        "📓 notebook",
+        "🔑 key"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «O» پیل کېږي؟",
+      "options": [
+        "🪁 kite",
+        "🔑 key",
+        "🫒 olive"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«L» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "i",
+        "t",
+        "l"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«n» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "M",
+        "H",
+        "N"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«N» څه غږ کوي؟",
+      "options": [
+        "م",
+        "ن",
+        "ل"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "M",
+      "options": [
+        "K",
+        "O",
+        "M"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «K» وروسته کوم توری راځي؟",
+      "options": [
+        "L",
+        "J",
+        "M"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «O» مخکې کوم توری راځي؟",
+      "options": [
+        "P",
+        "N",
+        "M"
+      ],
+      "answer": 1
+    }
+  ]
+}

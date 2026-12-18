@@ -1,0 +1,149 @@
+{
+  "review": {
+    "title": "بیاکتنه: له F تر J",
+    "intro": "هر توری له خپل انځور سره وتړه، بیا توري په ترتیب کېږده.",
+    "pairs": [
+      [
+        "F",
+        "🐟"
+      ],
+      [
+        "G",
+        "🐐"
+      ],
+      [
+        "H",
+        "👒"
+      ],
+      [
+        "I",
+        "🐛"
+      ],
+      [
+        "J",
+        "🧥"
+      ]
+    ],
+    "orderTitle": "توري د الفبا په ترتیب کېږده: له F تر J",
+    "order": [
+      "F",
+      "G",
+      "H",
+      "I",
+      "J"
+    ]
+  },
+  "exam": [
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «F» پیل کېږي؟",
+      "options": [
+        "🐐 goat",
+        "🍇 grapes",
+        "🌸 flower"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «G» پیل کېږي؟",
+      "options": [
+        "🐟 fish",
+        "🐸 frog",
+        "🎁 gift"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «H» پیل کېږي؟",
+      "options": [
+        "🐟 fish",
+        "🏠 house",
+        "🐸 frog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «I» پیل کېږي؟",
+      "options": [
+        "🍦 ice cream",
+        "🐟 fish",
+        "🐸 frog"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "کوم یو په «J» پیل کېږي؟",
+      "options": [
+        "🐟 fish",
+        "🚙 jeep",
+        "🐸 frog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«G» لوی توری دی. کوچنی یې کوم دی؟",
+      "options": [
+        "q",
+        "g",
+        "j"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«i» کوچنی توری دی. لوی یې کوم دی؟",
+      "options": [
+        "L",
+        "J",
+        "I"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» څه غږ کوي؟",
+      "options": [
+        "ج",
+        "ز",
+        "ګ"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "واوره! کوم توری دې واورېد؟",
+      "speak": "H",
+      "options": [
+        "F",
+        "G",
+        "H"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «F» وروسته کوم توری راځي؟",
+      "options": [
+        "E",
+        "G",
+        "H"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "له «J» مخکې کوم توری راځي؟",
+      "options": [
+        "K",
+        "H",
+        "I"
+      ],
+      "answer": 2
+    }
+  ]
+}

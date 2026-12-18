@@ -1,0 +1,268 @@
+{
+  "title": "مرور A تا M",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "بیا همهٔ حرف‌های A تا M را با هم تمرین کنیم! 🎉",
+  "concept": [
+    {
+      "emoji": "🍎",
+      "term": "apple",
+      "meaning": "سیب"
+    },
+    {
+      "emoji": "🐱",
+      "term": "cat",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "🥚",
+      "term": "egg",
+      "meaning": "تخم"
+    },
+    {
+      "emoji": "🐐",
+      "term": "goat",
+      "meaning": "بز"
+    },
+    {
+      "emoji": "🐛",
+      "term": "insect",
+      "meaning": "حشره"
+    },
+    {
+      "emoji": "🪁",
+      "term": "kite",
+      "meaning": "گُدی‌پران"
+    }
+  ],
+  "sections": [
+    {
+      "title": "A تا M",
+      "text": "هر حرف را ببین، رویش بزن و نامش را بشنو.",
+      "exampleTitle": "حرف‌ها به ترتیب",
+      "phrases": [
+        {
+          "text": "A",
+          "meaning": "A a · 🍎 apple"
+        },
+        {
+          "text": "B",
+          "meaning": "B b · ⚽ ball"
+        },
+        {
+          "text": "C",
+          "meaning": "C c · 🐱 cat"
+        },
+        {
+          "text": "D",
+          "meaning": "D d · 🐶 dog"
+        },
+        {
+          "text": "E",
+          "meaning": "E e · 🥚 egg"
+        },
+        {
+          "text": "F",
+          "meaning": "F f · 🐟 fish"
+        },
+        {
+          "text": "G",
+          "meaning": "G g · 🐐 goat"
+        },
+        {
+          "text": "H",
+          "meaning": "H h · 👒 hat"
+        },
+        {
+          "text": "I",
+          "meaning": "I i · 🐛 insect"
+        },
+        {
+          "text": "J",
+          "meaning": "J j · 🧥 jacket"
+        },
+        {
+          "text": "K",
+          "meaning": "K k · 🪁 kite"
+        },
+        {
+          "text": "L",
+          "meaning": "L l · 🦁 lion"
+        },
+        {
+          "text": "M",
+          "meaning": "M m · 🌙 moon"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "کدام یک با «A» شروع می‌شود؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "⚽ ball",
+      "🍎 apple",
+      "🐱 cat"
+    ],
+    "answer": 1
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "حرف «A» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "H",
+        "V",
+        "A"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «B» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐱 cat",
+        "🐻 bear",
+        "🐶 dog"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "e",
+        "o",
+        "c"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "D",
+      "options": [
+        "D",
+        "A",
+        "F"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "elephant",
+      "options": [
+        "🐘",
+        "🐜",
+        "🐻"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«f» کوچک است. بزرگش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "F",
+        "E",
+        "P"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "grapes",
+      "options": [
+        "🐜",
+        "🐻",
+        "🍇"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «H» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐴 horse",
+        "🐛 insect",
+        "🧥 jacket"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«I» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "i",
+        "j",
+        "l"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«J» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ز",
+        "گ",
+        "ج"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "K",
+      "options": [
+        "B",
+        "K",
+        "F"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "بعد از «L» کدام حرف می‌آید؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "K",
+        "N",
+        "M"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«🐒 monkey» با «M» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "monkey",
+      "answer": true
+    }
+  ]
+}

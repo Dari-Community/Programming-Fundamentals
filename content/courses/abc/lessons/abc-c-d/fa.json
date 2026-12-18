@@ -1,0 +1,251 @@
+{
+  "title": "حرف‌های C و D",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز C و D را یاد می‌گیریم. 🐱 🐶",
+  "concept": [
+    {
+      "emoji": "🐱",
+      "term": "cat",
+      "meaning": "پشک"
+    },
+    {
+      "emoji": "☕",
+      "term": "cup",
+      "meaning": "پیاله"
+    },
+    {
+      "emoji": "🚗",
+      "term": "car",
+      "meaning": "موتر"
+    },
+    {
+      "emoji": "🐶",
+      "term": "dog",
+      "meaning": "سگ"
+    },
+    {
+      "emoji": "🦆",
+      "term": "duck",
+      "meaning": "مرغابی"
+    },
+    {
+      "emoji": "🥁",
+      "term": "drum",
+      "meaning": "دهل"
+    }
+  ],
+  "sections": [
+    {
+      "title": "C c",
+      "text": "این حرف C است. بزرگ: C، کوچک: c. صدایش «ک» است، مثل اولِ cat. گاهی هم صدای «س» می‌دهد، اما بیشتر «ک». روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف C و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "C",
+          "meaning": "حرف C (کوچکش: c)"
+        },
+        {
+          "text": "cat",
+          "meaning": "🐱 پشک"
+        },
+        {
+          "text": "cup",
+          "meaning": "☕ پیاله"
+        },
+        {
+          "text": "car",
+          "meaning": "🚗 موتر"
+        }
+      ]
+    },
+    {
+      "title": "D d",
+      "text": "این حرف D است. بزرگ: D، کوچک: d. صدایش «د» است، مثل اولِ dog. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف D و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "D",
+          "meaning": "حرف D (کوچکش: d)"
+        },
+        {
+          "text": "dog",
+          "meaning": "🐶 سگ"
+        },
+        {
+          "text": "duck",
+          "meaning": "🦆 مرغابی"
+        },
+        {
+          "text": "drum",
+          "meaning": "🥁 دهل"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «C» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "C",
+      "G",
+      "O"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «C» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐱 cat",
+        "🐶 dog",
+        "🦆 duck"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «D» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "B",
+        "O",
+        "D"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «D» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🐶 dog",
+        "🐱 cat",
+        "☕ cup"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "cup",
+      "options": [
+        "🐶",
+        "☕",
+        "🦆"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "c",
+        "e",
+        "o"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«D» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "b",
+        "q",
+        "d"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "duck",
+      "options": [
+        "🐱",
+        "☕",
+        "🦆"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«C» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ب",
+        "ک",
+        "ت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«D» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "ب",
+        "د",
+        "ت"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«drum» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "drum",
+      "options": [
+        "پشک",
+        "دهل",
+        "پیاله"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "tf",
+      "prompt": "«🚗 car» با «C» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "car",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«⚽ ball» با «C» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "ball",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "D",
+      "options": [
+        "A",
+        "D",
+        "F"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "title": "حرف‌های W و X",
+  "duration": "۳ تا ۵ دقیقه",
+  "lead": "سلام! امروز W و X را یاد می‌گیریم. 💧 🎶",
+  "concept": [
+    {
+      "emoji": "💧",
+      "term": "water",
+      "meaning": "آب"
+    },
+    {
+      "emoji": "⌚",
+      "term": "watch",
+      "meaning": "ساعت"
+    },
+    {
+      "emoji": "🪟",
+      "term": "window",
+      "meaning": "کلکین"
+    },
+    {
+      "emoji": "🎶",
+      "term": "xylophone",
+      "meaning": "زیلوفون"
+    },
+    {
+      "emoji": "🦊",
+      "term": "fox",
+      "meaning": "روباه"
+    },
+    {
+      "emoji": "📦",
+      "term": "box",
+      "meaning": "قطی"
+    }
+  ],
+  "sections": [
+    {
+      "title": "W w",
+      "text": "این حرف W است. بزرگ: W، کوچک: w. صدایش «و» است، مثل اولِ water. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف W و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "W",
+          "meaning": "حرف W (کوچکش: w)"
+        },
+        {
+          "text": "water",
+          "meaning": "💧 آب"
+        },
+        {
+          "text": "watch",
+          "meaning": "⌚ ساعت"
+        },
+        {
+          "text": "window",
+          "meaning": "🪟 کلکین"
+        }
+      ]
+    },
+    {
+      "title": "X x",
+      "text": "این حرف X است. بزرگ: X، کوچک: x. صدایش «کس» است، مثل آخرِ fox. X بیشتر آخر کلمه می‌آید، مثل fox و box. اول کلمه صدای «ز» می‌دهد، مثل xylophone. روی کارت‌ها بزن و گوش کن!",
+      "exampleTitle": "حرف X و کلمه‌هایش",
+      "phrases": [
+        {
+          "text": "X",
+          "meaning": "حرف X (کوچکش: x)"
+        },
+        {
+          "text": "xylophone",
+          "meaning": "🎶 زیلوفون"
+        },
+        {
+          "text": "fox",
+          "meaning": "🦊 روباه"
+        },
+        {
+          "text": "box",
+          "meaning": "📦 قطی"
+        }
+      ]
+    }
+  ],
+  "challenge": {
+    "type": "mcq",
+    "prompt": "حرف «W» کدام است؟",
+    "success": "آفرین! 🌟",
+    "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+    "options": [
+      "W",
+      "M",
+      "V"
+    ],
+    "answer": 0
+  },
+  "practice": [
+    {
+      "type": "mcq",
+      "prompt": "کدام یک با «W» شروع می‌شود؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "🎶 xylophone",
+        "🦊 fox",
+        "💧 water"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "حرف «X» کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "K",
+        "Y",
+        "X"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "در کدام یک حرف «x» هست؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "💧 water",
+        "⌚ watch",
+        "🎶 xylophone"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "watch",
+      "options": [
+        "⌚",
+        "🎶",
+        "🦊"
+      ],
+      "answer": 0
+    },
+    {
+      "type": "mcq",
+      "prompt": "«W» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "m",
+        "w",
+        "v"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«X» بزرگ است. کوچکش کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "k",
+        "x",
+        "y"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! این کدام است؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "fox",
+      "options": [
+        "💧",
+        "🦊",
+        "⌚"
+      ],
+      "answer": 1
+    },
+    {
+      "type": "mcq",
+      "prompt": "«W» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "م",
+        "ر",
+        "و"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«X» چه صدایی می‌دهد؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "options": [
+        "س",
+        "ز",
+        "کس"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "mcq",
+      "prompt": "«box» یعنی چه؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "box",
+      "options": [
+        "آب",
+        "ساعت",
+        "قطی"
+      ],
+      "answer": 2
+    },
+    {
+      "type": "tf",
+      "prompt": "«🪟 window» با «W» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "window",
+      "answer": true
+    },
+    {
+      "type": "tf",
+      "prompt": "«🏺 vase» با «W» شروع می‌شود.",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "vase",
+      "answer": false
+    },
+    {
+      "type": "mcq",
+      "prompt": "گوش کن! کدام حرف را شنیدی؟",
+      "success": "آفرین! 🌟",
+      "retry": "اشکالی ندارد! یک بار دیگر ببین.",
+      "speak": "X",
+      "options": [
+        "U",
+        "X",
+        "V"
+      ],
+      "answer": 1
+    }
+  ]
+}

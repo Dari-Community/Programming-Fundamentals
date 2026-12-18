@@ -64,6 +64,14 @@ const ART = {
     `<path d="M17 20h30a5 5 0 015 5v13a5 5 0 01-5 5H30l-7 6v-6h-6a5 5 0 01-5-5V25a5 5 0 015-5z" fill="#fff"/>` +
     line("M21 38.5l5.5-13.5 5.5 13.5M23.2 34h6.6", "#1f6fd6", 3.6) +
     `<circle cx="39.5" cy="34.5" r="3.8" fill="none" stroke="#e5534b" stroke-width="3.4"/>` + line("M43.3 30.5v8", "#e5534b", 3.4)),
+  // Three toy blocks with A, B and C (the children's alphabet course).
+  courseAbc: courseCard(["#ffd36b", "#ff9f1a"], "#c46a00",
+    `<rect x="7" y="23" width="16" height="17" rx="3.5" fill="#8a4a00" opacity=".3" transform="translate(0 2.5)"/><rect x="7" y="23" width="16" height="17" rx="3.5" fill="#e5534b"/>` +
+    `<rect x="24" y="19" width="16" height="17" rx="3.5" fill="#8a4a00" opacity=".3" transform="translate(0 2.5)"/><rect x="24" y="19" width="16" height="17" rx="3.5" fill="#2f7fe0"/>` +
+    `<rect x="41" y="25" width="16" height="17" rx="3.5" fill="#8a4a00" opacity=".3" transform="translate(0 2.5)"/><rect x="41" y="25" width="16" height="17" rx="3.5" fill="#3cb043"/>` +
+    line("M11 36.5l4-10 4 10M12.6 33h4.8", "#fff", 2.8) +
+    line("M29 32.5v-10h3.6a2.5 2.5 0 010 5H29h4.2a2.5 2.5 0 010 5z", "#fff", 2.8) +
+    line("M52.6 30a4.6 4.6 0 100 7", "#fff", 2.8)),
   courseDs: courseCard(["#5fe0b5", "#14a37a"], "#0b7354",
     `<path d="M14 45V36M24 45V30M34 45V33M44 45V25" fill="none" stroke="#0a5e45" stroke-width="6" stroke-linecap="round" transform="translate(0 2)" opacity=".3"/>` +
     line("M14 45V36M24 45V30M34 45V33M44 45V25", "#fff", 6) +
