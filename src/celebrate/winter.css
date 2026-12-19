@@ -1,0 +1,28 @@
+/* ---------- winter decorations (src/celebrate/Snow.tsx, season.ts) ----------
+   Snow falls on a fixed canvas behind the home path; soft snowy caps sit on the unit banner, the cards on the path
+   screen and the top edge of the tab bar. Only while .season-winter is on the shell (1 Dec - end of Feb, unless
+   turned off in settings). Decoration only: nothing here takes clicks or changes layout. */
+.winter-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+/* The canvas sits under everything on the page; the page colour comes from <html> while it snows. */
+:root:has(.winter-snow) body { background-color: transparent; }
+.season-winter {
+  --snow-cap: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'><path transform='translate%280 2.5%29' d='M0 11 C18 3 38 3 58 9 C78 14 94 4 120 6 C148 8 160 1 186 7 C206 11 224 3 240 11 L240 17 C231 17 228 19 226 22 C224 26 218 26 216 21 C214 17 204 16 190 16 C170 16 160 18 150 17 C138 16 133 16 131 20 C129 25 122 25 121 20 C120 16 110 16 95 17 C80 18 70 16 60 16 C46 16 41 17 39 21 C37 25 31 25 30 20 C29 16 15 16 0 17 Z' fill='%23bcd6f1'/><path d='M0 11 C18 3 38 3 58 9 C78 14 94 4 120 6 C148 8 160 1 186 7 C206 11 224 3 240 11 L240 17 C231 17 228 19 226 22 C224 26 218 26 216 21 C214 17 204 16 190 16 C170 16 160 18 150 17 C138 16 133 16 131 20 C129 25 122 25 121 20 C120 16 110 16 95 17 C80 18 70 16 60 16 C46 16 41 17 39 21 C37 25 31 25 30 20 C29 16 15 16 0 17 Z' fill='%23ffffff'/><path d='M30 8 C40 6 48 6 54 8 M134 6 C144 4 152 4 160 6' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none' opacity='.9'/></svg>");
+}
+:root[data-theme="dark"] .season-winter {
+  --snow-cap: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'><path transform='translate%280 2.5%29' d='M0 11 C18 3 38 3 58 9 C78 14 94 4 120 6 C148 8 160 1 186 7 C206 11 224 3 240 11 L240 17 C231 17 228 19 226 22 C224 26 218 26 216 21 C214 17 204 16 190 16 C170 16 160 18 150 17 C138 16 133 16 131 20 C129 25 122 25 121 20 C120 16 110 16 95 17 C80 18 70 16 60 16 C46 16 41 17 39 21 C37 25 31 25 30 20 C29 16 15 16 0 17 Z' fill='%238fb0d6'/><path d='M0 11 C18 3 38 3 58 9 C78 14 94 4 120 6 C148 8 160 1 186 7 C206 11 224 3 240 11 L240 17 C231 17 228 19 226 22 C224 26 218 26 216 21 C214 17 204 16 190 16 C170 16 160 18 150 17 C138 16 133 16 131 20 C129 25 122 25 121 20 C120 16 110 16 95 17 C80 18 70 16 60 16 C46 16 41 17 39 21 C37 25 31 25 30 20 C29 16 15 16 0 17 Z' fill='%23e6f0fb'/><path d='M30 8 C40 6 48 6 54 8 M134 6 C144 4 152 4 160 6' stroke='%23fff' stroke-width='2' stroke-linecap='round' fill='none' opacity='.9'/></svg>");
+}
+.season-winter .unit-banner::before,
+.season-winter .section-head::before,
+.season-winter .content .card::before,
+.season-winter .bottomnav::before {
+  content: ""; position: absolute; top: -11px; left: -3px; right: -3px; height: 26px; z-index: 1; pointer-events: none;
+  background: var(--snow-cap) repeat-x 0 0 / auto 100%; border-radius: 16px 16px 0 0;
+  filter: drop-shadow(0 -.5px .5px rgba(80, 120, 170, .45)) drop-shadow(0 1px 1px rgba(40, 70, 110, .12));
+}
+:root[data-theme="dark"] .season-winter .unit-banner::before, :root[data-theme="dark"] .season-winter .section-head::before,
+:root[data-theme="dark"] .season-winter .content .card::before, :root[data-theme="dark"] .season-winter .bottomnav::before { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .3)); }
+.season-winter .content .card, .season-winter .section-head { position: relative; }
+.season-winter .section-head::before { top: -11px; left: 8px; right: 8px; }
+.season-winter .content .card::before { top: -10px; height: 22px; left: 6px; right: 6px; }
+.season-winter .bottomnav::before { top: -14px; left: 0; right: 0; border-radius: 0; background-position: 37px 0; }
+.season-winter .unit-banner:nth-of-type(odd)::before { background-position: -70px 0; }

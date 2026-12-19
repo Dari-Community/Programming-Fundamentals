@@ -216,6 +216,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   Dari or Pashto with the English label. Sound still plays by itself where it did before.
 
 [0.12.0]: https://github.com/Laal-Community/barfi/compare/v0.11.3...v0.12.0
+- **A new lesson-end celebration.** Finishing a lesson now plays a short full-screen sequence instead of one summary
+  screen, in light and dark mode:
+  - **Results:** Barfi cheers, "You earned N XP", and three stat tiles land one after another (total XP in gold,
+    accuracy in green, time in blue), with a share button and "Claim XP". Goal reached, shield used, new badges and
+    bonus energy show as small chips under the tiles.
+  - **Level progress:** an XP coin flies from Barfi into the level counter on a glowing trail; the counter ticks up
+    (for example 13.7 → 13.8) while the bar fills to its glowing head, and a level-up shows "Level N!". A line says
+    how you are doing in the course with your average accuracy over recent lessons (kept on this device).
+  - **Daily streak (first lesson of the day):** the grey flame squashes, then lights up in orange, pink and purple
+    with rising embers; the day count rolls up, "day streak" fades in, and today's circle in the week row (Saturday to
+    Friday) is stamped with a check. The button greets the learner by first name. 7, 30, 100 and 365 days get extra
+    bursts, the milestone line and its gems.
+  - Each beat takes about 0.3–0.8 s; tapping skips the beat that is playing, and with reduced motion everything
+    simply fades in. Sounds and vibration follow the beats (light for tiles, medium when the bar fills, strong when
+    the flame lights, strongest at milestones). Failed runs keep the "try again" screen.
+- **Winter on the home path (1 December – end of February).** Gentle falling snow (a few dots and small flakes,
+  paused when the app is in the background, still with reduced motion) and soft snowy caps on the unit and section
+  banners, the cards on the path and the top of the tab bar. Can be turned off in Settings → "Winter decorations".
+- Texts for both in Dari, Pashto and English.
 
 ## [0.11.3] - 2026-12-18
 
