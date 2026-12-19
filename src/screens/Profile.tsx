@@ -195,7 +195,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       {/* Certificates: one card right under the name card; it opens the page with all of them. */}
       <button className="card link-card certs-link" onClick={() => go("certificates")}>
         <span className="certs-seal" aria-hidden="true" />
-        <span className="lc-main"><strong>{CARD_TEXT[lang].certsTitle}</strong><small>{fd(certCount)} · {CARD_TEXT[lang].cardsTitle}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+        <span className="lc-main"><strong>{CARD_TEXT[lang].certsTitle}</strong><small>{certCount ? fd(certCount) : CARD_TEXT[lang].noCerts}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
 
       {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
