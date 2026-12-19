@@ -9,6 +9,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [0.15.2] - 2026-12-19
 
 ### Changed
+- **Share cards advertise the app.** The bottom of every share card is now an app ad: the Barfi app icon, "Get the Barfi
+  app", the tagline and a green free-download Android button, instead of the website address. The certificate names the
+  app under its ID instead of the website.
 - **New certificate design.** Cream paper with red silk ribbons and gold edges, a gold double frame, the Laal Community
   and Barfi logos side by side (unchanged), a red and gold title, the name in deep red, and a gold rosette seal with red
   ribbons. The certificate tiles in the app use the same red and gold.

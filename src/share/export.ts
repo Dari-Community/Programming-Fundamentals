@@ -44,9 +44,9 @@ function canvas(w: number, h: number) {
 export async function renderShareCard<K extends ShareTemplate>(kind: K, data: TemplateData<K>): Promise<HTMLCanvasElement> {
   await fontsReady();
   // A static pose: celebrating for milestones, waving for the weekly recap.
-  const [mascot, logo] = await Promise.all([loadImg(kind === "weeklyRecap" ? "barfi-wave.webp" : "barfi-celebrate.webp"), loadImg("barfi-logo.webp")]);
+  const [mascot, logo, icon] = await Promise.all([loadImg(kind === "weeklyRecap" ? "barfi-wave.webp" : "barfi-celebrate.webp"), loadImg("barfi-logo.webp"), loadImg("barfi-icon.png")]);
   const { c, ctx } = canvas(CARD_W, CARD_H);
-  drawShareTemplate(ctx, kind, data, { mascot, logo });
+  drawShareTemplate(ctx, kind, data, { mascot, logo, icon });
   return c;
 }
 /** The weekly recap story (the learning-heatmap work looks this up by name). */
