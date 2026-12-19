@@ -163,10 +163,30 @@ function nameCard(ctx: Ctx, s: string, y: number, rtl: boolean) {
   line(ctx, s, CARD_W / 2, y + 84, { weight: 800, size: 52, color: C.ink, rtl, maxWidth: w - 80 });
 }
 
-function footer(ctx: Ctx, lang: CardLang) {
+/** The bottom of every share card: an ad for the app. A white banner with the Barfi app icon, "Get the Barfi app", the
+ * tagline, and a green free-download Android button. */
+function footer(ctx: Ctx, lang: CardLang, icon?: Img | null) {
   const t = cardText(lang), rtl = isRtl(lang);
-  line(ctx, t.tagline, CARD_W / 2, 1728, { weight: 600, size: 36, color: "rgba(255,255,255,.88)", rtl, maxWidth: 900 });
-  line(ctx, "barfiaf.vercel.app", CARD_W / 2, 1792, { weight: 800, size: 42, color: C.yellow, rtl: false });
+  const x = 70, y = 1636, w = CARD_W - 140, h = 236, pad = 30, is = 150;
+  ctx.save();
+  ctx.shadowColor = "rgba(10,25,60,.35)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+  rrect(ctx, x, y, w, h, 44); ctx.fillStyle = "#ffffff"; ctx.fill();
+  ctx.restore();
+  // icon on the reading side
+  const ix = rtl ? x + w - pad - is : x + pad, iy = y + (h - is) / 2;
+  if (icon) { ctx.save(); ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4; rrect(ctx, ix, iy, is, is, 34); ctx.clip(); ctx.drawImage(icon, ix, iy, is, is); ctx.restore(); }
+  // words and button beside it
+  const tx = rtl ? ix - 28 : ix + is + 28, align: CanvasTextAlign = rtl ? "right" : "left", tw = w - is - pad * 2 - 28;
+  line(ctx, t.adTitle, tx, y + 72, { weight: 900, size: 46, color: C.navy, rtl, align, maxWidth: tw });
+  line(ctx, t.tagline, tx, y + 118, { weight: 600, size: 27, color: "#5b6478", rtl, align, maxWidth: tw });
+  ctx.save(); ctx.font = font(800, 30); const bw = Math.min(tw, ctx.measureText(t.adCta).width + 110); ctx.restore();
+  const bx = rtl ? tx - bw : tx, by = y + 146, bh = 62;
+  rrect(ctx, bx, by, bw, bh, 31); ctx.fillStyle = "#2fa84f"; ctx.fill();
+  // a small download arrow at the start of the button
+  const ax = rtl ? bx + bw - 40 : bx + 40, ay = by + bh / 2;
+  ctx.save(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(ax, ay - 14); ctx.lineTo(ax, ay + 8); ctx.moveTo(ax - 10, ay - 1); ctx.lineTo(ax, ay + 9); ctx.lineTo(ax + 10, ay - 1); ctx.moveTo(ax - 13, ay + 16); ctx.lineTo(ax + 13, ay + 16); ctx.stroke(); ctx.restore();
+  line(ctx, t.adCta, rtl ? bx + (bw - 40) / 2 : bx + 40 + (bw - 40) / 2, by + 41, { weight: 800, size: 28, color: "#ffffff", rtl, maxWidth: bw - 70 });
 }
 
 /** Barfi's flame (the app's streak icon), drawn as vector so the card needs no extra image. */
@@ -224,7 +244,7 @@ export function drawShareCard(ctx: Ctx, d: CardData, a: CardAssets = {}) {
     drawImageFit(ctx, a.mascot, CARD_W / 2, Math.max(subY + 40, 940), Math.min(500, 1462 - Math.max(subY + 40, 940)));
     nameCard(ctx, t.unitLine(d.name.trim()), 1482, rtl);
   }
-  footer(ctx, d.lang);
+  footer(ctx, d.lang, a.icon);
   ctx.restore();
 }
 
@@ -260,7 +280,7 @@ export function drawWeeklyRecap(ctx: Ctx, d: WeeklyRecapCard, a: CardAssets = {}
   statTile(ctx, second, 1190, w, h, lang === "en" ? `${days.met}/${days.of}` : `${n(days.met)}/${n(days.of)}`, days.label, C.purple, rtl);
   if (topic.trim()) nameCard(ctx, `${t.recapTop} ${topic.trim()}`, 1482, rtl);
   else nameCard(ctx, t.recapLine((d.name ?? "").trim()), 1482, rtl);
-  footer(ctx, lang);
+  footer(ctx, lang, a.icon);
   ctx.restore();
 }
 
@@ -542,7 +562,7 @@ export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null; l
   rule(dateX, sideY + 42);
   label(bi ? `${en.certDate} · ${t.certDate}` : en.certDate, dateX, sideY + 66);
   line(ctx, d.id, idX, sideY, { weight: 800, size: 22, color: R.redD, rtl: false });
-  line(ctx, "barfiaf.vercel.app", idX, sideY + 26, { weight: 500, size: 15, color: R.grey, rtl: false });
+  line(ctx, t.certApp, idX, sideY + 26, { weight: 600, size: 15, color: R.grey, rtl });
   rule(idX, sideY + 42);
   label(bi ? `${en.certId} · ${t.certId}` : en.certId, idX, sideY + 66);
   ctx.restore();

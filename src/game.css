@@ -1002,3 +1002,10 @@ circle.trace-ink { fill: var(--orange); stroke: none; }
 .trace-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; width: 100%; }
 .trace-actions .btn { min-height: 58px; font-size: 1.1rem; }
 .trace-actions .btn:only-child { grid-column: 1 / -1; }
+
+/* The Certificates card on the profile (it opens the certificates page). */
+.certs-link { background: linear-gradient(135deg, #fff6f2, var(--card) 60%); border-color: #e3c27a; }
+.certs-link strong { color: #8e1b1f; }
+:root[data-theme="dark"] .certs-link { background: var(--card); }
+:root[data-theme="dark"] .certs-link strong { color: #f3d27a; }
+.certs-seal { width: 42px; height: 42px; flex: none; border-radius: 50%; background: radial-gradient(circle, #d43a3a 0 46%, #9b1c22 58%, #f3d27a 62%, #c9962a 74%, #9c6f16 76%); box-shadow: 0 2px 6px rgba(110,15,20,.25); }
