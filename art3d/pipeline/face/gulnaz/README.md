@@ -16,3 +16,14 @@ Everything runs in system python3 (numpy, opencv, scipy, Pillow) from a work dir
 6. `verify.py out.png`: re-renders the mesh with every baked atlas, front and 3/4, to check the faces through the real UVs.
 7. From art3d/: `python3 pipeline/face/gulnaz/faces_json.py` -> `faces/gulnaz-faces.json` (shared timelines + confetti events
    from faces/timelines.json, checked against the clip lengths in gulnaz-rigged.glb).
+
+## Preview reel (faces + confetti through the real web code)
+
+`web/gulnaz-anim.html` = `web/anim2.html` pointed at `models/gulnaz-rigged.glb` + `faces/gulnaz-faces.json`, driving the unchanged
+`web/faces.js` (FaceController) and `web/confetti.js`; preview-only tweaks: a `hero` camera, confetti stepped at 60 Hz between
+captured frames and cleared on clip change, and `seek(..., noRender)` so `reel.mjs` can resume mid-clip.
+`reel.mjs <outdir> 360 12 hero <clips>` runs headless Chromium (Playwright, SwiftShader WebGL) and serves art3d/ through
+page.route (no web server). On this aarch64 sandbox the headless shell needs libatk1.0-0t64, libatspi2.0-0t64, libxcomposite1 and
+libxdamage1 unpacked from apt `download` into a lib dir on LD_LIBRARY_PATH. Then ffmpeg the frames into `previews/gulnaz-v2-reel.mp4`.
+Previews: `previews/gulnaz-faces.png` (all 10 baked faces on the mesh, front + 3/4), `gulnaz-v2-contact.jpg`, `gulnaz-v2-reel.mp4`
+(one clip per mood: idle_2 wave_1 cheer_1 celebrate_1 dance_1 clap_3 encourage_2 surprised_1 think_3 sad_1).
