@@ -1,5 +1,5 @@
 // Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, energy back).
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { create } from "zustand";
 import { useT, Art } from "./ui";
 import { Flame, AnimatedBar, CountUp } from "./motion";
@@ -11,6 +11,8 @@ import { levelOf } from "../lib/levels";
 import { achievementById } from "../lib/achievements";
 import { useBack } from "../lib/back";
 import { Barfi } from "../mascot";
+import { LiveFlame } from "../three/LiveFlame";
+import { flameLook } from "../three/levels";
 
 export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDone(): void }) {
   const t = useT();
@@ -32,6 +34,16 @@ export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDo
   );
 }
 
+/** A big streak flame: the live 3D flame (src/three), sized by the streak; the drawn flame without WebGL. */
+function BigFlame({ days, milestone = false, size }: { days: number; milestone?: boolean; size: number }) {
+  const look = useMemo(() => flameLook(days, milestone), [days, milestone]);
+  return (
+    <span className="big-flame" style={{ width: size, height: Math.round(size * 1.1) } as CSSProperties}>
+      <LiveFlame look={look} fallback={<Flame on big size={size} />} />
+    </span>
+  );
+}
+
 export function StreakMilestone({ days, gems, onDone }: { days: number; gems: number; onDone(): void }) {
   const t = useT();
   const big = days >= 30;
@@ -41,7 +53,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
     <div className={`celebrate streak-up ${big ? "epic" : ""}`} role="dialog" aria-modal="true" aria-labelledby="streak-title" onClick={onDone}>
       <div className="celebrate-card" onClick={(e) => e.stopPropagation()}>
         <Barfi className="streak-barfi lv-loop" state="streak" />
-        <Flame on big size={big ? 140 : 110} />
+        <BigFlame days={days} milestone size={big ? 140 : 110} />
         <h2 id="streak-title">{t.streakMilestone(fd(days))}</h2>
         <p>{t.streakMilestoneSub}</p>
         {gems > 0 && <p className="reward-pill"><Art name="gem" className="art-lead" />{t.gemsReward(fd(gems))}</p>}
@@ -69,7 +81,7 @@ export function DailyStreak({ from, to, history, onDone }: { from: number; to: n
   return (
     <div className="celebrate streak-up daily-streak" role="dialog" aria-modal="true" aria-labelledby="ds-title" onClick={onDone}>
       <div className="celebrate-card ds-card" onClick={(e) => e.stopPropagation()}>
-        <div className="ds-flame"><span className="ds-glow" aria-hidden="true" /><Flame on big size={150} /></div>
+        <div className="ds-flame"><span className="ds-glow" aria-hidden="true" /><BigFlame days={to} size={150} /></div>
         <p className="ds-count" aria-label={t.streakDays(fd(to))}><CountUp value={to} from={from} delay={700} duration={900} ticks /></p>
         <h2 id="ds-title">{from > 0 ? t.streakExtended : t.streakStarted}</h2>
         <div className="ds-week" aria-hidden="true">

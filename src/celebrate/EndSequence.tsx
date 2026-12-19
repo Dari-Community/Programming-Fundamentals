@@ -1,10 +1,11 @@
 // The lesson-end sequence: a full-screen, multi-step celebration after a passed run.
 //   1. results   Barfi cheers, the title, "you earned N XP" and three stat tiles that land one after another.
 //   2. progress  an XP coin flies from Barfi into the level counter, which ticks up while the bar fills.
-//   3. streak    (first lesson of the day) the grey flame squashes, ignites, the day count rolls up, today is stamped.
+//   3. streak    (first lesson of the day) the grey flame squashes, ignites into the live 3D flame (src/three), the day
+//                count rolls up, today is stamped.
 // What shows when lives in sequence.ts (pure and tested); this file only draws the current beat and plays its sound,
 // haptics and particles. Every move is transform or opacity; with reduced motion each step opens on its last beat.
-import { useEffect, useReducer, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./celebrate.css";
 import { Barfi } from "../mascot";
 import type { LiveState } from "../mascot";
@@ -19,6 +20,9 @@ import { levelOf } from "../lib/levels";
 import { isNative, PUBLIC_SITE } from "../lib/platform";
 import { useC } from "../i18n/celebrate";
 import { feel } from "./feel";
+import { LiveFlame } from "../three/LiveFlame";
+import { flameLook } from "../three/levels";
+import { hasWebGL } from "../three/support";
 import {
   beatMs, beatName, currentStep, isDone, isReady, isStreakMilestone, levelValue, reached, sequenceReducer, startSequence,
   weekFromSaturday, type SequenceState, type Step,
@@ -235,15 +239,18 @@ function Streak({ state, streakBefore, streakAfter, history, milestoneGems }: St
   });
 
   const lit = reached(state, "ignite");
+  // The live 3D flame grows with the streak (bigger and hotter on a milestone); its own embers replace the CSS ones.
+  const look = useMemo(() => flameLook(streakAfter, milestone), [streakAfter, milestone]);
+  const live3d = hasWebGL();
   const d = today();
   const week = weekFromSaturday(d);
   return (
     <>
-      <div className={`cs-flame-box ${milestone ? "milestone" : ""}`} ref={flame}>
+      <div className={`cs-flame-box ${milestone ? "milestone" : ""} ${live3d ? "has-3d" : ""}`} ref={flame}>
         <span className={`cs-flame-glow ${lit ? "in" : ""}`} aria-hidden="true" />
         {!lit && <span className={`cs-flame gray ${reached(state, "squash") ? "squash" : ""}`}><StreakFlame gray /></span>}
-        {lit && <span className="cs-flame lit"><StreakFlame /></span>}
-        {lit && !state.instant && <Embers many={milestone} />}
+        {lit && <span className="cs-flame lit"><LiveFlame look={look} fallback={<StreakFlame />} /></span>}
+        {lit && !state.instant && !live3d && <Embers many={milestone} />}
       </div>
       <div className="cs-days" aria-label={`${fd(streakAfter)} ${c.streakLabel}`}>
         <span className={`cs-day-num old ${reached(state, "roll") ? "out" : ""}`} aria-hidden="true"><bdi>{fd(streakBefore)}</bdi></span>

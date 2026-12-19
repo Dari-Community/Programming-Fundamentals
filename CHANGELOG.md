@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Combo celebration: Barfi drops in.** Every 5 right answers in a row, a big Barfi falls from the top of the lesson,
+  lands with a spring, celebrates (a cheer at 5, a dance at 10 and 15, the full celebration from 20) with the count, the
+  combo word, the confetti and the energy bolt, then rises back out, in about 2.2 seconds. He stays above the answers
+  and takes no taps, so answering is never blocked; with reduced motion he simply fades in and out.
+- **Live 3D streak flame.** The streak moments (the streak step at the end of a lesson, the daily streak and the streak
+  milestone dialogs) show a real-time 3D flame: a white-hot core through orange to red, licking tongues, a soft glow and
+  rising embers. It grows with the streak and burns bigger and hotter on milestone days. It loads only when shown,
+  pauses when off screen or in a background tab, draws fewer pixels on low-end phones, is calm with reduced motion,
+  and falls back to the drawn flame without WebGL.
+- **3D characters, ready for their models.** `CharacterStage` (src/three) plays a character's rigged model from
+  `public/3d/<who>.glb` when the file exists: it asks for a mood (cheer, dance, sad, wave, think, ...) and plays a random
+  variation of it (clips named `<mood>_<n>`), never the same clip twice in a row, falling back to a related mood or
+  idle. Until a model lands it shows the current character. three.js loads in its own chunk, never in the main bundle.
+
 ### Changed
 - **Sign-up asks "why" in each course's own words.** English, data science and the alphabet get their own reasons and
   replies (travel, exams, films and books for English; reports and AI for data science; a child, school or starting
