@@ -7,6 +7,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Changed
+- **Zaid's arms come free of his vest.** When Zaid raises his arms, the red vest no longer stretches up with them like
+  flaps; it stays on his body and only the white kameez under the arm stretches (rig weights only, `public/3d/zaid.glb`
+  recompressed from the art3d/handoff rig fix 6550e48).
 - **A bigger guide beside the question.** In lessons the 3D guide next to the question bubble now fills the screen's
   free height and width beside the bubble (from the top of the bubble down to the answers), instead of a small
   head-and-shoulders box: with room it stands full body, in a short row it shows head and shoulders (new `"auto"`
