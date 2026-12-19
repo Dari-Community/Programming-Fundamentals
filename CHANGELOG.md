@@ -7,6 +7,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Referral links that install the app and bring the invite with them.** Sharing an invite now sends one download
+  link (`https://barfiaf.vercel.app/i/CODE`) with a download invite in Dari or Pashto and in English. The invite page
+  leads with a big *Download the Barfi app* button (the latest APK) and the AppKhana listing, then *Have the app? Open it*
+  and *Open in the browser*. A friend who installs from the link and opens Barfi gets the invite applied by itself:
+  the app reads the line the page copied on *Download*, or matches the page's short-lived pending claim (same network,
+  same phone, within 72 hours). With the app already installed the link opens it directly; on the website the code
+  is kept through sign-in as before. The invite is accepted straight after sign-in, no typing or tapping Accept.
+- **Prize toasts for both sides.** When the invited friend finishes their first lesson, both get 200 gems (as before,
+  granted only by the server, once per invited account) and now both see a small "+200 gems" toast; the inviter's
+  names the friend.
+- Supabase migration `0011_referral_links.sql` (pending invite claims, the inviter's prize toast) and SQL tests that run
+  the referral rules in an in-memory Postgres (PGlite): no self-referral, new accounts only, one referral per account,
+  the prize once and only after the first lesson.
 - **Combo celebration: Barfi drops in.** Every 5 right answers in a row, a big Barfi falls from the top of the lesson,
   lands with a spring, celebrates (a cheer at 5, a dance at 10 and 15, the full celebration from 20) with the count, the
   combo word, the confetti and the energy bolt, then rises back out, in about 2.2 seconds. He stays above the answers

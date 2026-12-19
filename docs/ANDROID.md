@@ -46,6 +46,22 @@ The version comes from `package.json`: `versionName` is the version, `versionCod
   manifest removes `SCHEDULE_EXACT_ALARM`). `POST_NOTIFICATIONS` is asked after the first finished lesson, and the
   switch lives in Profile → Settings.
 
+## Invite links and deferred invites
+
+An invite link (`https://barfiaf.vercel.app/i/CODE`) opens the app directly when it is installed (verified App Link,
+`/i/` prefix). For a friend who installs from the link, the app picks the invite up on its **first launch** with nothing
+to type (`src/lib/deferredInvite.ts`):
+
+1. **Clipboard.** Tapping *Download* on the invite page copies `Barfi · برفی CODE https://barfiaf.vercel.app/i/CODE?t=TOKEN`.
+   The app reads the clipboard once (`@capacitor/clipboard`; Android 12+ shows its "pasted from clipboard" notice).
+2. **Pending claim.** The invite page records the code with a one-time token, a hash of its IP address and a small
+   device hint (model, Android version, screen, language, time zone) in Supabase (`0011_referral_links.sql`, 72 hours).
+   The app asks for claims from the same IP address and takes the one whose hint fits; none when two friends' codes fit
+   equally.
+
+The code then waits as a pending invite and is accepted right after sign-in, with the server's usual referral rules.
+Updating the app (it already has progress) never triggers this.
+
 ## Ask learners to update
 
 The app compares its `versionCode` with the public, read-only table `public.app_release`

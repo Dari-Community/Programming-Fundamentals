@@ -5,14 +5,14 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Art } from "./ui";
 import { LearnerAvatar } from "./SocialBits";
 import type { AvatarConfig } from "./Avatar";
-import { useBT, type BuddyText } from "../i18n/buddies";
+import { useBT, inviteShareText, type BuddyText } from "../i18n/buddies";
 import { useStore } from "../store";
 import { useCloud, cloudEnabled } from "../lib/supabase";
 import { levelOf } from "../lib/levels";
 import { fd, today } from "../lib/text";
 import { isNative } from "../lib/platform";
 import { haptic } from "../lib/haptics";
-import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, type Buddy, type Inviter } from "../lib/buddies";
+import { useBuddies, loadMyCode, loadBuddies, nudgeBuddy, previewInvite, acceptInvite, loadInbox, markInboxSeen, claimReferral, takeReferralRewards, type Buddy, type Inviter } from "../lib/buddies";
 import { inviteLink, parseInviteCode, pendingInvite, clearPendingInvite, invitePopupSeen, markInvitePopupSeen, shouldShowInvitePopup, loadNudgeLog, recordNudge, nudgeState, type NudgeLog } from "../lib/invite";
 import "../buddies.css";
 
@@ -20,7 +20,7 @@ const avatar = (a: unknown) => (a as AvatarConfig | null) ?? null;
 
 /** The phone's share sheet, the browser's, or copy the link. Returns "copied" when it fell back to copying. */
 async function shareInvite(b: BuddyText, code: string): Promise<"shared" | "copied" | "cancel"> {
-  const url = inviteLink(code), text = `${b.shareText(code)}\n${b.prize}`;
+  const url = inviteLink(code), text = inviteShareText(b, code);
   if (isNative()) {
     try { const { Share } = await import("@capacitor/share"); await Share.share({ title: "Barfi", text, url, dialogTitle: b.share }); return "shared"; }
     catch (e) { if (String((e as Error)?.message ?? e).toLowerCase().includes("cancel")) return "cancel"; }
@@ -113,13 +113,21 @@ export function BuddyRow({ b: x, state, onOpen, onNudge }: { b: Buddy; state: Re
 }
 
 /** Who invited the learner, and Accept / Later. `onClose(true)` after accepting. */
-export function AcceptSheet({ code, onClose }: { code: string; onClose(accepted: boolean): void }) {
+export function AcceptSheet({ code, onClose, auto = false }: { code: string; onClose(accepted: boolean): void; auto?: boolean }) {
   const b = useBT();
   const [who, setWho] = useState<Inviter | "invalid" | "error" | null>(null);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => { let live = true; void previewInvite(code).then((r) => { if (live) setWho(r); }); return () => { live = false; }; }, [code]);
+  // An invite that came with the link (or the install from it) is accepted straight away, as if the code was entered.
+  // The server still decides everything: no self-invite, a referral only for a new account, once.
+  const [autoTried, setAutoTried] = useState(false);
+  useEffect(() => {
+    if (!auto || autoTried || !who || typeof who !== "object" || who.isMe || who.alreadyFriends) return;
+    setAutoTried(true);
+    void accept();
+  }, [auto, autoTried, who]);
   const accept = async () => {
     setBusy(true); setErr(null);
     const e = await acceptInvite(code);
@@ -138,8 +146,8 @@ export function AcceptSheet({ code, onClose }: { code: string; onClose(accepted:
           : problem ? <p className="backup-note bad" role="status">{problem}</p>
           : typeof who === "object" && (
             <>
-              <div className="buddy-sheet-who"><LearnerAvatar a={avatar(who.avatar)} size={72} /><p dir="auto">{done ? b.accepted(name) : who.alreadyFriends ? b.alreadyFriends(name) : b.acceptBody(name)}</p></div>
-              {!done && !who.alreadyFriends && <p className="ic-prize"><Art name="gem" className="art-lead" /><span><strong>{b.prize}</strong><small>{b.prizeFine}</small></span></p>}
+              <div className="buddy-sheet-who"><LearnerAvatar a={avatar(who.avatar)} size={72} /><p dir="auto">{done ? b.accepted(name) : busy && auto ? b.joining(name) : who.alreadyFriends ? b.alreadyFriends(name) : b.acceptBody(name)}</p></div>
+              {!who.alreadyFriends && <p className="ic-prize"><Art name="gem" className="art-lead" /><span><strong>{b.prize}</strong><small>{done ? b.prizeNext : b.prizeFine}</small></span></p>}
               {err && <p className="backup-note bad" role="status">{err}</p>}
               <div className="buddy-sheet-actions">
                 {done || who.alreadyFriends ? <button type="button" className="btn primary" onClick={close}>{b.ok}</button> : (
@@ -171,7 +179,7 @@ export function BuddyLayer() {
   // Ask the backend once per account (code, nudges received, referral prize), and again when the app comes back.
   useEffect(() => {
     if (!cloudEnabled || !user) return;
-    const refresh = () => { void loadMyCode().then((c) => { if (c) { void loadInbox(); void claimReferral(); } }); };
+    const refresh = () => { void loadMyCode().then((c) => { if (c) { void loadInbox(); void claimReferral(); void takeReferralRewards(); } }); };
     refresh();
     window.addEventListener("barfi:resume", refresh);
     return () => window.removeEventListener("barfi:resume", refresh);
@@ -183,7 +191,7 @@ export function BuddyLayer() {
     if (shouldShowInvitePopup({ userId: user, level, code, seen: invitePopupSeen(user) })) setPopup(true);
   }, [user, level, code, pending, popup]);
   if (!user || backend !== "ready") return null;
-  if (pending) return <AcceptSheet code={pending} onClose={() => { clearPendingInvite(); setPending(null); }} />;
+  if (pending) return <AcceptSheet code={pending} auto onClose={() => { clearPendingInvite(); setPending(null); }} />;
   if (popup && code) return <InvitePopup code={code} onClose={() => { markInvitePopupSeen(user); setPopup(false); }} />;
   if (inbox.length) return <NudgeInbox />;
   return null;

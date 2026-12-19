@@ -24,7 +24,12 @@ async function openUrl(url: string) {
   // A study buddy invite link (https://barfiaf.vercel.app/i/CODE) opened the app: offer the invite.
   const invite = await import("./invite");
   const code = (() => { try { const u = new URL(url); return u.host === new URL(PUBLIC_SITE).host ? invite.inviteCodeFromLocation(u.pathname, u.search) : null; } catch { return null; } })();
-  if (code) { invite.savePendingInvite(code); window.dispatchEvent(new Event("barfi:invite")); return; }
+  if (code) {
+    invite.savePendingInvite(code);
+    void import("./deferredInvite").then((d) => d.markDeferredChecked()); // the link itself carried the invite
+    window.dispatchEvent(new Event("barfi:invite"));
+    return;
+  }
   if (!isAuthReturnUrl(url)) return;
   const { finishNativeSignIn } = await import("./sync");
   await finishNativeSignIn(url);
@@ -38,8 +43,13 @@ export async function startNative() {
     void App.exitApp();
   });
   App.addListener("appUrlOpen", ({ url }) => void openUrl(url));
-  // Opened from a cold start by the sign-in link.
-  void App.getLaunchUrl().then((r) => { if (r?.url) void openUrl(r.url); }).catch(() => {});
+  // Opened from a cold start by the sign-in link (or an invite link).
+  void App.getLaunchUrl().then(async (r) => { if (r?.url) await openUrl(r.url); }).catch(() => {}).finally(() => {
+    // First launch after installing from an invite link: pick the invite up from the clipboard or the invite page's
+    // pending claim (lib/deferredInvite.ts). Once per install; waits a moment so the app has focus (clipboard reads
+    // need it on Android 10+).
+    setTimeout(() => { void import("./deferredInvite").then((d) => d.runDeferredInvite()).catch(() => {}); }, 1500);
+  });
   // Back in the foreground: save anything waiting (lessons finished offline) and refresh offline lessons.
   App.addListener("resume", () => window.dispatchEvent(new Event("barfi:resume")));
   try {
