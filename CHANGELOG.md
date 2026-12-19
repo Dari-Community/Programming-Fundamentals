@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- The unit numbers in the course sheet are readable again (white on the coloured square); the combo counter's style was
+  leaking onto them.
+
 ## [0.15.2] - 2026-12-19
 
 ### Changed
