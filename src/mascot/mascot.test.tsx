@@ -2,7 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { Barfi, Kid, Mascot, MascotReaction, outfit, ACCESSORIES, SLOTS, REACTION_MS, type LiveState } from ".";
+import { Barfi, Kid, Mascot, MascotReaction, outfit, accessoryById, ACCESSORIES, SLOTS, REACTION_MS, type LiveState } from ".";
+import { SHOP, accessoryOf } from "../lib/shop";
 import { liveCount } from "./engine";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -24,6 +25,16 @@ describe("accessories", () => {
       expect(ids.has(a.id)).toBe(false); ids.add(a.id);
       expect(a.name.fa && a.name.ps).toBeTruthy();
       expect(a.svg).not.toMatch(/<script|<image|on\w+=/i);
+    }
+  });
+  it("every outfit sold in the gem shop is an accessory Barfi can wear, in the same slot", () => {
+    const outfits = SHOP.filter((x) => x.kind === "outfit");
+    expect(outfits.length).toBeGreaterThan(0);
+    for (const item of outfits) {
+      const a = accessoryById(accessoryOf(item.id));
+      expect(a, item.id).toBeTruthy();
+      expect(a!.slot).toBe(item.value);
+      expect(a!.svg.length).toBeGreaterThan(0);
     }
   });
 });
