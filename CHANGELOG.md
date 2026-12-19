@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Guides stay in 3D on a slow phone network.** On an iPhone over 3G/LTE a guide (Zaid, the first units' guide)
+  could turn into the flat portrait for the rest of the visit: one dropped download of his model was remembered as
+  "no model" for the whole page, and a lost WebGL context or a busy moment (too many 3D stages at once) also switched
+  to the picture for good. Now a failed download is retried (inside `loadGlb`, then again later) and never remembered;
+  a failed parse, a lost context or a busy moment waits and tries again with a fresh stage (1 s, 3 s, 8 s, ... at most
+  every 30 s, and at once when the phone comes back online or to the app). While the model is on its way the box
+  keeps its place with a soft shadow, never the picture. The still picture is now only for reduced motion, no WebGL,
+  no model file, or a browser that keeps taking WebGL away (4 losses in a row). The models were checked too: all five
+  GLBs have the same structure (22 bones, one skinned mesh, three 1024 px textures), so no file was at fault.
+- **Fewer lost WebGL contexts on iPhone.** iPhone Safari now keeps one GPU face texture per character (re-uploaded on a
+  face swap) instead of ten, and a stage only holds a WebGL context while its box is on or near the screen (a long
+  home path has a guide per chapter). A late face render no longer draws on a disposed renderer.
+- **The question sits centred beside the guide.** On every lesson screen with a guide (intro, teaching and example
+  screens, questions, listen, speak, order, code) the bubble is vertically centred against the guide's box instead of
+  stuck at the top, and the guide's box is at least a third of the row so a wave never runs off its edge.
+
 ### Changed
 - **Zaid's arms come free of his vest.** When Zaid raises his arms, the red vest no longer stretches up with them like
   flaps; it stays on his body and only the white kameez under the arm stretches (rig weights only, `public/3d/zaid.glb`

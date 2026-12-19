@@ -16,6 +16,12 @@
 .live3d { position: relative; display: block; width: 100%; line-height: 0; }
 .live3d .char-stage { width: 100%; aspect-ratio: 1; }
 .live3d .char-still { display: block; width: 100%; height: auto; }
+/* While the 3D character is still on its way (a slow network) the box keeps its place, with a soft shadow where the
+   character will stand; never the flat picture. */
+.char-stage.is-wait::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 4%; height: 6%; border-radius: 50%;
+  background: currentColor; opacity: .08; animation: cst-wait 1.6s ease-in-out infinite; }
+@keyframes cst-wait { 50% { opacity: .16; } }
+@media (prefers-reduced-motion: reduce) { .char-stage.is-wait::after { animation: none; } }
 .live3d[role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .live3d[role="button"]:focus-visible { outline: 2px solid var(--accent, #3b78c2); outline-offset: 2px; border-radius: 12px; }
 .speech > .live3d { width: 96px; flex: none; }
