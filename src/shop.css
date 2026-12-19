@@ -1,0 +1,68 @@
+/* Gem shop additions, the badge grid and the streak sheets. Logical properties, so RTL and LTR both work. */
+
+/* Shop: try-on stage, thumbnails, bundle chip */
+.shop-group { margin-block-end: .5rem; }
+.shop-stage { display: flex; align-items: center; gap: .9rem; padding: .75rem; margin-block-end: .75rem; border: 2px solid var(--line); border-radius: 18px; background: var(--soft); }
+.stage-text { display: grid; gap: .15rem; min-width: 0; }
+.stage-text small { color: var(--muted); line-height: 1.6; }
+.shop-try { border: 2px solid transparent; cursor: pointer; padding: 0; font: inherit; color: inherit; }
+.shop-try:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.shop-item.tried .shop-try { border-color: var(--blue); background: var(--blue-l); }
+.shop-thumb { display: block; }
+.shop-ic { position: relative; }
+.shop-ic .qty { position: absolute; inset-block-end: -4px; inset-inline-end: -6px; font-size: .72rem; font-weight: 900; padding: 0 .35rem; border-radius: 999px; background: var(--blue-d); color: #fff; line-height: 1.5; }
+.save-chip { display: inline-block; margin-inline-start: .4rem; padding: 0 .45rem; border-radius: 999px; font-size: .72rem; font-weight: 900; background: var(--green-l); color: var(--green-d); vertical-align: middle; }
+.shop-debt { color: var(--red-d); }
+.decor-preview { position: relative; display: inline-grid; place-items: center; flex: none; width: 96px; height: 96px; border-radius: 50%; }
+.decor-preview > .avatar { border-radius: 50%; }
+
+/* Barfi preview (mascot adapter) */
+.barfi-preview { position: relative; margin: 0; flex: none; width: var(--bp, 120px); height: var(--bp, 120px); display: grid; place-items: center; }
+.bp-static { width: 100%; height: 100%; object-fit: contain; }
+.bp-live, .bp-live > * { width: 100%; height: 100%; display: block; }
+.bp-chips { position: absolute; inset-inline: 0; inset-block-end: -6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+.bp-chip { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--card); border: 2px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+/* The avatar's frame and badge, over the avatar */
+.avatar-edit { position: relative; }
+/* Centred with physical left/top: the same in RTL and LTR. */
+.avatar-decor { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; overflow: visible; }
+
+/* Badge grid */
+.badge-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+@media (min-width: 480px) { .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.bg-badge { display: grid; gap: .2rem; justify-items: center; text-align: center; padding: .8rem .5rem .7rem; border-radius: 16px; border: 2px solid var(--line); background: var(--card); animation: rise-in .35s ease-out backwards; animation-delay: var(--d); min-width: 0; }
+.bg-badge.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
+.bg-ic { position: relative; font-size: 2rem; line-height: 1; }
+.bg-ic .art { width: 1.15em; height: 1.15em; }
+.bg-badge.off .bg-ic .art { filter: grayscale(1) opacity(.5); }
+.bg-lock { position: absolute; inset-block-end: -4px; inset-inline-end: -8px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); color: #fff; border: 2px solid var(--card); }
+.bg-lock .icon { width: 12px; height: 12px; }
+.bg-name { font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.bg-badge.off .bg-name { color: var(--muted); }
+.bg-how { color: var(--muted); font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
+.bg-badge.off .bg-how { color: var(--ink); }
+.bg-reward { font-size: .78rem; font-weight: 900; color: var(--gold-d); }
+.bg-progress { width: 100%; display: grid; gap: .15rem; margin-block-start: .15rem; }
+.bg-progress .badge-bar { height: 7px; }
+.bg-progress small { font-size: .75rem; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+:root[data-theme="dark"] .bg-badge.off .bg-how { color: var(--faint); }
+
+/* Streak sheets */
+.streak-sheet { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center; padding: 1rem; padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px)); background: rgba(10, 16, 28, .5); animation: ss-fade .2s ease-out; }
+.streak-sheet-card { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; padding: 1.25rem 1.1rem; animation: ss-up .3s cubic-bezier(.2,1.2,.4,1); }
+.streak-sheet-card h2 { margin: 0; font-size: 1.2rem; line-height: 1.5; }
+.streak-sheet-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+.streak-sheet-card .ss-note { font-size: .88rem; font-weight: 700; color: var(--blue-d); }
+.ss-hero { position: relative; display: grid; place-items: center; }
+.ss-hero img { object-fit: contain; }
+.ss-shield, .ss-flame { position: absolute; inset-block-end: 0; inset-inline-end: -8px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--card); color: #fff; }
+.ss-shield { background: var(--blue); }
+.ss-flame { background: var(--orange); }
+.ss-shield .icon, .ss-flame .icon { width: 22px; height: 22px; }
+.repair-run { position: fixed; inset: 0; z-index: 70; background: var(--bg); overflow-y: auto; }
+.repair-kicker { display: flex; align-items: center; gap: .35rem; color: var(--orange); font-weight: 900; }
+.repair-kicker .icon { width: 1.1em; height: 1.1em; }
+@keyframes ss-fade { from { opacity: 0; } }
+@keyframes ss-up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .streak-sheet, .streak-sheet-card, .bg-badge { animation: none; } }

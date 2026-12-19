@@ -16,7 +16,9 @@ import { computeRewards, type Rewards, type RunKind } from "./lib/rewards";
 import { DAILY_COUNT, DAILY_POOL, WEEKLY_COUNT, WEEKLY_POOL, canClaim, fitQuests, pickQuests, questById, type Counters } from "./lib/quests";
 import { achievementById, newlyUnlocked } from "./lib/achievements";
 import { recordInDeck, gradeInDeck, type Deck, type Grade } from "./lib/srs";
-import { buyProblem, itemById, type BuyProblem, type Frame, type Theme } from "./lib/shop";
+import { buyProblem, itemById, isUniqueItem, wearOutfit, type Badge, type BuyProblem, type Frame, type Theme } from "./lib/shop";
+import { ledgerSpent, newPurchaseId, type Purchase } from "./lib/wallet";
+import { latestBreak, mergeRepairs, repairBlock, repairedStreak, type StreakBreak, type StreakRepair } from "./lib/streakRepair";
 import { achievementStats, feedMarks } from "./lib/stats";
 import { feedEvents, type FeedSnapshot } from "./lib/feed";
 import { useSocial } from "./lib/socialStore";
@@ -67,13 +69,27 @@ export interface SyncedProgress {
   daily: Daily;
   weekly: Weekly;
   achievements: string[];
-  /** Shop items owned for good (themes, accessories, frames). */
+  /** Shop items owned for good (themes, accessories, frames, outfits, badges). */
   owned: string[];
+  /** Every gem purchase, one entry per purchase id (see lib/wallet); merged by id so nothing is charged twice. */
+  purchases: Purchase[];
+  /** Shield purchases (ledger ids) already added to `freezes`. */
+  shieldsApplied: string[];
+  /** Barfi's outfit: owned outfit item ids, one per slot (see lib/shop wearOutfit). */
+  outfit: string[];
+  /** The last shield day the "your shield saved your streak" sheet was shown for. */
+  shieldSeen: string;
+  /** The streak that broke when a lesson last restarted the count (for Streak Repair). */
+  lastBreak: StreakBreak | null;
+  /** Streak repairs done (one per break). */
+  repairs: StreakRepair[];
+  /** The break (its key) the repair offer was last shown for: offered once per break. */
+  repairOffered: string;
   /** Energy refills bought with gems and not used yet (bought − used, at most MAX_ENERGY_REFILLS). */
   energyRefills: { bought: number; used: number };
   /** Energy as it was at a moment; the current value adds what regenerated since (see lib/energy). */
   energy: EnergyState;
-  equipped: { theme: Theme; frame: Frame };
+  equipped: { theme: Theme; frame: Frame; badge?: Badge };
   /** Spaced-repetition deck (question ids and vocabulary cards). */
   srs: Deck;
   /** When this progress last changed (ms since 1970); decides which copy is newer when merging. */
@@ -158,7 +174,16 @@ interface Actions {
   /** Make sure today's quests and this week's challenges are picked. */
   ensureQuests(): void;
   claimQuest(id: string): { xp: number; gems: number } | null;
-  buy(id: string): BuyProblem | null;
+  /** Spend gems on a shop item. `purchaseId` makes it idempotent: the same id is never charged twice. */
+  buy(id: string, purchaseId?: string): BuyProblem | null;
+  /** Put an owned outfit item on Barfi (replacing the item in its slot) or take it off. */
+  wear(id: string, on: boolean): void;
+  /** Give back the streak that just broke (after the two repair questions). False when no repair is possible. */
+  repairStreak(): boolean;
+  /** The shield sheet for `day` was shown. */
+  markShieldSeen(day: string): void;
+  /** The repair offer for break `key` was shown. */
+  markRepairOffered(key: string): void;
   /** Spend energy for an answer (nothing with Barfi Super); returns the energy left. */
   spendEnergy(cost: number): number;
   /** Add energy (combo reward up to ENERGY_BONUS_CAP by default). */
@@ -185,6 +210,7 @@ export const freshProgress = (): SyncedProgress => ({
   language: null, course: "code", completed: [], xp: 0, streak: { count: 0, last: "" }, profile: null, today: { date: "", xp: 0 },
   bestStreak: 0, mistakes: [], freezes: START_FREEZES, gems: { earned: 0, spent: 0 }, bestCombo: 0, perfectLessons: 0, wordsLearned: 0,
   questsClaimed: 0, history: {}, shieldDays: [], daily: freshDaily(), weekly: freshWeekly(), achievements: [], owned: [],
+  purchases: [], shieldsApplied: [], outfit: [], shieldSeen: "", lastBreak: null, repairs: [], repairOffered: "",
   energyRefills: { bought: 0, used: 0 }, energy: fullEnergy(0), equipped: { theme: "barfi", frame: "none" }, srs: {}, updatedAt: 0,
 });
 const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), pendingRuns: [], streakShown: "" });
@@ -192,7 +218,8 @@ const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
 export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
   "gems", "bestCombo", "perfectLessons", "wordsLearned", "questsClaimed", "history", "shieldDays", "daily", "weekly", "achievements",
-  "owned", "energyRefills", "energy", "equipped", "srs", "updatedAt"] as const satisfies readonly (keyof SyncedProgress)[];
+  "owned", "energyRefills", "energy", "equipped", "srs", "updatedAt",
+  "purchases", "shieldsApplied", "outfit", "shieldSeen", "lastBreak", "repairs", "repairOffered"] as const satisfies readonly (keyof SyncedProgress)[];
 export const syncedOf = (s: SyncedProgress): SyncedProgress => Object.fromEntries(SYNCED_KEYS.map((k) => [k, s[k]])) as unknown as SyncedProgress;
 const touch = () => ({ updatedAt: Date.now() });
 
@@ -227,8 +254,14 @@ export const progressStorage: StateStorage = {
   removeItem: (name) => localStorage.removeItem(name),
 };
 
-/** Gems to spend: earned in the app, plus gems bought (as the server recorded them), minus spent. */
-export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid }) => Math.max(0, (s.gems?.earned ?? 0) + (s.paid?.gems ?? 0) - (s.gems?.spent ?? 0));
+/**
+ * Gems to spend: earned in the app, plus gems bought (as the server recorded them), minus spent (the old total plus
+ * the purchase ledger). Never below zero: if two devices spent the same gems offline, the shortfall is paid back from
+ * the next gems earned (the shop stays closed until then), and no item is taken away.
+ */
+export const gemBalance = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purchases?: readonly Purchase[] }) =>
+  (s.gems?.earned ?? 0) + (s.paid?.gems ?? 0) - (s.gems?.spent ?? 0) - ledgerSpent(s.purchases ?? [], isUniqueItem);
+export const gemsOf = (s: Pick<SyncedProgress, "gems"> & { paid?: Paid; purchases?: readonly Purchase[] }) => Math.max(0, gemBalance(s));
 export const energyRefillsOf = (s: Pick<SyncedProgress, "energyRefills">) => Math.max(0, (s.energyRefills?.bought ?? 0) - (s.energyRefills?.used ?? 0));
 /** True while Barfi Super (unlimited energy) is active for this learner. */
 export const plusOf = (s: { paid?: Paid }, now = Date.now()) => plusActive(s.paid?.plusUntil, now);
@@ -322,7 +355,10 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       const before = s.today.date === d ? s.today.xp : 0;
       const goalXp = GOALS[s.profile?.goal ?? 1].xp;
       const { streak, freezes, usedFreeze, covered } = advanceStreak(s.streak, s.freezes ?? START_FREEZES, d);
+      // A lesson that restarts a broken streak at 1: remember the old streak so it can still be repaired.
+      const broke = latestBreak(s.streak, s.freezes ?? START_FREEZES, d, null);
       set({
+        ...(broke && streak.count === 1 ? { lastBreak: broke } : {}),
         completed: id ? [...new Set([...s.completed, id, ...alsoComplete])] : s.completed,
         xp: s.xp + xp, streak, freezes, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), today: { date: d, xp: before + xp },
         history: addHistory(s.history ?? {}, d, xp),
@@ -454,23 +490,46 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       post(feedBefore);
       return { xp: q.xp, gems: q.gems };
     },
-    buy(id) {
+    buy(id, purchaseId) {
       const s = get();
+      const pid = purchaseId ?? newPurchaseId();
+      // The same purchase again (a double tap, a retried call): it already happened, charge nothing.
+      if ((s.purchases ?? []).some((p) => p.id === pid)) return null;
       const problem = buyProblem({ gems: gemsOf(s), freezes: s.freezes, energyRefills: energyRefillsOf(s), owned: s.owned ?? [] }, id);
       if (problem) return problem;
       const it = itemById(id)!;
-      const patch: Partial<SyncedProgress> = { gems: { ...s.gems, spent: s.gems.spent + it.price } };
-      if (it.kind === "freeze") patch.freezes = Math.min(MAX_FREEZES, s.freezes + 1);
+      const qty = it.qty ?? 1;
+      // One set() call: the gems, the item and the ledger entry change together or not at all.
+      const patch: Partial<SyncedProgress> = { purchases: [...(s.purchases ?? []), { id: pid, item: id, qty, price: it.price, at: Date.now() }] };
+      if (it.kind === "freeze") { patch.freezes = Math.min(MAX_FREEZES, s.freezes + qty); patch.shieldsApplied = [...(s.shieldsApplied ?? []), pid]; }
       else if (it.kind === "energy") patch.energyRefills = { ...s.energyRefills, bought: s.energyRefills.bought + 1 };
       else {
-        patch.owned = [...(s.owned ?? []), id];
+        const owned = [...(s.owned ?? []), id];
+        patch.owned = owned;
         if (it.kind === "theme") patch.equipped = { ...s.equipped, theme: it.value as Theme };
         if (it.kind === "frame") patch.equipped = { ...s.equipped, frame: it.value as Frame };
+        if (it.kind === "badge") patch.equipped = { ...s.equipped, badge: it.value as Badge };
+        if (it.kind === "outfit") patch.outfit = wearOutfit(s.outfit ?? [], id, owned, true);
         if (it.kind === "accessory" && s.profile) patch.profile = { ...s.profile, avatar: { ...(s.profile.avatar ?? DEFAULT_AVATAR), acc: it.value as number } };
       }
       set({ ...patch, ...touch() });
       return null;
     },
+    wear(id, on) {
+      const s = get();
+      const outfit = wearOutfit(s.outfit ?? [], id, s.owned ?? [], on);
+      if (outfit.join() !== (s.outfit ?? []).join()) set({ outfit, ...touch() });
+    },
+    repairStreak() {
+      const s = get(), d = today();
+      const b = latestBreak(s.streak, s.freezes ?? 0, d, s.lastBreak);
+      if (!b || repairBlock(b, s.repairs ?? [], d)) return false;
+      const streak = repairedStreak(s.streak, b, d);
+      set({ streak, bestStreak: Math.max(s.bestStreak ?? 0, streak.count), repairs: mergeRepairs(s.repairs, [{ key: b.key, count: b.count, day: d }]), ...touch() });
+      return true;
+    },
+    markShieldSeen: (day) => { if (day > (get().shieldSeen ?? "")) set({ shieldSeen: day, ...touch() }); },
+    markRepairOffered: (key) => { if (key !== get().repairOffered) set({ repairOffered: key, ...touch() }); },
     spendEnergy(cost) {
       const s = get();
       const energy = spend(s.energy, cost, Date.now(), plusOf(s));
@@ -494,19 +553,20 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
       if (energyOf(s) >= MAX_ENERGY) return "full";
       const it = itemById("energy-refill")!;
       if (gemsOf(s) < it.price) return "gems";
-      set({ gems: { ...s.gems, spent: s.gems.spent + it.price }, energy: refillEnergy(s.energy), ...touch() });
+      set({ purchases: [...(s.purchases ?? []), { id: newPurchaseId(), item: it.id, qty: 0, price: it.price, at: Date.now() }], energy: refillEnergy(s.energy), ...touch() });
       return null;
     },
     setPaid: (paid) => set({ paid }),
     markSynced: (savedAt) => { const q = get().pendingRuns ?? []; if (q.length) set({ pendingRuns: clearSynced(q, savedAt) }); },
     equip(p) {
       const s = get();
-      const owns = (kind: "theme" | "frame", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
+      const owns = (kind: "theme" | "frame" | "badge", v: string) => v === "barfi" || v === "none" || (s.owned ?? []).includes(`${kind}-${v}`);
       // Themes open by level since v0.10.0 (lib/themes.ts), not only by purchase.
       const themeOpen = (v: string) => owns("theme", v) || (v in THEME_LEVELS && themeUnlocked(v as Theme, levelOf(s.xp ?? 0).level, s.owned ?? []));
       const next = { ...s.equipped };
       if (p.theme && themeOpen(p.theme)) next.theme = p.theme;
       if (p.frame && owns("frame", p.frame)) next.frame = p.frame;
+      if (p.badge && owns("badge", p.badge)) next.badge = p.badge;
       set({ equipped: next, ...touch() });
     },
     checkAchievements: (silent = false) => unlock(silent),

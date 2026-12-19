@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **Gem shop: more to spend gems on.** Prices are set against what learners earn now (about 15–25 gems a day from
+  daily quests, about 60 a week from the two weekly challenges, plus badges and streak milestones):
+  - Streak shields: one for 50 gems, or three together for 120 (20% off). A learner can now hold up to 5 shields.
+  - Barfi's outfits with Afghan clothes: red scarf (60), atlas scarf (90), round glasses (60), pakol (100), karakul
+    hat (150), embroidered waistcoat (150), chapan (250) and a gudiparan kite to hold (200). One item per slot; tap an
+    outfit to try it on Barfi before buying, then wear or take it off. The ids match the mascot's accessory registry,
+    so the animated Barfi wears them as soon as it is part of the app (a static picture with item chips until then).
+  - Profile avatar frames and badges: Kabul skyline frame (120), Afghan rug frame (150), Buzkashi badge (100), tulip
+    badge (80) and lapis badge (80).
+- **Achievements grid with goals.** Locked badges are greyed with a lock, say what to do and how far along you are
+  ("6 of 14" and a bar); unlocked ones show the gems they paid. New badges from progress the app already keeps:
+  a 14-day streak, 50 lessons, 10 perfect lessons, and the "Python in action" section.
+- **"Your shield saved your N-day streak!"** When a streak shield covers a missed day, a sheet with Barfi says so once
+  on the next open, instead of the shield being used silently.
+- **Streak Repair.** When a streak of 2+ days breaks with no shield left, Barfi offers once to repair it: answer two
+  quick review questions (true/false or multiple choice from finished lessons, sometimes a past mistake) on the day
+  it broke or the day after, and the old streak comes back exactly. One repair per break and at most one every
+  14 days; it pays no XP and does not count as a streak day. Works offline and syncs.
+- Texts for all of the above in Dari, Pashto and English.
+
 ### Changed
 - **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one
   "Community" tab with a switch at its top (the last half you chose is remembered, and `?view=league` / `?view=feed`
@@ -17,6 +38,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Combo celebration is inline in the lesson; answer chips and buttons give a light tap; flashcards can be swiped
   (toward the reading direction = good, back = again); number keys pick answers on a keyboard.
 - Every scrolling screen ends above the bottom bar.
+- **Gem purchases are kept as a ledger in the saved progress** (one entry per purchase id), so a purchase made
+  offline syncs safely: a retried purchase is charged once, different purchases on two devices are both charged, and
+  the same one-off item bought on two devices is charged once. A shield bought on one device is never lost when the
+  streak is taken from the other device. If two devices spent the same gems offline, the balance shows 0 and the
+  shortfall is paid from the next gems earned; no item is taken away. No server or database change.
 
 ## [0.14.0] - 2026-12-19
 

@@ -5,7 +5,9 @@ import { GOALS, syncedOf, migrateHearts, type SyncedProgress } from "../store";
 import { ENERGY_BONUS_CAP, MAX_ENERGY } from "./energy";
 import { MAX_MISTAKES } from "./mistakes";
 import { MAX_FREEZES } from "./streak";
-import { THEMES, FRAMES } from "./shop";
+import { THEMES, FRAMES, BADGES, isShieldItem, isUniqueItem, wearOutfit } from "./shop";
+import { mergeLedgers, unappliedShields, MAX_LEDGER } from "./wallet";
+import { applyRepair, mergeRepairs } from "./streakRepair";
 import { mergeDecks, MAX_CARDS, type Deck } from "./srs";
 
 const day = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
@@ -55,11 +57,23 @@ export const ProgressSchema = z.object({
   // A copy with no energy (written before energy existed) gets full energy at time 0, so any copy that has real energy wins a merge.
   energy: z.object({ value: z.number().finite().min(0).max(ENERGY_BONUS_CAP).transform(Math.floor), at: count })
     .catch({ value: MAX_ENERGY, at: 0 }).default({ value: MAX_ENERGY, at: 0 }),
-  equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none") }).catch({ theme: "barfi", frame: "none" }).default({ theme: "barfi", frame: "none" }),
+  equipped: z.object({ theme: z.enum(THEMES).catch("barfi"), frame: z.enum(FRAMES).catch("none"), badge: z.enum(BADGES).catch("none").default("none") })
+    .catch({ theme: "barfi", frame: "none", badge: "none" }).default({ theme: "barfi", frame: "none", badge: "none" }),
+  // The gem ledger (lib/wallet). A broken entry is dropped on its own rather than losing the whole ledger.
+  purchases: z.array(z.unknown()).max(MAX_LEDGER).catch([]).default([])
+    .transform((list) => list.flatMap((x) => { const r = PurchaseSchema.safeParse(x); return r.success ? [r.data] : []; })),
+  shieldsApplied: z.array(z.string().max(80)).max(MAX_LEDGER).catch([]).default([]),
+  outfit: z.array(z.string().max(80)).max(10).catch([]).default([]),
+  shieldSeen: day.catch("").default(""),
+  lastBreak: z.object({ key: day, count, freezes: count }).nullable().catch(null).default(null),
+  repairs: z.array(z.object({ key: day, count, day })).max(40).catch([]).default([]),
+  repairOffered: day.catch("").default(""),
   srs: z.record(z.string().max(160), z.object({ b: z.number().int().min(0).max(5), due: day, lapses: count, seen: count, e: z.number().min(1).max(4).optional().catch(undefined), i: z.number().int().min(0).max(3650).optional().catch(undefined) })).catch({}).default({})
     .transform((d) => Object.fromEntries(Object.entries(d).slice(0, MAX_CARDS)) as Deck),
   updatedAt: count.default(0),
 });
+
+const PurchaseSchema = z.object({ id: z.string().min(1).max(80), item: z.string().max(80), qty: count, price: count, at: count });
 
 export const BACKUP_APP = "barfi";
 export interface Backup { app: typeof BACKUP_APP; version: 1; exportedAt: string; progress: SyncedProgress }
@@ -116,6 +130,15 @@ export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgr
         lessons: Math.max(a.weekly.lessons, b.weekly.lessons), correct: Math.max(a.weekly.correct, b.weekly.correct),
         perfect: Math.max(a.weekly.perfect, b.weekly.perfect), combo: Math.max(a.weekly.combo, b.weekly.combo) }
     : (later(a.weekly.start, b.weekly.start) === a.weekly.start ? a.weekly : b.weekly);
+  // Gem purchases: united by id (lib/wallet). Shields bought on the device whose streak was not kept are added once.
+  const purchases = mergeLedgers(a.purchases, b.purchases);
+  const shields = unappliedShields(purchases, streakFrom.shieldsApplied ?? [], isShieldItem);
+  const owned = union(union(a.owned, b.owned), purchases.filter((p) => isUniqueItem(p.item)).map((p) => p.item));
+  // Streak repairs: one made on the other device is applied to the streak kept here (lib/streakRepair).
+  const repairs = mergeRepairs(a.repairs, b.repairs);
+  const seenRepairs = new Set((streakFrom.repairs ?? []).map((r) => r.key));
+  const streak = repairs.filter((r) => !seenRepairs.has(r.key)).reduce(applyRepair, { ...streakFrom.streak });
+  const laterBreak = !a.lastBreak ? b.lastBreak : !b.lastBreak ? a.lastBreak : (a.lastBreak.key >= b.lastBreak.key ? a.lastBreak : b.lastBreak);
   const history: Record<string, number> = { ...a.history };
   for (const [d, v] of Object.entries(b.history)) history[d] = Math.max(history[d] ?? 0, v);
   return {
@@ -128,20 +151,27 @@ export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgr
     shieldDays: union(a.shieldDays, b.shieldDays).sort().slice(-60),
     daily, weekly,
     achievements: union(a.achievements, b.achievements),
-    owned: union(a.owned, b.owned),
+    owned,
+    purchases,
+    shieldsApplied: union(union(a.shieldsApplied ?? [], b.shieldsApplied ?? []), shields.ids),
+    outfit: (newer.outfit ?? []).reduce<string[]>((o, id) => wearOutfit(o, id, owned, true), []),
+    shieldSeen: later(a.shieldSeen ?? "", b.shieldSeen ?? ""),
+    lastBreak: laterBreak ?? null,
+    repairs,
+    repairOffered: later(a.repairOffered ?? "", b.repairOffered ?? ""),
     energyRefills: { bought: Math.max(a.energyRefills.bought, b.energyRefills.bought), used: Math.max(a.energyRefills.used, b.energyRefills.used) },
     // Energy goes up and down, so it is not a growing total: the copy changed most recently wins,
     // unless that copy never had energy (written by an app from before energy).
     energy: { ...(newer.energy.at > 0 || older.energy.at === 0 ? newer.energy : older.energy) },
-    equipped: { ...newer.equipped },
+    equipped: { badge: "none", ...newer.equipped },
     srs: mergeDecks(a.srs, b.srs),
     language: newer.language ?? older.language,
     course: newer.course ?? older.course,
     completed: [...new Set([...newer.completed, ...older.completed])],
     xp: Math.max(a.xp, b.xp),
-    streak: { ...streakFrom.streak },
-    freezes: streakFrom.freezes,
-    bestStreak: Math.max(a.bestStreak, b.bestStreak, a.streak.count, b.streak.count),
+    streak,
+    freezes: Math.min(MAX_FREEZES, streakFrom.freezes + shields.units),
+    bestStreak: Math.max(a.bestStreak, b.bestStreak, a.streak.count, b.streak.count, streak.count),
     profile: newer.profile ?? older.profile,
     today,
     mistakes,

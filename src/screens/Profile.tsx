@@ -22,6 +22,8 @@ import { guideFor } from "../guides";
 import { characters, groupOf, img } from "../content";
 import { Avatar } from "../components/Avatar";
 import { AvatarBuilder } from "../components/AvatarBuilder";
+import { BadgeGrid } from "../components/BadgeGrid";
+import { AvatarDecor } from "../components/ShopArt";
 import { InstallButton } from "../components/Install";
 import { AccountSection } from "../components/Account";
 import { AnimatedBar, CountUp } from "../components/motion";
@@ -163,7 +165,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
     <>
       <div className="card profile-hero">
         <button className={`avatar-edit frame-${s.equipped?.frame ?? "none"}`} onClick={() => { setDraft(avatarOf(s)); setEditing(true); }} aria-label={t.editCharacter}>
-          <Avatar a={avatarOf(s)} size={112} /><span className="avatar-pen" aria-hidden="true"><Art name="pencil" /></span>
+          <Avatar a={avatarOf(s)} size={112} /><AvatarDecor frame={s.equipped?.frame} badge={s.equipped?.badge} size={112} /><span className="avatar-pen" aria-hidden="true"><Art name="pencil" /></span>
         </button>
         <div className="profile-info">
           {nameEdit === null
@@ -290,24 +292,12 @@ function AppFooter() {
 
 function Badges({ onBack }: { onBack(): void }) {
   const t = useT(), s = useStore();
-  const stats = achievementStats(s);
   const unlocked = new Set(s.achievements ?? []);
   return (
     <>
       <BackLink onBack={onBack} />
       <h1 className="page-title">{t.badgesTitle} <small className="muted">{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></h1>
-      <div className="badges">
-        {ACHIEVEMENTS.map((a, i) => {
-          const [name, how] = t.achievementTexts[a.id as keyof typeof t.achievementTexts];
-          const on = unlocked.has(a.id), p = a.progress(stats);
-          return (
-            <div key={a.id} className={`badge ${on ? "earned" : ""}`} title={how} style={{ "--d": `${i * 35}ms` } as React.CSSProperties}>
-              <span className="badge-ic"><Art name={a.icon} /></span><strong>{name}</strong><small>{how}</small>
-              {on ? <span className="badge-reward"><Art name="gem" className="art-lead" />{fd(a.gems)}</span> : <AnimatedBar pct={p} className="badge-bar" label={`${name} ${Math.round(p * 100)}%`} />}
-            </div>
-          );
-        })}
-      </div>
+      <BadgeGrid />
       <h2 className="section-title">{t.weeklyActivity}</h2>
       <WeekChart />
     </>

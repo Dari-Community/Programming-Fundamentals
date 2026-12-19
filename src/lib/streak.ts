@@ -1,10 +1,10 @@
 // Days in a row. Streak shields (freezes) each cover one missed day; one refills every FREEZE_EVERY streak days,
-// and a second can be bought in the shop.
+// and more can be bought in the shop (one at a time or three together).
 import { addDays, daysBetween } from "./text";
 
 export interface Streak { count: number; last: string }
-/** Shields a learner can hold (one free refill + one from the shop). */
-export const MAX_FREEZES = 2;
+/** Shields a learner can hold (the free refill plus shields bought in the shop). Room for a bundle of three. */
+export const MAX_FREEZES = 5;
 export const FREEZE_EVERY = 7;
 /** Streak lengths that get a celebration and gems. */
 export const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 365] as const;
