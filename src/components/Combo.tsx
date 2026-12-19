@@ -1,7 +1,8 @@
-// The combo meter in the session header (only from 5 in a row) and the inline combo celebration (every 5).
-import { useEffect, useRef, useState } from "react";
+// The combo meter in the session header (only from 5 in a row) and the combo celebration (every 5): Barfi drops in.
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon, useT } from "./ui";
-import { MascotReaction } from "./MascotReaction";
+import { CharacterStage, preloadCharacter } from "../three/CharacterStage";
+import { DROP_MS, dropEnergy, dropTotalMs, moodForCombo } from "../three/levels";
 import { celebrationLevel, noticesBreak, showsMeter } from "../lib/combo";
 import { burst, reducedMotion } from "../lib/fx";
 import { fd } from "../lib/text";
@@ -41,27 +42,57 @@ export function ComboMeter({ count, broke }: { count: number; broke: number }) {
   );
 }
 
-/** How long the inline celebration stays (ms): short and snappy, it never covers the question. */
-const SLOT_MS = 1500;
+/** Answers and the footer must stay uncovered: whatever the user taps to answer. */
+const ANSWERS = ".session-body .choices, .session-body .choice, .session-body button, .session-body input, .session-body textarea, .session-body [contenteditable], .session-foot";
 
 /**
- * The combo moment at 5, 10, 15, 20, ... in a row: a small inline slot above the answer footer with the mascot's
- * reaction, the count and the combo word. It never blocks answering and is gone in about 1.5 s.
+ * Where the drop fits: just under the lesson header, as large as the space above the first answer allows
+ * (40% of the screen width, at most 210 px, at least 120 px).
+ */
+function dropBox(): { top: number; size: number } | null {
+  if (typeof document === "undefined") return null;
+  const top = Math.round((document.querySelector(".session-top")?.getBoundingClientRect().bottom ?? 56) + 4);
+  let answers = innerHeight;
+  for (const el of document.querySelectorAll(ANSWERS)) {
+    const r = el.getBoundingClientRect();
+    if (r.height > 0 && r.bottom > top + 24) answers = Math.min(answers, r.top);
+  }
+  const room = answers - top - 8;
+  return { top, size: Math.round(Math.max(120, Math.min(innerWidth * 0.46, 210, room))) };
+}
+
+/**
+ * The combo moment at 5, 10, 15, 20, ... in a row: Barfi drops in from the top of the lesson, lands with a spring,
+ * celebrates (a cheer at 5, a dance at 10 and 15, the full celebration from 20; see moodForCombo) with the count and
+ * the combo word under him, then rises back out of view, all in about 2.2 s. It lives in the upper part of the
+ * screen and takes no taps, so answering is never blocked. With reduced motion it simply fades in and out.
+ * Barfi is the 3D character once public/3d/barfi.glb exists (CharacterStage), the current Barfi until then.
  */
 export function ComboBlast({ blast }: { blast: Blast | null }) {
   const t = useT();
   const [show, setShow] = useState<Blast | null>(null);
+  const [calm, setCalm] = useState(false);
+  const [box, setBox] = useState<{ top: number; size: number } | null>(null);
   const boltRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
+  // Barfi's 3D model (once it exists) is fetched and parsed when the lesson starts, not at the combo itself.
+  useEffect(() => {
+    const idle = (window as Window & { requestIdleCallback?(cb: () => void): number }).requestIdleCallback;
+    const id = idle ? idle(() => preloadCharacter("barfi")) : window.setTimeout(() => preloadCharacter("barfi"), 1500);
+    return () => { if (!idle) clearTimeout(id); };
+  }, []);
   useEffect(() => {
     if (!blast) return;
+    const quiet = reducedMotion();
+    setCalm(quiet);
+    setBox(dropBox());
     setShow(blast);
     const lvl = celebrationLevel(blast.count);
-    const calm = reducedMotion();
     const timers: ReturnType<typeof setTimeout>[] = [];
-    if (!calm) timers.push(setTimeout(() => burst(slotRef.current?.querySelector(".cs-num") ?? null, 0.6 + lvl * 0.3, LEVEL_COLORS[lvl]), 140));
+    // The confetti bursts from the count as Barfi lands.
+    if (!quiet) timers.push(setTimeout(() => burst(slotRef.current?.querySelector(".cd-num") ?? null, 0.6 + lvl * 0.3, LEVEL_COLORS[lvl]), DROP_MS.in - 60));
     if (blast.energy) {
-      // The "+1 energy" bolt flies from the slot to the energy counter in the header, which pops when it lands.
+      // The "+1 energy" bolt flies from the badge to the energy counter in the header, which pops when it lands.
       requestAnimationFrame(() => {
         const target = document.querySelector(".session-top .energy");
         const h = boltRef.current;
@@ -72,25 +103,32 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
         }
       });
     }
-    timers.push(setTimeout(() => setShow(null), calm ? Math.min(SLOT_MS, BLAST_MS[lvl]) : Math.max(SLOT_MS, ENERGY_LANDS_MS + 200)));
+    timers.push(setTimeout(() => setShow(null), Math.max(dropTotalMs(blast.count, quiet), blast.energy ? ENERGY_LANDS_MS + 200 : 0)));
     return () => timers.forEach(clearTimeout);
   }, [blast]);
 
   if (!show) return null;
   const lvl = celebrationLevel(show.count);
+  const total = dropTotalMs(show.count, calm);
+  const style = { "--cd-total": `${total}ms`, "--cd-in": `${DROP_MS.in}ms`, "--cd-out": `${DROP_MS.out}ms`, "--cd-out-at": `${total - DROP_MS.out}ms`,
+    "--cd-bounce": dropEnergy(show.count).bounce, ...(box ? { "--cd-top": `${box.top}px`, "--cd-size": `${box.size}px` } : {}) } as CSSProperties;
   return (
     <>
       <div className="sr-only" role="status" aria-live="polite">
         {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.energy ? t.energyCombo(show.count) : ""}
       </div>
-      <div key={show.key} ref={slotRef} className={`combo-slot lvl-${lvl}`} aria-hidden="true">
-        <MascotReaction kind="combo" className="cs-mascot" />
-        <div className="cs-text">
-          <span className="cs-num" dir="ltr">{fd(show.count)}<span className="cs-x">x</span></span>
-          <strong className="cs-word">{t.comboTiers[WORD_TIER[lvl]]}</strong>
-          {show.bonus ? <small className="cs-bonus">{t.comboBonus(fd(show.bonus))}</small> : null}
+      <div key={show.key} ref={slotRef} className={`combo-drop lvl-${lvl} ${calm ? "calm" : ""}`} style={style} aria-hidden="true">
+        <div className="cd-fall">
+          <div className="cd-moves">
+            <CharacterStage who="barfi" mood={moodForCombo(show.count)} play={show.key} speed={dropEnergy(show.count).speed} className="cd-barfi" />
+          </div>
+          <div className="cd-badge">
+            <span className="cd-num" dir="ltr">{fd(show.count)}<span className="cd-x">x</span></span>
+            <strong className="cd-word">{t.comboTiers[WORD_TIER[lvl]]}</strong>
+            {show.bonus ? <small className="cd-bonus">{t.comboBonus(fd(show.bonus))}</small> : null}
+            {show.energy && <div ref={boltRef} className="cd-energy"><span dir="ltr">+{fd(1)}</span><Icon name="bolt" /></div>}
+          </div>
         </div>
-        {show.energy && <div ref={boltRef} className="cs-energy"><span dir="ltr">+{fd(1)}</span><Icon name="bolt" /></div>}
       </div>
     </>
   );

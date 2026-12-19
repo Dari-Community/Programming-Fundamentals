@@ -83,6 +83,11 @@
 .cs-flame-box { position: relative; width: 150px; height: 170px; display: grid; place-items: center; }
 .cs-flame { position: absolute; inset: 0; display: grid; place-items: end center; }
 .cs-flame svg { width: 128px; height: auto; display: block; }
+/* the live 3D flame draws past its box (glow and embers), behind the numbers */
+.cs-flame .live-flame { position: absolute; inset: -70px -70px -8px; width: auto; height: auto; }
+.cs-flame-box.milestone .cs-flame .live-flame { inset: -96px -90px -8px; }
+.cs-flame-box.has-3d .cs-flame-glow { display: none; }
+.cs-flame-box.has-3d .cs-flame.lit { animation: cs-ignite .65s var(--spring) backwards; }
 .cs-flame.gray { transform-origin: 50% 100%; transition: transform .3s var(--spring); animation: cs-fade .4s ease-out backwards; }
 .cs-flame.gray.squash { transform: scale(1.3, .5); }
 .cs-flame.lit { transform-origin: 50% 100%; animation: cs-ignite .65s var(--spring) backwards, cs-flicker 1.6s ease-in-out .7s infinite; }
