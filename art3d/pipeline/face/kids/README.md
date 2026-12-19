@@ -28,3 +28,16 @@ Rebuild one kid (example: Aida), in `art3d/work_aida_face/`:
 
 Known limit: the mesh itself has a shallow lip crease and eye-socket bulges from the original face, so under strong
 side light a faint trace of the original lip line can show on the open-mouth faces. Texture-only faces can't remove it.
+
+## Previews (three.js, the same FaceController + Confetti the app will use)
+
+Serve a folder holding `models/ faces/ web/` (symlinks to art3d/) plus `three/` (npm three), e.g. on port 8791, with
+playwright + chromium installed (headless chromium on aarch64 needs libatk/libatk-bridge/libatspi/libxcomposite/
+libxdamage unpacked from Debian debs onto LD_LIBRARY_PATH, and PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1). Then:
+
+    CLIPS=celebrate_1 VIEW=reel node rec.mjs aida /tmp/frames 15 400     # PNG frames + faces.json per clip
+    node facestills.mjs aida /tmp/fs 300 head                              # every face, pinned, close-up
+
+`web/kid-faces-preview.html?who=<who>` loads models/<who>-rigged.glb and faces/<who>-faces.json; views include
+`head`, `headq`, `upper` and `reel`. Aida's results: previews/aida-v2-reel.mp4 (one clip per mood, 15 fps),
+previews/aida-v2-contact.png, previews/aida-faces-3d.png (three.js close-ups), previews/aida-faces.png (bake check).

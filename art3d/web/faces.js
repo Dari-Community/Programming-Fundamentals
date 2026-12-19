@@ -43,7 +43,13 @@ export class FaceController {
       }
       if (!lowMemory) renderer.initTexture?.(tex);   // upload now, not on the first frame that shows it
       this.textures[n] = tex;
-    }))).then(() => {
+    }))).then(() => timeline.normalMap ? loader.loadAsync(dir + timeline.normalMap).then((nm) => {
+      // kids: the GLB normal map carries the original face relief; this copy has it flattened (set once, never swapped)
+      const t0 = this.materials[0]?.normalMap; nm.flipY = false; nm.colorSpace = t0?.colorSpace ?? nm.colorSpace;
+      if (t0) { nm.wrapS = t0.wrapS; nm.wrapT = t0.wrapT; nm.channel = t0.channel; }
+      for (const m of this.materials) if (m.normalMap) m.normalMap = nm;
+      this.normalMap = nm; renderer.initTexture?.(nm);
+    }) : null).then(() => {
       if (lowMemory) {                          // one GPU texture of our own; a swap re-uploads its pixels (a few ms)
         const first = this.textures[timeline.base ?? 'neutral'] ?? Object.values(this.textures)[0];
         this.shared = first.clone(); this.shared.image = first.image; this.shared.needsUpdate = true;
@@ -97,6 +103,7 @@ export class FaceController {
 
   dispose() {
     for (const t of Object.values(this.textures)) t.dispose();
+    this.normalMap?.dispose();
     for (const m of this.materials) m.dispose();
   }
 }
