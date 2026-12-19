@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { useStore } from "../store";
 import { useT, useLang, Art, Icon } from "./ui";
 import { fd } from "../lib/text";
-import { COURSE_IDS, getOutline } from "../content";
+import { PICK_COURSES, pickerCourse, getOutline } from "../content";
 import type { CourseId } from "../content/schema";
 import { AnimatedBar } from "./motion";
 import { useBack } from "../lib/back";
@@ -15,8 +15,8 @@ export function CoursePick({ className = "" }: { className?: string }) {
   return (
     <>
       <div className={`course-pick ${className}`} role="group" aria-label={t.courseInfo}>
-        {COURSE_IDS.map((k) => (
-          <button key={k} className={`course-ic ${current === k ? "active" : ""}`} aria-pressed={current === k} title={t.courses[k][1]} aria-label={t.courses[k][1]} onClick={() => setOpen(k)}>
+        {PICK_COURSES.map((k) => (
+          <button key={k} className={`course-ic ${pickerCourse(current) === k ? "active" : ""}`} aria-pressed={pickerCourse(current) === k} title={t.courses[k][1]} aria-label={t.courses[k][1]} onClick={() => setOpen(pickerCourse(current) === k ? current : k)}>
             <Art name={t.courses[k][0]} />
           </button>
         ))}
@@ -44,11 +44,15 @@ function CourseSheet({ id, onPick, onClose }: { id: CourseId; onPick(id: CourseI
       <section className="sheet course-sheet" role="dialog" aria-modal="true" aria-label={t.courseInfo} onClick={(e) => e.stopPropagation()}>
         <span className="sheet-grip" aria-hidden="true" />
         <div className="cs-tabs">
-          {COURSE_IDS.map((k) => (
-            <button key={k} className={`course-ic big ${k === id ? "active" : ""}`} aria-pressed={k === id} aria-label={t.courses[k][1]} onClick={() => onPick(k)}><Art name={t.courses[k][0]} /></button>
+          {PICK_COURSES.map((k) => (
+            <button key={k} className={`course-ic big ${k === pickerCourse(id) ? "active" : ""}`} aria-pressed={k === pickerCourse(id)} aria-label={t.courses[k][1]} onClick={() => onPick(k)}><Art name={t.courses[k][0]} /></button>
           ))}
           <button className="cs-close" onClick={onClose} aria-label={t.close}><Icon name="close" /></button>
         </div>
+        {/* English has two parts: the alphabet (for learners starting from zero), then A1 to B2. */}
+        {pickerCourse(id) === "en" && <div className="cs-parts" role="tablist">
+          {(["abc", "en"] as const).map((k) => <button key={k} role="tab" aria-selected={id === k} className={`cs-part ${id === k ? "active" : ""}`} onClick={() => onPick(k)}><Art name={t.courses[k][0]} />{k === "abc" ? t.abcPart : t.enPart}</button>)}
+        </div>}
         <header className="cs-head">
           <h2>{t.courses[id][1]}</h2>
           <p>{t.courses[id][2]}</p>

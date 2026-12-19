@@ -82,6 +82,10 @@ export function loadCourse(id: CourseId, lang: Lang): Promise<Course> {
 }
 
 export const COURSE_IDS: CourseId[] = ["code", "en", "ds", "abc"];
+/** The courses a learner picks between. The English alphabet is the first part of English, not a course of its own. */
+export const PICK_COURSES: CourseId[] = ["code", "en", "ds"];
+/** The course a course belongs to in the picker: the alphabet belongs to English. */
+export const pickerCourse = (id: CourseId): CourseId => (id === "abc" ? "en" : id);
 /** The big unit (group) a chapter belongs to. */
 export const groupOf = (course: CourseOutline, unit: number) => Math.max(0, course.groups.findIndex((g) => g.units.includes(unit)));
 /** The section a chapter belongs to. */

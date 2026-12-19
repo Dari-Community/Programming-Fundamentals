@@ -393,7 +393,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
           </section>
         );
       })}
-      {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
+      {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p>{course.id === "abc" && <button className="btn primary" onClick={() => { useStore.getState().setCourse("en"); window.scrollTo({ top: 0 }); }}>{t.nextEn}</button>}</div>}
       {offlineReady > 0 && <div className="offline-row"><span className="offline-chip" role="status"><Art name="wifi" className="art-lead" />{t.offlineLessons(fd(offlineReady))}</span></div>}
       <div className="mobile-widget home-streak"><StreakWidget onOpen={onStreak} /></div>
       {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[groupOf(course, pop.it.unit) % 8]}
