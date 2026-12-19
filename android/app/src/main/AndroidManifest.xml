@@ -27,7 +27,7 @@
             <!-- Google sign-in comes back here as a verified App Link: Supabase sends the browser tab to
                  https://barfiaf.vercel.app/auth/app/?code=…, and Android opens the app instead of the page once
                  https://barfiaf.vercel.app/.well-known/assetlinks.json vouches for this app's signing key (see docs/ANDROID.md).
-                 Only the bridge page: every other link of the website stays in the browser. -->
+                 Only the bridge page here (and invite links /i/…, below): every other link of the website stays in the browser. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

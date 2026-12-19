@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3b78c2">
+  <title>دعوت به برفی · Barfi invite</title>
+  <meta name="description" content="دوستت تو را به برفی دعوت کرده تا با هم درس بخوانید. Your friend invited you to learn together on Barfi.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="برفی · Barfi">
+  <meta property="og:title" content="دعوت به هم‌درسی در برفی · Study buddy invite">
+  <meta property="og:description" content="با هم برنامه‌نویسی و انگلیسی یاد بگیرید. Learn coding and English together.">
+  <meta property="og:image" content="https://barfiaf.vercel.app/img/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: "Vazirmatn Variable", Vazirmatn, Tahoma, "Segoe UI", Roboto, system-ui, sans-serif;
+      background: #f7f9fc; color: #1d2433;
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; text-align: center; min-height: 100vh;
+    }
+    main { width: 100%; max-width: 400px; }
+    img { width: 128px; height: 128px; object-fit: contain; }
+    h1 { font-size: 23px; margin: 10px 0 6px; }
+    p { margin: 4px 0; color: #5a6478; line-height: 1.7; }
+    [lang="en"] { font-size: 14px; }
+    .code-box {
+      margin: 18px 0 6px; padding: 12px 16px; border-radius: 16px;
+      background: #fff; border: 2px solid #dde4ef; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .code-box small { display: block; color: #5a6478; font-size: 13px; }
+    .code { font-size: 28px; font-weight: 800; letter-spacing: 4px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #1d2433; }
+    .copy { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 12px; border: 2px solid #3b78c2; background: transparent; color: #3b78c2; cursor: pointer; white-space: nowrap; }
+    .prize { margin-top: 10px; font-weight: 700; color: #1d2433; }
+    .btn {
+      display: block; width: 100%; margin: 14px 0 0; padding: 15px 20px;
+      font: inherit; font-size: 19px; font-weight: 800; color: #fff; text-decoration: none;
+      background: #3b78c2; border: 0; border-radius: 16px; box-shadow: 0 5px 0 #2c5b94; cursor: pointer;
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #2c5b94; }
+    .btn small { display: block; font-size: 13px; font-weight: 600; opacity: .92; margin-top: 2px; }
+    .btn.green { background: #3fae5a; box-shadow: 0 5px 0 #2e8344; }
+    .btn.green:active { box-shadow: 0 1px 0 #2e8344; }
+    .btn.ghost { background: transparent; color: #3b78c2; border: 2px solid #c9d6ea; box-shadow: none; }
+    .note { font-size: 14px; margin-top: 14px; }
+    .err { color: #c0392b; }
+    [hidden] { display: none !important; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #151b26; color: #e8ecf3; }
+      p { color: #a9b2c3; }
+      .prize, .code { color: #e8ecf3; }
+      .code-box { background: #1d2533; border-color: #2c3647; }
+      .code-box small { color: #a9b2c3; }
+      .btn.ghost { border-color: #2c3647; color: #7fb0ea; }
+      .copy { color: #7fb0ea; border-color: #7fb0ea; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/img/barfi-wave.webp" alt="" width="128" height="128">
+    <h1 id="title">دعوت به هم‌درسی · د لوست ملګرتیا ته بلنه</h1>
+    <p id="fa">دوستت تو را به برفی دعوت کرده تا با هم برنامه‌نویسی و انگلیسی یاد بگیرید و همدیگر را تشویق کنید.</p>
+    <p id="ps" lang="ps">ستا ملګري برفي ته بلنه درکړې چې یوځای پروګرام‌جوړونه او انګلیسي زده کړئ.</p>
+    <p id="en" dir="ltr" lang="en">A friend invited you to Barfi to learn coding and English together.</p>
+
+    <div class="code-box" id="codeBox">
+      <span><small>کد دعوت · د بلنې کوډ · Invite code</small><span class="code" id="code" dir="ltr">------</span></span>
+      <button type="button" class="copy" id="copy">کپی · Copy</button>
+    </div>
+    <p class="prize" id="prize">هر دوی شما ۲۰۰ الماس می‌گیرید! · <span lang="en" dir="ltr">You each get 200 gems!</span></p>
+
+    <a class="btn" id="open" href="#" hidden>باز کردن در اپ برفی · په برفي اپ کې پرانیزه<small dir="ltr" lang="en">Open in the Barfi app</small></a>
+    <a class="btn green" id="get" href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk" hidden>دریافت اپ اندروید · د اندروید اپ ترلاسه کړه<small dir="ltr" lang="en">Get the Android app</small></a>
+    <a class="btn ghost" id="web" href="/">ادامه در وب‌سایت · په ویب‌پاڼه کې دوام<small dir="ltr" lang="en">Continue on the website</small></a>
+
+    <p class="note" id="after" hidden>بعد از نصب، دوباره روی لینک دعوت بزن یا این کد را در بخش «هم‌درس‌ها» بنویس.<br><span lang="ps">له لګولو وروسته، بیا د بلنې لینک ووهه یا دا کوډ د «د لوست ملګري» برخه کې ولیکه.</span><br><span lang="en" dir="ltr">After installing, tap the invite link again or enter this code under Study buddies.</span></p>
+  </main>
+  <script>
+    // A study buddy invite link (https://barfiaf.vercel.app/i/CODE, vercel.json sends every /i/… here) opened in a
+    // browser. With the Barfi Android app installed and its App Link verified, the phone opens the app before this page
+    // loads (AndroidManifest.xml, /i/ prefix). Here, it shows the invite and offers: open it in the app (an intent://
+    // link naming the app, which hands it the same https link), get the app, or carry on in the website, which keeps the
+    // invite through sign-in (/?invite=CODE, src/lib/invite.ts). The code is not secret: it is only shown and passed on.
+    (function () {
+      var ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", PACKAGE = "af.barfi.app";
+      var $ = function (id) { return document.getElementById(id); };
+      var fa = function (s) { return s.replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); }).replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }); };
+      var parse = function (s) {
+        if (!s) return null;
+        var c = fa(String(s)).replace(/[\s\-_.]/g, "").toUpperCase();
+        return new RegExp("^[" + ALPHABET + "]{6}$").test(c) ? c : null;
+      };
+      var params = new URLSearchParams(location.search);
+      var m = location.pathname.match(/\/i\/([^/]+)\/?$/);
+      var code = parse(m ? decodeURIComponent(m[1]) : null) || parse(params.get("invite")) || parse(params.get("code"));
+      var noApp = params.has("noapp");
+      var android = /Android/i.test(navigator.userAgent);
+
+      if (!code) {
+        $("title").textContent = "این لینک دعوت درست نیست · دا د بلنې لینک سم نه دی";
+        $("title").className = "err";
+        $("fa").textContent = "لینک کامل نیست. از دوستت بخواه دوباره بفرستد، یا کد ۶ حرفی را در بخش «هم‌درس‌ها» بنویس.";
+        $("ps").textContent = "لینک بشپړ نه دی. له ملګري وغواړه بیا یې ولېږي، یا ۶ توري کوډ د «د لوست ملګري» برخه کې ولیکه.";
+        $("en").textContent = "This invite link is incomplete. Ask your friend to send it again, or enter the 6-character code under Study buddies.";
+        $("codeBox").hidden = true; $("prize").hidden = true;
+        $("get").hidden = !android;
+        return;
+      }
+
+      document.title = "دعوت به برفی · " + code;
+      $("code").textContent = code;
+      var link = location.origin + "/i/" + code;
+      $("web").setAttribute("href", "/?invite=" + code);
+      $("copy").addEventListener("click", function () {
+        var done = function () { $("copy").textContent = "✓"; setTimeout(function () { $("copy").textContent = "کپی · Copy"; }, 1500); };
+        try { navigator.clipboard.writeText(code).then(done, done); } catch (e) { done(); }
+      });
+
+      if (android) {
+        // Opens the app with the invite link itself (src/lib/native.ts reads /i/CODE); without the app (or with one too
+        // old to know invite links) the browser comes back here with ?noapp.
+        var target = "intent://" + location.host + "/i/" + code + "#Intent;scheme=https;package=" + PACKAGE +
+          ";S.browser_fallback_url=" + encodeURIComponent(link + "?noapp=1") + ";end";
+        $("open").setAttribute("href", target);
+        $("open").hidden = noApp;
+        $("get").hidden = false;
+        $("after").hidden = false;
+        if (noApp) {
+          $("en").textContent = "The Barfi app isn't installed on this phone, or it is out of date. Get it, or continue on the website.";
+          $("fa").textContent = "اپ برفی روی این گوشی نصب نیست یا قدیمی است. آن را دریافت کن یا در وب‌سایت ادامه بده.";
+          $("ps").textContent = "د برفي اپ په دې ګوشي کې نشته یا زوړ دی. ویې اخله یا په ویب‌پاڼه کې دوام ورکړه.";
+        }
+      }
+      else $("web").className = "btn";
+      try { history.replaceState(null, "", "/i/" + code); } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
