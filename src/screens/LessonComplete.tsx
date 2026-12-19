@@ -92,10 +92,12 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
     const extras: ReactNode[] = [];
     if (sum.goalHit) extras.push(<span key="goal" className="cs-chip"><GoalRing size={20} />{t.goalDone}</span>);
     if (sum.usedFreeze) extras.push(<span key="freeze" className="cs-chip"><Art name="shield" />{t.freezeUsed}</span>);
-    for (const id of sum.achievements) {
+    // At most three badge chips; the rest are counted in one "+N" chip (the badge grid lists them all).
+    for (const id of sum.achievements.slice(0, sum.achievements.length > 3 ? 2 : 3)) {
       const a = achievementById(id); const txt = t.achievementTexts[id as keyof typeof t.achievementTexts];
       extras.push(<span key={id} className="cs-chip">{a && <Art name={a.icon} />}{txt?.[0]}{a && a.gems > 0 && <b>+{fd(a.gems)}</b>}</span>);
     }
+    if (sum.achievements.length > 3) extras.push(<span key="more" className="cs-chip"><Art name="trophy" />+{fd(sum.achievements.length - 2)}</span>);
     if (sum.energyBonus > 0 && !result.plus) extras.push(<span key="energy" className="cs-chip"><Art name="bolt" />{t.energyBonus(fd(sum.energyBonus))}</span>);
     if (onAskTeacher) extras.push(<button key="teacher" type="button" className="cs-link" onClick={onAskTeacher}>{t.askTeacher}</button>);
     const first = (s.profile?.name ?? "").trim().split(/\s+/)[0] ?? "";
