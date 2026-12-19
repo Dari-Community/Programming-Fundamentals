@@ -32,3 +32,11 @@ Run in a work dir (e.g. `art3d/work_saad/`, not committed) with the ORIGINAL rig
 
 Known limits: a faint trace of the old eye contour can still show on closed lids under strong side light; the
 eye-area UV islands are small (Hunyuan atlas), so lids and lashes are soft at 1024.
+
+## Confetti + previews
+Confetti events come from the shared `faces/timelines.json` (celebrate_1-3 twice each, cheer_1-3, dance_1-3 once at
+the start, clap_3 at the finale: 13 events in 10 clips) and play through `web/confetti.js`. Checked headless in
+three.js (`web/kid-faces-preview.html?who=saad`, `../kids/rec.mjs`): all 30 clips load and switch faces, all 13 events
+fire, 0 page errors. `previews/saad-v2-reel.mp4` (one clip per mood, 15 fps, 480 px, face name on screen) and
+`previews/saad-v2-contact.jpg` (8 frames per clip) were made with `CLIPS=<clip> VIEW=reel node rec.mjs saad <dir> 15 480`
+(fresh page per clip so confetti from one clip doesn't drift into the next).

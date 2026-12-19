@@ -1,5 +1,5 @@
 {
- "updated": "Sat 2026-12-19 02:52 PM (UTC+04:30)",
+ "updated": "Sat 2026-12-19 02:57 PM (UTC+04:30)",
  "moods": [
   "idle",
   "cheer",
@@ -40,13 +40,13 @@
   },
   {
    "name": "Saad",
-   "overall": 80,
+   "overall": 97,
    "stages": {
     "model": 100,
     "rig": 100,
     "clips": 100,
     "faces": 100,
-    "confetti": 0,
+    "confetti": 100,
     "in_app": 80
    },
    "moods": {
