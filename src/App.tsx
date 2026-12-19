@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useStore } from "./store";
 import { useLang, Loading } from "./components/ui";
-import { Shell, type View } from "./screens/Shell";
+import { Shell, lastSegment, type View } from "./screens/Shell";
 import type { Run } from "./screens/Session";
 import { PasswordRecovery, AccountSheet } from "./components/Account";
 import { cloudEnabled, useCloud } from "./lib/supabase";
@@ -15,6 +15,7 @@ import { useSocial } from "./lib/socialStore";
 import { useProgressWatchers } from "./lib/appWatchers";
 import { ReminderAsk } from "./components/ReminderAsk";
 import { InstallPrompt } from "./components/InstallPrompt";
+import { detectKeyboard } from "./lib/keys";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
@@ -73,7 +74,8 @@ export default function App() {
       return "people";
     }
     const v = new URLSearchParams(location.search).get("view");
-    return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : "learn";
+    // League and feed are the two halves of the community tab; ?view=community opens the half chosen last.
+    return v === "profile" || v === "practice" || v === "league" || v === "feed" ? v : v === "community" ? lastSegment() : "learn";
   });
   const [active, setActive] = useState<Run | null>(null);
   const [teacherDraft, setTeacherDraft] = useState("");
@@ -95,6 +97,8 @@ export default function App() {
   }, [view, trail]);
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  // Number hints on answer options appear once a physical keyboard is used (lib/keys.ts).
+  useEffect(() => detectKeyboard(), []);
   useEffect(() => {
     const s = useStore.getState();
     // Progress saved before achievements existed: unlock what was already earned (gems only, no XP).

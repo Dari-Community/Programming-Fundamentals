@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one
+  "Community" tab with a switch at its top (the last half you chose is remembered, and `?view=league` / `?view=feed`
+  still open the right half). Home leads with the path: the greeting and today's missions share one compact row
+  (a missions pill), the streak card moves below the path, and a "next lesson" bar sits above the tab bar. Pull down
+  on home to sync progress and refresh missions.
+- Lesson text that mixes Dari or Pashto with English or code keeps each English/code piece in its own isolated
+  left-to-right box, so brackets and punctuation stay in place; code examples show as a code card.
+- Combo celebration is inline in the lesson; answer chips and buttons give a light tap; flashcards can be swiped
+  (toward the reading direction = good, back = again); number keys pick answers on a keyboard.
+- Every scrolling screen ends above the bottom bar.
+
 ## [0.14.0] - 2026-12-19
 
 **به دری:**

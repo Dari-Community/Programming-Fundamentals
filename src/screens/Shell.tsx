@@ -23,6 +23,10 @@ import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { useOffline } from "../lib/offline";
 import { useBack } from "../lib/back";
 import { closeOnScroll } from "../lib/dismiss";
+import { useP } from "../i18n/polish";
+import { MissionPill } from "../components/MissionPill";
+import { Bidi } from "../components/Bidi";
+import { PullToRefresh } from "../components/PullToRefresh";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -33,12 +37,21 @@ const Quests = lazy(() => import("./Quests"));
 const Feed = lazy(() => import("./Feed"));
 const People = lazy(() => import("./People"));
 
-export type Tab = "learn" | "practice" | "league" | "feed" | "teacher" | "profile";
-export type View = Tab | "shop" | "quests" | "friends" | "badges" | "settings" | "admin" | "people";
+// League and the feed share one tab ("community"), with a switch at its top. Their views keep their names, so
+// ?view=league, ?view=feed and anything else that opens them still lands on the right half.
+export type Tab = "learn" | "practice" | "community" | "teacher" | "profile";
+export type CommunitySegment = "league" | "feed";
+export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "friends" | "badges" | "settings" | "admin" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
-  { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "league", icon: "podium" }, { id: "feed", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
+  { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" ? "feed" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
+const SEGMENT_KEY = "barfi-community-segment";
+/** The half of the community tab the learner chose last (the league the first time). */
+export function lastSegment(): CommunitySegment {
+  try { return localStorage.getItem(SEGMENT_KEY) === "feed" ? "feed" : "league"; } catch { return "league"; }
+}
+const rememberSegment = (v: CommunitySegment) => { try { localStorage.setItem(SEGMENT_KEY, v); } catch { /* private mode: just not remembered */ } };
 
 /** How often the count of new congratulations is checked while Barfi is open and visible. */
 const CONGRATS_EVERY = 3 * 60 * 1000;
@@ -74,20 +87,33 @@ interface ShellProps {
 }
 
 export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearDraft }: ShellProps) {
-  const t = useT(), lang = useLang();
+  const t = useT(), lang = useLang(), p = useP();
   const avatar = useStore(avatarOf);
   const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
   const tab = parentOf(view);
   const unseen = useCongratsBadge();
   const people = (p: PeoplePage) => { useSocial.getState().openPeople(p, true); go("people"); };
-  const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "league" ? t.league : id === "teacher" ? t.teacher : id === "feed" ? t.feedTab : t[id]);
+  const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "community" ? p.communityTab : id === "teacher" ? t.teacher : t[id]);
+  useEffect(() => { if (view === "league" || view === "feed") rememberSegment(view); }, [view]);
   const nav = TABS.map(({ id, icon }) => (
-    <button key={id} className={`nav-btn ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
-      {id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}<span>{label(id)}</span>
-      {id === "teacher" && !TEACHER_ENABLED && <em className="nav-tag">{t.premiumBadge}</em>}
-      {id === "feed" && unseen > 0 && tab !== "feed" && <em className="nav-count" aria-label={t.social.newCongrats(fd(unseen))}>{fd(Math.min(unseen, 99))}</em>}
+    <button key={id} className={`nav-btn nav-${id} ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id === "community" ? (tab === "community" && view !== "people" ? view : lastSegment()) : id)}>
+      <span className="nav-ic">{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}
+        {id === "teacher" && !TEACHER_ENABLED && <em className="nav-tag">{t.premiumBadge}</em>}
+        {id === "community" && unseen > 0 && view !== "feed" && <em className="nav-count" aria-label={t.social.newCongrats(fd(unseen))}>{fd(Math.min(unseen, 99))}</em>}</span>
+      <span className="nav-label">{label(id)}</span>
     </button>
   ));
+  const segments = (view === "league" || view === "feed") && (
+    <div className="seg-switch" role="tablist" aria-label={p.communitySegments}>
+      {(["league", "feed"] as const).map((x) => (
+        <button key={x} type="button" role="tab" id={`seg-${x}`} aria-selected={view === x} aria-controls="community-panel" className={`seg-btn ${view === x ? "active" : ""}`}
+          onClick={() => { if (view !== x) { rememberSegment(x); setView(x); } }}>
+          <Icon name={x === "league" ? "podium" : "users"} />{x === "league" ? t.league : t.feedTab}
+          {x === "feed" && unseen > 0 && view !== "feed" && <em className="seg-count" aria-label={t.social.newCongrats(fd(unseen))}>{fd(Math.min(unseen, 99))}</em>}
+        </button>
+      ))}
+    </div>
+  );
   const screen = view === "learn" ? <Learn onStart={onStart} onQuests={() => go("quests")} onStreak={() => go("profile")} />
     : view === "practice" ? <Practice onPractice={onPractice} onStart={onStart} />
     : view === "league" ? <Leaderboard onLearner={(id) => people({ kind: "learner", id })} />
@@ -105,7 +131,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
       </nav>
       <main className="main">
         <Stats className="mobile-only" go={go} />
-        <div className="content"><Suspense fallback={<Loading />}>{screen}</Suspense></div>
+        <div className={`content view-${view}`}>{segments}{segments ? <div id="community-panel" role="tabpanel" aria-labelledby={`seg-${view}`}><Suspense fallback={<Loading />}>{screen}</Suspense></div> : <Suspense fallback={<Loading />}>{screen}</Suspense>}</div>
       </main>
       <aside className="rail">
         <Stats go={go} />
@@ -217,18 +243,13 @@ function PremiumSoon() {
 function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQuests(): void; onStreak(): void }) {
   const { course, failed, retry } = useCourse();
   if (!course) return <Loading failed={failed} onRetry={retry} />;
-  return <PathView course={course} onStart={onStart} onQuests={onQuests} onStreak={onStreak} />;
-}
-
-function QuestPeek({ onQuests }: { onQuests(): void }) {
-  const t = useT(), s = useStore();
-  const d = dailyOf(s);
-  return (
-    <div className="card quest-peek mobile-quests">
-      <div className="card-head"><strong><Icon name="target" /> {t.dailyQuests}</strong><button className="link-btn" onClick={onQuests}>{t.allQuests} ({fd(d.claimed.length)}/{fd(d.quests.length || 3)})</button></div>
-      <QuestList compact />
-    </div>
-  );
+  const t = useT();
+  // Pull down on the home screen: merge progress with the cloud, refresh today's missions and new congratulations.
+  const refresh = () => Promise.allSettled([
+    cloudEnabled ? import("../lib/sync").then((m) => m.syncNow()) : Promise.resolve(),
+    cloudEnabled ? import("../lib/social").then((m) => m.refreshUnseen()) : Promise.resolve(),
+  ]).then(() => useStore.getState().ensureQuests());
+  return <PullToRefresh onRefresh={refresh} label={t.refresh}><PathView course={course} onStart={onStart} onQuests={onQuests} onStreak={onStreak} /></PullToRefresh>;
 }
 
 const LAST_CURRENT = "barfi-last-current";
@@ -267,11 +288,12 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
   const g = goalOf(s);
   return (
     <>
-      <div className="greet"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}
-        {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
-      <div className="mobile-widget"><StreakWidget onOpen={onStreak} /></div>
-      {offlineReady > 0 && <div className="offline-row"><span className="offline-chip" role="status"><Art name="wifi" className="art-lead" />{t.offlineLessons(fd(offlineReady))}</span></div>}
-      <QuestPeek onQuests={onQuests} />
+      {/* The path and the next lesson come first: greeting and missions share one compact row above it. */}
+      <div className="home-head">
+        <div className="greet compact"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
+          {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
+        <MissionPill onAll={onQuests} className="mobile-quests-pill" />
+      </div>
       {course.sections.map((sec, si) => {
         const secItems = items.filter((it) => it.section === si);
         const secDone = secItems.filter((it) => done(it.id)).length;
@@ -364,9 +386,27 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
         );
       })}
       {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
+      {offlineReady > 0 && <div className="offline-row"><span className="offline-chip" role="status"><Art name="wifi" className="art-lead" />{t.offlineLessons(fd(offlineReady))}</span></div>}
+      <div className="mobile-widget home-streak"><StreakWidget onOpen={onStreak} /></div>
+      {current && !pop && <NextLessonBar course={course} items={items} current={current} started={items.some((it) => done(it.id))} onStart={onStart} />}
       {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[groupOf(course, pop.it.unit) % 8]}
         sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${pop.it.kind === "exam" && pop.it.scope === "final" ? course.sections[pop.it.section].title : course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
     </>
+  );
+}
+
+/** The next lesson, one tap away: docked above the bottom bar on phones, so it is on screen wherever the path is scrolled. */
+function NextLessonBar({ course, items, current, started, onStart }: { course: Course; items: PathItem[]; current: string; started: boolean; onStart(id: string): void }) {
+  const t = useT(), p = useP();
+  const it = items.find((x) => x.id === current);
+  if (!it) return null;
+  const name = it.kind === "lesson" ? course.lessons[it.id]?.title : it.kind === "review" ? t.review : it.scope === "final" ? t.finalExam : t.exam;
+  const sub = it.kind === "lesson" ? `${p.nextLesson} · ${t.lessonOf(fd(it.index + 1), fd(it.count))}` : `${p.nextLesson} · ${course.units[it.unit].title}`;
+  return (
+    <div className="next-cta" style={{ "--unit": UNIT_COLORS[groupOf(course, it.unit) % 8] } as React.CSSProperties}>
+      <div className="nc-text"><small>{sub}</small><strong><Bidi text={name} /></strong></div>
+      <button type="button" className="btn primary nc-btn" onClick={() => onStart(it.id)}>{started ? t.continue : t.start}</button>
+    </div>
   );
 }
 

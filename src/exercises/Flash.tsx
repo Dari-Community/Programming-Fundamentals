@@ -1,6 +1,6 @@
 // Flashcards for practice: flip, then rate how well you knew it (again, hard, good, easy). Each button shows when the
 // card comes back; the spaced-repetition deck (lib/srs.ts) widens the gap for cards you know and brings back the rest.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useT } from "../components/ui";
 import { say } from "../lib/speech";
 import { useStore } from "../store";
@@ -8,6 +8,7 @@ import { previewGaps, type Grade } from "../lib/srs";
 import { fd } from "../lib/text";
 import { haptic } from "../lib/haptics";
 import { useEnter, type StepProps } from "./common";
+import { attachSwipe } from "../lib/swipe";
 
 export function FlashStep({ id, front, back, english, frame, onNext, onRate, index, total }: StepProps & {
   id: string; front: string; back: string; english?: boolean; onRate(g: Grade): void; index: number; total: number;
@@ -21,11 +22,21 @@ export function FlashStep({ id, front, back, english, frame, onNext, onRate, ind
   const gaps = previewGaps(card);
   const gapText = (d: number) => (d === 0 ? t.gapNow : d >= 60 ? t.gapMonths(fd(Math.round(d / 30))) : t.gapDays(fd(d)));
   const rate = (g: Grade) => { haptic.tap(); onRate(g); onNext(); };
+  // Swipe the card: before flipping it flips; after, toward the reading direction is "good", back is "again".
+  // The buttons below stay as the visible way to do the same.
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const swiped = useRef<(a: "knew" | "again") => void>(() => {});
+  swiped.current = (a) => { if (!flipped) { haptic.tap(); setFlipped(true); } else rate(a === "knew" ? 2 : 0); };
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    return attachSwipe(el, (a) => swiped.current(a), () => (getComputedStyle(el).direction === "ltr" ? "ltr" : "rtl"));
+  }, []);
   const state = !card ? t.cardNew : card.lapses > 0 && card.b === 0 ? t.cardRelearn : t.cardReview;
   const grades: [Grade, string, string][] = [[0, t.gradeAgain, "again"], [1, t.gradeHard, "hard"], [2, t.gradeGood, "good"], [3, t.gradeEasy, "easy"]];
   return frame(
     <><div className="fc-top"><p className="kicker">{t.modes.flashcards[1]}</p><span className="fc-count">{t.cardOf(fd(index), fd(total))}</span></div>
-      <button type="button" className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => { setFlipped((f) => !f); if (english) say(front); }} aria-label={english ? `${t.flip} · ${t.tapToListen}` : t.flip} data-say={english ? "" : undefined} aria-pressed={flipped}>
+      <button type="button" ref={cardRef} className={`flashcard ${flipped ? "flipped" : ""}`} onClick={() => { setFlipped((f) => !f); if (english) say(front); }} aria-label={english ? `${t.flip} · ${t.tapToListen}` : t.flip} data-say={english ? "" : undefined} aria-pressed={flipped}>
         <span className="face front">
           <span className={`fc-chip ${!card ? "new" : ""}`}>{state}</span>
           <span className="fc-term" dir={english ? "ltr" : "auto"}>{front}</span>

@@ -35,6 +35,10 @@ import { LessonComplete, type SessionResult } from "./LessonComplete";
 import { useBack } from "../lib/back";
 import type { Course } from "../content";
 import type { Lang } from "../content/schema";
+import { Bidi } from "../components/Bidi";
+import { CodeBlock } from "../components/CodeBlock";
+import { hasRtl, isCodeExample } from "../lib/bidi";
+import { useWarmNext } from "../lib/preload";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -122,6 +126,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   const toast = useToasts((s) => s.push);
   const guide: GuideView = !it || it.kind === "review" ? reviewGuide(lang) : guideFor(course, it.chapter, lang);
   const speech = !!course.speech;
+  // The next card's pictures and text are prepared in the background (one card ahead).
+  useWarmNext(steps[pos + 1], [guide.image]);
   // Combo bonus XP counts only on a first completion of a path item (see lib/rewards.ts).
   const bonusActive = !!it && !alreadyDone;
 
@@ -281,23 +287,25 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   function stepView() {
   switch (step.kind) {
     case "intro":
-      return frame(<><p className="kicker">{t.intro}</p><h1 className="step-title">{step.lesson.title}</h1>
-        <Speech image={guide.image}><strong>{guide.name}</strong>{step.lesson.lead}</Speech></>, cont);
+      return frame(<><p className="kicker">{t.intro}</p><h1 className="step-title"><Bidi text={step.lesson.title} /></h1>
+        <Speech image={guide.image}><strong>{guide.name}</strong><Bidi text={step.lesson.lead} /></Speech></>, cont);
     case "concept":
-      return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title">{step.lesson.title}</h1>
+      return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title"><Bidi text={step.lesson.title} /></h1>
         <div className="concepts grid2">{step.lesson.concept.map((c, i) => (
           <div key={c.term} className={`concept${speech ? " say-card" : ""}`} {...(speech ? sayCard(c.term, t.tapToListen) : {})} style={{ "--d": `${i * 70}ms` } as React.CSSProperties}><span className="emoji">{c.emoji}</span>
-            <strong dir={speech ? "ltr" : undefined}>{c.term}</strong><p>{c.meaning}</p></div>
+            <strong dir={speech ? "ltr" : undefined}>{speech ? c.term : <Bidi text={c.term} />}</strong><p><Bidi text={c.meaning} /></p></div>
         ))}</div></>, cont);
     case "section": {
       const s = step.section;
       if (s.letter) return <MeetLetter key={pos} section={s} frame={frame} guide={guide} footer={cont} />;
-      return frame(<><h1 className="step-title">{s.title}</h1>
-        <Speech image={guide.image}>{s.text}</Speech>
-        {(s.steps?.length || s.phrases?.length) ? (
-          <div className="example"><span className="label">{t.example}: {s.exampleTitle}</span>
+      return frame(<><h1 className="step-title"><Bidi text={s.title} /></h1>
+        <Speech image={guide.image}><Bidi text={s.text} /></Speech>
+        {!speech && isCodeExample(s.steps) && !s.phrases?.length ? (
+          <div className="example code-example"><span className="label">{t.example}: <Bidi text={s.exampleTitle} /></span><CodeBlock lines={s.steps} label={`${t.example}: ${s.exampleTitle ?? ""}`} /></div>
+        ) : (s.steps?.length || s.phrases?.length) ? (
+          <div className="example"><span className="label">{t.example}: <Bidi text={s.exampleTitle} /></span>
             <ol>
-              {s.steps?.map((x) => <li key={x} dir="auto">{x}</li>)}
+              {s.steps?.map((x) => <li key={x} dir={hasRtl(x) ? "rtl" : "ltr"}><Bidi text={x} /></li>)}
               {s.phrases?.map((p) => <li key={p.text} className="en-line say-card" {...sayCard(p.text, t.tapToListen)}><span dir="ltr">{p.text}</span><small>{p.meaning}</small></li>)}
             </ol>
           </div>) : null}</>, cont);

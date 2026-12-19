@@ -27,6 +27,13 @@ function resync() {
   void pullAndMerge();
 }
 
+/** Merges with the cloud now (pull to refresh on the home screen). Does nothing when signed out or offline. */
+export async function syncNow() {
+  if (!userId || !online()) return;
+  lastResync = Date.now();
+  await pullAndMerge();
+}
+
 export async function startSync() {
   if (started) return;
   started = true;

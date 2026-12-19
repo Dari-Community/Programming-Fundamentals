@@ -1,8 +1,9 @@
-// The combo meter in the session header (only from 5 in a row) and the full-screen combo celebration (every 5).
+// The combo meter in the session header (only from 5 in a row) and the inline combo celebration (every 5).
 import { useEffect, useRef, useState } from "react";
-import { Icon, useT, mascotImg } from "./ui";
+import { Icon, useT } from "./ui";
+import { MascotReaction } from "./MascotReaction";
 import { celebrationLevel, noticesBreak, showsMeter } from "../lib/combo";
-import { burst, confetti, reducedMotion, shake } from "../lib/fx";
+import { burst, reducedMotion } from "../lib/fx";
 import { fd } from "../lib/text";
 
 const LEVEL_COLORS: Record<number, string[]> = {
@@ -40,39 +41,41 @@ export function ComboMeter({ count, broke }: { count: number; broke: number }) {
   );
 }
 
-/** Full-screen, tap-through celebration at 5, 10, 15, 20, ... in a row. It never blocks answering and is gone in about 2 s. */
+/** How long the inline celebration stays (ms): short and snappy, it never covers the question. */
+const SLOT_MS = 1500;
+
+/**
+ * The combo moment at 5, 10, 15, 20, ... in a row: a small inline slot above the answer footer with the mascot's
+ * reaction, the count and the combo word. It never blocks answering and is gone in about 1.5 s.
+ */
 export function ComboBlast({ blast }: { blast: Blast | null }) {
   const t = useT();
   const [show, setShow] = useState<Blast | null>(null);
   const boltRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!blast) return;
     setShow(blast);
     const lvl = celebrationLevel(blast.count);
     const calm = reducedMotion();
     const timers: ReturnType<typeof setTimeout>[] = [];
-    if (!calm) {
-      const colors = LEVEL_COLORS[lvl];
-      const centre = { x: innerWidth / 2, y: innerHeight * 0.4 };
-      timers.push(setTimeout(() => burst(centre, 1 + lvl * 0.8, colors), 120));
-      if (lvl >= 2) timers.push(setTimeout(() => burst({ x: innerWidth * 0.2, y: innerHeight * 0.3 }, lvl, colors), 320), setTimeout(() => burst({ x: innerWidth * 0.8, y: innerHeight * 0.3 }, lvl, colors), 420));
-      if (lvl >= 3) timers.push(setTimeout(() => confetti(40 + lvl * 25, colors), 200));
-      shake(document.querySelector(".session"));
-      if (lvl >= 3) timers.push(setTimeout(() => shake(document.querySelector(".session")), 450));
-    }
+    if (!calm) timers.push(setTimeout(() => burst(slotRef.current?.querySelector(".cs-num") ?? null, 0.6 + lvl * 0.3, LEVEL_COLORS[lvl]), 140));
     if (blast.energy) {
-      // The "+1 energy" bolt flies to the energy counter in the header, which pops when it lands.
-      const target = document.querySelector(".session-top .energy");
-      const h = boltRef.current;
-      if (target && h) {
-        const r = target.getBoundingClientRect();
-        h.style.setProperty("--tx", `${r.left + r.width / 2 - innerWidth / 2}px`);
-        h.style.setProperty("--ty", `${r.top + r.height / 2 - innerHeight * 0.66}px`);
-      }
+      // The "+1 energy" bolt flies from the slot to the energy counter in the header, which pops when it lands.
+      requestAnimationFrame(() => {
+        const target = document.querySelector(".session-top .energy");
+        const h = boltRef.current;
+        if (target && h) {
+          const r = target.getBoundingClientRect(), from = h.getBoundingClientRect();
+          h.style.setProperty("--tx", `${r.left + r.width / 2 - (from.left + from.width / 2)}px`);
+          h.style.setProperty("--ty", `${r.top + r.height / 2 - (from.top + from.height / 2)}px`);
+        }
+      });
     }
-    timers.push(setTimeout(() => setShow(null), calm ? 1300 : BLAST_MS[lvl]));
+    timers.push(setTimeout(() => setShow(null), calm ? Math.min(SLOT_MS, BLAST_MS[lvl]) : Math.max(SLOT_MS, ENERGY_LANDS_MS + 200)));
     return () => timers.forEach(clearTimeout);
   }, [blast]);
+
   if (!show) return null;
   const lvl = celebrationLevel(show.count);
   return (
@@ -80,24 +83,14 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
       <div className="sr-only" role="status" aria-live="polite">
         {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.energy ? t.energyCombo(show.count) : ""}
       </div>
-      <div key={show.key} className={`cb lvl-${lvl}`} style={{ "--cb-ms": `${BLAST_MS[lvl]}ms` } as React.CSSProperties} aria-hidden="true">
-        <div className="cb-bg" />
-        <div className="cb-flash" />
-        <div className="cb-rays" />
-        <div className="cb-ring" />
-        {lvl >= 3 && <div className="cb-ring two" />}
-        {lvl >= 2 && (
-          <div className="cb-flames">
-            {Array.from({ length: 5 + lvl * 2 }, (_, i) => <span key={i} style={{ "--i": i, "--n": 5 + lvl * 2 } as React.CSSProperties} />)}
-          </div>
-        )}
-        <div className="cb-center">
-          <div className="cb-num" dir="ltr">{fd(show.count)}<span className="cb-x">x</span></div>
-          <div className="cb-word">{t.comboTiers[WORD_TIER[lvl]]}</div>
-          {show.bonus ? <div className="cb-bonus">{t.comboBonus(fd(show.bonus))}</div> : null}
+      <div key={show.key} ref={slotRef} className={`combo-slot lvl-${lvl}`} aria-hidden="true">
+        <MascotReaction kind="combo" className="cs-mascot" />
+        <div className="cs-text">
+          <span className="cs-num" dir="ltr">{fd(show.count)}<span className="cs-x">x</span></span>
+          <strong className="cs-word">{t.comboTiers[WORD_TIER[lvl]]}</strong>
+          {show.bonus ? <small className="cs-bonus">{t.comboBonus(fd(show.bonus))}</small> : null}
         </div>
-        <img className="cb-mascot" src={mascotImg("celebrate")} alt="" />
-        {show.energy && <div ref={boltRef} className="cb-energy"><span dir="ltr">+{fd(1)}</span><Icon name="bolt" /></div>}
+        {show.energy && <div ref={boltRef} className="cs-energy"><span dir="ltr">+{fd(1)}</span><Icon name="bolt" /></div>}
       </div>
     </>
   );

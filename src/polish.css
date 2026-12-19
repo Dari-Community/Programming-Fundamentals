@@ -1,0 +1,217 @@
+/* ---------- UI polish: bottom bar, home, community switch, bidi text, code card, CTAs, in-lesson motion ----------
+   Loaded after the other stylesheets so these rules win. Transforms and opacity only for motion;
+   prefers-reduced-motion makes every change instant (see the end). */
+
+/* ---- Mixed-direction lesson text: each English or code piece is its own isolated LTR box ---- */
+.ltr-run { direction: ltr; unicode-bidi: isolate; }
+.choice .ltr-run.whole { display: inline-block; }
+
+/* ---- Bottom bar (phones): solid, full width, five even tabs ---- */
+@media (max-width: 899px) {
+  .bottomnav {
+    inset: auto 0 0 0; border-radius: 0; gap: 0;
+    padding: 6px max(6px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-right));
+    background: #FFFFFF; -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 0; border-top: 1px solid #E5E7EB;
+    box-shadow: 0 -4px 16px rgba(17, 24, 39, .06), 0 -1px 2px rgba(17, 24, 39, .04);
+  }
+  :root[data-theme="dark"] .bottomnav { background: var(--card); border-top-color: var(--line); box-shadow: 0 -4px 16px rgba(0, 0, 0, .35); }
+  .bottomnav .nav-btn {
+    flex: 1 1 0; min-width: 0; min-height: 56px; justify-content: center; gap: 4px;
+    padding: 8px 2px 4px; border: 0; border-radius: 14px; background: none; color: var(--muted);
+  }
+  .bottomnav .nav-btn.active { background: none; color: var(--green); }
+  :root[data-theme="dark"] .bottomnav .nav-btn.active { background: none; color: #8fb8ea; }
+  .bottomnav .nav-btn.active::after { display: none; }
+  .bottomnav .nav-btn span.nav-ic {
+    position: relative; display: grid; place-items: center; width: 52px; height: 30px; border-radius: 999px;
+    overflow: visible; max-width: none;
+  }
+  .bottomnav .nav-btn.active .nav-ic { background: var(--green-l); }
+  :root[data-theme="dark"] .bottomnav .nav-btn.active .nav-ic { background: color-mix(in srgb, var(--green) 26%, transparent); }
+  .bottomnav .nav-btn .icon { width: 24px; height: 24px; }
+  .bottomnav .nav-btn.active .icon, .bottomnav .nav-btn.active .nav-avatar { transform: none; }
+  .bottomnav .nav-avatar { width: 26px !important; height: 26px !important; }
+  .bottomnav .nav-btn .nav-label { font-size: .72rem; line-height: 1.25; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The "Super" tag sits on the icon's top corner, inside the bar (never cut at the screen edge). */
+  .bottomnav .nav-tag { top: -7px; inset-inline-end: -4px; inset-inline-start: auto; font-size: .58rem; line-height: 1.55; padding: 0 .4rem; white-space: nowrap; box-shadow: 0 0 0 2px var(--card); }
+  .bottomnav .nav-count { top: -6px; inset-inline-end: 2px; }
+
+  /* Nothing hides behind the bar: every scrolling screen ends above it. */
+  .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .content.view-learn { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+.nav-ic { position: relative; display: inline-grid; place-items: center; }
+.sidenav .nav-btn .nav-ic { overflow: visible; }
+.sidenav .nav-btn .nav-label { white-space: nowrap; }
+.sidenav .nav-tag { position: absolute; top: -8px; inset-inline-end: -14px; margin: 0; font-size: .58rem; padding: 0 .35rem; }
+.sidenav .nav-count { position: absolute; top: -6px; inset-inline-end: -10px; }
+
+/* ---- Top bar ---- */
+.stats.mobile-only { padding-left: 16px; padding-right: 16px; }
+@media (max-width: 360px) { .stats.mobile-only { padding-left: 12px; padding-right: 12px; } }
+
+/* ---- Primary bottom buttons: solid fill, a firm bottom edge instead of a dark outline, a tactile press ---- */
+:root { --cta-edge: #1E40AF; --cta-danger-edge: #B91C1C; }
+:root[data-accent]:not([data-accent="barfi"]) { --cta-edge: var(--green-d); }
+.btn.primary, .btn.danger {
+  border: 0; border-bottom: 3px solid var(--cta-edge); border-radius: 16px;
+  transition: transform .12s cubic-bezier(.3, 1.4, .6, 1);
+}
+.btn.danger { border-bottom-color: var(--cta-danger-edge); }
+/* Pressed: the button moves down onto its edge (transform only; the edge and the layout stay put). */
+.btn.primary:active:not(:disabled), .btn.danger:active:not(:disabled) { transform: translateY(2px) scale(.985); border-bottom-width: 3px; margin-bottom: 0; filter: none; }
+.btn.primary:disabled { border-bottom: 3px solid var(--line-d); }
+:root[data-theme="dark"] .btn.primary:disabled { border-bottom-color: var(--line); }
+.btn.primary:focus-visible, .btn.danger:focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 55%, #fff); outline-offset: 2px; }
+
+/* ---- Profile header: readable on the gradient (WCAG AA, 4.5:1 and up for the small text) ---- */
+.profile-hero { background: linear-gradient(135deg, var(--green-d), var(--gold-d)); }
+.profile-hero .link-btn { color: #fff; font-weight: 800; opacity: 1; background: rgba(0, 0, 0, .2); border-radius: 999px; padding: .15rem .65rem; text-decoration: none; }
+.profile-hero .hero-sub { color: #fff; opacity: 1; font-weight: 700; }
+.profile-hero .profile-info > span { color: #fff; opacity: 1; font-weight: 700; }
+
+/* ---- Home: compact head (greeting + missions pill), the path right below, the next lesson docked above the bar ---- */
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: .1rem 0 .9rem; }
+.greet.compact { margin: 0; align-items: center; min-width: 0; }
+.greet.compact img { width: 44px; }
+.greet.compact .bubble { padding: .4rem .75rem; font-size: .85rem; line-height: 1.7; }
+.greet.compact .bubble strong { display: inline; }
+.mission-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 44px;
+  padding: .3rem .8rem .3rem .45rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card);
+  color: var(--ink); font-weight: 800; font-size: .85rem; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 2px 0 var(--line); transition: transform .12s ease-out;
+}
+.mission-pill:active { transform: translateY(1px); }
+.mission-pill:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 2px; }
+.mp-ring { width: 26px; height: 26px; transform: rotate(-90deg); }
+.mp-track { fill: none; stroke: var(--line); stroke-width: 3.5; }
+.mp-fill { fill: none; stroke: var(--orange); stroke-width: 3.5; stroke-linecap: round; }
+.mission-pill.all-done .mp-fill { stroke: var(--gold); }
+.mp-dot { position: absolute; top: 2px; inset-inline-end: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px var(--card); }
+@media (min-width: 1180px) { .mission-pill.mobile-quests-pill { display: none; } }
+.mission-sheet .ms-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.mission-sheet h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: .4rem; }
+.mission-sheet .ms-all { margin-top: 1rem; }
+.home-streak { margin-top: 1.5rem; }
+
+.next-cta {
+  position: fixed; z-index: 29; inset-inline: 12px; bottom: calc(76px + env(safe-area-inset-bottom));
+  max-width: 576px; margin-inline: auto; display: flex; align-items: center; gap: .75rem;
+  padding: .55rem .6rem .55rem .9rem; border-radius: 20px; background: var(--card); border: 1px solid #E5E7EB;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, .12); animation: nc-in .28s cubic-bezier(.34, 1.4, .64, 1) both;
+}
+:root[data-theme="dark"] .next-cta { border-color: var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
+.next-cta::before { content: ""; width: 6px; align-self: stretch; border-radius: 3px; background: var(--unit, var(--green)); flex: none; }
+.nc-text { flex: 1; min-width: 0; display: grid; }
+.nc-text small { color: var(--muted); font-weight: 700; font-size: .75rem; }
+.nc-text strong { font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.next-cta .nc-btn { min-height: 48px; padding: 0 1.3rem; flex: none; }
+@keyframes nc-in { from { transform: translateY(16px); opacity: 0; } }
+/* Phones: a slimmer section header and unit banner (the banner stays pinned while the path scrolls), so the path starts high. */
+@media (max-width: 560px) {
+  .view-learn .section-head { padding: .55rem .8rem; margin: .25rem 0 .75rem; gap: .6rem; border-bottom-width: 3px; }
+  .view-learn .section-head h2 { font-size: 1rem; margin: 0 0 .2rem; }
+  .view-learn .section-head .section-level { min-width: 46px; height: 44px; font-size: .85rem; }
+  .view-learn .unit-banner { padding-block: .7rem; }
+  .view-learn .unit-banner p { display: none; }
+  .view-learn .unit-banner h2 { font-size: 1.12rem; }
+  .view-learn .unit-banner img { width: 52px; height: 52px; }
+  .view-learn .offline-row { margin-top: .5rem; }
+}
+@media (min-width: 900px) { .next-cta { display: none; } .content.view-learn { padding-bottom: 2rem; } }
+
+/* ---- Community tab: League | Feed switch ---- */
+.seg-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: .25rem 0 1rem; padding: 4px;
+  border-radius: 999px; background: var(--soft); border: 1px solid var(--line);
+}
+.seg-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px;
+  border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 800; font-size: .95rem;
+}
+.seg-btn .icon { width: 1.2rem; height: 1.2rem; }
+.seg-btn.active { background: var(--card); color: var(--green-d); box-shadow: 0 1px 3px rgba(17, 24, 39, .12), 0 0 0 1px var(--line); }
+:root[data-theme="dark"] .seg-btn.active { color: #8fb8ea; }
+.seg-btn:focus-visible { outline: 3px solid var(--blue-d); outline-offset: 1px; }
+.seg-count { min-width: 1.2rem; height: 1.2rem; padding: 0 .3rem; display: grid; place-items: center; border-radius: 999px; background: var(--red); color: #fff; font-style: normal; font-size: .7rem; font-weight: 900; }
+
+/* ---- Code example card ---- */
+.example.code-example { background: none; padding: 0; }
+.example.code-example .label { display: block; margin-bottom: .45rem; }
+.code-card { margin: 0; background: #1E293B; border-radius: 16px; padding: 14px 16px; overflow-x: auto; box-shadow: 0 4px 0 rgba(15, 23, 42, .18); }
+.code-card pre { margin: 0; }
+.code-card code {
+  display: grid; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .95rem; line-height: 1.75; color: #F8FAFC; text-align: left;
+}
+.code-row { display: grid; grid-template-columns: 2ch 1fr; column-gap: 14px; }
+.code-ln { color: #64748B; text-align: right; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+.code-line { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.tk-comment { color: #94A3B8; font-style: italic; }
+.tk-string { color: #86EFAC; }
+.tk-fn { color: #7DD3FC; }
+:root[data-theme="dark"] .code-card { background: #0F172A; box-shadow: 0 0 0 1px var(--line); }
+
+/* ---- Mascot reaction (placeholder: the still picture with a small bounce) ---- */
+.mascot-reaction { display: inline-grid; place-items: center; flex: none; }
+.mascot-reaction img { width: 100%; height: auto; animation: mr-bounce .5s cubic-bezier(.34, 1.56, .64, 1) both; transform-origin: 50% 100%; }
+@keyframes mr-bounce { 0% { transform: translateY(8px) scale(.85); opacity: 0; } 60% { transform: translateY(-4px) scale(1.04); opacity: 1; } 100% { transform: none; } }
+.fb { align-items: center; }
+.fb > div { flex: 1; min-width: 0; }
+.fb-mascot { width: 52px; margin-inline-start: auto; }
+
+/* ---- Inline combo celebration ---- */
+.combo-slot {
+  position: fixed; z-index: 25; top: calc(76px + env(safe-area-inset-top)); left: 50%; translate: -50% 0;
+  display: flex; align-items: center; gap: .6rem; padding: .45rem 1rem .45rem .55rem; border-radius: 999px;
+  background: var(--card); border: 2px solid color-mix(in srgb, var(--gold) 45%, var(--line)); pointer-events: none;
+  box-shadow: 0 10px 28px rgba(17, 24, 39, .16); animation: cs-life 1.5s cubic-bezier(.34, 1.4, .64, 1) both;
+}
+.combo-slot.lvl-2 { border-color: #ffb020; } .combo-slot.lvl-3 { border-color: #b07cff; } .combo-slot.lvl-4 { border-color: #ff6b6b; }
+.cs-mascot { width: 46px; }
+.cs-text { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
+.cs-num { font-size: 1.5rem; font-weight: 900; color: var(--gold-d); line-height: 1; }
+.cs-x { font-size: .9rem; margin-inline-start: 1px; }
+.cs-word { font-size: 1rem; }
+.cs-bonus { color: var(--muted); font-weight: 800; }
+.cs-energy {
+  display: inline-flex; align-items: center; gap: .2rem; padding: .15rem .55rem; border-radius: 999px; background: #fff7e0;
+  color: var(--energy-d, #c98306); font-weight: 900; animation: cs-bolt 1.15s .15s cubic-bezier(.5, 0, .7, .4) both;
+}
+.cs-energy .icon { width: 1.1rem; height: 1.1rem; }
+@keyframes cs-life { 0% { transform: translateY(-14px) scale(.9); opacity: 0; } 14% { transform: none; opacity: 1; } 82% { transform: none; opacity: 1; } 100% { transform: translateY(-8px); opacity: 0; } }
+@keyframes cs-bolt { 0%, 30% { transform: none; opacity: 1; } 100% { transform: translate(var(--tx, 0), var(--ty, 0)) scale(.5); opacity: 0; } }
+
+/* ---- Quiz cards slide in with a light spring; bars fill with a spring ---- */
+.step-in { animation: step-spring .26s cubic-bezier(.34, 1.36, .64, 1) backwards; }
+@keyframes step-spring { from { transform: translateX(-28px); opacity: 0; } }
+[dir="ltr"] .step-in { animation-name: step-spring-ltr; }
+@keyframes step-spring-ltr { from { transform: translateX(28px); opacity: 0; } }
+.progress span { transition: transform .3s cubic-bezier(.34, 1.5, .64, 1); will-change: transform; }
+.abar > span { transition: transform .3s cubic-bezier(.34, 1.3, .64, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .step-in, .next-cta, .combo-slot, .cs-energy, .mascot-reaction img { animation: none !important; }
+  .progress span, .abar > span, .btn.primary, .btn.danger, .mission-pill { transition: none !important; }
+}
+
+/* ---- Keyboard: number hints on answers only once a physical keyboard has been used ---- */
+:root:not([data-kbd]) .choices .choice .key { display: none; }
+
+/* ---- Flashcards follow a sideways swipe (vertical scrolling stays with the page) ---- */
+.flashcard { touch-action: pan-y; }
+.flashcard.swiping { will-change: transform; }
+
+/* ---- Pull to refresh: transform only, no native overscroll glow or reload ---- */
+html.native, html.native body { overscroll-behavior-y: none; }
+.ptr { position: relative; }
+.ptr-ind { position: absolute; z-index: 5; inset: 0 0 auto 0; height: 56px; display: grid; place-items: center; pointer-events: none;
+  transform: translateY(calc(var(--pull, 0px) - 56px)); opacity: var(--pull-o, 0); transition: transform .2s ease, opacity .2s ease; }
+.ptr-ind .ptr-spin { margin: 0; }
+.ptr-body { transform: translateY(var(--pull, 0px)); transition: transform .2s ease; }
+.ptr.pulling:not(.busy) .ptr-ind, .ptr.pulling:not(.busy) .ptr-body { transition: none; }
+.ptr:not(.pulling):not(.busy) .ptr-body { transform: none; }
+@media (prefers-reduced-motion: reduce) { .ptr-ind, .ptr-body { transition: none !important; } }
+.ptr:not(.busy) .ptr-spin { transform: rotate(var(--pull-turn, 0deg)); }

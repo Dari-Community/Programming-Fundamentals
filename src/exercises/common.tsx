@@ -6,6 +6,8 @@ import type { GuideView } from "../guides";
 import type { Lesson, Question, UnitFile } from "../content/schema";
 import type { Phrase } from "../lib/exercises";
 import { noticesBreak } from "../lib/combo";
+import { Bidi } from "../components/Bidi";
+import { MascotReaction } from "../components/MascotReaction";
 
 export type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
@@ -59,11 +61,12 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
       <div className="fb" role="status" aria-live="polite">
         <span className={`fb-ic ${ok ? "pop-in" : "wobble"}`}><Icon name={ok ? "check" : "close"} /></span>
         <div><strong>{ok ? (almost ? t.almostTitle : praise) : t.wrongTitle}</strong>
-          {ok && almost && <p className="almost">{t.almostHint} <b dir="auto">{almost}</b></p>}
-          {ok ? (message ? <p>{message}</p> : null) : <><p className="ans" dir="auto">{message}</p><p>{hint || t.wrongHint}</p></>}
+          {ok && almost && <p className="almost">{t.almostHint} <b><Bidi text={almost} /></b></p>}
+          {ok ? (message ? <p>{typeof message === "string" ? <Bidi text={message} /> : message}</p> : null) : <><p className="ans">{typeof message === "string" ? <Bidi text={message} /> : message}</p><p>{hint ? <Bidi text={hint} /> : t.wrongHint}</p></>}
           {!ok && lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
           {!ok && noticesBreak(broke) && <p className="combo-broke"><Art name="flame-out" className="art-lead" /><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
+        {ok && <MascotReaction kind="correct" className="fb-mascot" />}
       </div>
       <ContinueButton onClick={onNext} danger={!ok} />
     </div>
