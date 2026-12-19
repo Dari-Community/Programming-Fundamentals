@@ -2,7 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { BuddyRow, InvitePopup } from "./StudyBuddies";
+import { BuddyRow, InvitePopup, InviteEntry } from "./StudyBuddies";
+import { useBuddies } from "../lib/buddies";
 import { CohortNote } from "./CohortNote";
 import { useStore } from "../store";
 
@@ -37,6 +38,28 @@ describe("invite popup", () => {
     expect(el.querySelector(".ic-code")!.textContent).toBe("K7M2QX");
     expect(el.textContent).toContain("https://barfiaf.vercel.app/i/K7M2QX");
     expect(el.textContent).toContain("۲۰۰ الماس");
+  });
+});
+
+describe("invite entry on the profile", () => {
+  afterEach(() => useBuddies.setState({ backend: "unknown", code: null }));
+  it("stays hidden until the backend and the code are there", () => {
+    useBuddies.setState({ backend: "missing", code: null });
+    act(() => root.render(<InviteEntry />));
+    expect(el.querySelector(".invite-entry")).toBeNull();
+  });
+  it("opens the invite sheet again, without the level-2 title", () => {
+    useBuddies.setState({ backend: "ready", code: "K7M2QX" });
+    act(() => root.render(<InviteEntry />));
+    const card = el.querySelector<HTMLButtonElement>(".invite-entry")!;
+    expect(card.textContent).toContain("دوستانت را دعوت کن");
+    expect(card.textContent).toContain("۲۰۰ الماس");
+    act(() => card.click());
+    expect(el.querySelector("#invite-popup-title")!.textContent).toBe("دوستت را به برفی دعوت کن");
+    expect(el.querySelector(".ic-code")!.textContent).toBe("K7M2QX");
+    act(() => el.querySelector<HTMLButtonElement>(".invite-popup .cs-close")!.click());
+    expect(el.querySelector(".invite-popup")).toBeNull();
+    expect(el.querySelector(".invite-entry")).not.toBeNull();
   });
 });
 

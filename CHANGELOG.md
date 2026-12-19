@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Invite friends on the profile.** A card under the follow counts opens the invite sheet (code, link, share and the
+  200-gem prize) at any time, so the invite can be found again after the level-2 popup is closed.
 - **Live Barfi and friends.** Barfi and the unit guides (Ali, Gulnaz, Aryan, Aida) are now rigged, animated SVG
   characters (`src/mascot`) that share one small engine: idle breathing and blinks, plus
   reaction states (correct, wrong, combo, streak, complete, wave, think, talk and more). They replace the still

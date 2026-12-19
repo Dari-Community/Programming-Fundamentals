@@ -189,19 +189,42 @@ export function BuddyLayer() {
   return null;
 }
 
-export function InvitePopup({ code, onClose }: { code: string; onClose(): void }) {
+/** The invite sheet: once at level 2 (`again` unset), and any time from the profile's Invite friends card (`again`). */
+export function InvitePopup({ code, onClose, again = false }: { code: string; onClose(): void; again?: boolean }) {
   const b = useBT();
   return (
     <div className="modal sheet-modal" onClick={onClose}>
       <section className="modal-card buddy-sheet invite-popup" role="dialog" aria-modal="true" aria-labelledby="invite-popup-title" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="cs-close" onClick={onClose} aria-label={b.popupClose}>×</button>
         <span className="ip-art" aria-hidden="true"><Art name="gem" /></span>
-        <h3 id="invite-popup-title">{b.popupTitle}</h3>
-        <p>{b.popupBody}</p>
+        <h3 id="invite-popup-title">{again ? b.inviteTitle : b.popupTitle}</h3>
+        <p>{again ? b.inviteBody : b.popupBody}</p>
         <InviteCard code={code} />
         <button type="button" className="btn ghost" onClick={onClose}>{b.popupClose}</button>
       </section>
     </div>
+  );
+}
+
+/**
+ * The Invite friends card on the profile: always there once the backend is ready, so the invite link can be found again
+ * after the level-2 popup was closed. Opens the same invite sheet.
+ */
+export function InviteEntry() {
+  const b = useBT();
+  const { backend, code } = useBuddies();
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!code) void loadMyCode(); }, [code]);
+  if (backend !== "ready" || !code) return null;
+  return (
+    <>
+      <button type="button" className="card invite-entry" onClick={() => { haptic.tap(); setOpen(true); }}>
+        <span className="ie-art" aria-hidden="true"><Art name="gem" /></span>
+        <span className="ie-text"><strong>{b.inviteCta}</strong><small>{b.prize}</small></span>
+        <span className="ie-go" aria-hidden="true">‹</span>
+      </button>
+      {open && <InvitePopup code={code} again onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
