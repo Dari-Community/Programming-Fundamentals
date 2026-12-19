@@ -39,7 +39,6 @@
 
   /* Nothing hides behind the bar: every scrolling screen ends above it. */
   .main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-  .content.view-learn { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
 .nav-ic { position: relative; display: inline-grid; place-items: center; }
 .sidenav .nav-btn .nav-ic { overflow: visible; }
@@ -96,19 +95,6 @@
 .mission-sheet .ms-all { margin-top: 1rem; }
 .home-streak { margin-top: 1.5rem; }
 
-.next-cta {
-  position: fixed; z-index: 29; inset-inline: 12px; bottom: calc(76px + env(safe-area-inset-bottom));
-  max-width: 576px; margin-inline: auto; display: flex; align-items: center; gap: .75rem;
-  padding: .55rem .6rem .55rem .9rem; border-radius: 20px; background: var(--card); border: 1px solid #E5E7EB;
-  box-shadow: 0 8px 24px rgba(17, 24, 39, .12); animation: nc-in .28s cubic-bezier(.34, 1.4, .64, 1) both;
-}
-:root[data-theme="dark"] .next-cta { border-color: var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, .45); }
-.next-cta::before { content: ""; width: 6px; align-self: stretch; border-radius: 3px; background: var(--unit, var(--green)); flex: none; }
-.nc-text { flex: 1; min-width: 0; display: grid; }
-.nc-text small { color: var(--muted); font-weight: 700; font-size: .75rem; }
-.nc-text strong { font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.next-cta .nc-btn { min-height: 48px; padding: 0 1.3rem; flex: none; }
-@keyframes nc-in { from { transform: translateY(16px); opacity: 0; } }
 /* Phones: a slimmer section header and unit banner (the banner stays pinned while the path scrolls), so the path starts high. */
 @media (max-width: 560px) {
   .view-learn .section-head { padding: .55rem .8rem; margin: .25rem 0 .75rem; gap: .6rem; border-bottom-width: 3px; }
@@ -120,7 +106,7 @@
   .view-learn .unit-banner img { width: 52px; height: 52px; }
   .view-learn .offline-row { margin-top: .5rem; }
 }
-@media (min-width: 900px) { .next-cta { display: none; } .content.view-learn { padding-bottom: 2rem; } }
+@media (min-width: 900px) { .content.view-learn { padding-bottom: 2rem; } }
 
 /* ---- Community tab: League | Feed switch ---- */
 .seg-switch {
@@ -193,7 +179,7 @@
 .abar > span { transition: transform .3s cubic-bezier(.34, 1.3, .64, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .step-in, .next-cta, .combo-slot, .cs-energy, .mascot-reaction img { animation: none !important; }
+  .step-in, .combo-slot, .cs-energy, .mascot-reaction img { animation: none !important; }
   .progress span, .abar > span, .btn.primary, .btn.danger, .mission-pill { transition: none !important; }
 }
 

@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [0.15.2] - 2026-12-19
 
 ### Changed
+- The "next lesson" bar docked at the bottom of the home screen is gone; the path's own Start button opens the next lesson.
 - **Share cards advertise the app.** The bottom of every share card is now an app ad: the Barfi app icon, "Get the Barfi
   app", the tagline and a green free-download Android button, instead of the website address. The certificate names the
   app under its ID instead of the website.

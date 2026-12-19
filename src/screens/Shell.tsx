@@ -27,7 +27,6 @@ import { closeOnScroll } from "../lib/dismiss";
 import { tier } from "../lib/haptics";
 import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
-import { Bidi } from "../components/Bidi";
 import { PullToRefresh } from "../components/PullToRefresh";
 import { useWinter } from "../celebrate/season";
 import { Snow } from "../celebrate/Snow";
@@ -397,25 +396,9 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
       {!current && <div className="course-done"><img src={mascotImg("celebrate")} alt="" /><p>{t.courseDone}</p></div>}
       {offlineReady > 0 && <div className="offline-row"><span className="offline-chip" role="status"><Art name="wifi" className="art-lead" />{t.offlineLessons(fd(offlineReady))}</span></div>}
       <div className="mobile-widget home-streak"><StreakWidget onOpen={onStreak} /></div>
-      {current && !pop && <NextLessonBar course={course} items={items} current={current} started={items.some((it) => done(it.id))} onStart={onStart} />}
       {pop && <Popover {...pop} title={title(pop.it)} locked={!isUnlocked(items, pop.it.id, done)} isDone={done(pop.it.id)} replayPaid={dailyOf(s).replays.includes(pop.it.id)} color={UNIT_COLORS[groupOf(course, pop.it.unit) % 8]}
         sub={pop.it.kind === "lesson" ? t.lessonOf(fd(pop.it.index + 1), fd(pop.it.count)) : `${pop.it.kind === "review" ? t.special : t.legendary} · ${pop.it.kind === "exam" && pop.it.scope === "final" ? course.sections[pop.it.section].title : course.units[pop.it.unit].title}`} onStart={() => onStart(pop.it.id)} />}
     </>
-  );
-}
-
-/** The next lesson, one tap away: docked above the bottom bar on phones, so it is on screen wherever the path is scrolled. */
-function NextLessonBar({ course, items, current, started, onStart }: { course: Course; items: PathItem[]; current: string; started: boolean; onStart(id: string): void }) {
-  const t = useT(), p = useP();
-  const it = items.find((x) => x.id === current);
-  if (!it) return null;
-  const name = it.kind === "lesson" ? course.lessons[it.id]?.title : it.kind === "review" ? t.review : it.scope === "final" ? t.finalExam : t.exam;
-  const sub = it.kind === "lesson" ? `${p.nextLesson} · ${t.lessonOf(fd(it.index + 1), fd(it.count))}` : `${p.nextLesson} · ${course.units[it.unit].title}`;
-  return (
-    <div className="next-cta" style={{ "--unit": UNIT_COLORS[groupOf(course, it.unit) % 8] } as React.CSSProperties}>
-      <div className="nc-text"><small>{sub}</small><strong><Bidi text={name} /></strong></div>
-      <button type="button" className="btn primary nc-btn" onClick={() => onStart(it.id)}>{started ? t.continue : t.start}</button>
-    </div>
   );
 }
 
