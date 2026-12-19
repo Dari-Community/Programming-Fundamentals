@@ -27,7 +27,7 @@
             <!-- Google sign-in comes back here as a verified App Link: Supabase sends the browser tab to
                  https://barfiaf.vercel.app/auth/app/?code=…, and Android opens the app instead of the page once
                  https://barfiaf.vercel.app/.well-known/assetlinks.json vouches for this app's signing key (see docs/ANDROID.md).
-                 Only the bridge page: every other link of the website stays in the browser. -->
+                 Only the bridge page here (and invite links /i/…, below): every other link of the website stays in the browser. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -36,6 +36,18 @@
                 <data android:host="barfiaf.vercel.app" />
                 <data android:path="/auth/app" />
                 <data android:path="/auth/app/" />
+            </intent-filter>
+
+            <!-- Study buddy invite links (https://barfiaf.vercel.app/i/CODE) open the app when it is installed; the
+                 same assetlinks.json vouches for the host. Without the app the link opens the website, which keeps
+                 the invite through sign-in. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="barfiaf.vercel.app" />
+                <data android:pathPrefix="/i/" />
             </intent-filter>
 
             <!-- Where the App Link is not verified (or the browser ignores it), the bridge page opens

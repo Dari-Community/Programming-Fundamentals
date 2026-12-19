@@ -5,7 +5,7 @@ import { StatusBar, Style } from "@capacitor/status-bar";
 import { Network } from "@capacitor/network";
 import { handleBack } from "./back";
 import { useNet } from "./net";
-import { isAuthReturnUrl } from "./platform";
+import { isAuthReturnUrl, PUBLIC_SITE } from "./platform";
 
 /** What the app screen does on a back press with no layer open: go back a screen (true) or nothing to go back to (false). */
 let navigateBack: () => boolean = () => false;
@@ -21,6 +21,10 @@ export async function themeStatusBar(dark: boolean) {
 
 /** A sign-in link came back into the app (Google), by its scheme or the verified https App Link: finish signing in. */
 async function openUrl(url: string) {
+  // A study buddy invite link (https://barfiaf.vercel.app/i/CODE) opened the app: offer the invite.
+  const invite = await import("./invite");
+  const code = (() => { try { const u = new URL(url); return u.host === new URL(PUBLIC_SITE).host ? invite.inviteCodeFromLocation(u.pathname, u.search) : null; } catch { return null; } })();
+  if (code) { invite.savePendingInvite(code); window.dispatchEvent(new Event("barfi:invite")); return; }
   if (!isAuthReturnUrl(url)) return;
   const { finishNativeSignIn } = await import("./sync");
   await finishNativeSignIn(url);

@@ -7,6 +7,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Study buddies.** Invite friends with a link (`https://barfiaf.vercel.app/i/CODE`, which opens the Android app
+  through its App Link when installed) or a 6-character code typed in the app. The invited learner sees who invited
+  them and accepts; both then follow each other and appear in a new Study buddies list on the friends screen.
+- **Nudges (تشویق).** One tap cheers on a buddy who has not practiced today; at most one per buddy per day (enforced
+  on the server). Nudges received are shown in the app on its next open. A push function for Firebase Cloud
+  Messaging is included for later (`supabase/functions/nudge-push`).
+- **League cohorts.** Each week learners of a league compete in a small group of 10-15 with a similar level; the top 3
+  move up. Groups are made on the server (pg_cron), and the league table shows the learner's group.
+- **Invite prize.** When an invited friend signs up and finishes a first lesson, both get 200 gems, granted only by
+  the server, once per invitee, with self-invites and reused devices blocked. At level 2 a one-time popup shows the
+  learner's invite link, a share button and the prize.
+- **Invite page on the web.** Opening an invite link without the app shows a small page (`public/i/index.html`) with the
+  code, "Open in the Barfi app" (Android), "Get the Android app" and "Continue on the website", which keeps the invite
+  through sign-in. Vercel rewrites `/i/CODE` to it and the website's service worker leaves it to the network.
+- All new texts in Dari, Pashto and English. Without the new backend the features stay hidden.
+- Migrations `0008_study_buddies.sql`, `0009_league_cohorts.sql`, `0010_push_tokens.sql`, and
+  `supabase/rollback/0008-0010_rollback.sql`.
 - **Gem shop: more to spend gems on.** Prices are set against what learners earn now (about 15–25 gems a day from
   daily quests, about 60 a week from the two weekly challenges, plus badges and streak milestones):
   - Streak shields: one for 50 gems, or three together for 120 (20% off). A learner can now hold up to 5 shields.

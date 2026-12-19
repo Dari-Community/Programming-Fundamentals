@@ -63,10 +63,13 @@ export async function startCheckout(product: PayProduct): Promise<CheckoutProble
 export async function refreshEntitlements(): Promise<void> {
   const sb = await getSupabase(), user = useCloud.getState().user;
   if (!sb || !user) { useStore.getState().setPaid(noPaid()); return; }
-  const { data, error } = await sb.from("entitlements").select("paid_gems, plus_until").eq("user_id", user.id).maybeSingle();
+  // bonus_gems (prizes such as the invite prize, 0008_study_buddies.sql) is read when the column exists.
+  let res = await sb.from("entitlements").select("paid_gems, plus_until, bonus_gems").eq("user_id", user.id).maybeSingle();
+  if (res.error && /bonus_gems/.test(res.error.message ?? "")) res = await sb.from("entitlements").select("paid_gems, plus_until").eq("user_id", user.id).maybeSingle();
+  const { data, error } = res as { data: { paid_gems?: number; plus_until?: string | null; bonus_gems?: number } | null; error: unknown };
   if (error) return; // table not created yet or offline: keep what we had
   useStore.getState().setPaid({
-    userId: user.id, gems: Math.max(0, Number(data?.paid_gems) || 0),
+    userId: user.id, gems: Math.max(0, Number(data?.paid_gems) || 0) + Math.max(0, Number(data?.bonus_gems) || 0),
     plusUntil: data?.plus_until ? Date.parse(data.plus_until) || 0 : 0, checkedAt: Date.now(),
   });
 }

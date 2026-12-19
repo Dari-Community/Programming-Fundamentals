@@ -17,12 +17,14 @@ import { ReminderAsk } from "./components/ReminderAsk";
 import { InstallPrompt } from "./components/InstallPrompt";
 import { detectKeyboard } from "./lib/keys";
 import { StreakSheets } from "./components/StreakSheets";
+import { inviteCodeFromLocation, savePendingInvite } from "./lib/invite";
 
 // Screens that are not the home screen load on demand, keeping the first download small.
 const Session = lazy(() => import("./screens/Session").then((m) => ({ default: m.Session })));
 import { ResetUndoBar } from "./components/ResetUndo";
 import { sharedProfileId } from "./lib/profileLink";
 import { useStudyClock } from "./lib/studyTracker";
+const BuddyLayer = lazy(() => import("./components/StudyBuddies").then((m) => ({ default: m.BuddyLayer })));
 const Onboarding = lazy(() => import("./screens/Onboarding").then((m) => ({ default: m.Onboarding })));
 
 /** Light or dark (from the setting or the device) and the accent theme bought in the shop. */
@@ -66,6 +68,13 @@ export default function App() {
   const hasProfile = useStore((s) => !!s.profile);
   const signedIn = useCloud((c) => !!c.user);
   const authChecked = useCloud((c) => c.checked);
+  // A study buddy invite link (/i/CODE or ?invite=CODE): kept through sign-in, then offered by BuddyLayer.
+  useState(() => {
+    const code = inviteCodeFromLocation(location.pathname, location.search, import.meta.env.BASE_URL);
+    if (!code) return;
+    savePendingInvite(code);
+    const url = new URL(location.href); url.pathname = import.meta.env.BASE_URL; url.searchParams.delete("invite"); history.replaceState(history.state, "", url);
+  });
   // A home-screen shortcut opens the app on a tab (?view=profile).
   const [view, setView] = useState<View>(() => {
     // A shared profile link (?u=<id>) opens that learner's profile.
@@ -125,5 +134,5 @@ export default function App() {
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;
   return <><ResetUndoBar /><Shell view={view} setView={go} onStart={(id) => setActive({ type: "path", itemId: id })} onPractice={(mode) => setActive({ type: "practice", mode })}
-    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<PasswordRecovery /></>;
+    teacherDraft={teacherDraft} clearDraft={() => setTeacherDraft("")} /><StreakSheets onShop={() => go("shop")} /><ReminderAsk />{!isNative() && <InstallPrompt />}<Suspense fallback={null}><BuddyLayer /></Suspense><PasswordRecovery /></>;
 }
