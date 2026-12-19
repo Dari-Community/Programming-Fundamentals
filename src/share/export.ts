@@ -57,9 +57,9 @@ export const renderCard = (d: CardData) => renderShareCard(d.kind, d as Template
 /** Scale 3 ≈ 290 dpi on A4: sharp in print, about 3369×2382 pixels. */
 export async function renderCertificate(d: CertData, scale = 3): Promise<HTMLCanvasElement> {
   await fontsReady();
-  const logo = await loadImg("barfi-logo.webp");
+  const [logo, laal, icon] = await Promise.all([loadImg("barfi-logo.webp"), loadImg("laal-logo.webp"), loadImg("barfi-icon.png")]);
   const { c, ctx } = canvas(Math.round(CERT_W * scale), Math.round(CERT_H * scale));
-  drawCertificate(ctx, d, { logo }, scale);
+  drawCertificate(ctx, d, { logo, laal, icon }, scale);
   return c;
 }
 

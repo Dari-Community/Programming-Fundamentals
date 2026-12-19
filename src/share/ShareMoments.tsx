@@ -158,7 +158,7 @@ export function ShareGallery() {
   const stored = readShare().certs;
   return (
     <>
-      <h2 className="section-title" id="certificates">{t.certsTitle}</h2>
+      <h2 className="section-title certs-title" id="certificates">{t.certsTitle}</h2>
       {certs.length ? (
         <div className="ms-gallery">
           {certs.map((c) => {
