@@ -18,6 +18,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Invite prize.** When an invited friend signs up and finishes a first lesson, both get 200 gems, granted only by
   the server, once per invitee, with self-invites and reused devices blocked. At level 2 a one-time popup shows the
   learner's invite link, a share button and the prize.
+- **Invite page on the web.** Opening an invite link without the app shows a small page (`public/i/index.html`) with the
+  code, "Open in the Barfi app" (Android), "Get the Android app" and "Continue on the website", which keeps the invite
+  through sign-in. Vercel rewrites `/i/CODE` to it and the website's service worker leaves it to the network.
 - All new texts in Dari, Pashto and English. Without the new backend the features stay hidden.
 - Migrations `0008_study_buddies.sql`, `0009_league_cohorts.sql`, `0010_push_tokens.sql`, and
   `supabase/rollback/0008-0010_rollback.sql`.

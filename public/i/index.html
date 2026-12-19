@@ -64,16 +64,16 @@
 <body>
   <main>
     <img src="/img/barfi-wave.webp" alt="" width="128" height="128">
-    <h1 id="title">دعوت به هم‌درسی · د لوست ملګرتیا ته بلنه</h1>
+    <h1 id="title">دعوت به هم‌درسی</h1>
     <p id="fa">دوستت تو را به برفی دعوت کرده تا با هم برنامه‌نویسی و انگلیسی یاد بگیرید و همدیگر را تشویق کنید.</p>
     <p id="ps" lang="ps">ستا ملګري برفي ته بلنه درکړې چې یوځای پروګرام‌جوړونه او انګلیسي زده کړئ.</p>
     <p id="en" dir="ltr" lang="en">A friend invited you to Barfi to learn coding and English together.</p>
 
     <div class="code-box" id="codeBox">
-      <span><small>کد دعوت · د بلنې کوډ · Invite code</small><span class="code" id="code" dir="ltr">------</span></span>
+      <span><small><bdi>کد دعوت</bdi> · <bdi>د بلنې کوډ</bdi> · <bdi>Invite code</bdi></small><span class="code" id="code" dir="ltr">------</span></span>
       <button type="button" class="copy" id="copy">کپی · Copy</button>
     </div>
-    <p class="prize" id="prize">هر دوی شما ۲۰۰ الماس می‌گیرید! · <span lang="en" dir="ltr">You each get 200 gems!</span></p>
+    <p class="prize" id="prize">هر دوی شما ۲۰۰ الماس می‌گیرید! 💎<br><span lang="ps">هر یو ۲۰۰ الماس اخلئ!</span><br><span lang="en" dir="ltr">You each get 200 gems!</span></p>
 
     <a class="btn" id="open" href="#" hidden>باز کردن در اپ برفی · په برفي اپ کې پرانیزه<small dir="ltr" lang="en">Open in the Barfi app</small></a>
     <a class="btn green" id="get" href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk" hidden>دریافت اپ اندروید · د اندروید اپ ترلاسه کړه<small dir="ltr" lang="en">Get the Android app</small></a>
@@ -103,7 +103,7 @@
       var android = /Android/i.test(navigator.userAgent);
 
       if (!code) {
-        $("title").textContent = "این لینک دعوت درست نیست · دا د بلنې لینک سم نه دی";
+        $("title").textContent = "این لینک دعوت درست نیست";
         $("title").className = "err";
         $("fa").textContent = "لینک کامل نیست. از دوستت بخواه دوباره بفرستد، یا کد ۶ حرفی را در بخش «هم‌درس‌ها» بنویس.";
         $("ps").textContent = "لینک بشپړ نه دی. له ملګري وغواړه بیا یې ولېږي، یا ۶ توري کوډ د «د لوست ملګري» برخه کې ولیکه.";
