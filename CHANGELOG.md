@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.1] - 2026-12-19
+
+### Fixed
+- **Barfi and the guides look like themselves again.** 0.15.0 replaced the 3D artwork with flat drawn characters on
+  most screens. Every screen now shows the original 3D Barfi, Ali, Gulnaz, Aryan and Aida again, alive with CSS:
+  breathing, real blinks, a happy jump on a right answer, a droop on a wrong one, a dance at the end of a lesson,
+  talking while the voice reads, and a hop when tapped. The drawn characters stay in the code (`SvgBarfi`, `SvgKid`)
+  but are not shown.
+- **Certificates are easy to find.** A Certificates card on the profile opens the badges page at the certificates and
+  share cards (before, they were only under Badges).
+- The shop's outfit preview shows the chosen items as chips again.
+
+[0.15.1]: https://github.com/Laal-Community/barfi/compare/v0.15.0...v0.15.1
+
+
 ## [0.15.0] - 2026-12-19
 
 ### Added

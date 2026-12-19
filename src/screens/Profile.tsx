@@ -14,6 +14,7 @@ import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
+import { CARD_TEXT } from "../share/text";
 import { ResetConfirm } from "../components/ResetUndo";
 import { useBack } from "../lib/back";
 import { listVoices, say, canSpeak, type Voice } from "../lib/speech";
@@ -218,6 +219,11 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       <button className="card link-card badges-link" onClick={() => go("badges")}>
         <span className="bl-icons" aria-hidden="true">{[...earned, ...ACHIEVEMENTS.filter((x) => !unlocked.has(x.id))].slice(0, 4).map((a) => <span key={a.id} className={unlocked.has(a.id) ? "on" : ""}><Art name={a.icon} /></span>)}</span>
         <span className="lc-main"><strong>{t.achievements}</strong><small>{fd(unlocked.size)}/{fd(ACHIEVEMENTS.length)}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+      </button>
+
+      <button className="card link-card certs-link" onClick={() => { go("badges"); setTimeout(() => document.getElementById("certificates")?.scrollIntoView({ behavior: "smooth", block: "start" }), 450); }}>
+        <span className="bl-icons" aria-hidden="true"><span className="on"><Art name="trophy" /></span></span>
+        <span className="lc-main"><strong>{CARD_TEXT[lang].certsTitle}</strong><small>{CARD_TEXT[lang].cardsTitle}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
       </button>
 
       <button className="card friends-link" onClick={() => go("friends")}>
