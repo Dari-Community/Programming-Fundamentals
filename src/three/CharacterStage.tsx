@@ -61,9 +61,13 @@ export interface CharacterStageProps {
   className?: string;
   /** Called when the 3D model cannot be drawn after all (no WebGL, no GLB, or loading failed). */
   onFail?: () => void;
+  /** "body" (default): the whole character standing; "bust": head and shoulders. */
+  frame?: "body" | "bust";
+  /** Confetti on the clip's celebration beats (default true; never with reduced motion). */
+  confetti?: boolean;
 }
 
-export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail }: CharacterStageProps) {
+export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, className = "", onFail, frame = "body", confetti = true }: CharacterStageProps) {
   const want = mood ?? clip ?? "idle";
   const host = useRef<HTMLSpanElement>(null);
   const handle = useRef<CharacterHandle | null>(null);
@@ -84,7 +88,7 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
       if (!glb) { failRef.current?.(); return; }
       const { createCharacter } = await import("./characterScene");
       if (gone) return;
-      const h = await createCharacter(el, who, glb, { dpr: capDpr(window.devicePixelRatio, isLowEnd()), calm: reducedMotion() });
+      const h = await createCharacter(el, who, glb, { dpr: capDpr(window.devicePixelRatio, isLowEnd()), calm: reducedMotion(), lowEnd: isLowEnd(), frame, confetti });
       if (gone) { h.dispose(); return; }
       handle.current = h;
       const w = wantRef.current;

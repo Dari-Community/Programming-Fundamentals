@@ -25,8 +25,18 @@ export function isLowEnd(): boolean {
   return (n.hardwareConcurrency ?? 8) <= 4 || (n.deviceMemory ?? 8) <= 3;
 }
 
-/** Where a character's rigged model lives: public/3d/<who>.glb. */
-export const glbUrl = (who: string) => `${import.meta.env.BASE_URL ?? "/"}3d/${who}.glb`;
+/**
+ * The model file for a character id. The app's guide ids stay as they were (saved progress and content use them);
+ * two guides were renamed by the owner, so their 3D models carry the new names: ali -> Saad, aryan -> Zaid.
+ */
+export const MODEL_FILE: Readonly<Record<string, string>> = { barfi: "barfi", ali: "saad", aryan: "zaid", gulnaz: "gulnaz", aida: "aida", saad: "saad", zaid: "zaid" };
+export const modelName = (who: string) => MODEL_FILE[who] ?? who;
+
+const base3d = () => `${import.meta.env.BASE_URL ?? "/"}3d/`;
+/** Where a character's rigged model lives: public/3d/<model>.glb (see MODEL_FILE). */
+export const glbUrl = (who: string) => `${base3d()}${modelName(who)}.glb`;
+/** Where a character's face textures live: public/3d/faces/<model>-face-<face>.jpg. */
+export const faceUrl = (who: string, face: string) => `${base3d()}faces/${modelName(who)}-face-${face}.jpg`;
 
 /** A GLB file starts with the bytes "glTF" (a missing file comes back as the app's index.html with a 200). */
 export const isGlb = (bytes: ArrayBuffer | Uint8Array) => {

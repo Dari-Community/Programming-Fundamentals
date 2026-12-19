@@ -5,11 +5,12 @@
 //                count rolls up, today is stamped.
 // What shows when lives in sequence.ts (pure and tested); this file only draws the current beat and plays its sound,
 // haptics and particles. Every move is transform or opacity; with reduced motion each step opens on its last beat.
+import { Live3D, StillArt } from "../three/Live3D";
 import { useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./celebrate.css";
 import { Barfi } from "../mascot";
 import type { LiveState } from "../mascot";
-import { Art } from "../components/ui";
+import { Art, mascotImg } from "../components/ui";
 import { useToasts } from "../components/Celebrate";
 import { useBack } from "../lib/back";
 import { useEnter } from "../exercises/common";
@@ -129,7 +130,7 @@ function Results({ state, title, big, xp, accuracy, secs, extras }: StepProps) {
   ];
   return (
     <>
-      <div className="cs-hero" ref={hero}><Barfi className="cs-barfi" state={big ? "complete" : "correct"} /></div>
+      <div className="cs-hero" ref={hero}><Live3D who="barfi" moment="lessonComplete" className="cs-barfi" still={<StillArt src={mascotImg("celebrate")} />} /></div>
       <h1 className="cs-title">{title}</h1>
       <p className="cs-sub">{xp > 0 ? c.earned(fd(xp)) : c.noXp}</p>
       <div className="cs-tiles">

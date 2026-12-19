@@ -8,6 +8,7 @@ import type { Phrase } from "../lib/exercises";
 import { noticesBreak } from "../lib/combo";
 import { Bidi } from "../components/Bidi";
 import { MascotReaction } from "../components/MascotReaction";
+import { Live3D } from "../three/Live3D";
 import type { CodeEx } from "../lib/codeExercises";
 import { tier } from "../lib/haptics";
 
@@ -69,7 +70,7 @@ export function Feedback({ ok, message, hint, almost, broke = 0, onNext }: { ok:
           {!ok && lost > 0 && <p className="energy-lost"><span className="energy-lost-ic"><Icon name="bolt" /></span><span aria-hidden="true">−{fd(lost)} </span>{t.energyLost(fd(lost))} {t.energyHint}</p>}
           {!ok && noticesBreak(broke) && <p className="combo-broke"><Art name="flame-out" className="art-lead" /><b>{t.comboBroken(fd(broke))}</b> · {t.comboBrokenHint}</p>}
         </div>
-        {ok && <MascotReaction kind="correct" className="fb-mascot" />}
+        {ok ? <MascotReaction kind="correct" className="fb-mascot" /> : <Live3D who="barfi" moment="wrong" confetti={false} className="fb-mascot" />}
       </div>
       <ContinueButton onClick={onNext} danger={!ok} />
     </div>

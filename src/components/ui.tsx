@@ -4,7 +4,8 @@ import { UI } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
 import { Character } from "./Character";
-import { Mascot } from "../mascot";
+import { Mascot, kidForImage } from "../mascot";
+import { Live3D, StillArt } from "../three/Live3D";
 import { artUrl, isArt } from "./art";
 export type { ArtName } from "./art";
 
@@ -124,9 +125,11 @@ export function sayCard(text: string, label: string) {
 }
 
 /** The guide and a speech bubble. With `say`, the whole bubble is a card that plays that English text when tapped. */
-export function Speech({ image, children, className = "", say: text }: { image: string; children: ReactNode; className?: string; say?: string }) {
+export function Speech({ image, children, className = "", say: text, moment }: { image: string; children: ReactNode; className?: string; say?: string; moment?: "lessonStart" | "hint" }) {
   const t = useT();
-  return <div className={`speech ${className}`}><Character src={image} />
+  // A lesson start (wave) or a hint (think) shows the guide in real 3D (head and shoulders) when 3D can run.
+  const who = kidForImage(image) ?? "barfi";
+  return <div className={`speech ${className}`}>{moment ? <Live3D who={who} moment={moment} frame="bust" confetti={false} still={<StillArt src={image} />} /> : <Character src={image} />}
     {text ? <div className="bubble say-card" {...sayCard(text, t.tapToListen)}>{children}</div> : <div className="bubble">{children}</div>}</div>;
 }
 

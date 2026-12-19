@@ -38,7 +38,7 @@ export function ArrangeStep(p: Props) {
   const next = ok || !p.retryUntilRight ? p.onNext : retry;
   return p.frame(
     <><p className="kicker">{p.kicker}</p>{p.title && <h1 className="step-title" dir="auto">{p.title}</h1>}
-      <Speech image={p.guide.image} say={p.say && ok !== null ? p.say : undefined}>{p.hint}</Speech>
+      <Speech image={p.guide.image} moment={ok === null ? "hint" : undefined} say={p.say && ok !== null ? p.say : undefined}>{p.hint}</Speech>
       {p.source && <p className="arrange-source" dir="auto" data-testid="arrange-source">{p.source}</p>}
       <div className={`answer-line ${p.numbered ? "column" : "row"} ${ok === true ? "solved" : ok === false ? "failed" : ""}`} dir={dir}>
         {chosen.map((i, k) => <button key={`${i}:${p.tiles[i]}`} className="chip pop-in" disabled={ok !== null} onClick={() => setChosen(chosen.filter((x) => x !== i))}>{p.numbered && <b>{fd(k + 1)}</b>}{p.tiles[i]}</button>)}

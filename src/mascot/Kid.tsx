@@ -149,6 +149,7 @@ export function Kid({ who, ...rest }: LiveProps & { who: KidId }) {
 
 /** The guide drawn for an image file from content/characters.json (char-ali.webp -> Ali), or null when unknown. */
 export const kidForImage = (src: string): KidId | null => {
-  const m = /char-(ali|gulnaz|aryan|aida)\b/.exec(src);
-  return m ? (m[1] as KidId) : null;
+  // Ali and Aryan were renamed Saad and Zaid (their pictures are char-saad / char-zaid); the ids stay ali / aryan.
+  const m = /char-(ali|gulnaz|aryan|aida|saad|zaid)\b/.exec(src);
+  return m ? (({ saad: "ali", zaid: "aryan" } as Record<string, KidId>)[m[1]] ?? (m[1] as KidId)) : null;
 };
