@@ -1,0 +1,320 @@
+{
+ "model": "barfi-m2m.glb",
+ "rig": "Mesh2Motion human (66 joints) + 5 tail joints (tail_0..tail_4, parented to pelvis)",
+ "fps_note": "clips are keyframed; play with THREE.AnimationMixer",
+ "moods": {
+  "idle": [
+   {
+    "name": "idle_1",
+    "duration_s": 2.583,
+    "source_clip": "Idle_Subtle"
+   },
+   {
+    "name": "idle_2",
+    "duration_s": 3.125,
+    "source_clip": "Idle_A"
+   },
+   {
+    "name": "idle_3",
+    "duration_s": 1.708,
+    "source_clip": "Idle_Listening"
+   },
+   {
+    "name": "idle_4",
+    "duration_s": 2.5,
+    "source_clip": "Idle_FoldArms"
+   }
+  ],
+  "cheer": [
+   {
+    "name": "cheer_1",
+    "duration_s": 1.667,
+    "source_clip": "Victory"
+   },
+   {
+    "name": "cheer_2",
+    "duration_s": 2.25,
+    "source_clip": "Victory_Fist_Pump"
+   },
+   {
+    "name": "cheer_3",
+    "duration_s": 1.583,
+    "source_clip": "Cheering_Two_Hands"
+   },
+   {
+    "name": "cheer_4",
+    "duration_s": 2.167,
+    "source_clip": "Cheer_One_arm"
+   },
+   {
+    "name": "cheer_5",
+    "duration_s": 1.25,
+    "source_clip": "Jumping_Jacks"
+   }
+  ],
+  "wave": [
+   {
+    "name": "wave_1",
+    "duration_s": 4.833,
+    "source_clip": "Greeting"
+   },
+   {
+    "name": "wave_2",
+    "duration_s": 2.667,
+    "source_clip": "Help_One_Arm"
+   },
+   {
+    "name": "wave_3",
+    "duration_s": 1.583,
+    "source_clip": "Help_Two_Arms"
+   }
+  ],
+  "dance": [
+   {
+    "name": "dance_1",
+    "duration_s": 1.25,
+    "source_clip": "Dance_Simple"
+   },
+   {
+    "name": "dance_2",
+    "duration_s": 2.333,
+    "source_clip": "Dance_Charleston"
+   },
+   {
+    "name": "dance_3",
+    "duration_s": 2.542,
+    "source_clip": "Dance_Reach_Hip"
+   },
+   {
+    "name": "dance_4",
+    "duration_s": 6.5,
+    "source_clip": "Dance_Body_Roll"
+   }
+  ],
+  "sad": [
+   {
+    "name": "sad_1",
+    "duration_s": 1.333,
+    "source_clip": "Zombie_Idle"
+   },
+   {
+    "name": "sad_2",
+    "duration_s": 2.5,
+    "source_clip": "Idle_Rail"
+   },
+   {
+    "name": "sad_3",
+    "duration_s": 1.667,
+    "source_clip": "Idle_Hurt"
+   },
+   {
+    "name": "sad_4",
+    "duration_s": 0.833,
+    "source_clip": "Kneeling_Tired"
+   }
+  ],
+  "thinking": [
+   {
+    "name": "thinking_1",
+    "duration_s": 2.917,
+    "source_clip": "Confused"
+   },
+   {
+    "name": "thinking_2",
+    "duration_s": 2.417,
+    "source_clip": "Dizzy"
+   },
+   {
+    "name": "thinking_3",
+    "duration_s": 3.667,
+    "source_clip": "Idle_Talking"
+   }
+  ],
+  "surprised": [
+   {
+    "name": "surprised_1",
+    "duration_s": 1,
+    "source_clip": "Dodge_back"
+   },
+   {
+    "name": "surprised_2",
+    "duration_s": 0.417,
+    "source_clip": "Hit_Chest"
+   },
+   {
+    "name": "surprised_3",
+    "duration_s": 0.958,
+    "source_clip": "Defend"
+   },
+   {
+    "name": "surprised_4",
+    "duration_s": 0.542,
+    "source_clip": "Hit_Head"
+   }
+  ]
+ },
+ "clips": [
+  {
+   "name": "idle_1",
+   "mood": "idle",
+   "duration_s": 2.583,
+   "source_clip": "Idle_Subtle"
+  },
+  {
+   "name": "idle_2",
+   "mood": "idle",
+   "duration_s": 3.125,
+   "source_clip": "Idle_A"
+  },
+  {
+   "name": "idle_3",
+   "mood": "idle",
+   "duration_s": 1.708,
+   "source_clip": "Idle_Listening"
+  },
+  {
+   "name": "idle_4",
+   "mood": "idle",
+   "duration_s": 2.5,
+   "source_clip": "Idle_FoldArms"
+  },
+  {
+   "name": "cheer_1",
+   "mood": "cheer",
+   "duration_s": 1.667,
+   "source_clip": "Victory"
+  },
+  {
+   "name": "cheer_2",
+   "mood": "cheer",
+   "duration_s": 2.25,
+   "source_clip": "Victory_Fist_Pump"
+  },
+  {
+   "name": "cheer_3",
+   "mood": "cheer",
+   "duration_s": 1.583,
+   "source_clip": "Cheering_Two_Hands"
+  },
+  {
+   "name": "cheer_4",
+   "mood": "cheer",
+   "duration_s": 2.167,
+   "source_clip": "Cheer_One_arm"
+  },
+  {
+   "name": "cheer_5",
+   "mood": "cheer",
+   "duration_s": 1.25,
+   "source_clip": "Jumping_Jacks"
+  },
+  {
+   "name": "wave_1",
+   "mood": "wave",
+   "duration_s": 4.833,
+   "source_clip": "Greeting"
+  },
+  {
+   "name": "wave_2",
+   "mood": "wave",
+   "duration_s": 2.667,
+   "source_clip": "Help_One_Arm"
+  },
+  {
+   "name": "wave_3",
+   "mood": "wave",
+   "duration_s": 1.583,
+   "source_clip": "Help_Two_Arms"
+  },
+  {
+   "name": "dance_1",
+   "mood": "dance",
+   "duration_s": 1.25,
+   "source_clip": "Dance_Simple"
+  },
+  {
+   "name": "dance_2",
+   "mood": "dance",
+   "duration_s": 2.333,
+   "source_clip": "Dance_Charleston"
+  },
+  {
+   "name": "dance_3",
+   "mood": "dance",
+   "duration_s": 2.542,
+   "source_clip": "Dance_Reach_Hip"
+  },
+  {
+   "name": "dance_4",
+   "mood": "dance",
+   "duration_s": 6.5,
+   "source_clip": "Dance_Body_Roll"
+  },
+  {
+   "name": "sad_1",
+   "mood": "sad",
+   "duration_s": 1.333,
+   "source_clip": "Zombie_Idle"
+  },
+  {
+   "name": "sad_2",
+   "mood": "sad",
+   "duration_s": 2.5,
+   "source_clip": "Idle_Rail"
+  },
+  {
+   "name": "sad_3",
+   "mood": "sad",
+   "duration_s": 1.667,
+   "source_clip": "Idle_Hurt"
+  },
+  {
+   "name": "sad_4",
+   "mood": "sad",
+   "duration_s": 0.833,
+   "source_clip": "Kneeling_Tired"
+  },
+  {
+   "name": "thinking_1",
+   "mood": "thinking",
+   "duration_s": 2.917,
+   "source_clip": "Confused"
+  },
+  {
+   "name": "thinking_2",
+   "mood": "thinking",
+   "duration_s": 2.417,
+   "source_clip": "Dizzy"
+  },
+  {
+   "name": "thinking_3",
+   "mood": "thinking",
+   "duration_s": 3.667,
+   "source_clip": "Idle_Talking"
+  },
+  {
+   "name": "surprised_1",
+   "mood": "surprised",
+   "duration_s": 1,
+   "source_clip": "Dodge_back"
+  },
+  {
+   "name": "surprised_2",
+   "mood": "surprised",
+   "duration_s": 0.417,
+   "source_clip": "Hit_Chest"
+  },
+  {
+   "name": "surprised_3",
+   "mood": "surprised",
+   "duration_s": 0.958,
+   "source_clip": "Defend"
+  },
+  {
+   "name": "surprised_4",
+   "mood": "surprised",
+   "duration_s": 0.542,
+   "source_clip": "Hit_Head"
+  }
+ ]
+}

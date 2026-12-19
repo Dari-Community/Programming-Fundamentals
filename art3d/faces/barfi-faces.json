@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "about": "Barfi face timelines. Each clip lists {t, face} keys in seconds of clip time; a key holds until the next one (a hard snap, no blending). Faces are full 1024px replacements of the body texture's base colour map (same UVs as barfi-rigged.glb / barfi-stand.glb).",
+  "base": "neutral",
+  "path": "faces/",
+  "files": {
+    "neutral": "barfi-face-neutral.jpg",
+    "smile": "barfi-face-smile.jpg",
+    "smile_blink": "barfi-face-smile_blink.jpg",
+    "grin": "barfi-face-grin.jpg",
+    "grin_blink": "barfi-face-grin_blink.jpg",
+    "laugh": "barfi-face-laugh.jpg",
+    "blink": "barfi-face-blink.jpg",
+    "sad": "barfi-face-sad.jpg",
+    "sad_blink": "barfi-face-sad_blink.jpg",
+    "surprised": "barfi-face-surprised.jpg"
+  },
+  "faces": {
+    "idle_1":  [{"t": 0, "face": "smile"}, {"t": 1.7, "face": "smile_blink"}, {"t": 1.834, "face": "smile"}],
+    "cheer_1": [{"t": 0, "face": "grin"}, {"t": 0.45, "face": "laugh"}, {"t": 1.15, "face": "grin"}],
+    "wave_1":  [{"t": 0, "face": "grin"}, {"t": 1.0, "face": "grin_blink"}, {"t": 1.134, "face": "grin"}],
+    "dance_1": [{"t": 0, "face": "laugh"}, {"t": 0.75, "face": "grin"}, {"t": 1.5, "face": "laugh"}, {"t": 2.25, "face": "grin"}],
+    "sad_1":   [{"t": 0, "face": "sad"}, {"t": 0.95, "face": "sad_blink"}, {"t": 1.25, "face": "sad"}]
+  },
+  "events": {
+    "cheer_1": [{"t": 0.59, "type": "confetti"}],
+    "dance_1": [{"t": 0, "type": "confetti", "once": true}]
+  }
+}

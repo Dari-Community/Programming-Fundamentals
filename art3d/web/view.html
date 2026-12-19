@@ -1,0 +1,11 @@
+<!doctype html><html><body style="margin:0;background:#f4efe6">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1200,400);r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0xf4efe6);s.add(new THREE.HemisphereLight(0xffffff,0x887766,2.2));const d=new THREE.DirectionalLight(0xffffff,1.5);d.position.set(2,3,4);s.add(d);
+const g=await new GLTFLoader().loadAsync(new URLSearchParams(location.search).get('f'));const m=g.scene;const b=new THREE.Box3().setFromObject(m);const c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3());m.position.sub(c);const k=1.8/Math.max(z.x,z.y,z.z);m.scale.setScalar(k);m.position.multiplyScalar(k);
+const cam=new THREE.PerspectiveCamera(35,1,0.1,100);r.setScissorTest(true);
+[0,-0.7,Math.PI].forEach((a,i)=>{const w=s.clone();w.children.forEach(()=>{});const p=m.clone();p.rotation.y=a;w.add(p);cam.position.set(0,0.2,3.6);cam.lookAt(0,0,0);r.setViewport(i*400,0,400,400);r.setScissor(i*400,0,400,400);r.render(w,cam);});
+document.title='done';
+</script></body></html>

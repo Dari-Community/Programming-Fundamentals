@@ -1,0 +1,137 @@
+[
+ {
+  "name": "idle_1",
+  "source": "Idle_Subtle",
+  "duration": 2.583
+ },
+ {
+  "name": "idle_2",
+  "source": "Idle_A",
+  "duration": 3.125
+ },
+ {
+  "name": "idle_3",
+  "source": "Idle_Listening",
+  "duration": 1.708
+ },
+ {
+  "name": "idle_4",
+  "source": "Idle_FoldArms",
+  "duration": 2.5
+ },
+ {
+  "name": "cheer_1",
+  "source": "Victory",
+  "duration": 1.667
+ },
+ {
+  "name": "cheer_2",
+  "source": "Victory_Fist_Pump",
+  "duration": 2.25
+ },
+ {
+  "name": "cheer_3",
+  "source": "Cheering_Two_Hands",
+  "duration": 1.583
+ },
+ {
+  "name": "cheer_4",
+  "source": "Cheer_One_arm",
+  "duration": 2.167
+ },
+ {
+  "name": "cheer_5",
+  "source": "Jumping_Jacks",
+  "duration": 1.25
+ },
+ {
+  "name": "wave_1",
+  "source": "Greeting",
+  "duration": 4.833
+ },
+ {
+  "name": "wave_2",
+  "source": "Help_One_Arm",
+  "duration": 2.667
+ },
+ {
+  "name": "wave_3",
+  "source": "Help_Two_Arms",
+  "duration": 1.583
+ },
+ {
+  "name": "dance_1",
+  "source": "Dance_Simple",
+  "duration": 1.25
+ },
+ {
+  "name": "dance_2",
+  "source": "Dance_Charleston",
+  "duration": 2.333
+ },
+ {
+  "name": "dance_3",
+  "source": "Dance_Reach_Hip",
+  "duration": 2.542
+ },
+ {
+  "name": "dance_4",
+  "source": "Dance_Body_Roll",
+  "duration": 6.5
+ },
+ {
+  "name": "sad_1",
+  "source": "Zombie_Idle",
+  "duration": 1.333
+ },
+ {
+  "name": "sad_2",
+  "source": "Idle_Rail",
+  "duration": 2.5
+ },
+ {
+  "name": "sad_3",
+  "source": "Idle_Hurt",
+  "duration": 1.667
+ },
+ {
+  "name": "sad_4",
+  "source": "Kneeling_Tired",
+  "duration": 0.833
+ },
+ {
+  "name": "thinking_1",
+  "source": "Confused",
+  "duration": 2.917
+ },
+ {
+  "name": "thinking_2",
+  "source": "Dizzy",
+  "duration": 2.417
+ },
+ {
+  "name": "thinking_3",
+  "source": "Idle_Talking",
+  "duration": 3.667
+ },
+ {
+  "name": "surprised_1",
+  "source": "Dodge_back",
+  "duration": 1
+ },
+ {
+  "name": "surprised_2",
+  "source": "Hit_Chest",
+  "duration": 0.417
+ },
+ {
+  "name": "surprised_3",
+  "source": "Defend",
+  "duration": 0.958
+ },
+ {
+  "name": "surprised_4",
+  "source": "Hit_Head",
+  "duration": 0.542
+ }
+]
