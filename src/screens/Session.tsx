@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
-import { Icon, Loading, sayCard, Speech, useT, useCourse, useLang, mascotImg, Art } from "../components/ui";
+import { Icon, Loading, sayCard, Speech, useT, useCourse, useLang, Art } from "../components/ui";
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
@@ -42,6 +42,7 @@ import { Bidi } from "../components/Bidi";
 import { CodeBlock } from "../components/CodeBlock";
 import { hasRtl, isCodeExample } from "../lib/bidi";
 import { useWarmNext } from "../lib/preload";
+import { Barfi } from "../mascot";
 
 export type Run = { type: "path"; itemId: string } | { type: "practice"; mode: PracticeMode };
 
@@ -248,7 +249,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
 
   if (!steps.length) return (
     <section className="end-screen">
-      <img className="end-mascot" src={mascotImg("think")} alt="" /><h1>{t.nothingDue} <Art name="party" /></h1>
+      <Barfi className="end-mascot" state="correct" /><h1>{t.nothingDue} <Art name="party" /></h1>
       <div className="end-actions"><button className="btn primary wide" onClick={onExit}>{t.backHome}</button></div>
     </section>
   );
@@ -275,7 +276,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
       {quitting && (
         <div className="modal" onClick={() => setQuitting(false)}>
           <div className="modal-card" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
-            <img src={mascotImg("think")} alt="" /><h3>{t.quitTitle}</h3><p>{t.quitSub}</p>
+            <Barfi className="quit-barfi" state="wrong" /><h3>{t.quitTitle}</h3><p>{t.quitSub}</p>
             <button className="btn primary" autoFocus onClick={() => setQuitting(false)}>{t.keepLearning}</button>
             <button className="btn ghost danger" onClick={onExit}>{t.quit}</button>
           </div>
@@ -388,7 +389,7 @@ export function OutOfEnergy({ onResume, onExit, preview }: { onResume(): void; o
   const refilled = () => { sfx.energy(); toast({ kind: "text", icon: "bolt", text: t.refillUsed }); onResume(); };
   return (
     <section className="end-screen energy-empty">
-      <img className="end-mascot" src={mascotImg("think")} alt="" />
+      <Barfi className="end-mascot" state="sleepy" />
       <div className="energy-meter" aria-hidden="true"><Icon name="bolt" /><span>{fd(energy)}/{fd(MAX_ENERGY)}</span></div>
       <h1>{t.outOfEnergy}</h1><p>{t.outOfEnergySub}</p>
       <p className="energy-countdown" role="timer" aria-live="off">

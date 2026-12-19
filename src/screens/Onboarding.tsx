@@ -9,6 +9,7 @@ import { pathItems } from "../lib/path";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { randomAvatar, type AvatarConfig } from "../components/Avatar";
 import { LegalLinks } from "../components/LegalLinks";
+import { Barfi, Mascot } from "../mascot";
 
 type Step = "lang" | "course" | "name" | "avatar" | "level" | "reason" | "goal" | "start" | "done";
 
@@ -20,12 +21,12 @@ export function Onboarding() {
   const steps: Step[] = ["lang", "course", "name", "avatar", "level", "reason", "goal", ...(o.level === 2 && o.course === "code" ? ["start" as const] : []), "done"];
   const key = steps[o.step];
   const set = (p: Partial<typeof o>) => setO((x) => ({ ...x, ...p }));
-  const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt={c.name[lang]} title={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
+  const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} label={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
 
   if (key === "lang") {
     return (
       <section className="welcome">
-        <img className="welcome-mascot bob" src={mascotImg("wave")} alt={mascot.name.fa} />
+        <Barfi className="welcome-mascot" state="wave" label={mascot.name.fa} />
         <h1>برفی <span>Barfi</span></h1>
         <p className="welcome-lead">{UI.fa.hello}<br /><span lang="ps">{UI.ps.hello}</span></p>
         <p className="welcome-sub">{UI.fa.helloSub}</p>

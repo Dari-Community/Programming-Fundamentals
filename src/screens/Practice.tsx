@@ -1,7 +1,7 @@
 // Practice hub: spaced-repetition review, hard questions, flashcards, quick practice, listening, speaking, and repeating lessons.
 import { useMemo } from "react";
 import { useStore } from "../store";
-import { Loading, useCourse, useT, mascotImg, Art } from "../components/ui";
+import { Loading, useCourse, useT, Art } from "../components/ui";
 import { CountUp } from "../components/motion";
 import { practiceCounts, PRACTICE_MODES, type PracticeMode } from "../lib/practice";
 import { canRecognize, canSpeak } from "../lib/speech";
@@ -9,6 +9,7 @@ import { pathItems } from "../lib/path";
 import { fd, today } from "../lib/text";
 import { PRACTICE_SESSIONS_PER_DAY } from "../lib/rewards";
 import { groupOf, type Course } from "../content";
+import { Barfi } from "../mascot";
 
 export default function Practice({ onPractice, onStart }: { onPractice(m: PracticeMode): void; onStart(id: string): void }) {
   const { course, failed, retry } = useCourse();
@@ -29,7 +30,7 @@ function Hub({ course, onPractice, onStart }: { course: Course; onPractice(m: Pr
   };
   return (
     <>
-      <div className="page-hero"><img src={mascotImg("think")} alt="" /><div><h1 className="page-title">{t.practiceTitle} · {t.courses[course.id][1]}</h1><p className="page-sub">{t.practiceSub}</p></div></div>
+      <div className="page-hero"><Barfi state="think" /><div><h1 className="page-title">{t.practiceTitle} · {t.courses[course.id][1]}</h1><p className="page-sub">{t.practiceSub}</p></div></div>
       {course.id === "en" && (s.wordsLearned ?? 0) > 0 && <p className="hint-line"><Art name="letters" className="art-lead" />{t.learnedWords(fd(s.wordsLearned))}</p>}
       <div className="practice-grid">
         {PRACTICE_MODES.map((m, i) => {

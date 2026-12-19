@@ -2,7 +2,8 @@
 // The undo bar lives at the app root, because erasing the profile sends the learner back to onboarding.
 import { useEffect, useState } from "react";
 import { useStore } from "../store";
-import { useT, Art, mascotImg } from "./ui";
+import { useT, Art } from "./ui";
+import { Barfi } from "../mascot";
 
 export const UNDO_MS = 7000;
 type Snapshot = Record<string, unknown>;
@@ -31,7 +32,7 @@ export function ResetConfirm({ onClose }: { onClose(): void }) {
   return (
     <div className="modal" onClick={onClose}>
       <div className="modal-card reset-card" role="alertdialog" aria-modal="true" aria-labelledby="reset-title" onClick={(e) => e.stopPropagation()}>
-        <img src={mascotImg("think")} alt="" />
+        <Barfi state="wrong" />
         <h3 id="reset-title">{t.resetTitle}</h3>
         <p>{t.resetConfirm}</p>
         <button className="btn primary" autoFocus onClick={onClose}>{t.resetKeep}</button>

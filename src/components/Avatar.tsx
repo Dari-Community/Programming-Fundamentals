@@ -1,6 +1,9 @@
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
+import { register } from "../mascot/engine";
 
 // The learner's own character, drawn as SVG so it costs nothing to download and works offline.
+// It is live like the rest of the cast (src/mascot): it breathes, blinks, sways its scarf and glances toward taps,
+// paused while offscreen, and only breathes slowly and blinks with prefers-reduced-motion.
 export interface AvatarConfig {
   skin: number; hair: number; hairColor: number; head: number; headColor: number;
   eyes: number; mouth: number; glasses: number; shirt: number; bg: number;
@@ -35,13 +38,16 @@ export function Avatar({ a = DEFAULT_AVATAR, size = 72, className = "" }: { a?: 
   const hat = PALETTE.headColor[a.headColor] ?? PALETTE.headColor[0];
   const shirt = PALETTE.shirt[a.shirt] ?? PALETTE.shirt[0];
   const scarf = a.head === 1;
+  const ref = useRef<SVGSVGElement>(null);
+  useEffect(() => (ref.current ? register(ref.current) : undefined), []);
   return (
-    <svg className={`avatar ${className}`} width={size} height={size} viewBox="0 0 120 120" role="img" aria-hidden="true">
+    <svg ref={ref} data-eye-y="0.47" className={`avatar lv-avatar ${className}`} width={size} height={size} viewBox="0 0 120 120" role="img" aria-hidden="true">
       <defs><clipPath id={clip}><circle cx="60" cy="60" r="60" /></clipPath></defs>
       <g clipPath={`url(#${clip})`}>
         <rect width="120" height="120" fill={PALETTE.bg[a.bg] ?? PALETTE.bg[0]} />
+        <g className="lv-breathe">
         {/* hair or scarf behind the head */}
-        {scarf && <path d="M27 62 C27 20 93 20 93 62 L98 110 C80 118 40 118 22 110 Z" fill={hat} />}
+        {scarf && <path className="lv-sway" d="M27 62 C27 20 93 20 93 62 L98 110 C80 118 40 118 22 110 Z" fill={hat} />}
         {!scarf && a.hair === 2 && <path d="M33 56 C31 26 89 26 87 56 L90 98 C78 104 42 104 30 98 Z" fill={hair} />}
         {!scarf && a.hair === 4 && a.head !== 2 && a.head !== 3 && <circle cx="60" cy="22" r="12" fill={hair} />}
         {/* body */}
@@ -49,6 +55,7 @@ export function Avatar({ a = DEFAULT_AVATAR, size = 72, className = "" }: { a?: 
         <path d="M18 122 C18 94 38 84 60 84 C82 84 102 94 102 122 Z" fill={shirt} />
         <path d="M44 88 L50 94 L56 88 L62 94 L68 88 L74 94 L76 89" fill="none" stroke="rgba(255,255,255,.75)" strokeWidth="2.4" strokeLinejoin="round" />
         {scarf && <path d="M32 74 C40 92 80 92 88 74 L96 100 C80 108 40 108 24 100 Z" fill={hat} />}
+        <g className="lv-look">
         {/* ears and head */}
         {!scarf && <><circle cx="34" cy="58" r="6" fill={skin} /><circle cx="86" cy="58" r="6" fill={skin} /></>}
         <ellipse cx="60" cy="56" rx="26" ry="28" fill={skin} />
@@ -65,7 +72,8 @@ export function Avatar({ a = DEFAULT_AVATAR, size = 72, className = "" }: { a?: 
         {/* face */}
         <circle cx="45" cy="66" r="4.5" fill="#f08a8a" opacity=".35" /><circle cx="75" cy="66" r="4.5" fill="#f08a8a" opacity=".35" />
         {a.eyes === 0
-          ? <g><circle cx="50" cy="57" r="4" fill="#2b2622" /><circle cx="70" cy="57" r="4" fill="#2b2622" /><circle cx="51.4" cy="55.6" r="1.3" fill="#fff" /><circle cx="71.4" cy="55.6" r="1.3" fill="#fff" /></g>
+          ? <g><g className="lv-pupil"><circle cx="50" cy="57" r="4" fill="#2b2622" /><circle cx="70" cy="57" r="4" fill="#2b2622" /><circle cx="51.4" cy="55.6" r="1.3" fill="#fff" /><circle cx="71.4" cy="55.6" r="1.3" fill="#fff" /></g>
+            <rect className="lv-lid" x="44.5" y="51.5" width="11" height="11" rx="5.5" fill={skin} /><rect className="lv-lid" x="64.5" y="51.5" width="11" height="11" rx="5.5" fill={skin} /></g>
           : <g fill="none" stroke="#2b2622" strokeWidth="3" strokeLinecap="round"><path d="M45 58 Q50 53 55 58" /><path d="M65 58 Q70 53 75 58" /></g>}
         <path d="M44 49 Q50 46 55 49 M65 49 Q70 46 76 49" fill="none" stroke={scarf ? "#3b2a20" : hair} strokeWidth="2.2" strokeLinecap="round" opacity=".8" />
         {a.mouth === 0
@@ -77,6 +85,7 @@ export function Avatar({ a = DEFAULT_AVATAR, size = 72, className = "" }: { a?: 
         {a.acc === 2 && <g transform="translate(82 36)">{[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-6" rx="4.2" ry="6" fill="#ffd34d" transform={`rotate(${r})`} />)}<circle r="3.6" fill="#e0782a" /></g>}
         {a.acc === 3 && <g transform="translate(60 89)"><path d="M0 0 L-12 -7 L-12 7 Z M0 0 L12 -7 L12 7 Z" fill="#c2414b" /><circle r="3.2" fill="#9e2f38" /></g>}
         {a.acc === 4 && <g><path d="M53 86 L60 100 L67 86" fill="none" stroke="#3b78c2" strokeWidth="4" /><circle cx="60" cy="104" r="7.5" fill="#e0a526" stroke="#b88116" strokeWidth="2" /><path d="M60 100.5 l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#fff4cc" /></g>}
+        </g></g>
       </g>
     </svg>
   );

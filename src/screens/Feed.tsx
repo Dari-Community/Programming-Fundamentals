@@ -3,7 +3,7 @@
 // own recent achievements from this device. Loaded on demand.
 import { useCallback, useEffect, useState } from "react";
 import { useStore, avatarOf } from "../store";
-import { useT, mascotImg, Loading, Art } from "../components/ui";
+import { useT, Loading, Art } from "../components/ui";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { rankHighlights, toggleReaction, type Reaction } from "../lib/feed";
@@ -12,6 +12,7 @@ import { ReactorsSheet, problemText } from "../components/SocialBits";
 import { AccountSheet } from "../components/Account";
 import { fd } from "../lib/text";
 import type { FeedPost, SocialProblem } from "../lib/social";
+import { Barfi } from "../mascot";
 
 type FeedTab = "following" | "highlights";
 type State = { status: "loading" } | { status: "ok"; posts: FeedPost[]; more: boolean } | { status: SocialProblem };
@@ -93,7 +94,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
         {state.status === "loading" ? <Loading /> : state.status !== "ok" ? (
           <>
             <div className="card empty-state">
-              <img src={mascotImg(state.status === "signedout" ? "wave" : "think")} alt="" />
+              <Barfi state={state.status === "signedout" ? "wave" : state.status === "offline" ? "sleepy" : "think"} />
               <p>{problemText(t, state.status)}</p>
               {state.status === "signedout" && <button className="btn primary" onClick={() => setSignIn(true)}><Art name="cloud" className="art-lead" />{t.signInOrUp}</button>}
               {(state.status === "error" || state.status === "notready" || state.status === "offline") && <button className="btn ghost" onClick={() => void load(tab)}>{t.refresh}</button>}
@@ -102,7 +103,7 @@ export default function Feed({ onPeople }: { onPeople(p: PeoplePage): void }) {
           </>
         ) : state.posts.length === 0 ? (
           <div className="card empty-state">
-            <img src={mascotImg(tab === "following" ? "wave" : "think")} alt="" />
+            <Barfi state={tab === "following" ? "searching" : "curious"} />
             <p>{tab === "following" ? t.social.emptyFollowing : t.social.emptyHighlights}</p>
             {tab === "following" && <button className="btn primary" onClick={() => onPeople({ kind: "find" })}><Art name="compass" className="art-lead" />{t.social.findFriends}</button>}
           </div>

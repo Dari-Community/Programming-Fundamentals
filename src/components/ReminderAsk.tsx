@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useStore } from "../store";
 import { useX } from "../i18n/extra";
-import { mascotImg } from "./ui";
 import { isNative } from "../lib/platform";
+import { Barfi } from "../mascot";
 
 const ASKED = "barfi-reminders-asked";
 
@@ -23,7 +23,7 @@ export function ReminderAsk() {
   return (
     <div className="reminder-ask" role="dialog" aria-modal="true" aria-labelledby="reminder-ask-title">
       <div className="card reminder-ask-card">
-        <img src={mascotImg("wave")} alt="" />
+        <Barfi state="wave" />
         <h2 id="reminder-ask-title">{x.remindersAskTitle}</h2>
         <p>{x.remindersAskBody}</p>
         <button className="btn primary wide" onClick={() => void yes()}>{x.remindersAskYes}</button>

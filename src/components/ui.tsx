@@ -4,6 +4,7 @@ import { UI } from "../i18n/ui";
 import { peekCourse, loadCourse, getOutline, characters, img, type Course } from "../content";
 import { say } from "../lib/speech";
 import { Character } from "./Character";
+import { Mascot } from "../mascot";
 import { artUrl, isArt } from "./art";
 export type { ArtName } from "./art";
 
@@ -91,7 +92,7 @@ export function Loading({ failed = false, onRetry }: { failed?: boolean; onRetry
     <div className={`loading is-${failed ? "failed" : look.style}`} role="status" aria-live="polite">
       <div className="loading-stage">
         {look.style === "orbit" && <span className="loading-orbit" aria-hidden="true"><i /><i /><i /></span>}
-        <img src={img(failed ? characters.mascot.images.think : look.image)} alt="" />
+        <Mascot src={img(failed ? characters.mascot.images.think : look.image)} state={failed ? "think" : "loading"} tappable={false} />
         {look.style === "walk" && <span className="loading-track" aria-hidden="true"><i /></span>}
       </div>
       {look.style === "dots" && !failed && <span className="loading-dots" aria-hidden="true"><i /><i /><i /></span>}

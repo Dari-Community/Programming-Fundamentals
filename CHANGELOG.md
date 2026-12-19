@@ -7,6 +7,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- **Live Barfi and friends.** Barfi and the unit guides (Ali, Gulnaz, Aryan, Aida) are now rigged, animated SVG
+  characters (`src/mascot`) that share one small engine: idle breathing and blinks, plus
+  reaction states (correct, wrong, combo, streak, complete, wave, think, talk and more). They replace the still
+  pictures across the app; with reduced motion they only breathe and blink.
+- **Mascot outfits.** Accessory slots (head, eyes, neck, body, held) with Afghan pieces: pakol, karakul hat, chapan,
+  waistcoat, atlas scarf and a kite (گدی‌پران), named in Dari and Pashto.
+- In-lesson reactions (correct, combo, streak) now play the live mascot; `MascotReaction` re-exports it from `src/mascot`.
 - **Study buddies.** Invite friends with a link (`https://barfiaf.vercel.app/i/CODE`, which opens the Android app
   through its App Link when installed) or a 6-character code typed in the app. The invited learner sees who invited
   them and accepts; both then follow each other and appear in a new Study buddies list on the friends screen.

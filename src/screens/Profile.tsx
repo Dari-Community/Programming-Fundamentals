@@ -33,6 +33,7 @@ import { cloudEnabled, useCloud } from "../lib/supabase";
 import { isNative } from "../lib/platform";
 import { profileLink } from "../lib/profileLink";
 import type { PeoplePage } from "../lib/socialStore";
+import { Barfi, Mascot } from "../mascot";
 
 type Page = "main" | "friends" | "badges" | "settings" | "admin";
 type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop" | "admin") => void;
@@ -216,7 +217,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       </button>
 
       <button className="card friends-link" onClick={() => go("friends")}>
-        <span className="fl-faces">{characters.guides.map((c) => <img key={c.id} src={img(c.image)} alt="" loading="lazy" />)}</span>
+        <span className="fl-faces">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} tappable={false} />)}</span>
         <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
       </button>
 
@@ -389,12 +390,12 @@ function Friends({ onBack }: { onBack(): void }) {
     <>
       <BackLink onBack={onBack} />
       <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
-      <article className="card friend mascot-card"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
+      <article className="card friend mascot-card"><Barfi /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
       <div className="friends-grid">
         {characters.guides.map((c) => {
           const nums = [...new Set(course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? groupOf(course, i) + 1 : 0)).filter(Boolean))].map(fd);
           return (
-            <article key={c.id} className="card friend"><img src={img(c.image)} alt={c.name[lang]} loading="lazy" />
+            <article key={c.id} className="card friend"><Mascot src={img(c.image)} label={c.name[lang]} />
               <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>
                 {nums.length > 0 && <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span>}</div>
             </article>
