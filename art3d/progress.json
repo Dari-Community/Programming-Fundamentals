@@ -1,0 +1,138 @@
+{
+ "updated": "2026-12-19T06:44+00:00",
+ "moods": [
+  "idle",
+  "cheer",
+  "celebrate",
+  "wave",
+  "dance",
+  "sad",
+  "think",
+  "surprised",
+  "clap",
+  "encourage"
+ ],
+ "clips_per_mood": 3,
+ "characters": [
+  {
+   "name": "Barfi",
+   "overall": 69,
+   "stages": {
+    "model": 100,
+    "rig": 100,
+    "clips": 16,
+    "faces": 100,
+    "confetti": 100,
+    "in_app": 0
+   },
+   "moods": {
+    "idle": 33,
+    "cheer": 33,
+    "celebrate": 0,
+    "wave": 33,
+    "dance": 33,
+    "sad": 33,
+    "think": 0,
+    "surprised": 0,
+    "clap": 0,
+    "encourage": 0
+   }
+  },
+  {
+   "name": "Saad",
+   "overall": 50,
+   "stages": {
+    "model": 100,
+    "rig": 100,
+    "clips": 100,
+    "faces": 0,
+    "confetti": 0,
+    "in_app": 0
+   },
+   "moods": {
+    "idle": 100,
+    "cheer": 100,
+    "celebrate": 100,
+    "wave": 100,
+    "dance": 100,
+    "sad": 100,
+    "think": 100,
+    "surprised": 100,
+    "clap": 100,
+    "encourage": 100
+   }
+  },
+  {
+   "name": "Zaid",
+   "overall": 50,
+   "stages": {
+    "model": 100,
+    "rig": 100,
+    "clips": 100,
+    "faces": 0,
+    "confetti": 0,
+    "in_app": 0
+   },
+   "moods": {
+    "idle": 100,
+    "cheer": 100,
+    "celebrate": 100,
+    "wave": 100,
+    "dance": 100,
+    "sad": 100,
+    "think": 100,
+    "surprised": 100,
+    "clap": 100,
+    "encourage": 100
+   }
+  },
+  {
+   "name": "Gulnaz",
+   "overall": 50,
+   "stages": {
+    "model": 100,
+    "rig": 100,
+    "clips": 100,
+    "faces": 0,
+    "confetti": 0,
+    "in_app": 0
+   },
+   "moods": {
+    "idle": 100,
+    "cheer": 100,
+    "celebrate": 100,
+    "wave": 100,
+    "dance": 100,
+    "sad": 100,
+    "think": 100,
+    "surprised": 100,
+    "clap": 100,
+    "encourage": 100
+   }
+  },
+  {
+   "name": "Aida",
+   "overall": 50,
+   "stages": {
+    "model": 100,
+    "rig": 100,
+    "clips": 100,
+    "faces": 0,
+    "confetti": 0,
+    "in_app": 0
+   },
+   "moods": {
+    "idle": 100,
+    "cheer": 100,
+    "celebrate": 100,
+    "wave": 100,
+    "dance": 100,
+    "sad": 100,
+    "think": 100,
+    "surprised": 100,
+    "clap": 100,
+    "encourage": 100
+   }
+  }
+ ]
+}
