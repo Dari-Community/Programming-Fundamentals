@@ -1,5 +1,5 @@
 {
- "updated": "Sat 2026-12-19 02:10 PM (UTC+04:30)",
+ "updated": "Sat 2026-12-19 02:25 PM (UTC+04:30)",
  "moods": [
   "idle",
   "cheer",
@@ -88,12 +88,12 @@
   },
   {
    "name": "Gulnaz",
-   "overall": 50,
+   "overall": 67,
    "stages": {
     "model": 100,
     "rig": 100,
     "clips": 100,
-    "faces": 0,
+    "faces": 100,
     "confetti": 0,
     "in_app": 0
    },
