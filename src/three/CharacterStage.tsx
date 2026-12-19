@@ -70,8 +70,8 @@ export interface CharacterStageProps {
   className?: string;
   /** Called when the 3D model cannot be drawn after all (no WebGL, no GLB, or loading failed). */
   onFail?: () => void;
-  /** "body" (default): the whole character standing; "bust": head and shoulders. */
-  frame?: "body" | "bust";
+  /** "body" (default): the whole character standing; "bust": head and shoulders; "auto": by the box's shape. */
+  frame?: "body" | "bust" | "auto";
   /** Confetti on the clip's celebration beats (default true; never with reduced motion). */
   confetti?: boolean;
 }
