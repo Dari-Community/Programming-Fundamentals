@@ -7,9 +7,10 @@ from glb_extract import load
 j, _, acc = load('models/gulnaz-rigged.glb')
 dur = {a['name']: max(float(j['accessors'][s['input']]['max'][0]) for s in a['samplers']) for a in j['animations']}
 sh = json.load(open('faces/timelines.json'))
-out = {'version': sh['version'], 'about': sh['about'], 'who': 'gulnaz', 'base': 'neutral', 'path': 'faces/',
-       'files': {f: f'gulnaz-face-{f}.jpg' for f in sh['faces_list']}, 'faces': sh['faces'], 'events': sh['events'],
+out = {'version': sh['version'], 'about': sh['about'] + ' normalMap: a copy of the GLB normal map with the original face relief flattened; set it once as material.normalMap so the old eyes/brows/lip line do not ghost under other expressions.', 'who': 'gulnaz', 'base': 'neutral', 'path': 'faces/',
+       'files': {f: f'gulnaz-face-{f}.jpg' for f in sh['faces_list']}, 'faces': sh['faces'], 'events': sh['events'], 'normalMap': 'gulnaz-face-normal.jpg',
        'clip_durations': {k: round(v, 3) for k, v in sorted(dur.items())}}
+assert os.path.exists('faces/' + out['normalMap'])
 assert set(dur) == set(out['faces']), set(dur) ^ set(out['faces'])
 for c, ks in out['faces'].items():
     assert ks[0]['t'] == 0, c

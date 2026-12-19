@@ -1,6 +1,6 @@
 {
  "version": 2,
- "about": "Face timelines + confetti events shared by every character. Each clip lists {t, face} keys in seconds of clip time; a key holds until the next (hard snap). Faces are full 1024px replacements of the body base-colour map; files are <who>-face-<face>.jpg.",
+ "about": "Face timelines + confetti events shared by every character. Each clip lists {t, face} keys in seconds of clip time; a key holds until the next (hard snap). Faces are full 1024px replacements of the body base-colour map; files are <who>-face-<face>.jpg. normalMap: a copy of the GLB normal map with the original face relief flattened; set it once as material.normalMap so the old eyes/brows/lip line do not ghost under other expressions.",
  "who": "gulnaz",
  "base": "neutral",
  "path": "faces/",
@@ -923,6 +923,7 @@
    }
   ]
  },
+ "normalMap": "gulnaz-face-normal.jpg",
  "clip_durations": {
   "celebrate_1": 4.2,
   "celebrate_2": 4.2,

@@ -14,6 +14,9 @@ Everything runs in system python3 (numpy, opencv, scipy, Pillow) from a work dir
 5. `bake.py`: each visible front-facing head texel takes lerp(atlas, edit, mask), pushed 6 px into UV gutters -> 1024 JPEG q85
    `atlas/gulnaz-face-*.jpg` (neutral = the untouched atlas re-encoded the same way). Copy to `faces/`.
 6. `verify.py out.png`: re-renders the mesh with every baked atlas, front and 3/4, to check the faces through the real UVs.
+6b. The GLB normal map carries her original eyes, brows and lip line as relief, which ghosts under new expressions:
+   extract it to `gulnaz_nrm.png` (normalTexture of gulnaz-rigged.glb) and run `python3 ../pipeline/face/kids/flatnormal.py gulnaz`
+   -> `atlas/gulnaz-face-normal.jpg` (flattened over atlas/changed.png); FaceController sets it once via the json's `normalMap`.
 7. From art3d/: `python3 pipeline/face/gulnaz/faces_json.py` -> `faces/gulnaz-faces.json` (shared timelines + confetti events
    from faces/timelines.json, checked against the clip lengths in gulnaz-rigged.glb).
 
