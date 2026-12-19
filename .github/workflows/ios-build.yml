@@ -1,0 +1,57 @@
+name: iOS build (unsigned)
+
+# Builds the iOS app with no Apple account: an unsigned Release build for the iOS Simulator (Appetize.io, Xcode's
+# simulator) and an unsigned device .ipa (to be signed later, see docs/IOS.md). Nothing is uploaded to Apple.
+on:
+  push:
+    branches: [feat/ios-app]
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # BARFI_IOS=1: no service worker, JavaScript and CSS lowered for iOS 16 (vite.config.ts).
+      - run: npm run build
+        env:
+          BARFI_IOS: "1"
+      - run: npx cap sync ios
+      - name: Version
+        id: v
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Simulator build (unsigned Release)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/sim CODE_SIGNING_ALLOWED=NO build
+          cd build/sim/Build/Products/Release-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent Barfi.app "$GITHUB_WORKSPACE/barfi-ios-simulator.zip"
+      - name: Device archive (unsigned) → .ipa
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build/device -archivePath build/Barfi.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" archive
+          mkdir -p build/ipa/Payload
+          cp -R build/Barfi.xcarchive/Products/Applications/Barfi.app build/ipa/Payload/
+          cd build/ipa && zip -qry "$GITHUB_WORKSPACE/barfi-v${{ steps.v.outputs.version }}-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barfi-ios-simulator
+          path: barfi-ios-simulator.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: barfi-v${{ steps.v.outputs.version }}-unsigned-ipa
+          path: barfi-v${{ steps.v.outputs.version }}-unsigned.ipa
+          if-no-files-found: error

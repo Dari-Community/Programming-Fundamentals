@@ -1,16 +1,26 @@
-// Where Barfi runs: the website / installed PWA, or the Android app (Capacitor).
+// Where Barfi runs: the website / installed PWA, or the Android or iOS app (Capacitor).
 import { Capacitor } from "@capacitor/core";
 
-/** True inside the Android app. */
+/** True inside the Android or iOS app. */
 export const isNative = (): boolean => {
   try { return Capacitor.isNativePlatform(); } catch { return false; }
 };
 
-/** The custom scheme the Android app opens for sign-in links (see android/app/src/main/AndroidManifest.xml). */
+/** True inside the Android app only (back button, status bar colour and other Android-only calls). */
+export const isAndroid = (): boolean => {
+  try { return Capacitor.getPlatform() === "android"; } catch { return false; }
+};
+
+/** True inside the iOS app only. */
+export const isIOSApp = (): boolean => {
+  try { return Capacitor.getPlatform() === "ios"; } catch { return false; }
+};
+
+/** The custom scheme the Android app opens for sign-in links (android/app/src/main/AndroidManifest.xml; CFBundleURLTypes in ios/App/App/Info.plist). */
 export const APP_SCHEME = "af.barfi.app";
-/** The link that opens the app with the sign-in result: af.barfi.app://login-callback?code=… */
+/** The link that opens the Android and iOS apps with the sign-in result: af.barfi.app://login-callback?code=… Add it to Supabase → Authentication → URL Configuration → Redirect URLs. */
 export const NATIVE_AUTH_CALLBACK = `${APP_SCHEME}://login-callback`;
-/** The public website, for links the Android app cannot answer itself (email confirmation, password reset). */
+/** The public website, for links the native apps cannot answer itself (email confirmation, password reset). */
 export const PUBLIC_SITE = "https://barfiaf.vercel.app/";
 /**
  * Where Google sign-in returns in the app: an https page (public/auth/app/index.html). On Android it is a verified App

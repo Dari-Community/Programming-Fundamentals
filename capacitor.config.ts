@@ -1,7 +1,8 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-// The Android app wraps the same web build (dist/) and ships it inside the APK, so the whole app opens with no network.
-// appId is the Android package name: change it here (and in android/app/build.gradle) before the first store upload.
+// The Android and iOS apps wrap the same web build (dist/) and ship it inside the app, so the whole app opens with no network.
+// appId is the Android package name and the iOS bundle id: change it here (and in android/app/build.gradle and the Xcode
+// project, ios/App/App.xcodeproj) before the first store upload.
 const config: CapacitorConfig = {
   appId: "af.barfi.app",
   appName: "Barfi",
@@ -10,6 +11,12 @@ const config: CapacitorConfig = {
     // The app is served from https://localhost inside the APK; no remote server.
     allowMixedContent: false,
     backgroundColor: "#f7f9fc",
+  },
+  ios: {
+    // The page draws edge to edge (viewport-fit=cover) and pads itself with env(safe-area-inset-*).
+    contentInset: "never",
+    backgroundColor: "#f7f9fc",
+    // The project uses Swift Package Manager (ios/App/CapApp-SPM), so no CocoaPods is needed.
   },
   plugins: {
     SplashScreen: {
