@@ -26,6 +26,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   it broke or the day after, and the old streak comes back exactly. One repair per break and at most one every
   14 days; it pays no XP and does not count as a streak day. Works offline and syncs.
 - Texts for all of the above in Dari, Pashto and English.
+- **Learning calendar heatmap on Profile.** The learning calendar is now a month heatmap: days turn greener with the
+  minutes actually learned that day (5 levels: under 5, 5–15, 15–30, 30–60 and 60+ minutes; days from before time
+  was tracked, with XP or a finished lesson, get the lightest green), shield days are blue, missed days light gray,
+  future days empty and today outlined. Swipe or use the arrows for earlier months (up to 12), plus a compact strip
+  of the last 12 weeks. Weeks start on Saturday. Tap a day to see its minutes, XP and lessons.
+- **Learning-time tracking.** Time counts only while a lesson, practice, exam or review is open, the app is visible
+  and the learner did something in the last minute; it is split at local midnight and synced with the rest of the
+  progress (new optional `studyLog` field in the progress JSON, merged per day by the larger value; no database change).
+- **Weekly recap card on the home screen** from Friday 17:00 until the end of Saturday: lessons, minutes learned,
+  accuracy, the topic learned best and a goal for next week worked out from this week's XP-per-minute and the XP to
+  the next level. Dismissable, and shareable as a 1080×1920 story image (uses the share-cards `renderWeeklyRecap`
+  template when present, a simple built-in card otherwise). Dari, Pashto and English text.
 
 ### Changed
 - **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one

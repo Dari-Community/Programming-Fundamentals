@@ -9,6 +9,7 @@ import { THEMES, FRAMES, BADGES, isShieldItem, isUniqueItem, wearOutfit } from "
 import { mergeLedgers, unappliedShields, MAX_LEDGER } from "./wallet";
 import { applyRepair, mergeRepairs } from "./streakRepair";
 import { mergeDecks, MAX_CARDS, type Deck } from "./srs";
+import { mergeStudy } from "./studyTime";
 
 const day = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/);
 const count = z.number().finite().min(0).transform(Math.floor);
@@ -46,6 +47,10 @@ export const ProgressSchema = z.object({
   history: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), count).catch({}).default({})
     .transform((h) => Object.fromEntries(Object.entries(h).sort(([a], [b]) => (a < b ? 1 : -1)).slice(0, 400))),
   shieldDays: z.array(day).max(400).catch([]).default([]),
+  studyLog: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.object({
+    s: count.transform((v) => Math.min(v, 86_400)), l: count, c: count.optional().catch(undefined), a: count.optional().catch(undefined),
+    u: z.record(z.string().max(160), count).optional().catch(undefined) }))
+    .optional().catch(undefined).transform((log) => (log ? mergeStudy(log, {}) : undefined)),
   daily: z.object({
     date: day, quests: ids, claimed: ids, lessons: count, correct: count, words: count, combo: count, code: count, ds: count.catch(0).default(0), perfect: count,
     replays: z.array(z.string().max(120)).max(500), practice: count,
@@ -148,6 +153,7 @@ export function mergeProgress(a: SyncedProgress, b: SyncedProgress): SyncedProgr
     wordsLearned: Math.max(a.wordsLearned, b.wordsLearned),
     questsClaimed: Math.max(a.questsClaimed, b.questsClaimed),
     history,
+    ...(a.studyLog || b.studyLog ? { studyLog: mergeStudy(a.studyLog, b.studyLog) } : {}),
     shieldDays: union(a.shieldDays, b.shieldDays).sort().slice(-60),
     daily, weekly,
     achievements: union(a.achievements, b.achievements),

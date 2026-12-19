@@ -24,6 +24,7 @@ import { feedEvents, type FeedSnapshot } from "./lib/feed";
 import { useSocial } from "./lib/socialStore";
 import { enqueueRun, clearSynced, type QueuedRun } from "./lib/offlineQueue";
 import { streakMoment, type StreakMoment } from "./lib/streakMoment";
+import { addRun, type StudyLog } from "./lib/studyTime";
 
 export { XP, MAX_ENERGY };
 export const GOALS = [{ min: 5, xp: 10 }, { min: 10, xp: 20 }, { min: 15, xp: 30 }, { min: 20, xp: 50 }] as const;
@@ -66,6 +67,8 @@ export interface SyncedProgress {
   history: Record<string, number>;
   /** Days a streak shield saved. */
   shieldDays: string[];
+  /** Active learning time and finished runs per day (lib/studyTime), for the learning calendar's heatmap. */
+  studyLog?: StudyLog;
   daily: Daily;
   weekly: Weekly;
   achievements: string[];
@@ -216,7 +219,7 @@ export const freshProgress = (): SyncedProgress => ({
 const freshDevice = (): Device => ({ sound: true, haptics: true, themeMode: "system", reminders: false, sessions: [], paid: noPaid(), pendingRuns: [], streakShown: "" });
 const fresh = (): Progress => ({ ...freshProgress(), ...freshDevice() });
 
-export const SYNCED_KEYS = ["language", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
+export const SYNCED_KEYS = ["language", "studyLog", "course", "completed", "xp", "streak", "profile", "today", "bestStreak", "mistakes", "freezes",
   "gems", "bestCombo", "perfectLessons", "wordsLearned", "questsClaimed", "history", "shieldDays", "daily", "weekly", "achievements",
   "owned", "energyRefills", "energy", "equipped", "srs", "updatedAt",
   "purchases", "shieldsApplied", "outfit", "shieldSeen", "lastBreak", "repairs", "repairOffered"] as const satisfies readonly (keyof SyncedProgress)[];
@@ -383,7 +386,7 @@ export const useStore = create<Progress & Actions>()(persist((set, get) => {
         kind: r.kind, passed: r.passed, firstTime, replayPaidToday: !!r.itemId && daily.replays.includes(r.itemId),
         practicePaidToday: daily.practice, mistakes: r.mistakes, answered: r.answered, comboBonus: r.comboBonus, unitComplete: r.unitComplete && firstTime,
       });
-      set({ sessions: [...(s.sessions ?? []), r.sessionId].slice(-30) });
+      set({ sessions: [...(s.sessions ?? []), r.sessionId].slice(-30), studyLog: addRun(s.studyLog, d, r) });
       let goalHit = false, usedFreeze = false;
       if (r.passed) ({ goalHit, usedFreeze } = get().complete(r.itemId ?? "", rewards.total, r.extra ?? []));
       const s1 = get();

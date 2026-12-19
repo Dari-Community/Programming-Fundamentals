@@ -1,0 +1,19 @@
+/* Weekly recap card on the home screen (components/WeeklyRecap). */
+.recap { position: relative; display: grid; gap: .6rem; margin-block: .75rem; border-color: #a7dcb2;
+  background: linear-gradient(160deg, #effaf1, var(--card) 70%); }
+[data-theme="dark"] .recap { border-color: #2f6b40; background: linear-gradient(160deg, #173322, var(--card) 70%); }
+.recap header { display: grid; padding-inline-end: 2rem; }
+.recap header strong { font-size: 1.05rem; display: inline-flex; align-items: center; gap: .35rem; }
+.recap header small { color: var(--muted); font-weight: 700; font-size: .78rem; }
+.recap-x { position: absolute; inset-block-start: .45rem; inset-inline-end: .45rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.recap-x:hover, .recap-x:focus-visible { background: var(--soft); }
+.recap-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.recap-stats div { display: grid; text-align: center; padding: .5rem .25rem; border-radius: 12px; background: var(--card); border: 2px solid var(--line); }
+.recap-stats b { font-size: 1.35rem; font-weight: 900; color: #2e9148; }
+[data-theme="dark"] .recap-stats b { color: #6ee08c; }
+.recap-stats span { font-size: .72rem; font-weight: 700; color: var(--muted); }
+.recap-line { margin: 0; display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: baseline; font-size: .88rem; }
+.recap-line span { color: var(--muted); font-weight: 700; }
+.recap-goal { margin: 0; font-weight: 800; font-size: .9rem; display: flex; gap: .35rem; align-items: center; }
+.recap-share { justify-self: start; }

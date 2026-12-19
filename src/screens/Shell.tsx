@@ -18,6 +18,7 @@ import type { PracticeMode } from "../lib/practice";
 import { TEACHER_ENABLED } from "../lib/config";
 import { CoursePick } from "../components/CourseSheet";
 import { StreakWidget } from "../components/StreakWidget";
+import { WeeklyRecapSlot } from "../components/WeeklyRecap";
 import { cloudEnabled, useCloud } from "../lib/supabase";
 import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { useOffline } from "../lib/offline";
@@ -288,12 +289,14 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
   const g = goalOf(s);
   return (
     <>
-      {/* The path and the next lesson come first: greeting and missions share one compact row above it. */}
+      {/* The path and the next lesson come first: greeting and missions share one compact row above it; the weekly
+          recap (only in its week, dismissible) sits right under that row. */}
       <div className="home-head">
         <div className="greet compact"><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><div className="bubble"><strong>{t.hiName(s.profile!.name)}</strong> <span>{xpToday(s) >= g.xp ? t.goalDone : `${t.dailyGoal}: ${fd(xpToday(s))} / ${fd(g.xp)} XP`}</span>
           {freezeCovering(s.streak, s.freezes, today()) && <small className="freeze-note"><Art name="shield" className="art-lead" />{t.freezeCovering}</small>}</div></div>
         <MissionPill onAll={onQuests} className="mobile-quests-pill" />
       </div>
+      <WeeklyRecapSlot course={course} />
       {course.sections.map((sec, si) => {
         const secItems = items.filter((it) => it.section === si);
         const secDone = secItems.filter((it) => done(it.id)).length;
