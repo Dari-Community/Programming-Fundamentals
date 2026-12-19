@@ -6,7 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-19
+
 ### Added
+- **"Get the latest version" on the website.** A small button under the version number on the profile clears the
+  site's offline copy and reloads, so new changes show at once. Progress is kept. (Not shown in the Android app,
+  which updates through a new APK.)
 - **Invite friends on the profile.** A card under the follow counts opens the invite sheet (code, link, share and the
   200-gem prize) at any time, so the invite can be found again after the level-2 popup is closed.
 - **Haptics that match the moment.** Vibration now has six strengths, used across the app: a faint selection tick
@@ -92,6 +97,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   offline in the Android app, and stops runaway programs with limits on steps, output and size.
 
 ### Changed
+- Release APKs from GitHub Actions are signed with the team's release key once the repository has it as secrets
+  (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); until then
+  they stay debug-signed. The debug workflow can also build an unsigned release APK on demand.
 - **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one
   "Community" tab with a switch at its top (the last half you chose is remembered, and `?view=league` / `?view=feed`
   still open the right half). Home leads with the path: the greeting and today's missions share one compact row
@@ -111,6 +119,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 - **The "Try it yourself" card no longer shows "undefined undefined".** The first lesson of the Python, web and DSA
   units opened a chapter diagram card with no title or text; units without a diagram now skip that card.
+
+[0.15.0]: https://github.com/Laal-Community/barfi/compare/v0.14.0...v0.15.0
 
 ## [0.14.0] - 2026-12-19
 
