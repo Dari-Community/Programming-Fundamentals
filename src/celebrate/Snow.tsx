@@ -30,7 +30,7 @@ export function Snow() {
     const still = reducedMotion();
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     let w = 0, h = 0, flakes: Flake[] = [], raf = 0, last = 0, color = "";
-    const readColor = () => { color = document.documentElement.dataset.theme === "dark" ? "220,234,250" : "150,190,232"; };
+    const readColor = () => { color = document.documentElement.dataset.theme === "dark" ? "220,234,250" : "132,176,226"; };
     const size = () => {
       w = window.innerWidth; h = window.innerHeight;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
