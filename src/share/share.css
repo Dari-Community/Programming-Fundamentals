@@ -25,6 +25,7 @@
 .ms-item small { color: var(--muted); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .ms-item.streak strong, .ms-item.unit strong { font-size: 1.6rem; color: var(--blue-d); }
 .ms-item.streak { background: linear-gradient(180deg, #fff4e5, var(--card)); }
-.ms-item.cert { grid-column: span 2; background: linear-gradient(180deg, #fffaf0, var(--card)); border-color: #e9d29a; }
-.ms-seal { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 0 42%, #25336b 44% 70%, #e0ad3c 72%); }
+.ms-item.cert { grid-column: span 2; background: linear-gradient(135deg, #fff6f2, #fffaf6 55%, #fbece6); border-color: #e3c27a; }
+.ms-item.cert strong { color: #6e0f14; }
+.ms-seal { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #d43a3a 0 46%, #9b1c22 58%, #f3d27a 62%, #c9962a 74%, #9c6f16 76%); box-shadow: 0 2px 6px rgba(110,15,20,.25); }
 :root[data-theme="dark"] .ms-item.streak, :root[data-theme="dark"] .ms-item.cert { background: var(--card); }

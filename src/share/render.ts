@@ -350,77 +350,200 @@ export function drawSeal(ctx: Ctx, cx: number, cy: number, r: number) {
   ctx.restore();
 }
 
-function cornerOrnament(ctx: Ctx, x: number, y: number, s: number) {
+
+/** Draw a certificate at `scale` × the 1123×794 A4 layout (scale 3 ≈ 290 dpi). */
+// The certificate: cream paper, red silk ribbons with gold edges in two corners, a gold double frame, the Laal
+// Community and Barfi logos (as they are), a red and gold title, the name large in deep red, a gold rosette seal with
+// red ribbons, the certificate id and the date. A faint Laal mark and Barfi's face sit in the paper as watermarks.
+const R = { red: "#9b1c22", redD: "#6e0f14", redL: "#d43a3a", gold: "#c9962a", goldD: "#9c6f16", goldL: "#f3d27a", ink: "#1f1f24", grey: "#55555c", paper: "#fffaf6", paper2: "#fbece6" };
+
+function goldGrad(ctx: Ctx, x0: number, y0: number, x1: number, y1: number) {
+  const g = ctx.createLinearGradient(x0, y0, x1, y1);
+  g.addColorStop(0, R.goldD); g.addColorStop(0.35, R.goldL); g.addColorStop(0.55, R.gold); g.addColorStop(0.8, R.goldL); g.addColorStop(1, R.goldD);
+  return g;
+}
+
+/** A band of red silk: a ribbon along a curve whose width swells in the middle, shaded across its width (a fold
+ * catching the light), with a gold edge along one side. */
+function silk(ctx: Ctx, pts: [number, number][], width: number, shade: [string, string, string], edge = true) {
+  const [p0, p1, p2, p3] = pts;
+  const at = (t: number): [number, number] => {
+    const u = 1 - t;
+    return [u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0], u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1]];
+  };
+  const N = 40, a: [number, number][] = [], b: [number, number][] = [];
+  for (let k = 0; k <= N; k++) {
+    const t = k / N, [x, y] = at(t), [x2, y2] = at(Math.min(1, t + 0.01)), [x1, y1] = at(Math.max(0, t - 0.01));
+    let nx = -(y2 - y1), ny = x2 - x1; const len = Math.hypot(nx, ny) || 1; nx /= len; ny /= len;
+    const w = width * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.15))) / 2 * (1 + 0.18 * Math.sin(t * 9));
+    a.push([x + nx * w, y + ny * w]); b.push([x - nx * w, y - ny * w]);
+  }
   ctx.save();
-  star8(ctx, x, y, s); ctx.fillStyle = C.gold; ctx.fill();
-  star8(ctx, x, y, s * 0.62, Math.PI / 8); ctx.fillStyle = C.cream; ctx.fill();
-  ctx.beginPath(); ctx.arc(x, y, s * 0.24, 0, Math.PI * 2); ctx.fillStyle = C.coral; ctx.fill();
+  const mid = at(0.5), m2 = a[N / 2];
+  const g = ctx.createLinearGradient(mid[0], mid[1], m2[0] + (m2[0] - mid[0]), m2[1] + (m2[1] - mid[1]));
+  g.addColorStop(0, shade[0]); g.addColorStop(0.45, shade[1]); g.addColorStop(0.75, shade[2]); g.addColorStop(1, shade[0]);
+  ctx.beginPath(); ctx.moveTo(...a[0]); for (const q of a) ctx.lineTo(...q); for (const q of b.slice().reverse()) ctx.lineTo(...q); ctx.closePath();
+  ctx.shadowColor = "rgba(80,0,0,.25)"; ctx.shadowBlur = 10; ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
+  // a soft highlight down the middle of the fold
+  ctx.beginPath(); for (let k = 4; k <= N - 4; k++) { const q = at(k / N), r = a[k]; const h: [number, number] = [q[0] * 0.55 + r[0] * 0.45, q[1] * 0.55 + r[1] * 0.45]; if (k === 4) ctx.moveTo(...h); else ctx.lineTo(...h); }
+  ctx.lineWidth = width * 0.12; ctx.strokeStyle = "rgba(255,170,160,.28)"; ctx.lineCap = "round"; ctx.stroke();
+  if (edge) { ctx.beginPath(); ctx.moveTo(...a[0]); for (const q of a) ctx.lineTo(...q); ctx.lineWidth = 2.5; ctx.strokeStyle = goldGrad(ctx, p0[0], p0[1], p3[0], p3[1]); ctx.stroke(); }
   ctx.restore();
 }
 
-/** Draw a certificate at `scale` × the 1123×794 A4 layout (scale 3 ≈ 290 dpi). */
-export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null } = {}, scale = 1) {
+/** Silk ribbons flowing across a corner. flip: mirrored to the opposite corner (bottom right). */
+function cornerSilk(ctx: Ctx, W: number, H: number, flip: boolean) {
+  ctx.save();
+  if (flip) { ctx.translate(W, H); ctx.scale(-1, -1); }
+  silk(ctx, [[-30, 330], [10, 190], [90, 210], [140, 120]], 80, [R.redD, R.redL, R.red]);
+  silk(ctx, [[60, 150], [150, 40], [220, 120], [380, -30]], 90, [R.redD, R.red, R.redL]);
+  silk(ctx, [[-40, 170], [40, 60], [120, 90], [230, -30]], 70, [R.red, R.redL, R.redD]);
+  ctx.beginPath(); ctx.moveTo(-10, 300); ctx.bezierCurveTo(40, 160, 160, 130, 300, -10);
+  ctx.lineWidth = 3; ctx.strokeStyle = goldGrad(ctx, 0, 300, 300, -10); ctx.stroke();
+  ctx.restore();
+}
+
+/** A gold rule with a small diamond at its centre (and diamonds at the ends when `ends`). */
+function goldRule(ctx: Ctx, cx: number, y: number, w: number, ends = false) {
+  ctx.save();
+  const g = ctx.createLinearGradient(cx - w / 2, 0, cx + w / 2, 0);
+  g.addColorStop(0, "rgba(201,150,42,0)"); g.addColorStop(0.2, R.gold); g.addColorStop(0.8, R.gold); g.addColorStop(1, "rgba(201,150,42,0)");
+  ctx.fillStyle = g; ctx.fillRect(cx - w / 2, y - 1, w, 2);
+  const dia = (x: number, s: number) => { ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath(); ctx.fillStyle = R.gold; ctx.fill(); };
+  if (ends) { dia(cx - w / 2 + 6, 5); dia(cx + w / 2 - 6, 5); } else dia(cx, 6);
+  ctx.restore();
+}
+
+/** Corner flourish for the gold frame: two curls. */
+function goldCurl(ctx: Ctx, x: number, y: number, sx: number, sy: number) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+  ctx.strokeStyle = R.gold; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(0, 46); ctx.bezierCurveTo(0, 14, 14, 0, 46, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(10, 40); ctx.bezierCurveTo(10, 22, 22, 10, 40, 10); ctx.stroke();
+  ctx.beginPath(); ctx.arc(22, 22, 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0, 60); ctx.bezierCurveTo(-6, 70, 6, 78, 10, 70); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(60, 0); ctx.bezierCurveTo(70, -6, 78, 6, 70, 10); ctx.stroke();
+  ctx.restore();
+}
+
+/** "Laal | لعل", Latin on the left, always in that order. */
+function laalWord(ctx: Ctx, x: number, y: number, size: number, color: string) {
+  line(ctx, "|", x, y, { weight: 500, size, color, rtl: false });
+  line(ctx, "Laal", x - size * 0.35, y, { weight: 800, size, color, rtl: false, align: "right" });
+  line(ctx, "لعل", x + size * 0.35, y, { weight: 800, size, color, rtl: false, align: "left" });
+}
+
+/** An image inside a rounded square (the Barfi app icon). */
+function roundedImage(ctx: Ctx, img: Img, x: number, y: number, s: number, r: number) {
+  ctx.save(); rrect(ctx, x, y, s, s, r); ctx.clip(); ctx.drawImage(img, x, y, s, s); ctx.restore();
+}
+
+/** An image scaled to height h, centred on cx (keeps its own proportions). */
+function imageH(ctx: Ctx, img: Img, cx: number, top: number, h: number) {
+  const iw = (img as { width: number }).width, ih = (img as { height: number }).height;
+  const w = (iw / ih) * h;
+  ctx.drawImage(img, cx - w / 2, top, w, h);
+  return w;
+}
+
+/** The gold rosette with a red centre holding both logos, and two red ribbon tails. */
+function rosette(ctx: Ctx, cx: number, cy: number, r: number, a: { laal?: Img | null; icon?: Img | null }) {
+  ctx.save();
+  // ribbon tails
+  for (const s of [-1, 1]) {
+    ctx.beginPath();
+    ctx.moveTo(cx + s * r * 0.25, cy + r * 0.55); ctx.lineTo(cx + s * r * 0.95, cy + r * 1.75); ctx.lineTo(cx + s * r * 0.62, cy + r * 1.58);
+    ctx.lineTo(cx + s * r * 0.45, cy + r * 1.9); ctx.lineTo(cx - s * r * 0.15, cy + r * 0.7); ctx.closePath();
+    const g = ctx.createLinearGradient(cx, cy, cx + s * r, cy + r * 1.9); g.addColorStop(0, R.redD); g.addColorStop(0.6, R.red); g.addColorStop(1, R.redD);
+    ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = R.gold; ctx.stroke();
+  }
+  // scalloped gold edge
+  const n = 36;
+  ctx.beginPath();
+  for (let i = 0; i <= n * 2; i++) { const ang = (i / (n * 2)) * Math.PI * 2, rr = i % 2 ? r * 0.93 : r; ctx.lineTo(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr); }
+  ctx.closePath(); ctx.fillStyle = goldGrad(ctx, cx - r, cy - r, cx + r, cy + r); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2); ctx.fillStyle = goldGrad(ctx, cx + r, cy - r, cx - r, cy + r); ctx.fill();
+  // red centre
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.72, 0, Math.PI * 2);
+  const rg = ctx.createRadialGradient(cx - r * 0.2, cy - r * 0.25, r * 0.1, cx, cy, r * 0.72); rg.addColorStop(0, R.redL); rg.addColorStop(1, R.redD);
+  ctx.fillStyle = rg; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = R.goldL; ctx.stroke();
+  // laurel dots
+  ctx.fillStyle = R.goldL;
+  for (const s of [-1, 1]) for (let k = 0; k < 7; k++) { const ang = Math.PI / 2 + s * (0.5 + k * 0.17); ctx.beginPath(); ctx.ellipse(cx + Math.cos(ang) * r * 0.64, cy + Math.sin(ang) * r * 0.64, 2.6, 5, ang, 0, Math.PI * 2); ctx.fill(); }
+  // logos
+  if (a.laal) { const h = r * 0.62; imageH(ctx, a.laal, cx - r * 0.3, cy - h * 0.62, h); }
+  ctx.fillStyle = R.goldL; ctx.fillRect(cx - 1, cy - r * 0.38, 2, r * 0.62);
+  if (a.icon) roundedImage(ctx, a.icon, cx + r * 0.1, cy - r * 0.34, r * 0.42, r * 0.09);
+  laalWord(ctx, cx - r * 0.3, cy + r * 0.38, r * 0.12, "#fff");
+  line(ctx, "Barfi", cx + r * 0.31, cy + r * 0.38, { weight: 800, size: r * 0.14, color: "#fff", rtl: false });
+  ctx.restore();
+}
+
+export function drawCertificate(ctx: Ctx, d: CertData, a: { logo?: Img | null; laal?: Img | null; icon?: Img | null } = {}, scale = 1) {
   const L = d.lang, rtl = isRtl(L), t = cardText(L), en = cardText("en"), bi = L !== "en";
   const W = CERT_W, H = CERT_H, cx = W / 2;
   ctx.save(); ctx.scale(scale, scale);
-  ctx.fillStyle = C.cream; ctx.fillRect(0, 0, W, H);
-  // faint star tiles
-  ctx.save(); ctx.globalAlpha = 0.045; ctx.fillStyle = C.navy;
-  for (let y = 40; y < H; y += 70) for (let x = (y / 70) % 2 ? 35 : 0; x <= W + 35; x += 70) { star8(ctx, x, y, 12); ctx.fill(); }
-  ctx.restore();
-  // frame: navy outer, a band of tiny alternating stars, gold inner line
-  ctx.lineWidth = 6; ctx.strokeStyle = C.navy; rrect(ctx, 22, 22, W - 44, H - 44, 14); ctx.stroke();
-  ctx.lineWidth = 1.5; ctx.strokeStyle = C.gold; rrect(ctx, 46, 46, W - 92, H - 92, 8); ctx.stroke();
-  ctx.save(); ctx.fillStyle = C.gold; ctx.globalAlpha = 0.55;
-  for (let x = 70; x <= W - 70; x += 24) { star8(ctx, x, 34, 3.5); ctx.fill(); star8(ctx, x, H - 34, 3.5); ctx.fill(); }
-  for (let y = 70; y <= H - 70; y += 24) { star8(ctx, 34, y, 3.5); ctx.fill(); star8(ctx, W - 34, y, 3.5); ctx.fill(); }
-  ctx.restore();
-  for (const [x, y] of [[46, 46], [W - 46, 46], [46, H - 46], [W - 46, H - 46]]) cornerOrnament(ctx, x, y, 20);
+  // paper
+  const pg = ctx.createRadialGradient(cx, H * 0.45, 80, cx, H * 0.5, W * 0.7); pg.addColorStop(0, R.paper); pg.addColorStop(1, R.paper2);
+  ctx.fillStyle = pg; ctx.fillRect(0, 0, W, H);
+  // watermarks: the Laal mark on the left, Barfi's face on the right
+  if (a.laal) { ctx.save(); ctx.globalAlpha = 0.06; imageH(ctx, a.laal, 120, 200, 180); imageH(ctx, a.laal, 210, 420, 110); imageH(ctx, a.laal, 1000, 60, 120); ctx.restore(); }
+  if (a.logo) { ctx.save(); ctx.globalAlpha = 0.09; ctx.drawImage(a.logo, W - 270, 280, 230, 230); ctx.restore(); }
+  // silk corners
+  cornerSilk(ctx, W, H, false); cornerSilk(ctx, W, H, true);
+  // gold double frame with curls
+  ctx.lineWidth = 2.5; ctx.strokeStyle = goldGrad(ctx, 0, 0, W, H); ctx.strokeRect(26, 26, W - 52, H - 52);
+  ctx.lineWidth = 1.2; ctx.strokeRect(36, 36, W - 72, H - 72);
+  goldCurl(ctx, 40, 40, 1, 1); goldCurl(ctx, W - 40, 40, -1, 1); goldCurl(ctx, 40, H - 40, 1, -1); goldCurl(ctx, W - 40, H - 40, -1, -1);
 
-  // brand
-  const lx = bi ? cx : cx - 40;
-  if (a.logo) { ctx.save(); ctx.beginPath(); ctx.arc(lx, 92, 26, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = C.gold; ctx.stroke(); ctx.restore(); ctx.drawImage(a.logo, lx - 21, 71, 42, 42); }
-  if (bi) line(ctx, t.brand, cx - 40, 102, { weight: 800, size: 20, color: C.navy, rtl, align: "right" });
-  line(ctx, "Barfi", lx + 40, 102, { weight: 800, size: 20, color: C.navy, rtl: false, align: "left" });
+  // logos: Laal Community | Barfi
+  const top = 50;
+  if (a.laal) imageH(ctx, a.laal, cx - 225, top + 2, 92);
+  laalWord(ctx, cx - 115, top + 50, 30, R.redD);
+  ctx.fillStyle = "#8a8a90"; ctx.fillRect(cx - 196, top + 70, 22, 1.3); ctx.fillRect(cx - 56, top + 70, 22, 1.3);
+  line(ctx, "Community", cx - 115, top + 76, { weight: 600, size: 15, color: "#7a7a80", rtl: false });
+  ctx.fillStyle = goldGrad(ctx, 0, top, 0, top + 90); ctx.fillRect(cx - 18, top + 4, 2, 86);
+  if (a.icon) { ctx.save(); ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3; roundedImage(ctx, a.icon, cx + 14, top + 6, 80, 18); ctx.restore(); }
+  else if (a.logo) ctx.drawImage(a.logo, cx + 14, top + 6, 80, 80);
+  line(ctx, "Barfi", cx + 162, top + 58, { weight: 800, size: 38, color: "#1f3d73", rtl: false });
 
-  // titles
-  // One language has fewer lines: give them more air.
-  const gap = bi ? 1 : 1.3;
-  let y = bi ? 184 : 200;
-  line(ctx, t.certTitle, cx, y, { weight: 900, size: 44, color: C.navy, rtl, maxWidth: 900 });
-  if (bi) { y += 36; line(ctx, en.certTitle.toUpperCase(), cx, y, { weight: 700, size: 17, color: C.gold, rtl: false }); }
-  y += 60 * gap;
-  line(ctx, t.certGiven, cx, y, { weight: 500, size: 21, color: "#5b6478", rtl, maxWidth: 900 });
-  if (bi) { y += 27; line(ctx, en.certGiven, cx, y, { weight: 400, size: 15, color: "#8a91a3", rtl: false }); }
-  // name
-  y += 86 * gap;
+  // title
+  let y = 205;
+  line(ctx, t.certTitle, cx, y, { weight: 900, size: 50, color: R.redD, rtl, maxWidth: 820 });
+  y += 44;
+  if (bi) {
+    goldRule(ctx, cx - 300, y - 6, 210, true); goldRule(ctx, cx + 300, y - 6, 210, true);
+    line(ctx, en.certTitle.toUpperCase(), cx, y, { weight: 800, size: 22, color: R.gold, rtl: false });
+  } else goldRule(ctx, cx, y - 6, 520);
+  // presented to
+  y += 50;
+  line(ctx, t.certGiven, cx, y, { weight: 700, size: 22, color: R.ink, rtl, maxWidth: 820 });
+  if (bi) { y += 27; line(ctx, en.certGiven, cx, y, { weight: 400, size: 16, color: R.grey, rtl: false }); }
+  // the name
+  y += bi ? 80 : 90;
   const nameRtl = hasRtl(d.name);
-  const used = line(ctx, d.name.trim() || " ", cx, y, { weight: 900, size: 58, color: C.blue, rtl: nameRtl, maxWidth: 760 });
-  ctx.save(); ctx.font = font(900, used); const nw = Math.min(760, Math.max(260, ctx.measureText(d.name.trim()).width + 80)); ctx.restore();
-  const lg = ctx.createLinearGradient(cx - nw / 2, 0, cx + nw / 2, 0);
-  lg.addColorStop(0, "rgba(201,150,42,0)"); lg.addColorStop(0.5, C.gold); lg.addColorStop(1, "rgba(201,150,42,0)");
-  ctx.fillStyle = lg; ctx.fillRect(cx - nw / 2, y + 18, nw, 2.5);
-  // what they did
-  y += 74 * gap;
-  const did = wrap(ctx, t.certDid(d.track), 600, 23, 840, rtl);
-  did.slice(0, 2).forEach((l, i) => line(ctx, l, cx, y + i * 34, { weight: 600, size: 23, color: "#3b4252", rtl, maxWidth: 880 }));
-  y += (Math.min(2, did.length) - 1) * 34;
-  if (bi) { y += 31; line(ctx, en.certDid(d.trackEn), cx, y, { weight: 400, size: 16, color: "#8a91a3", rtl: false, maxWidth: 880 }); }
+  line(ctx, d.name.trim() || " ", cx, y, { weight: 900, size: 66, color: R.red, rtl: nameRtl, maxWidth: 720 });
+  goldRule(ctx, cx, y + 26, 460);
+  // what they finished
+  y += 74;
+  const did = wrap(ctx, t.certDid(d.track), 700, 22, 820, rtl);
+  did.slice(0, 2).forEach((l, i) => line(ctx, l, cx, y + i * 32, { weight: 700, size: 22, color: R.ink, rtl, maxWidth: 840 }));
+  y += (Math.min(2, did.length) - 1) * 32;
+  if (bi) { y += 30; line(ctx, en.certDid(d.trackEn), cx, y, { weight: 400, size: 16, color: "#3d3d44", rtl: false, maxWidth: 840 }); }
 
-  // bottom row: date on the reading side, id on the other, seal in the middle
-  const sealY = 632, sideY = 612;
-  drawSeal(ctx, cx, sealY, 82);
+  // bottom: the seal in the middle, the date on the reading side, the id on the other
+  rosette(ctx, cx, 640, 78, a);
   const date = formatDate(d.day, L), dateEn = formatDate(d.day, "en");
-  const dateX = rtl ? W - 250 : 250, idX = rtl ? 250 : W - 250;
-  const label = (s: string, x: number, yy: number) => line(ctx, s, x, yy, { weight: 700, size: 15, color: C.gold, rtl });
-  const rule = (x: number, yy: number) => { ctx.fillStyle = "rgba(37,51,107,.35)"; ctx.fillRect(x - 130, yy, 260, 1.2); };
-  line(ctx, date.local, dateX, sideY, { weight: 800, size: 22, color: C.navy, rtl, maxWidth: 270 });
-  if (bi) line(ctx, dateEn.gregorian, dateX, sideY + 26, { weight: 500, size: 15, color: "#5b6478", rtl: false });
-  rule(dateX, sideY + 40);
-  label(bi ? `${t.certDate} · ${en.certDate}` : en.certDate, dateX, sideY + 64);
-  line(ctx, d.id, idX, sideY, { weight: 800, size: 22, color: C.navy, rtl: false });
-  line(ctx, "barfiaf.vercel.app", idX, sideY + 26, { weight: 500, size: 15, color: "#5b6478", rtl: false });
-  rule(idX, sideY + 40);
-  label(bi ? `${t.certId} · ${en.certId}` : en.certId, idX, sideY + 64);
+  const dateX = rtl ? W - 290 : 290, idX = rtl ? 290 : W - 290, sideY = 628;
+  const label = (s: string, x: number, yy: number) => line(ctx, s, x, yy, { weight: 700, size: 15, color: R.goldD, rtl: false });
+  const rule = (x: number, yy: number) => { const g = ctx.createLinearGradient(x - 125, 0, x + 125, 0); g.addColorStop(0, "rgba(201,150,42,.2)"); g.addColorStop(0.5, R.gold); g.addColorStop(1, "rgba(201,150,42,.2)"); ctx.fillStyle = g; ctx.fillRect(x - 125, yy, 250, 1.5); };
+  line(ctx, date.local, dateX, sideY, { weight: 800, size: 22, color: R.redD, rtl, maxWidth: 260 });
+  if (bi) line(ctx, dateEn.gregorian, dateX, sideY + 26, { weight: 500, size: 15, color: R.grey, rtl: false });
+  rule(dateX, sideY + 42);
+  label(bi ? `${en.certDate} · ${t.certDate}` : en.certDate, dateX, sideY + 66);
+  line(ctx, d.id, idX, sideY, { weight: 800, size: 22, color: R.redD, rtl: false });
+  line(ctx, "barfiaf.vercel.app", idX, sideY + 26, { weight: 500, size: 15, color: R.grey, rtl: false });
+  rule(idX, sideY + 42);
+  label(bi ? `${en.certId} · ${t.certId}` : en.certId, idX, sideY + 66);
   ctx.restore();
 }
