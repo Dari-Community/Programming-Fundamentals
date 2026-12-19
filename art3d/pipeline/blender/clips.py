@@ -631,6 +631,162 @@ def dance_3(c, t):
     ears(c, p, x=8 * down, out=5)
     return p
 
+# ------------------------------------------------------------------ surprised (2.5-3.0 s, one-shot)
+def surprised_1(c, t):
+    """A startled little jump back: paws fly up beside the face, body leans away, then relaxes with a laugh-bounce."""
+    p = base_idle(c, t, amp=keys(t, [(0, 1), (0.2, 0.3), (2.0, 0.3), (2.8, 1)]))
+    jolt = keys(t, [(0, 0), (0.12, 1, 'out'), (1.5, 0.85), (2.3, 0, 'io')])
+    hop = (t - 0.05) / 0.32
+    if 0 < hop < 1: add_loc(p, z=0.045 * math.sin(math.pi * hop), y=0.03 * hop)
+    else: add_loc(p, y=0.03 * clamp01(1 - (t - 0.37) / 1.9) if t >= 0.37 else 0)
+    p.addv('Spine', x=-8 * jolt); p.addv('Spine1', x=-6 * jolt); p.addv('Spine2', x=-4 * jolt)
+    head(p, x=-10 * jolt + 6 * keys(t, [(0, 0), (1.6, 0), (1.8, 1, 'out'), (2.0, 0), (2.2, 0.7), (2.5, 0)]), y=keys(t, [(0, 0), (0.6, 0), (1.0, 6), (1.5, -4), (2.0, 0)]))
+    for s, sg in LR:
+        p.addv(f'{s}Shoulder', y=-sg * 10 * jolt)
+        p.addv(f'{s}Arm', y=-sg * 62 * jolt, x=-30 * jolt)
+        p.addv(f'{s}ForeArm', y=-sg * 70 * jolt, x=-24 * jolt)
+        p.addv(f'{s}Hand', y=-sg * 14 * jolt)
+    squash_legs(p, 0.25 * keys(t, [(0, 0), (0.36, 0), (0.45, 1, 'out'), (0.7, 0.2), (2.3, 0)]))
+    tail_whip(c, p, t, [(0, 0), (0.12, 55, 'out'), (1.4, 40), (2.4, 0)], [(0, 0), (0.3, 10), (0.8, -10), (1.4, 8), (2.4, 0)])
+    ears(c, p, x=20 * jolt, out=-6 * jolt, twitch_l=twitch(t, 1.9, 0.25, -12))
+    return p
+
+def surprised_2(c, t):
+    """'Whoa!': a double take. Looks, looks away, snaps back with a gasp, both paws to the cheeks."""
+    p = base_idle(c, t)
+    look = keys(t, [(0, 0), (0.35, 1, 'io'), (0.65, 1), (0.9, -0.2, 'io'), (1.05, 1.1, 'out'), (2.2, 1), (2.9, 0, 'io')])
+    gasp = keys(t, [(0, 0), (0.95, 0), (1.1, 1, 'back'), (2.25, 1), (2.9, 0, 'io')])
+    head(p, z=22 * look * (1 - 0.6 * gasp), x=-12 * gasp, y=-4 * look)
+    p.addv('Spine2', z=6 * look, x=-5 * gasp); p.addv('Spine1', x=-4 * gasp)
+    for s, sg in LR:
+        p.addv(f'{s}Arm', y=sg * 18 * gasp, x=-58 * gasp, z=-sg * 12 * gasp)
+        p.addv(f'{s}ForeArm', x=-112 * gasp, z=-sg * 30 * gasp)
+        p.addv(f'{s}Hand', x=-10 * gasp)
+    add_loc(p, z=0.02 * keys(t, [(0, 0), (1.0, 0), (1.12, 1, 'out'), (1.35, 0)]))
+    tail_whip(c, p, t, [(0, 0), (1.0, 0), (1.1, 50, 'out'), (2.3, 35), (2.9, 0)], [(0, 0), (0.4, 15), (0.9, -10), (1.5, 10), (2.9, 0)])
+    ears(c, p, x=18 * gasp, out=-4 * gasp, twitch_r=twitch(t, 0.5, 0.25, -12))
+    return p
+
+def surprised_3(c, t):
+    """Wide-eyed freeze, then a delighted 'oh!' hop with arms flung wide."""
+    p = base_idle(c, t, amp=keys(t, [(0, 1), (0.15, 0.1), (1.0, 0.1), (1.3, 1)]))
+    freeze = keys(t, [(0, 0), (0.12, 1, 'out'), (0.95, 1), (1.15, 0, 'io')])
+    p.addv('Spine2', x=-6 * freeze); head(p, x=-8 * freeze)
+    for s, sg in LR:
+        p.addv(f'{s}Arm', y=-sg * 16 * freeze, x=10 * freeze)
+        p.addv(f'{s}ForeArm', x=-10 * freeze)
+    do_jump(p, t, 0.9, air=0.42, apex=0.1, big=0.75, lean_k=0.6)
+    wide = keys(t, [(0, 0), (1.05, 0), (1.3, 1, 'back'), (2.3, 0.9), (2.9, 0, 'io')])
+    for s, sg in LR:
+        p.addv(f'{s}Shoulder', y=-sg * 8 * wide)
+        p.addv(f'{s}Arm', y=-sg * 72 * wide, x=-14 * wide)
+        p.addv(f'{s}ForeArm', y=-sg * 18 * wide)
+    head(p, x=keys(t, [(1.0, 0), (1.3, -14, 'out'), (2.3, -8), (2.9, 0)]), y=keys(t, [(1.4, 0), (1.9, 7), (2.4, -5), (2.9, 0)]))
+    tail_whip(c, p, t, [(0, 0), (0.12, 40, 'out'), (1.0, 30), (1.4, 55, 'out'), (2.2, 20), (2.9, 0)], [(0, 0), (1.3, 20), (1.9, -20), (2.4, 12), (2.9, 0)])
+    ears(c, p, x=22 * freeze + 14 * wide, out=-4 * freeze)
+    return p
+
+# ------------------------------------------------------------------ clap (2.8-3.2 s, one-shot)
+def _claps(t, times, w=0.22):
+    close = 0.0; bob = 0.0
+    for tc in times:
+        u = (t - tc + w / 2) / w
+        if 0 <= u <= 1: s = math.sin(math.pi * u); close = max(close, s); bob = max(bob, s)
+    return close, bob
+
+def clap_1(c, t):
+    """Steady applause: six claps in front of the chest with a happy head bob."""
+    p = base_idle(c, t)
+    on = keys(t, [(0, 0), (0.3, 1, 'back'), (2.5, 1), (2.95, 0, 'io')])
+    close, bob = _claps(t, [0.45 + 0.34 * i for i in range(6)])
+    clap_arms(p, on, close)
+    squash_legs(p, 0.14 * bob); add_loc(p, z=-0.01 * bob)
+    head(p, x=4 * bob + keys(t, [(0, 0), (0.4, -6), (2.4, -6), (2.9, 0)]), y=keys(t, [(0, 0), (0.8, 7), (1.6, -7), (2.4, 5), (2.9, 0)]))
+    tail_wave(c, p, t, T=3.0, amp=on, swish=18, cycles=3)
+    ears(c, p, x=8 * on, out=4 * on, twitch_l=twitch(t, 1.3, 0.25, -12))
+    return p
+
+def clap_2(c, t):
+    """Excited clapping up high beside the head, bouncing on the toes."""
+    p = base_idle(c, t)
+    on = keys(t, [(0, 0), (0.3, 1, 'back'), (2.5, 1), (3.0, 0, 'io')])
+    close, bob = _claps(t, [0.4 + 0.27 * i for i in range(8)], 0.2)
+    clap_arms(p, on, close)
+    for s, sg in LR:   # lift the clap up toward the chin
+        p.addv(f'{s}Arm', x=-24 * on); p.addv(f'{s}ForeArm', x=-26 * on)
+    bounce = abs(math.sin(TAU * (t - 0.3) / 0.54)) * on
+    add_loc(p, z=0.022 * bounce); p.addv('Spine2', y=3 * math.sin(TAU * t / 1.08) * on)
+    head(p, x=-8 * on + 3 * bob, y=6 * math.sin(TAU * t / 1.08) * on)
+    tail_wave(c, p, t, T=3.0, amp=on, swish=24, cycles=4, lift=10)
+    ears(c, p, x=12 * on, out=6 * on)
+    return p
+
+def clap_3(c, t):
+    """Three slow claps, a little turn of the body, then three quick claps and paws out: 'ta-da!'."""
+    p = base_idle(c, t)
+    on = keys(t, [(0, 0), (0.3, 1, 'back'), (2.2, 1), (2.45, 0.0, 'io')])
+    close, bob = _claps(t, [0.45, 0.9, 1.35, 1.75, 1.95, 2.15], 0.2)
+    clap_arms(p, on, close)
+    turn = keys(t, [(0, 0), (0.5, 1, 'io'), (1.4, -1, 'io'), (2.1, 0, 'io')])
+    p.addv('Spine1', z=6 * turn); p.addv('Spine2', z=5 * turn); head(p, z=8 * turn, x=3 * bob)
+    tada = keys(t, [(0, 0), (2.25, 0), (2.5, 1, 'back'), (2.95, 1), (3.2, 0.6, 'io')])
+    for s, sg in LR:
+        p.addv(f'{s}Arm', y=-sg * 55 * tada, x=-20 * tada)
+        p.addv(f'{s}ForeArm', y=-sg * 20 * tada)
+    head(p, x=-10 * tada)
+    tail_whip(c, p, t, [(0, 0), (0.5, 15), (2.2, 10), (2.5, 50, 'out'), (3.2, 20)], [(0, 0), (0.6, 18), (1.4, -18), (2.1, 10), (3.2, 0)])
+    ears(c, p, x=8 * on + 18 * tada, out=4)
+    return p
+
+# ------------------------------------------------------------------ encourage (2.8-3.2 s, one-shot, warm "you can do it")
+def encourage_1(c, t):
+    """A warm nod and a thumbs-up style fist held out toward the learner."""
+    p = base_idle(c, t)
+    out = keys(t, [(0, 0), (0.4, 1, 'back'), (2.4, 1), (2.95, 0, 'io')])
+    p.addv('RightShoulder', y=8 * out)
+    p.addv('RightArm', y=30 * out, x=-62 * out, z=4 * out)
+    p.addv('RightForeArm', y=40 * out, x=-28 * out)
+    p.addv('RightHand', y=10 * out)
+    p.addv('LeftArm', y=4 * out); hug_self(p, 0.5 * out, 'Left')
+    nod = keys(t, [(0, 0), (0.6, 0), (0.85, 1, 'out'), (1.1, 0.1), (1.35, 0.8, 'out'), (1.6, 0)])
+    head(p, x=14 * nod - 4 * out, y=-8 * out)
+    p.addv('Spine', x=5 * out); p.addv('Spine2', y=3 * out)
+    tail_wave(c, p, t, T=3.0, amp=1.0, swish=16, cycles=2)
+    ears(c, p, x=8 * out, out=4 * out, twitch_r=twitch(t, 2.0, 0.25, -12))
+    return p
+
+def encourage_2(c, t):
+    """'Come on, you've got this!': both fists pump at chest height twice, a lean in and a bounce."""
+    p = base_idle(c, t)
+    amt = keys(t, [(0, 0), (0.35, 1, 'back'), (2.5, 1), (3.0, 0, 'io')])
+    pull = keys(t, [(0.35, 0), (0.55, 1, 'out'), (0.75, 0.15), (0.95, 1, 'out'), (1.15, 0.15), (1.9, 0.15), (2.05, 1, 'out'), (2.3, 0.3)])
+    for s, sg in LR:
+        p.addv(f'{s}Arm', y=sg * (30 - 10 * pull) * amt, x=-(55 + 10 * pull) * amt, z=-sg * 8 * amt)
+        p.addv(f'{s}ForeArm', x=-(80 + 25 * pull) * amt, z=-sg * 20 * amt)
+    lean = keys(t, [(0, 0), (0.4, 1, 'io'), (2.4, 1), (3.0, 0)])
+    p.addv('Spine', x=7 * lean); p.addv('Spine1', x=4 * lean)
+    squash_legs(p, 0.22 * pull * amt); add_loc(p, z=-0.012 * pull * amt)
+    head(p, x=-6 * lean + 6 * pull, y=keys(t, [(0, 0), (1.2, 6), (2.0, -4), (3.0, 0)]))
+    tail_wave(c, p, t, T=3.0, amp=1.0, swish=20, cycles=3, lift=8)
+    ears(c, p, x=14 * amt, out=4)
+    return p
+
+def encourage_3(c, t):
+    """An open-armed 'you can!': arms open wide toward the learner, a slow nod, then a gentle hop."""
+    p = base_idle(c, t)
+    op = keys(t, [(0, 0), (0.45, 1, 'io'), (2.0, 1), (2.6, 0.2, 'io'), (3.1, 0)])
+    for s, sg in LR:
+        p.addv(f'{s}Arm', y=-sg * 40 * op, x=-38 * op)
+        p.addv(f'{s}ForeArm', y=-sg * 10 * op, x=-22 * op)
+        p.addv(f'{s}Hand', y=-sg * 14 * op)
+    nod = keys(t, [(0, 0), (0.7, 0), (1.0, 1, 'io'), (1.35, 0.2), (1.65, 0.8, 'io'), (2.0, 0)])
+    head(p, x=12 * nod - 4 * op, y=keys(t, [(0, 0), (0.6, 8), (1.8, 8), (2.4, 0)]))
+    p.addv('Spine', x=4 * op)
+    do_jump(p, t, 2.0, air=0.3, apex=0.05, big=0.45, lean_k=0.4)
+    tail_wave(c, p, t, T=3.1, amp=1.0, swish=14, cycles=2)
+    ears(c, p, x=6 * op, out=6 * op)
+    return p
+
 CLIPS = {  # name: (function, duration s, loops)
     'idle_1': (idle_1, 3.0, True),
     'idle_2': (idle_2, 4.0, True),
@@ -653,6 +809,15 @@ CLIPS = {  # name: (function, duration s, loops)
     'think_1': (think_1, 3.6, True),
     'think_2': (think_2, 3.6, True),
     'think_3': (think_3, 3.6, True),
+    'surprised_1': (surprised_1, 2.8, False),
+    'surprised_2': (surprised_2, 2.9, False),
+    'surprised_3': (surprised_3, 2.9, False),
+    'clap_1': (clap_1, 3.0, False),
+    'clap_2': (clap_2, 3.0, False),
+    'clap_3': (clap_3, 3.2, False),
+    'encourage_1': (encourage_1, 3.0, False),
+    'encourage_2': (encourage_2, 3.0, False),
+    'encourage_3': (encourage_3, 3.1, False),
 }
 
 # ------------------------------------------------------------------ baking

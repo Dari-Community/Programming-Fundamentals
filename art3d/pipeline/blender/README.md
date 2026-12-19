@@ -32,3 +32,18 @@ Steps
 Blender's python (3.13) has no numpy; the glTF importer needs it. common.py adds ./pylib (numpy 2.2.6 cp313
 aarch64 wheel unpacked) to sys.path. Kid characters: big heads hide straight-up arms, so arm angles in clips.py
 are tuned for chibi proportions; check stills and adjust per character if needed.
+
+## Getting Blender on an aarch64 sandbox without root (free)
+
+blender.org has no Linux ARM build; Debian trixie ships Blender 4.3.2 for arm64. Download it and its
+dependencies with apt into a user dir and unpack them (`apt-get -o Dir::State=/tmp/apt/state -o Dir::Cache=/tmp/apt/cache
+-o Dir::State::status=/var/lib/dpkg/status install --download-only --no-install-recommends blender`, then
+`dpkg-deb -x` each .deb into /tmp/blroot). Run it with LD_LIBRARY_PATH=/tmp/blroot/usr/lib/aarch64-linux-gnu,
+PYTHONHOME=/usr (the system python3.13 stdlib) and BLENDER_SYSTEM_RESOURCES=/tmp/blroot/usr/share/blender.
+numpy for its python 3.13: `pip download --only-binary=:all: --python-version 3.13 --platform manylinux2014_aarch64 numpy==2.2.6`
+and unzip the wheel into ./pylib.
+
+- rebake.py: re-bake every clip in clips.py onto an existing rigged GLB (keeps mesh, skin, textures):
+  `blender -b --python rebake.py -- ../../models/barfi-rigged.glb out.glb`
+- sheet_render.py: Cycles CPU stills of clips for a quick check.
+- Moods (3 clips each, 30 in all): idle, cheer, celebrate, wave, dance, sad, think, surprised, clap, encourage.

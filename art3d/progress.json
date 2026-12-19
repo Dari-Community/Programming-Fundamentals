@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T06:44+00:00",
+ "updated": "Sat 2026-12-19 02:10 PM (UTC+04:30)",
  "moods": [
   "idle",
   "cheer",
@@ -16,26 +16,26 @@
  "characters": [
   {
    "name": "Barfi",
-   "overall": 69,
+   "overall": 83,
    "stages": {
     "model": 100,
     "rig": 100,
-    "clips": 16,
+    "clips": 100,
     "faces": 100,
     "confetti": 100,
     "in_app": 0
    },
    "moods": {
-    "idle": 33,
-    "cheer": 33,
-    "celebrate": 0,
-    "wave": 33,
-    "dance": 33,
-    "sad": 33,
-    "think": 0,
-    "surprised": 0,
-    "clap": 0,
-    "encourage": 0
+    "idle": 100,
+    "cheer": 100,
+    "celebrate": 100,
+    "wave": 100,
+    "dance": 100,
+    "sad": 100,
+    "think": 100,
+    "surprised": 100,
+    "clap": 100,
+    "encourage": 100
    }
   },
   {
