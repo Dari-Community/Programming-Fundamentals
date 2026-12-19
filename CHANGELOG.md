@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.15.3] - 2026-12-19
+
 ### Added
 - **Referral links that install the app and bring the invite with them.** Sharing an invite now sends one download
   link (`https://barfiaf.vercel.app/i/CODE`) with a download invite in Dari or Pashto and in English. The invite page
@@ -64,6 +66,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **Certificates have their own page.** A Certificates card right under the name card on the profile (with how many you
   have) opens a page with all your certificates and share cards; they are no longer on the badges page.
 
+[0.15.3]: https://github.com/Laal-Community/barfi/compare/v0.15.2...v0.15.3
 [0.15.2]: https://github.com/Laal-Community/barfi/compare/v0.15.1...v0.15.2
 
 ## [0.15.1] - 2026-12-19
