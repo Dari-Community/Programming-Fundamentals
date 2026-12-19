@@ -41,12 +41,14 @@ revoke all on table public.league_cohorts from anon, authenticated, public;
 revoke all on table public.league_cohort_members from anon, authenticated, public;
 grant select on table public.league_cohorts to authenticated;
 grant select on table public.league_cohort_members to authenticated;
-drop policy if exists "league_cohort_members_select_own" on public.league_cohort_members;
-create policy "league_cohort_members_select_own" on public.league_cohort_members
-  for select to authenticated using ((select auth.uid()) = user_id);
-drop policy if exists "league_cohorts_select_own" on public.league_cohorts;
-create policy "league_cohorts_select_own" on public.league_cohorts
-  for select to authenticated using (exists (select 1 from public.league_cohort_members m where m.cohort_id = id and m.user_id = (select auth.uid())));
+do $$ begin
+  create policy "league_cohort_members_select_own" on public.league_cohort_members
+    for select to authenticated using ((select auth.uid()) = user_id);
+exception when duplicate_object then null; end $$;
+do $$ begin
+  create policy "league_cohorts_select_own" on public.league_cohorts
+    for select to authenticated using (exists (select 1 from public.league_cohort_members m where m.cohort_id = id and m.user_id = (select auth.uid())));
+exception when duplicate_object then null; end $$;
 
 -- ---------- rules (mirror src/lib/cohorts.ts: keep both in sync) ----------
 create or replace function public.league_cohort_move(p_rank int, p_size int, p_league text, p_xp int)
@@ -229,9 +231,6 @@ grant execute on function public.league_my_result(date)                 to authe
 
 -- ---------- schedules (pg_cron) ----------
 create extension if not exists pg_cron;
-do $$ begin
-  perform cron.unschedule('barfi-league-assign') where exists (select 1 from cron.job where jobname = 'barfi-league-assign');
-  perform cron.unschedule('barfi-league-finalize') where exists (select 1 from cron.job where jobname = 'barfi-league-finalize');
-end $$;
+-- cron.schedule with an existing job name updates that job, so running this again keeps one of each.
 select cron.schedule('barfi-league-assign', '*/15 * * * *', 'select public.league_assign_cohorts()');
 select cron.schedule('barfi-league-finalize', '7 * * * *', 'select public.league_finalize_weeks()');

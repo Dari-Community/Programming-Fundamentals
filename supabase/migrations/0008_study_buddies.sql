@@ -27,9 +27,10 @@ create table if not exists public.invite_codes (
 alter table public.invite_codes enable row level security;
 revoke all on table public.invite_codes from anon, authenticated, public;
 grant select on table public.invite_codes to authenticated;
-drop policy if exists "invite_codes_select_own" on public.invite_codes;
-create policy "invite_codes_select_own" on public.invite_codes
-  for select to authenticated using ((select auth.uid()) = user_id);
+do $$ begin
+  create policy "invite_codes_select_own" on public.invite_codes
+    for select to authenticated using ((select auth.uid()) = user_id);
+exception when duplicate_object then null; end $$;
 
 -- ---------- devices seen per account (hashed), only for referral abuse checks ----------
 create table if not exists public.device_marks (
@@ -56,9 +57,10 @@ create index if not exists referrals_inviter_idx on public.referrals (inviter_id
 alter table public.referrals enable row level security;
 revoke all on table public.referrals from anon, authenticated, public;
 grant select on table public.referrals to authenticated;
-drop policy if exists "referrals_select_members" on public.referrals;
-create policy "referrals_select_members" on public.referrals
-  for select to authenticated using ((select auth.uid()) in (invitee_id, inviter_id));
+do $$ begin
+  create policy "referrals_select_members" on public.referrals
+    for select to authenticated using ((select auth.uid()) in (invitee_id, inviter_id));
+exception when duplicate_object then null; end $$;
 
 -- ---------- nudges (تشویق): one per sender, buddy and UTC day ----------
 create table if not exists public.nudges (
@@ -75,24 +77,29 @@ create index if not exists nudges_to_idx on public.nudges (to_id, created_at des
 alter table public.nudges enable row level security;
 revoke all on table public.nudges from anon, authenticated, public;
 grant select on table public.nudges to authenticated;
-drop policy if exists "nudges_select_members" on public.nudges;
-create policy "nudges_select_members" on public.nudges
-  for select to authenticated using ((select auth.uid()) in (from_id, to_id));
+do $$ begin
+  create policy "nudges_select_members" on public.nudges
+    for select to authenticated using ((select auth.uid()) in (from_id, to_id));
+exception when duplicate_object then null; end $$;
 
 -- ---------- entitlements (as in 0003_payments.sql) + prize gems ----------
-create table if not exists public.entitlements (
-  user_id      uuid primary key references auth.users (id) on delete cascade,
-  paid_gems    int not null default 0 check (paid_gems >= 0),
-  plus_until   timestamptz,
-  updated_at   timestamptz not null default now()
-);
-alter table public.entitlements enable row level security;
-drop policy if exists "entitlements_select_own" on public.entitlements;
-create policy "entitlements_select_own" on public.entitlements
-  for select to authenticated using ((select auth.uid()) = user_id);
-revoke all on public.entitlements from anon, authenticated;
-grant select on public.entitlements to authenticated;
-grant all on public.entitlements to service_role;
+-- Created (with its policy and grants) only when 0003_payments.sql has not run; an existing table is left as it is.
+do $$ begin
+  if to_regclass('public.entitlements') is null then
+    create table public.entitlements (
+      user_id      uuid primary key references auth.users (id) on delete cascade,
+      paid_gems    int not null default 0 check (paid_gems >= 0),
+      plus_until   timestamptz,
+      updated_at   timestamptz not null default now()
+    );
+    alter table public.entitlements enable row level security;
+    create policy "entitlements_select_own" on public.entitlements
+      for select to authenticated using ((select auth.uid()) = user_id);
+    revoke all on public.entitlements from anon, authenticated;
+    grant select on public.entitlements to authenticated;
+    grant all on public.entitlements to service_role;
+  end if;
+end $$;
 -- Gems the server granted as prizes (a growing total; the app adds it to the learner's gems).
 alter table public.entitlements add column if not exists bonus_gems int not null default 0;
 do $$ begin
@@ -163,9 +170,9 @@ returns table (id uuid, display_name text, username text, avatar jsonb, level in
 language sql stable security definer
 set search_path = public, pg_temp
 as $$
-  select p.id, coalesce(p.display_name, ''), p.username, p.avatar, coalesce(p.level, 1),
-         p.id = auth.uid(), public.buddy_are_friends(p.id, auth.uid())
-    from public.invite_codes i join public.profiles p on p.id = i.user_id
+  select i.user_id, coalesce(p.display_name, ''), p.username, p.avatar, coalesce(p.level, 1),
+         i.user_id = auth.uid(), public.buddy_are_friends(i.user_id, auth.uid())
+    from public.invite_codes i left join public.profiles p on p.id = i.user_id
    where auth.uid() is not null and i.code = upper(btrim(coalesce(p_code, '')))
    limit 1;
 $$;
@@ -264,14 +271,14 @@ declare
 begin
   if me is null then raise exception 'not signed in' using errcode = '42501'; end if;
   return query
-  select p.id, coalesce(p.display_name, ''), p.username, p.avatar, coalesce(p.level, 1), coalesce(p.streak, 0),
-         exists (select 1 from public.lesson_days d where d.user_id = p.id and d.day >= coalesce(p_today, utc_today)),
-         exists (select 1 from public.nudges n where n.from_id = me and n.to_id = p.id and n.day = utc_today)
+  select a.followee_id, coalesce(p.display_name, ''), p.username, p.avatar, coalesce(p.level, 1), coalesce(p.streak, 0),
+         exists (select 1 from public.lesson_days d where d.user_id = a.followee_id and d.day >= coalesce(p_today, utc_today)),
+         exists (select 1 from public.nudges n where n.from_id = me and n.to_id = a.followee_id and n.day = utc_today)
     from public.follows a
     join public.follows b on b.follower_id = a.followee_id and b.followee_id = me
-    join public.profiles p on p.id = a.followee_id
+    left join public.profiles p on p.id = a.followee_id
    where a.follower_id = me
-   order by p.display_name
+   order by p.display_name nulls last
    limit 200;
 end;
 $$;

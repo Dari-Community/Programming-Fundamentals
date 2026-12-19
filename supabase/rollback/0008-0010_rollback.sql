@@ -31,6 +31,7 @@ drop table if exists public.referrals;
 drop table if exists public.device_marks;
 drop table if exists public.invite_codes;
 drop table if exists public.push_tokens;
+drop function if exists public.push_token_count();
 -- Follows created by accepting invites are ordinary follows and stay.
 -- pg_cron stays enabled (drop extension pg_cron; only if nothing else uses it).
 -- Edge function: supabase functions delete nudge-push --project-ref nrtferunhimpklnshqtk
