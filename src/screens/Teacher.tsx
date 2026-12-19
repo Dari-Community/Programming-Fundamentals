@@ -81,11 +81,11 @@ export default function Teacher({ draft, clearDraft }: { draft: string; clearDra
           <div className="chat" aria-live="polite">
             {messages.map((m, i) => (
               <div key={i} className={`msg ${m.role}`}>
-                {m.role === "model" && <Barfi tappable={false} />}
+                {m.role === "model" && <Barfi still tappable={false} />}
                 <div className="msg-bubble" dir="auto"><Rich text={m.text} /></div>
               </div>
             ))}
-            {busy && <div className="msg model"><Barfi state="think" tappable={false} /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
+            {busy && <div className="msg model"><Barfi state="think" still tappable={false} /><div className="msg-bubble typing"><span /><span /><span /><span className="sr-only">{t.thinking}</span></div></div>}
             <div ref={end} />
           </div>
           {problem && <p className="backup-note bad" role="alert">{problemText(problem)}</p>}

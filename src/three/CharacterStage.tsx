@@ -17,6 +17,15 @@ export type CharacterId = "barfi" | KidId;
 const ready = new Map<string, Promise<boolean>>();
 
 /**
+ * At most this many character canvases at once. Phones (iPhone Safari above all) keep only a handful of live WebGL
+ * contexts and silently drop the oldest, which leaves a blank box; past the cap a moment shows its still picture.
+ */
+export const MAX_STAGES = 6;
+let stages = 0;
+/** Tests only: how many stages hold a WebGL context now. */
+export const liveStages = () => stages;
+
+/**
  * Whether the character can be drawn in real 3D: WebGL works, public/3d/<who>.glb exists and the model parses.
  * Checked once per page load; the first call also gets the model ready (three.js loaded, GLB parsed).
  */
@@ -80,7 +89,8 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    if (!hasWebGL()) { failRef.current?.(); return; }
+    if (!hasWebGL() || stages >= MAX_STAGES) { failRef.current?.(); return; }
+    stages++;
     let gone = false, stopWatch: (() => void) | null = null;
     (async () => {
       const glb = await loadGlb(who);
@@ -88,7 +98,8 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
       if (!glb) { failRef.current?.(); return; }
       const { createCharacter } = await import("./characterScene");
       if (gone) return;
-      const h = await createCharacter(el, who, glb, { dpr: capDpr(window.devicePixelRatio, isLowEnd()), calm: reducedMotion(), lowEnd: isLowEnd(), frame, confetti });
+      const h = await createCharacter(el, who, glb, { dpr: capDpr(window.devicePixelRatio, isLowEnd()), calm: reducedMotion(), lowEnd: isLowEnd(), frame, confetti,
+        onLost: () => { if (!gone) failRef.current?.(); } });
       if (gone) { h.dispose(); return; }
       handle.current = h;
       const w = wantRef.current;
@@ -97,7 +108,7 @@ export function CharacterStage({ who, mood, clip, play, loop = true, speed = 1, 
       stopWatch = watchVisible(el, (on) => h.setRunning(on));
       setLive(true);
     })().catch(() => { if (!gone) failRef.current?.(); });
-    return () => { gone = true; stopWatch?.(); handle.current?.dispose(); handle.current = null; setLive(false); };
+    return () => { gone = true; stages--; stopWatch?.(); handle.current?.dispose(); handle.current = null; setLive(false); };
   }, [who]);
 
   // A new mood (or a new `play`) picks a fresh variation; the first one is picked when the model loads.

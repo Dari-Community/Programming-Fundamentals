@@ -23,7 +23,7 @@ export function Onboarding() {
   // Each course asks why in its own words (programming, English, data science, the alphabet).
   const why = o.course === "code" ? { q: t.onb.reasonQ, reasons: t.onb.reasons as [string, string][], replies: t.onb.reasonReply } : t.whyBy[o.course as "en" | "ds" | "abc"];
   const set = (p: Partial<typeof o>) => setO((x) => ({ ...x, ...p }));
-  const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} label={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
+  const Friends = () => <div className="welcome-friends">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} still label={`${c.name[lang]} · ${c.home[lang]}`} />)}</div>;
 
   if (key === "lang") {
     return (

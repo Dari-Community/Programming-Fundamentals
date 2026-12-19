@@ -21,6 +21,8 @@ export interface CharacterOptions {
   frame?: "body" | "bust";
   /** Confetti on the clip's celebration beats (default true). */
   confetti?: boolean;
+  /** The browser took the WebGL context away (memory pressure on phones): show the still picture instead. */
+  onLost?: () => void;
 }
 
 export interface CharacterHandle {
@@ -57,6 +59,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   canvas.className = "cst-canvas";
   canvas.setAttribute("aria-hidden", "true");
   host.appendChild(canvas);
+  canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); opts.onLost?.(); });
 
   const scene = new Scene();
   scene.add(new HemisphereLight(0xffffff, 0xb8c4d8, 2.2));
@@ -66,16 +69,33 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   const model: Object3D = cloneRig(gltf.scene);
   scene.add(model);
 
-  // Frame the model: its feet at the bottom, the whole body in view.
-  const box = new Box3().setFromObject(model);
+  // Frame the model from its POSED bounds (the first frame of idle, skinned vertices; the bind pose is a T-pose with
+  // arms out, which made the old framing tiny and off-centre). "body": the whole character standing, feet near the
+  // bottom; "bust": head and shoulders, from a little above the head to just below the shoulders, centred.
+  const mixer = new AnimationMixer(model);
+  const rest = gltf.animations.find((c) => /^idle/.test(c.name)) ?? gltf.animations[0];
+  if (rest) { mixer.clipAction(rest).play(); mixer.update(0); }
+  model.updateMatrixWorld(true);
+  const box = new Box3().setFromObject(model, true);
+  if (rest) mixer.stopAllAction();
   const size = box.getSize(new Vector3()), center = box.getCenter(new Vector3());
+  const headBone = model.getObjectByName("mixamorig:Head") ?? model.getObjectByName("mixamorigHead");
+  const headY = headBone ? headBone.getWorldPosition(new Vector3()).y : box.max.y - size.y * 0.3;
   const camera = new PerspectiveCamera(30, 1, 0.01, 100);
   const bust = opts.frame === "bust";
+  // bust: the head (head bone to the top) plus as much again below it for the neck and shoulders
+  const headH = Math.max(size.y * 0.18, box.max.y - headY);
+  const top = box.max.y + size.y * (bust ? 0.025 : 0.04);
+  const bottom = bust ? Math.max(box.min.y, headY - headH * 0.95) : box.min.y - size.y * 0.02;
+  const aim = new Vector3(center.x, (top + bottom) / 2, center.z);
+  const tall = top - bottom;
+  const wide = bust ? Math.min(size.x, headH * 2.6) : size.x;
   const fit = () => {
-    const tall = bust ? size.y * 0.42 : size.y;
-    const aim = bust ? new Vector3(center.x, box.max.y - tall * 0.5, center.z) : center;
-    const dist = (Math.max(tall, (bust ? size.x * 0.6 : size.x) / Math.max(0.5, camera.aspect)) * 0.6) / Math.tan((camera.fov * Math.PI) / 360);
-    camera.position.set(aim.x, aim.y + tall * 0.04, aim.z + dist);
+    const half = (camera.fov * Math.PI) / 360;
+    // fit both the height and the width (with a small margin) in the canvas's aspect
+    const need = Math.max(tall, wide / Math.max(0.3, camera.aspect)) * 1.06;
+    const dist = need / 2 / Math.tan(half) + size.z * 0.3;
+    camera.position.set(aim.x, aim.y, aim.z + dist);
     camera.lookAt(aim);
     camera.updateProjectionMatrix();
   };
@@ -99,9 +119,20 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   faces.onEvent = (e) => { if (e.type === "confetti") fire(); };
   void faces.ready.then(() => { if (!running) renderer.render(scene, camera); });
 
-  const mixer = new AnimationMixer(model);
   const byName = new Map<string, AnimationClip>(gltf.animations.map((c) => [c.name, c]));
   let current: AnimationAction | null = null;
+  // A reaction that plays once (wave, cheer, sad, celebrate) settles into the idle loop when it ends, so the character
+  // keeps breathing and blinking instead of freezing on its last frame.
+  const idles = gltf.animations.filter((c) => /^idle_/.test(c.name));
+  mixer.addEventListener("finished", (e) => {
+    const done = (e as unknown as { action: AnimationAction }).action;
+    if (done !== current || !idles.length) return;
+    const idle = mixer.clipAction(idles[Math.floor(Math.random() * idles.length)]);
+    idle.reset(); idle.setLoop(LoopRepeat, Infinity); idle.timeScale = opts.calm ? 0.8 : 1; idle.play();
+    done.crossFadeTo(idle, 0.4, false);
+    current = idle;
+    faces.follow(idle);
+  });
 
   let raf = 0, running = false, last = 0;
   const frame = (now: number) => {

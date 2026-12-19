@@ -17,6 +17,8 @@ const android = process.env.BARFI_ANDROID === "1";
 /** The oldest WebView the Android app supports (Capacitor 9: Android 8+, Chrome 60+). */
 const ANDROID_TARGETS = ["chrome >= 60", "android >= 60"];
 
+const reEscape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+
 export default defineConfig(({ mode }) => ({
   base,
   define: { __APP_VERSION__: JSON.stringify(JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")).version) },
@@ -69,7 +71,9 @@ export default defineConfig(({ mode }) => ({
           {
             // The 3D characters (public/3d: meshopt GLBs ~1.3 MB each and their face textures) are not precached, so
             // an install stays small; each one is cached the first time a 3D moment loads it, then works offline.
-            urlPattern: ({ url }) => url.pathname.startsWith(`${base}3d/`) && /\.(glb|jpg)$/.test(url.pathname),
+            // A RegExp, not a function: a function is copied into sw.js as source, where `base` does not exist (it threw a
+            // ReferenceError on every fetch, so the 3D files and sounds were never cached).
+            urlPattern: new RegExp(`${reEscape(base)}3d/[^?#]+\\.(?:glb|jpg)(?:[?#]|$)`),
             handler: "CacheFirst",
             options: {
               cacheName: "barfi-3d",
@@ -78,7 +82,7 @@ export default defineConfig(({ mode }) => ({
             },
           },
           {
-            urlPattern: ({ url }) => url.pathname.startsWith(`${base}sfx/`) && url.pathname.endsWith(".mp3"),
+            urlPattern: new RegExp(`${reEscape(base)}sfx/[^?#]+\\.mp3(?:[?#]|$)`),
             handler: "CacheFirst",
             options: {
               cacheName: "barfi-sfx",
