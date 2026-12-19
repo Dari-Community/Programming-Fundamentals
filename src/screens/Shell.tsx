@@ -24,6 +24,7 @@ import { useSocial, type PeoplePage } from "../lib/socialStore";
 import { useOffline } from "../lib/offline";
 import { useBack } from "../lib/back";
 import { closeOnScroll } from "../lib/dismiss";
+import { tier } from "../lib/haptics";
 import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
 import { Bidi } from "../components/Bidi";
@@ -100,7 +101,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
   const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "community" ? p.communityTab : id === "teacher" ? t.teacher : t[id]);
   useEffect(() => { if (view === "league" || view === "feed") rememberSegment(view); }, [view]);
   const nav = TABS.map(({ id, icon }) => (
-    <button key={id} className={`nav-btn nav-${id} ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => go(id === "community" ? (tab === "community" && view !== "people" ? view : lastSegment()) : id)}>
+    <button key={id} className={`nav-btn nav-${id} ${tab === id ? "active" : ""}`} aria-current={tab === id ? "page" : undefined} onClick={() => { if (tab !== id) tier.selection(); go(id === "community" ? (tab === "community" && view !== "people" ? view : lastSegment()) : id); }}>
       <span className="nav-ic">{id === "profile" ? <Avatar a={avatar} size={30} className="nav-avatar" /> : <Icon name={icon} />}
         {id === "teacher" && !TEACHER_ENABLED && <em className="nav-tag">{t.premiumBadge}</em>}
         {id === "community" && unseen > 0 && view !== "feed" && <em className="nav-count" aria-label={t.social.newCongrats(fd(unseen))}>{fd(Math.min(unseen, 99))}</em>}</span>

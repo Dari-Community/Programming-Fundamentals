@@ -6,7 +6,7 @@ import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../
 import { fd, today, weave } from "../lib/text";
 import { PALETTE, confetti } from "../lib/fx";
 import { TONE_SEED } from "../lib/sound";
-import { PULSE_SEED, haptic } from "../lib/haptics";
+import { PULSE_SEED, haptic, tier } from "../lib/haptics";
 import { TIER_SEED } from "../lib/levels";
 import { levelOf } from "../lib/levels";
 import { courseStats, achievementStats } from "../lib/stats";
@@ -330,7 +330,7 @@ function Settings({ onBack }: { onBack(): void }) {
       <h1 className="page-title">{t.settings}</h1>
       <h3 className="sub-title">{t.changeGoal}</h3>
       <div className="goal-chips">{GOALS.map((g, i) => (
-        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => s.setGoal(i)}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
+        <button key={i} className={`chip-btn ${i === (s.profile?.goal ?? 1) ? "active" : ""}`} aria-pressed={i === (s.profile?.goal ?? 1)} onClick={() => { tier.selection(); s.setGoal(i); }}><strong>{t.onb.goals[i]}</strong><small>{t.onb.minutes(fd(g.min))}</small></button>
       ))}</div>
 
       <h3 className="sub-title">{t.language}</h3>
@@ -341,7 +341,7 @@ function Settings({ onBack }: { onBack(): void }) {
 
       <h3 className="sub-title">{t.appearance}</h3>
       <div className="goal-chips three">{(["system", "light", "dark"] as ThemeMode[]).map((m) => (
-        <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => s.setThemeMode(m)}><strong><Art name={m === "dark" ? "moon" : m === "light" ? "sun" : "phone"} className="art-lead" />{t.themeModes[m]}</strong></button>
+        <button key={m} className={`chip-btn ${s.themeMode === m ? "active" : ""}`} aria-pressed={s.themeMode === m} onClick={() => { tier.selection(); s.setThemeMode(m); }}><strong><Art name={m === "dark" ? "moon" : m === "light" ? "sun" : "phone"} className="art-lead" />{t.themeModes[m]}</strong></button>
       ))}</div>
       <h3 className="sub-title">{t.accentTheme}</h3>
       <p className="hint-line">{x.themeByLevelHint}</p>
@@ -355,15 +355,15 @@ function Settings({ onBack }: { onBack(): void }) {
 
       <h3 className="sub-title">{t.sound}</h3>
       <div className="goal-chips two">
-        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => s.setSound(true)}><strong><Art name="speaker" className="art-lead" />{t.soundOn}</strong></button>
-        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => s.setSound(false)}><strong><Art name="speaker-off" className="art-lead" />{t.soundOff}</strong></button>
+        <button className={`chip-btn ${s.sound ? "active" : ""}`} aria-pressed={s.sound} onClick={() => { tier.selection(); s.setSound(true); }}><strong><Art name="speaker" className="art-lead" />{t.soundOn}</strong></button>
+        <button className={`chip-btn ${!s.sound ? "active" : ""}`} aria-pressed={!s.sound} onClick={() => { tier.selection(); s.setSound(false); }}><strong><Art name="speaker-off" className="art-lead" />{t.soundOff}</strong></button>
       </div>
       <VoicePicker />
       {typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && <>
         <h3 className="sub-title">{t.haptics}</h3>
         <div className="goal-chips two">
-          <button className={`chip-btn ${s.haptics ? "active" : ""}`} aria-pressed={s.haptics} onClick={() => s.setHaptics(true)}><strong><Art name="vibrate" className="art-lead" />{t.on}</strong></button>
-          <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => s.setHaptics(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
+          <button className={`chip-btn ${s.haptics ? "active" : ""}`} aria-pressed={s.haptics} onClick={() => { tier.selection(); s.setHaptics(true); }}><strong><Art name="vibrate" className="art-lead" />{t.on}</strong></button>
+          <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => { tier.selection(); s.setHaptics(false); }}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
         </div>
       </>}
       <WinterSetting />
@@ -372,8 +372,8 @@ function Settings({ onBack }: { onBack(): void }) {
         <div className="card reminder-card">
           <p>{isNative() ? x.remindersNativeHint : t.remindersHint}</p>
           <div className="goal-chips two">
-            <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => toggleReminders(true)}><strong><Art name="bell" className="art-lead" />{t.on}</strong></button>
-            <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => toggleReminders(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
+            <button className={`chip-btn ${s.reminders ? "active" : ""}`} aria-pressed={s.reminders} onClick={() => { tier.selection(); toggleReminders(true); }}><strong><Art name="bell" className="art-lead" />{t.on}</strong></button>
+            <button className={`chip-btn ${!s.reminders ? "active" : ""}`} aria-pressed={!s.reminders} onClick={() => { tier.selection(); toggleReminders(false); }}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
           </div>
           {remNote && <p className="backup-note bad" role="status">{remNote}</p>}
         </div>
@@ -489,8 +489,8 @@ function WinterSetting() {
     <h3 className="sub-title">{c.winterTitle}</h3>
     <p className="hint-line winter-hint">{c.winterHint}</p>
     <div className="goal-chips two">
-      <button className={`chip-btn ${!off ? "active" : ""}`} aria-pressed={!off} onClick={() => setOff(false)}><strong><Art name="snowflake" className="art-lead" />{t.on}</strong></button>
-      <button className={`chip-btn ${off ? "active" : ""}`} aria-pressed={off} onClick={() => setOff(true)}><strong><Art name="sun" className="art-lead" />{t.off}</strong></button>
+      <button className={`chip-btn ${!off ? "active" : ""}`} aria-pressed={!off} onClick={() => { tier.selection(); setOff(false); }}><strong><Art name="snowflake" className="art-lead" />{t.on}</strong></button>
+      <button className={`chip-btn ${off ? "active" : ""}`} aria-pressed={off} onClick={() => { tier.selection(); setOff(true); }}><strong><Art name="sun" className="art-lead" />{t.off}</strong></button>
     </div>
   </>;
 }

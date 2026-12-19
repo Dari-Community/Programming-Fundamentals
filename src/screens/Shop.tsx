@@ -10,7 +10,7 @@ import { SHOP, MAX_FREEZES, MAX_ENERGY_REFILLS, buyProblem, itemById, outfitAcce
 import { newPurchaseId } from "../lib/wallet";
 import { burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
-import { haptic } from "../lib/haptics";
+import { tier } from "../lib/haptics";
 import { fd } from "../lib/text";
 import { checkPayConfigured, refreshEntitlements, startCheckout, usePay, PAY_PRICES, type CheckoutProblem, type PayProduct } from "../lib/pay";
 import { useShopText } from "../i18n/shop";
@@ -103,7 +103,7 @@ function ShopCard({ it, problem, onNote, onTry, tried }: { it: ShopItem; problem
     const p = s.buy(it.id, pid.current);
     if (p) { onNote({ ok: false, text: t.buyProblems[p] }); sfx.wrong(); return; }
     pid.current = newPurchaseId();
-    sfx.claim(); haptic.celebrate(); burst(ref.current, 1.2);
+    sfx.claim(); tier.medium(); burst(ref.current, 1.2);
     onNote({ ok: true, text: `${name} · ${t.bought}` });
   };
   const toggle = () => {

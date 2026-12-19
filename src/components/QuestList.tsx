@@ -6,7 +6,7 @@ import { AnimatedBar } from "./motion";
 import { questViews, type QuestView } from "../lib/quests";
 import { sparkle, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
-import { haptic } from "../lib/haptics";
+import { tier } from "../lib/haptics";
 import { fd } from "../lib/text";
 
 function QuestRow({ v }: { v: QuestView }) {
@@ -21,7 +21,7 @@ function QuestRow({ v }: { v: QuestView }) {
         <div className="quest-bar"><AnimatedBar pct={v.pct} label={text} /><small>{fd(v.value)}/{fd(v.quest.target)}</small></div>
       </div>
       {v.claimed ? <span className="quest-claimed">{t.claimed}</span>
-        : v.done ? <button className="btn primary small claim-btn" onClick={() => { if (claim(v.quest.id)) { sfx.claim(); haptic.celebrate(); burst(ref.current?.querySelector(".claim-btn") ?? null, 1.4); } }}>{t.claim}</button>
+        : v.done ? <button className="btn primary small claim-btn" onClick={() => { if (claim(v.quest.id)) { sfx.claim(); tier.medium(); burst(ref.current?.querySelector(".claim-btn") ?? null, 1.4); } }}>{t.claim}</button>
         : <span className="quest-reward" aria-label={`${fd(v.quest.gems)} ${t.gems}, ${fd(v.quest.xp)} XP`}><span><Art name="gem" />{fd(v.quest.gems)}</span><span><Art name="bolt" />{fd(v.quest.xp)}</span></span>}
     </div>
   );

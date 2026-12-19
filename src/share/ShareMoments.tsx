@@ -6,7 +6,7 @@ import { useLang } from "../components/ui";
 import { getOutline, COURSE_IDS } from "../content";
 import type { CourseId, Lang } from "../content/schema";
 import { useBack } from "../lib/back";
-import { haptic } from "../lib/haptics";
+import { haptic, tier } from "../lib/haptics";
 import { today } from "../lib/text";
 import { pathItems, doneChecker } from "../lib/path";
 import { cardText, num, trackNameEn, courseNameEn, type CardLang } from "./text";
@@ -45,6 +45,8 @@ function Sheet({ moment, onClose }: { moment: ShareMoment; onClose(): void }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   useBack(true, onClose);
   useEffect(() => { markSeen([momentKey(moment)]); }, [moment]);
+  // A certificate is one of the biggest moments: heavy success when it opens.
+  useEffect(() => { if (cert) tier.heavy(); }, [cert]);
 
   const certData = (): CertData | null => {
     if (moment.kind !== "track" || !record) return null;

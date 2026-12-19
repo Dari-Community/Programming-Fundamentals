@@ -11,6 +11,7 @@ import { LevelUp, StreakMilestone, DailyStreak } from "../components/Celebrate";
 import { useBack } from "../lib/back";
 import { useEnter } from "../exercises/common";
 import { confetti, burst, reducedMotion } from "../lib/fx";
+import { tier as buzz } from "../lib/haptics";
 import { sfx } from "../lib/sound";
 import { fd } from "../lib/text";
 import { achievementById } from "../lib/achievements";
@@ -65,6 +66,9 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
   const queue = () => [...(steps.length ? [] : [sum.levelAfter > sum.levelBefore ? "level" : null, streakOverlay]), result.shares?.length ? "share" : null].filter(Boolean) as Overlay[];
   const [pending, setPending] = useState(queue);
 
+  // How the end feels in the hand: a failed exam is an error buzz, a finished unit the heavy success, any other finished
+  // lesson a medium tap (the sequence then adds its own beats: level up, streak).
+  useEffect(() => { if (!passed) { if (result.kind === "exam") buzz.error(); } else if (tier === "unit") buzz.heavy(); else buzz.medium(); }, []);
   useEffect(() => {
     if (!passed || steps.length) return;
     const count = tier === "unit" ? 180 : tier === "perfect" ? 130 : 80;

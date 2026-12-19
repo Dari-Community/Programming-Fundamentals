@@ -1,7 +1,7 @@
 // Sheets shown when the app opens, about the streak (see lib/streakRepair):
 //  - the shield sheet, once per save: "Your shield saved your N-day streak!";
 //  - the Streak Repair offer, once per broken streak, and its two quick review questions.
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, streakNow } from "../store";
 import { Icon, useCourse, useT, mascotImg } from "./ui";
 import { BarfiPreview } from "./BarfiPreview";
@@ -11,7 +11,7 @@ import { repairQuestions, type RepairQuestion } from "../lib/repairQuestions";
 import { outfitAccessories } from "../lib/shop";
 import { fd, today } from "../lib/text";
 import { sfx } from "../lib/sound";
-import { haptic } from "../lib/haptics";
+import { tier } from "../lib/haptics";
 import { useShopText } from "../i18n/shop";
 import type { Course } from "../content";
 import "../shop.css";
@@ -41,6 +41,8 @@ function Sheet({ id, children }: { id: string; children: ReactNode }) {
 
 export function ShieldSheet({ count, onClose, onShop }: { count: number; onClose(): void; onShop?(): void }) {
   const x = useShopText().shield, freezes = useStore((s) => s.freezes ?? 0);
+  // The shield saved the streak: a medium tap when the sheet opens.
+  useEffect(() => { tier.medium(); }, []);
   const outfit = useStore((s) => s.outfit ?? []);
   return (
     <Sheet id="shield-sheet-title">
@@ -102,7 +104,7 @@ function RepairQuiz({ course, b, onClose }: { course: Course; b: StreakBreak; on
     if (ok) {
       const n = right + 1;
       setRight(n);
-      if (n >= total) { const repaired = useStore.getState().repairStreak(); if (repaired) { sfx.claim(); haptic.celebrate(); } setDone(repaired ? "ok" : "expired"); return; }
+      if (n >= total) { const repaired = useStore.getState().repairStreak(); if (repaired) { sfx.claim(); tier.heavy(); } setDone(repaired ? "ok" : "expired"); return; }
       setQueue(rest);
     } else setQueue([...rest, cur]);
   };

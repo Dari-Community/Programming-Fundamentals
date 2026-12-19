@@ -5,7 +5,7 @@ import { useT, Art } from "./ui";
 import { Flame, AnimatedBar, CountUp } from "./motion";
 import { confetti, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
-import { haptic } from "../lib/haptics";
+import { tier } from "../lib/haptics";
 import { addDays, fd, today, weekStart } from "../lib/text";
 import { levelOf } from "../lib/levels";
 import { achievementById } from "../lib/achievements";
@@ -14,7 +14,7 @@ import { Barfi } from "../mascot";
 
 export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDone(): void }) {
   const t = useT();
-  useEffect(() => { sfx.levelUp(); haptic.celebrate(); confetti(120); }, []);
+  useEffect(() => { sfx.levelUp(); tier.heavy(); confetti(120); }, []);
   useBack(true, onDone);
   const l = levelOf(xp);
   return (
@@ -35,7 +35,7 @@ export function LevelUp({ level, xp, onDone }: { level: number; xp: number; onDo
 export function StreakMilestone({ days, gems, onDone }: { days: number; gems: number; onDone(): void }) {
   const t = useT();
   const big = days >= 30;
-  useEffect(() => { sfx.streak(); haptic.celebrate(); confetti(big ? 160 : 80, ["#ff9f43", "#ffd34d", "#ef7d7f", "#ffffff"]); }, [big]);
+  useEffect(() => { sfx.streak(); tier.heavy(days); confetti(big ? 160 : 80, ["#ff9f43", "#ffd34d", "#ef7d7f", "#ffffff"]); }, [big]);
   useBack(true, onDone);
   return (
     <div className={`celebrate streak-up ${big ? "epic" : ""}`} role="dialog" aria-modal="true" aria-labelledby="streak-title" onClick={onDone}>
@@ -58,7 +58,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
 export function DailyStreak({ from, to, history, onDone }: { from: number; to: number; history: Record<string, number>; onDone(): void }) {
   const t = useT();
   useEffect(() => {
-    const id = setTimeout(() => { sfx.streak(); haptic.streak(); }, 350);
+    const id = setTimeout(() => { sfx.streak(); tier.heavy(to); }, 350);
     const c = setTimeout(() => confetti(50, ["#ff9f43", "#ffd34d", "#ef7d7f", "#ffffff"]), 900);
     return () => { clearTimeout(id); clearTimeout(c); };
   }, []);
@@ -100,7 +100,7 @@ function ToastItem({ toast }: { toast: Toast }) {
   const drop = useToasts((s) => s.drop);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (toast.kind === "achievement") { sfx.achievement(); haptic.celebrate(); burst(ref.current?.querySelector(".ti-ic") ?? null, 1); }
+    if (toast.kind === "achievement") { sfx.achievement(); tier.medium(); burst(ref.current?.querySelector(".ti-ic") ?? null, 1); }
     const id = setTimeout(() => drop(toast.id), 3800);
     return () => clearTimeout(id);
   }, [toast, drop]);
