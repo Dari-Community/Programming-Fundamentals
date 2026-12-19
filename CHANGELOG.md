@@ -6,6 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **A bigger guide beside the question.** In lessons the 3D guide next to the question bubble now fills the screen's
+  free height and width beside the bubble (from the top of the bubble down to the answers), instead of a small
+  head-and-shoulders box: with room it stands full body, in a short row it shows head and shoulders (new `"auto"`
+  framing in `characterScene.ts`, picked from the box's shape and re-picked on resize). The question text and bubble
+  keep their size; the answers sit just above the bottom bar. Reduced motion shows the still picture in the same box.
+- **A much bigger character on the loading screen.** The whole-screen loader (app start, the main screen, a lesson
+  opening) now shows the 3D character full body at about half the screen's height, centred, with its line below
+  (`<Loading screen />`). Small inline loaders in lists are unchanged.
+
 ### Fixed
 - **Characters are real 3D everywhere, never a flat picture swinging.** Inside lessons the guide in every speech bubble
   was still the old picture moved with CSS (breathing, jumps, a sad wobble, a dance); the in-lesson "correct" Barfi,

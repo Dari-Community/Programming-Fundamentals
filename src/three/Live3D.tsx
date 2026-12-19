@@ -16,7 +16,7 @@ export interface Live3DProps {
   play?: number | string;
   /** Override the mood's own looping. */
   loop?: boolean;
-  frame?: "body" | "bust";
+  frame?: "body" | "bust" | "auto";
   confetti?: boolean;
   className?: string;
   /** Shown when 3D can't run: a static picture (no CSS motion) or nothing. */

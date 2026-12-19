@@ -17,8 +17,9 @@ export interface CharacterOptions {
   calm: boolean;
   /** Cheap phone: one shared face texture, fewer confetti pieces. */
   lowEnd?: boolean;
-  /** "body" (default) frames the whole character standing; "bust" frames the head and shoulders. */
-  frame?: "body" | "bust";
+  /** "body" (default) frames the whole character standing; "bust" frames the head and shoulders; "auto" picks by the
+   * canvas's shape (a tall box shows the whole body, a squarer one the head and shoulders) and re-picks on resize. */
+  frame?: "body" | "bust" | "auto";
   /** Confetti on the clip's celebration beats (default true). */
   confetti?: boolean;
   /** The browser took the WebGL context away (memory pressure on phones): show the still picture instead. */
@@ -82,16 +83,18 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   const headBone = model.getObjectByName("mixamorig:Head") ?? model.getObjectByName("mixamorigHead");
   const headY = headBone ? headBone.getWorldPosition(new Vector3()).y : box.max.y - size.y * 0.3;
   const camera = new PerspectiveCamera(30, 1, 0.01, 100);
-  const bust = opts.frame === "bust";
   // bust: the head (head bone to the top) plus as much again below it for the neck and shoulders
   const headH = Math.max(size.y * 0.18, box.max.y - headY);
-  const top = box.max.y + size.y * (bust ? 0.025 : 0.04);
-  const bottom = bust ? Math.max(box.min.y, headY - headH * 0.95) : box.min.y - size.y * 0.02;
-  const aim = new Vector3(center.x, (top + bottom) / 2, center.z);
-  const tall = top - bottom;
-  const wide = bust ? Math.min(size.x, headH * 2.6) : size.x;
+  const framing = (bust: boolean) => {
+    const top = box.max.y + size.y * (bust ? 0.025 : 0.04);
+    const bottom = bust ? Math.max(box.min.y, headY - headH * 0.95) : box.min.y - size.y * 0.02;
+    return { aim: new Vector3(center.x, (top + bottom) / 2, center.z), tall: top - bottom, wide: bust ? Math.min(size.x, headH * 2.6) : size.x };
+  };
+  const BODY = framing(false), BUST = framing(true);
   const fit = () => {
     const half = (camera.fov * Math.PI) / 360;
+    // "auto": a box clearly taller than wide (aspect under 0.8) has room for the whole body
+    const { aim, tall, wide } = opts.frame === "bust" || (opts.frame === "auto" && camera.aspect >= 0.8) ? BUST : BODY;
     // fit both the height and the width (with a small margin) in the canvas's aspect
     const need = Math.max(tall, wide / Math.max(0.3, camera.aspect)) * 1.06;
     const dist = need / 2 / Math.tan(half) + size.z * 0.3;

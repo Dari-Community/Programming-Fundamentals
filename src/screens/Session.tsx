@@ -87,7 +87,7 @@ interface Props { run: Run; onExit(): void; onRestart(): void; onAskTeacher?(dra
 
 export function Session(props: Props) {
   const { course, failed, retry } = useCourse();
-  if (!course) return <Loading failed={failed} onRetry={retry} />;
+  if (!course) return <Loading screen failed={failed} onRetry={retry} />;
   return <SessionFor {...props} course={course} />;
 }
 

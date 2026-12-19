@@ -86,11 +86,12 @@ const loadingCast = () => [
 ];
 const pick = <T,>(xs: readonly T[]) => xs[Math.floor(Math.random() * xs.length)];
 
-export function Loading({ failed = false, onRetry }: { failed?: boolean; onRetry?(): void }) {
+/** The loader. `screen`: the whole-screen loader (app start, a lesson opening): the character about half the screen tall. */
+export function Loading({ failed = false, onRetry, screen = false }: { failed?: boolean; onRetry?(): void; screen?: boolean }) {
   const t = useT();
   const [look] = useState(() => ({ style: pick(LOADING_STYLES), image: pick(loadingCast()), line: pick(t.loadingLines) }));
   return (
-    <div className={`loading is-${failed ? "failed" : look.style}`} role="status" aria-live="polite">
+    <div className={`loading is-${failed ? "failed" : look.style}${screen ? " is-screen" : ""}`} role="status" aria-live="polite">
       <div className="loading-stage">
         {look.style === "orbit" && <span className="loading-orbit" aria-hidden="true"><i /><i /><i /></span>}
         <Mascot src={img(failed ? characters.mascot.images.think : look.image)} state={failed ? "think" : "loading"} tappable={false} />
@@ -131,12 +132,14 @@ export const LessonMood = createContext<"good" | "bad" | undefined>(undefined);
 export function Speech({ image, children, className = "", say: text, moment }: { image: string; children: ReactNode; className?: string; say?: string; moment?: "lessonStart" | "hint" }) {
   const t = useT();
   const answer = useContext(LessonMood);
-  // The guide in real 3D (head and shoulders) when 3D can run, otherwise the picture standing still: a lesson start
+  // The guide in real 3D when 3D can run, otherwise the picture standing still. In a lesson the guide's box fills the
+  // screen's free height beside the bubble (CSS), so "auto" framing shows the whole body when the box is tall and the
+  // head and shoulders when it is not. A lesson start
   // waves, a hint thinks, a right answer cheers, a wrong one is gently sad, otherwise idle (breathing, blinking).
   const who = kidForImage(image) ?? "barfi";
   const mood = answer === "good" ? "cheer" : answer === "bad" ? "sad" : moment ? MOMENT_MOOD[moment] : "idle";
   const done = className.includes("done");
-  return <div className={`speech ${className}`}><Live3D who={who} mood={done ? "celebrate" : mood} play={answer ?? "ask"} frame={className.includes("big") ? "body" : "bust"} confetti={false} still={<StillArt src={image} />} />
+  return <div className={`speech ${className}`}><Live3D who={who} mood={done ? "celebrate" : mood} play={answer ?? "ask"} frame={className.includes("big") ? "body" : "auto"} confetti={false} still={<StillArt src={image} />} />
     {text ? <div className="bubble say-card" {...sayCard(text, t.tapToListen)}>{children}</div> : <div className="bubble">{children}</div>}</div>;
 }
 

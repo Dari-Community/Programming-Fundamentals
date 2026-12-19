@@ -29,7 +29,7 @@ export const motionFor = (_state: LiveState): string => "";
  * or, where 3D can't run (no WebGL, reduced motion, too many stages on screen), the artwork standing still. Never the
  * flat picture moved with CSS. `still` forces the picture (tiny avatars, rows of faces).
  */
-export function ArtCharacter({ src, state = "idle", className = "", label, tappable = true, onTap, still = false, frame = "body" }: LiveProps & { src: string; still?: boolean; frame?: "body" | "bust" }) {
+export function ArtCharacter({ src, state = "idle", className = "", label, tappable = true, onTap, still = false, frame = "body" }: LiveProps & { src: string; still?: boolean; frame?: "body" | "bust" | "auto" }) {
   const [tap, setTap] = useState(0);
   const who: CharacterId = kidForImage(src) ?? "barfi";
   const pic = <StillArt src={src} />;
@@ -43,13 +43,13 @@ export function ArtCharacter({ src, state = "idle", className = "", label, tappa
 }
 
 /** Barfi (pose picture for the still). Outfits are worn only by the drawn preview for now (accessories ignored). */
-export function ArtBarfi({ accessories: _accessories, className = "", ...rest }: LiveProps & { accessories?: readonly string[]; still?: boolean; frame?: "body" | "bust" }) {
+export function ArtBarfi({ accessories: _accessories, className = "", ...rest }: LiveProps & { accessories?: readonly string[]; still?: boolean; frame?: "body" | "bust" | "auto" }) {
   const pose = barfiPose(rest.state ?? "idle");
   return <ArtCharacter src={`${base()}img/${IMG[pose]}`} className={`art-barfi ${className}`} {...rest} />;
 }
 
 /** A unit guide (ali, gulnaz, aryan, aida). */
-export function ArtKid({ who, className = "", ...rest }: LiveProps & { who: KidId; still?: boolean; frame?: "body" | "bust" }) {
+export function ArtKid({ who, className = "", ...rest }: LiveProps & { who: KidId; still?: boolean; frame?: "body" | "bust" | "auto" }) {
   const file = who === "ali" ? "saad" : who === "aryan" ? "zaid" : who;
   return <ArtCharacter src={`${base()}img/char-${file}.webp`} className={`art-kid art-kid-${who} ${className}`} {...rest} />;
 }

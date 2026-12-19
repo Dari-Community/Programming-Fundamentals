@@ -126,10 +126,10 @@ export default function App() {
   }, [signedIn]);
 
   // Sign-in is required: nothing else opens until the learner is signed in.
-  if (cloudEnabled && !authChecked) return <Loading />;
+  if (cloudEnabled && !authChecked) return <Loading screen />;
   if (cloudEnabled && !signedIn) return <><AccountSheet required onClose={() => {}} /><PasswordRecovery /></>;
-  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
-  if (active) return <Suspense fallback={<Loading />}><Session key={JSON.stringify(active)} run={active}
+  if (!hasLanguage || !hasProfile) return <><Suspense fallback={<Loading screen />}><Onboarding /></Suspense><PasswordRecovery /><ResetUndoBar /></>;
+  if (active) return <Suspense fallback={<Loading screen />}><Session key={JSON.stringify(active)} run={active}
     onExit={() => { setActive(null); if (active.type === "path") { setView("learn"); setTrail([]); } }}
     onRestart={() => { const r = active; setActive(null); setTimeout(() => setActive(r)); }}
     onAskTeacher={TEACHER_ENABLED ? (draft) => { setActive(null); setTeacherDraft(draft); go("teacher"); } : undefined} /></Suspense>;

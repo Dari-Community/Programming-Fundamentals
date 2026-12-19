@@ -137,7 +137,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
       </nav>
       <main className="main">
         <Stats className="mobile-only" go={go} />
-        <div className={`content view-${view}`}>{segments}{segments ? <div id="community-panel" role="tabpanel" aria-labelledby={`seg-${view}`}><Suspense fallback={<Loading />}>{screen}</Suspense></div> : <Suspense fallback={<Loading />}>{screen}</Suspense>}</div>
+        <div className={`content view-${view}`}>{segments}{segments ? <div id="community-panel" role="tabpanel" aria-labelledby={`seg-${view}`}><Suspense fallback={<Loading screen />}>{screen}</Suspense></div> : <Suspense fallback={<Loading screen />}>{screen}</Suspense>}</div>
       </main>
       <aside className="rail">
         <Stats go={go} />
@@ -250,7 +250,7 @@ function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQ
   const { course, failed, retry } = useCourse();
   // Every hook before the early return: a hook after it crashes React (#310) once the course loads (white page).
   const t = useT();
-  if (!course) return <Loading failed={failed} onRetry={retry} />;
+  if (!course) return <Loading screen failed={failed} onRetry={retry} />;
   // Pull down on the home screen: merge progress with the cloud, refresh today's missions and new congratulations.
   const refresh = () => Promise.allSettled([
     cloudEnabled ? import("../lib/sync").then((m) => m.syncNow()) : Promise.resolve(),
