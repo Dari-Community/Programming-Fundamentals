@@ -43,6 +43,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   on the phone and working offline; a weekly recap card is included. Finishing a whole level (such as English A1 or
   Python Basics) earns a bilingual certificate (A4, PDF and PNG) with the solar and Gregorian date, a Barfi seal and its
   own ID. Each is offered once and stays under Badges. The Android app needs a rebuild (new @capacitor/filesystem).
+- **Interactive coding exercises, no typing needed.** Coding lessons now mix in four new exercise types, made from
+  each lesson's own code examples (plus a few small runnable Python snippets per lesson):
+  - **Tap the output:** read a short snippet and pick what it prints.
+  - **Fill the missing token:** tap token chips (`print`, `(`, `+`, `"Salam"`, `3`…) into the blanks of a line.
+    Another piece that makes the code print exactly the same counts as right too.
+  - **Build the line:** put a statement together from code blocks, by tapping them in order or by dragging and
+    dropping them (tapping alone always works).
+  - **Run it:** a mini runner. Swap a value with chips, press Run and see the output, or a friendly error.
+- The first units of each section ask only "tap the output" and one-token fills; two-token fills come next and
+  "build the line" later.
+- Code always reads left to right (`dir="ltr"`, isolated) inside the Dari and Pashto screens, with big chips that fit
+  a 360 px wide phone.
+- A small, safe Python runner for the beginner subset (print, numbers, strings and f-strings, arithmetic,
+  comparisons, variables, lists, if/elif/else, for/while, def/return). It is written by hand, never uses `eval`, works
+  offline in the Android app, and stops runaway programs with limits on steps, output and size.
 
 ### Changed
 - **UI polish.** The phone bottom bar is solid, full width, with five even tabs; League and the feed now share one
@@ -60,6 +75,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   the same one-off item bought on two devices is charged once. A shield bought on one device is never lost when the
   streak is taken from the other device. If two devices spent the same gems offline, the balance shows 0 and the
   shortfall is paid from the next gems earned; no item is taken away. No server or database change.
+
+### Fixed
+- **The "Try it yourself" card no longer shows "undefined undefined".** The first lesson of the Python, web and DSA
+  units opened a chapter diagram card with no title or text; units without a diagram now skip that card.
 
 ## [0.14.0] - 2026-12-19
 
