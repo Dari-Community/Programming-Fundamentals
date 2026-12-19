@@ -13,7 +13,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **The alphabet is part of English.** It is no longer a separate course in the picker; the English sheet shows its two
   parts, the alphabet and A1 to B2. Choosing English and "starting from zero" at sign-up starts with the alphabet, and
   finishing the alphabet offers to continue with English.
-- **Friends page portraits** are round, face-cropped 3D portraits with a white ring, instead of squeezed ovals.
+- **Friends page portraits** are round 3D portraits with a white ring, centred beside the text and still alive (breathe,
+  blink, hop on tap), instead of squeezed ovals.
 
 ### Fixed
 - The unit numbers in the course sheet are readable again (white on the coloured square); the combo counter's style was
