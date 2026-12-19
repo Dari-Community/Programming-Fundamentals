@@ -22,7 +22,7 @@
 .cs-share:disabled { --c: var(--card); --s: var(--line); }
 
 /* the hero (Barfi) */
-.cs-hero { width: 168px; max-width: 46vw; animation: cs-pop .6s var(--spring) backwards; }
+.cs-hero { width: 168px; max-width: 46vw; }
 .cs-hero.small { width: 132px; }
 .cs-barfi { width: 100%; }
 .cs-title { margin: .5rem 0 .1rem; font-size: 1.85rem; font-weight: 900; color: var(--cs-gold); animation: cs-rise .45s var(--out) .15s backwards; }

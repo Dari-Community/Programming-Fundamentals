@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+- **Characters are real 3D everywhere, never a flat picture swinging.** Inside lessons the guide in every speech bubble
+  was still the old picture moved with CSS (breathing, jumps, a sad wobble, a dance); the in-lesson "correct" Barfi,
+  the end-of-lesson Barfi, the path guides after the first unit, empty states, page heroes and the loader did the same.
+  All of them now go through `Live3D`: the right character playing the right mood (lesson start wave, idle in a bubble,
+  hint think, a cheer on a right answer, a gentle sad on a wrong one, celebrate at the end), or the artwork standing
+  completely still where 3D can't run (reduced motion, no WebGL). Every CSS character motion (swing, bob, wiggle, hop,
+  fake eyelid blinks, entrance pops) is gone. Tiny faces (chat avatars, rows of faces) are still pictures.
+- **Framing.** The camera is fitted to each model's posed bounds (first frame of idle, skinned vertices) instead of the
+  bind pose: full body where full body is meant, and a centred head-and-shoulders bust in speech bubbles.
+- **Reactions don't freeze.** A one-shot reaction (wave, cheer, sad, celebrate) settles into the idle loop when it ends.
+- **iPhone safety.** At most 6 character canvases at once (Safari drops older WebGL contexts and leaves blank boxes);
+  past that, or if the browser takes a context away, the still picture shows instead of an empty box.
+- **Service worker.** The 3D and sound caching rules were functions copied into `sw.js` that referenced `base`, which
+  does not exist there, so they threw on every fetch and nothing was cached. They are RegExps now.
+
 ### Added
 - **The 3D characters are in the app.** Barfi, Saad, Zaid, Gulnaz and Aida are real 3D models (`public/3d/<who>.glb`,
   meshopt-compressed, 1024 px JPEG textures, about 1.3 MB each) with 30 animation clips each: 3 variations of every mood

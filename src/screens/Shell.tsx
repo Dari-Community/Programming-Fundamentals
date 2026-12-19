@@ -368,7 +368,7 @@ function PathView({ course, onStart, onQuests, onStreak }: { course: Course; onS
                       if (showMascot) mascotPlaced = true;
                       return (
                         <Fragment key={it.id}>
-                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}>{u === 0 ? <Live3D who="barfi" moment="home" confetti={false} still={<StillArt src={mascotImg("wave")} />} /> : <Character src={guide.image} />}</span></div>}
+                          {showMascot && <div className="mascot-slot" aria-hidden="true"><span className={`path-mascot ${x > 0 ? "left" : "right"}`}>{u === 0 ? <Live3D who="barfi" moment="home" confetti={false} still={<StillArt src={mascotImg("wave")} />} /> : <Character src={guide.image} state="wave" />}</span></div>}
                           <div className="node-row" style={{ "--x": `${x}px` } as React.CSSProperties}>
                             {status === "current" && <span className="start-bubble">{t.start}</span>}
                             <button data-status={status} className={`node ${status} ${it.kind} ${kindClass} ${unlocking === it.id ? "unlocking" : ""}`} aria-label={`${title(it)}${kindClass ? ` · ${it.kind === "review" ? t.special : t.legendary}` : ""}`}

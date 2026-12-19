@@ -56,40 +56,54 @@ describe("live characters", () => {
     expect(liveCount()).toBe(0);
   });
 
-  it("picks the character from an image path, as the 3D artwork", () => {
-    act(() => root.render(<><Mascot src="/img/char-gulnaz.webp" /><Mascot src="/img/barfi-think.webp" /></>));
+  // jsdom has no WebGL, so every character here takes the no-3D path: its artwork standing still.
+  const settle = async () => { for (let i = 0; i < 4; i++) await act(async () => { await Promise.resolve(); }); };
+  const MOTION = ["cheer", "sad", "dance", "talking", "sleepy", "bob", "hop"];
+
+  it("picks the character from an image path: real 3D for that character, or its picture standing still", async () => {
+    act(() => root.render(<><Mascot src="/img/char-gulnaz.webp" /><Mascot src="/img/barfi-think.webp" state="think" /></>));
+    await settle();
+    expect(el.querySelector(".art-kid-gulnaz .live3d")?.getAttribute("data-who")).toBe("gulnaz");
     expect(el.querySelector(".art-kid-gulnaz img")?.getAttribute("src")).toMatch(/char-gulnaz\.webp$/);
     expect(el.querySelector(".art-barfi")?.getAttribute("data-state")).toBe("think");
+    expect(el.querySelector(".art-barfi .live3d")?.getAttribute("data-mood")).toBe("think");
     expect(el.querySelector(".art-barfi img")?.getAttribute("src")).toMatch(/barfi-think\.webp$/);
-    expect(el.querySelectorAll(".art-barfi .char-lid")).toHaveLength(2);
+    expect(el.querySelectorAll(".char-lid")).toHaveLength(0);
   });
 
-  it("the app's Barfi and guides are the 3D artwork, with a pose and a move for each state", () => {
+  it("each state plays its 3D mood, and the still picture never carries a CSS motion class", async () => {
     act(() => root.render(<><ArtBarfi state="correct" /><ArtBarfi state="wrong" /><ArtBarfi state="complete" /><ArtBarfi /><ArtKid who="ali" state="talk" /></>));
+    await settle();
     const arts = [...el.querySelectorAll<HTMLElement>(".art-barfi")];
     expect(arts.map((a) => a.querySelector("img")!.getAttribute("src")!.replace(/^.*\//, ""))).toEqual(["barfi-celebrate.webp", "barfi-think.webp", "barfi-celebrate.webp", "barfi-wave.webp"]);
-    expect(arts[0].classList.contains("cheer")).toBe(true);
-    expect(arts[1].classList.contains("sad")).toBe(true);
-    expect(arts[2].classList.contains("dance")).toBe(true);
-    expect(el.querySelector(".art-kid-ali")!.classList.contains("talking")).toBe(true);
+    expect(arts.map((a) => a.querySelector(".live3d")!.getAttribute("data-mood"))).toEqual(["cheer", "sad", "celebrate", "idle"]);
+    for (const a of el.querySelectorAll<HTMLElement>(".char-art")) for (const m of MOTION) expect(a.classList.contains(m)).toBe(false);
+    expect(el.querySelector(".art-kid-ali .live3d")?.getAttribute("data-who")).toBe("ali");
     expect(el.querySelector(".lv-barfi, .lv-kid")).toBeNull();
   });
 
-  it("a reaction is short and settles back to idle", () => {
+  it("a reaction calls onDone after its short beat and keeps its mood (the 3D clip settles into idle itself)", () => {
     const done = vi.fn();
     act(() => root.render(<MascotReaction kind="combo" onDone={done} />));
     expect(el.querySelector(".mascot-reaction")?.getAttribute("data-state")).toBe("combo");
     for (const ms of Object.values(REACTION_MS)) expect(ms).toBeLessThanOrEqual(1200);
     act(() => { vi.advanceTimersByTime(REACTION_MS.combo); });
-    expect(el.querySelector(".mascot-reaction")?.getAttribute("data-state")).toBe("idle");
+    expect(el.querySelector(".mascot-reaction .live3d")?.getAttribute("data-mood")).toBe("cheer");
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("a tap on the 3D Barfi makes him hop", () => {
+  it("a tap on Barfi plays a 3D cheer, not a CSS hop", () => {
     act(() => root.render(<ArtBarfi />));
     const a = el.querySelector(".art-barfi") as HTMLElement;
     act(() => { a.dispatchEvent(new Event("pointerdown", { bubbles: true })); });
-    expect(a.classList.contains("hop")).toBe(true);
+    expect(a.querySelector(".live3d")?.getAttribute("data-mood")).toBe("cheer");
+    expect(a.classList.contains("hop")).toBe(false);
+  });
+
+  it("`still` shows the picture only, with no 3D stage", () => {
+    act(() => root.render(<ArtBarfi still />));
+    expect(el.querySelector(".art-barfi .live3d")).toBeNull();
+    expect(el.querySelector(".art-barfi img")).not.toBeNull();
   });
 
   it("a tap on the drawn Barfi plays the tap reaction and clears it", () => {

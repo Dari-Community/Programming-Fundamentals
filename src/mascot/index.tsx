@@ -20,7 +20,7 @@ export { ACCESSORIES, SLOTS, outfit, accessoryById, type Accessory, type Slot } 
 export const stateForImage = (src: string): LiveState => (/barfi-think/.test(src) ? "think" : /barfi-celebrate/.test(src) ? "correct" : "idle");
 
 /** The live character for an image path from content/characters.json: a guide, or Barfi for anything else. */
-export function Mascot({ src, state, ...rest }: LiveProps & { src: string; accessories?: readonly string[] }) {
+export function Mascot({ src, state, ...rest }: LiveProps & { src: string; accessories?: readonly string[]; still?: boolean; frame?: "body" | "bust" }) {
   const who = kidForImage(src);
   const s = state ?? stateForImage(src);
   return who ? <Kid who={who} state={s} {...rest} /> : <Barfi state={s} {...rest} />;
@@ -45,5 +45,5 @@ export function MascotReaction({ kind, className = "", label, onDone, accessorie
     const id = setTimeout(() => { setState("idle"); done.current?.(); }, REACTION_MS[kind]);
     return () => clearTimeout(id);
   }, [kind]);
-  return <Barfi state={state} className={`mascot-reaction mr-${kind} ${className}`} label={label} accessories={accessories} />;
+  return <Barfi state={state === "idle" ? kind : state} className={`mascot-reaction mr-${kind} ${className}`} label={label} accessories={accessories} tappable={false} />;
 }

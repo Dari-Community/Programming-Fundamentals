@@ -234,7 +234,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
       </button>
 
       <button className="card friends-link" onClick={() => go("friends")}>
-        <span className="fl-faces">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} tappable={false} />)}</span>
+        <span className="fl-faces">{characters.guides.map((c) => <Mascot key={c.id} src={img(c.image)} still tappable={false} />)}</span>
         <strong>{t.friendsLink}</strong><span aria-hidden="true">‹</span>
       </button>
 

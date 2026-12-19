@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useStore, energyRefillsOf, gemsOf, plusOf, energyOf } from "../store";
-import { Icon, Loading, sayCard, Speech, useT, useCourse, useLang, Art } from "../components/ui";
+import { LessonMood, Icon, Loading, sayCard, Speech, useT, useCourse, useLang, Art } from "../components/ui";
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
@@ -271,7 +271,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
         {exam ? <span className="exam-count">{fd(pos + 1)}/{fd(steps.length)}</span>
           : practice ? null : <LiveEnergyCount plus={plus} label={t.energyLabel} />}
       </header>
-      <div key={`${pos}-${round}`} className="session-body step-in">{body}</div>
+      <div key={`${pos}-${round}`} className="session-body step-in"><LessonMood.Provider value={opts?.mood}>{body}</LessonMood.Provider></div>
       <footer className={`session-foot ${opts?.mood ?? ""}`}><EnergyLost.Provider value={lostEnergy}>{footer}</EnergyLost.Provider></footer>
       {quitting && (
         <div className="modal" onClick={() => setQuitting(false)}>

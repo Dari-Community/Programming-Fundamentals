@@ -152,7 +152,7 @@ img { max-width: 100%; }
    instead of ending in a hard edge; the mask sits on the still wrapper, so the breathing Character inside stays faded. */
 .path-mascot { position: absolute; z-index: 0; top: -24px; width: 120px; pointer-events: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
-.path-mascot .char { width: 100%; }
+
 .path-mascot.left { left: 2%; }
 .path-mascot.right { right: 2%; }
 @media (max-width: 480px) { .path-mascot { width: 84px; top: -8px; } .path-mascot.left { left: 0; } .path-mascot.right { right: 0; } }
