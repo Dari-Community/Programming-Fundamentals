@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+- **Guides are assigned by code, Zaid first.** In every course the first two units are hosted by Zaid (guide id
+  `aryan`); from the third unit on, the four guides take turns round-robin in a fixed order (Ali, Gulnaz, Zaid, Aida),
+  so each gets an equal share. The hand-picked `units` lists were removed from `content/characters.json`;
+  `src/guides.ts` works it out from the unit's position in its course. New tests in `src/guides.test.ts`.
+
 ## [0.15.3] - 2026-12-19
 
 ### Added

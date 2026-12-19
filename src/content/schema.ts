@@ -104,7 +104,7 @@ export const CourseSchema = z.object({
 
 export const CharactersSchema = z.object({
   mascot: z.object({ name: both, bio: both, images: z.object({ wave: text, celebrate: text, think: text }) }),
-  guides: z.array(z.object({ id: text, image: text, name: both, home: both, bio: both, units: z.array(text) })).min(1),
+  guides: z.array(z.object({ id: text, image: text, name: both, home: both, bio: both })).min(1),
 });
 
 export type Question = z.infer<typeof QuestionSchema>;
