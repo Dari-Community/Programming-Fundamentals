@@ -167,3 +167,31 @@
 .lv-avatar.lv-paused, .lv-avatar.lv-paused * { animation-play-state: paused !important; }
 .lv-avatar .lv-sway { transform-origin: 60px 40px; }
 .lv-avatar.lv-calm .lv-breathe { animation: lv-breathe 6s ease-in-out infinite !important; }
+
+/* ---------- the 3D artwork, alive (Art3D.tsx) ----------
+   Sizes come from where a character sits (.page-hero img, .empty-state img, .end-mascot, ...), as before the drawn
+   cast; these defaults only apply where nothing else says. */
+.char-art { display: inline-block; position: relative; line-height: 0; vertical-align: bottom; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+:where(.char-art) img { display: block; width: 96px; height: auto; }
+.end-mascot.char-art img, .welcome-mascot.char-art img, .cs-hero .char-art img, .cs-barfi img, .streak-barfi img, .quit-barfi img,
+.mascot-reaction.char-art img, .bp-live .char-art img, .reminder-ask-card .char-art img { width: 100%; height: auto; }
+.cs-hero .char-art, .bp-live .char-art { display: block; width: 100%; }
+.quit-barfi.char-art { width: 110px; display: block; margin-inline: auto; }
+.char-art.cheer { animation: char-jump .8s cubic-bezier(.3,1.2,.5,1) both; }
+.char-art.cheer .char-lid { animation: char-squint .8s both; }
+.char-art.sad { animation: char-sad 1.1s ease-out both; filter: saturate(.85); }
+.char-art.sad .char-lid { animation: none; transform: scaleY(.5); }
+.char-art.sad .char-lid::after { opacity: 0; }
+.char-art.dance { animation: char-dance 1.3s .2s ease-in-out infinite; }
+.char-art.dance .char-body { animation: none; }
+.char-art.talking .char-body { animation: char-talk .3s ease-in-out infinite; }
+.char-art.sleepy .char-body { animation: char-breathe 5s ease-in-out infinite; }
+.char-art.sleepy .char-lid { animation: none; transform: scaleY(.6); }
+.char-art.bob .char-body { animation: bob 1.6s ease-in-out infinite; }
+.char-art.hop-0 .char-body, .char-art.hop-1 .char-body { animation: char-jump .7s cubic-bezier(.3,1.2,.5,1) both; }
+.char-art.hop-1 .char-body { animation-name: char-hop2; }
+@keyframes char-hop2 { 0% { transform: none; } 12% { transform: scale(1.1, .88); } 35% { transform: translateY(-22%) scale(.93, 1.08) rotate(4deg); } 55% { transform: translateY(0) scale(1.12, .88); } 70% { transform: translateY(-7%) rotate(-3deg); } 100% { transform: none; } }
+.celebrate-card .streak-barfi.char-art { filter: drop-shadow(0 0 18px rgba(255, 159, 67, .55)); }
+@media (prefers-reduced-motion: reduce) {
+  .char-art, .char-art .char-body, .char-art .char-lid { animation: none !important; }
+}

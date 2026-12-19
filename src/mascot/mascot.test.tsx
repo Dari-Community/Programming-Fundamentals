@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { Barfi, Kid, Mascot, MascotReaction, outfit, accessoryById, ACCESSORIES, SLOTS, REACTION_MS, type LiveState } from ".";
+import { SvgBarfi as Barfi, SvgKid as Kid, Barfi as ArtBarfi, Kid as ArtKid, Mascot, MascotReaction, outfit, accessoryById, ACCESSORIES, SLOTS, REACTION_MS, type LiveState } from ".";
 import { SHOP, accessoryOf } from "../lib/shop";
 import { liveCount } from "./engine";
 
@@ -56,23 +56,43 @@ describe("live characters", () => {
     expect(liveCount()).toBe(0);
   });
 
-  it("picks the character from an image path", () => {
+  it("picks the character from an image path, as the 3D artwork", () => {
     act(() => root.render(<><Mascot src="/img/char-gulnaz.webp" /><Mascot src="/img/barfi-think.webp" /></>));
-    expect(el.querySelector(".lv-kid-gulnaz")).not.toBeNull();
-    expect(el.querySelector(".lv-barfi")?.getAttribute("data-state")).toBe("think");
+    expect(el.querySelector(".art-kid-gulnaz img")?.getAttribute("src")).toMatch(/char-gulnaz\.webp$/);
+    expect(el.querySelector(".art-barfi")?.getAttribute("data-state")).toBe("think");
+    expect(el.querySelector(".art-barfi img")?.getAttribute("src")).toMatch(/barfi-think\.webp$/);
+    expect(el.querySelectorAll(".art-barfi .char-lid")).toHaveLength(2);
+  });
+
+  it("the app's Barfi and guides are the 3D artwork, with a pose and a move for each state", () => {
+    act(() => root.render(<><ArtBarfi state="correct" /><ArtBarfi state="wrong" /><ArtBarfi state="complete" /><ArtBarfi /><ArtKid who="ali" state="talk" /></>));
+    const arts = [...el.querySelectorAll<HTMLElement>(".art-barfi")];
+    expect(arts.map((a) => a.querySelector("img")!.getAttribute("src")!.replace(/^.*\//, ""))).toEqual(["barfi-celebrate.webp", "barfi-think.webp", "barfi-celebrate.webp", "barfi-wave.webp"]);
+    expect(arts[0].classList.contains("cheer")).toBe(true);
+    expect(arts[1].classList.contains("sad")).toBe(true);
+    expect(arts[2].classList.contains("dance")).toBe(true);
+    expect(el.querySelector(".art-kid-ali")!.classList.contains("talking")).toBe(true);
+    expect(el.querySelector(".lv-barfi, .lv-kid")).toBeNull();
   });
 
   it("a reaction is short and settles back to idle", () => {
     const done = vi.fn();
     act(() => root.render(<MascotReaction kind="combo" onDone={done} />));
-    expect(el.querySelector(".lv")?.getAttribute("data-state")).toBe("combo");
+    expect(el.querySelector(".mascot-reaction")?.getAttribute("data-state")).toBe("combo");
     for (const ms of Object.values(REACTION_MS)) expect(ms).toBeLessThanOrEqual(1200);
     act(() => { vi.advanceTimersByTime(REACTION_MS.combo); });
-    expect(el.querySelector(".lv")?.getAttribute("data-state")).toBe("idle");
+    expect(el.querySelector(".mascot-reaction")?.getAttribute("data-state")).toBe("idle");
     expect(done).toHaveBeenCalledTimes(1);
   });
 
-  it("a tap plays the tap reaction and clears it", () => {
+  it("a tap on the 3D Barfi makes him hop", () => {
+    act(() => root.render(<ArtBarfi />));
+    const a = el.querySelector(".art-barfi") as HTMLElement;
+    act(() => { a.dispatchEvent(new Event("pointerdown", { bubbles: true })); });
+    expect(a.classList.contains("hop")).toBe(true);
+  });
+
+  it("a tap on the drawn Barfi plays the tap reaction and clears it", () => {
     act(() => root.render(<Barfi />));
     const lv = el.querySelector(".lv") as HTMLElement;
     act(() => { lv.dispatchEvent(new Event("pointerdown", { bubbles: true })); });

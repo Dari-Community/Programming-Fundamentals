@@ -39,7 +39,7 @@ export function BarfiPreview({ accessories, items = [], state = "idle", size = 1
       {Live
         ? <span className="bp-live"><Live state={state} accessories={accessories} label={label} /></span>
         : <img className="bp-static" src={mascotImg(img)} alt="" width={size} height={size} />}
-      {!Live && chips && items.length > 0 && (
+      {chips && items.length > 0 && (
         <figcaption className="bp-chips" aria-hidden="true">{items.map((id) => <span key={id} className="bp-chip"><ShopThumb id={id} size={22} /></span>)}</figcaption>
       )}
     </figure>

@@ -6,11 +6,13 @@
 //   <MascotReaction kind="combo" />                        a short in-lesson celebration (<= 1.2 s), then back to idle
 import { useEffect, useRef, useState } from "react";
 import "./live.css";
-import { Barfi, type BarfiProps } from "./Barfi";
-import { Kid, kidForImage, type KidId } from "./Kid";
+import { Barfi as SvgBarfi, type BarfiProps } from "./Barfi";
+import { Kid as SvgKid, kidForImage, type KidId } from "./Kid";
+import { ArtBarfi as Barfi, ArtKid as Kid } from "./Art3D";
 import type { LiveProps, LiveState } from "./Live";
 
-export { Barfi, Kid, kidForImage };
+// The app shows the 3D artwork, alive (Art3D.tsx). The drawn SVG cast stays available as SvgBarfi / SvgKid.
+export { Barfi, Kid, SvgBarfi, SvgKid, kidForImage };
 export type { BarfiProps, KidId, LiveProps, LiveState };
 export { ACCESSORIES, SLOTS, outfit, accessoryById, type Accessory, type Slot } from "./accessories";
 
