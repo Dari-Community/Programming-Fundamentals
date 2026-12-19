@@ -158,7 +158,7 @@
 .combo-slot.lvl-2 { border-color: #ffb020; } .combo-slot.lvl-3 { border-color: #b07cff; } .combo-slot.lvl-4 { border-color: #ff6b6b; }
 .cs-mascot { width: 46px; }
 .cs-text { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; }
-.cs-num { font-size: 1.5rem; font-weight: 900; color: var(--gold-d); line-height: 1; }
+.combo-slot .cs-num { font-size: 1.5rem; font-weight: 900; color: var(--gold-d); line-height: 1; }
 .cs-x { font-size: .9rem; margin-inline-start: 1px; }
 .cs-word { font-size: 1rem; }
 .cs-bonus { color: var(--muted); font-weight: 800; }
