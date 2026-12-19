@@ -36,12 +36,32 @@ jobs:
           packages: platform-tools
       - run: npm ci
       - run: npm run build:android
-      - run: ./gradlew assembleDebug
+      # Sign with the team's release key when the repository has it as secrets (Settings > Secrets and variables >
+      # Actions): ANDROID_KEYSTORE_BASE64 (base64 of barfi-release.jks), ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+      # ANDROID_KEY_PASSWORD. Without them the APK stays debug-signed as before.
+      - name: Release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "VARIANT=debug" >> "$GITHUB_ENV"; echo "No release key in secrets: debug-signed APK."; exit 0; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/barfi-release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/barfi-release.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=${KEY_ALIAS:-barfi}"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > "$RUNNER_TEMP/keystore.properties"
+          echo "BARFI_KEYSTORE_PROPERTIES=$RUNNER_TEMP/keystore.properties" >> "$GITHUB_ENV"
+          echo "VARIANT=release" >> "$GITHUB_ENV"
+      - run: ./gradlew "assemble${VARIANT^}"
         working-directory: android
       - name: Name the APK after the release
         # barfi.apk is the stable name behind releases/latest/download/barfi.apk
         run: |
-          cp android/app/build/outputs/apk/debug/*.apk "barfi-${TAG}.apk"
+          cp android/app/build/outputs/apk/${VARIANT}/*.apk "barfi-${TAG}.apk"
           cp "barfi-${TAG}.apk" barfi.apk
       - name: Attach to the release
         env:

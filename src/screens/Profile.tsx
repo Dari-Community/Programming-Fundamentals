@@ -282,6 +282,7 @@ function AppFooter() {
         <img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" draggable={false} onPointerDown={press} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} onContextMenu={(e) => e.preventDefault()} />
         <button type="button" className="app-version" onClick={tap} dir="ltr">Barfi v{__APP_VERSION__}</button>
       </div>
+      {!isNative() && <RefreshButton />}
       {open && (
         <div className="reveal-card" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
           <div className="card reveal-inner">
@@ -308,6 +309,17 @@ function Badges({ onBack }: { onBack(): void }) {
       <h2 className="section-title">{t.weeklyActivity}</h2>
       <WeekChart />
     </>
+  );
+}
+
+/** Website only: drop the offline copy and reload, so the newest changes show right away (lib/hardRefresh.ts). */
+function RefreshButton() {
+  const x = useX().update;
+  const [busy, setBusy] = useState(false);
+  return (
+    <button type="button" className="app-refresh" disabled={busy} onClick={() => { tier.selection(); setBusy(true); void import("../lib/hardRefresh").then((m) => m.hardRefresh()); }}>
+      <span aria-hidden="true">⟳</span>{busy ? x.refreshing : x.refresh}
+    </button>
   );
 }
 

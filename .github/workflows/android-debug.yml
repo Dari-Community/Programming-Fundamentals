@@ -2,6 +2,11 @@ name: Android debug APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Also build an unsigned release APK (to be signed outside CI with the release key)
+        type: boolean
+        default: false
   pull_request:
     paths: ["android/**", "capacitor.config.ts", "package.json"]
 
@@ -30,3 +35,11 @@ jobs:
         with:
           name: barfi-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
+      - if: ${{ inputs.release }}
+        run: ./gradlew assembleRelease
+        working-directory: android
+      - if: ${{ inputs.release }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: barfi-release-unsigned-apk
+          path: android/app/build/outputs/apk/release/*.apk

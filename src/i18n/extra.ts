@@ -68,6 +68,7 @@ const EXTRA = {
       title: "نسخهٔ تازهٔ برفی آمده! 🎉", body: (v: string) => `برفی ${v} با ویژگی‌های تازه آماده است. برای استفاده از آن‌ها به‌روزش کن.`,
       required: "این نسخه دیگر پشتیبانی نمی‌شود. برای ادامهٔ یادگیری لطفاً برفی را به‌روز کن.",
       update: "به‌روزرسانی", later: "بعداً",
+      refresh: "گرفتن آخرین نسخه", refreshing: "در حال تازه‌سازی…",
     },
     // The website's "get Barfi on your phone" popup (components/InstallPrompt.tsx).
     installPrompt: {
@@ -149,6 +150,7 @@ const EXTRA = {
       title: "د برفي نوې نسخه راغلې! 🎉", body: (v: string) => `برفي ${v} له نویو ځانګړنو سره چمتو دی. د کارولو لپاره یې تازه کړه.`,
       required: "دا نسخه نوره نه ملاتړ کېږي. د زده کړې د دوام لپاره مهرباني وکړه برفي تازه کړه.",
       update: "تازه کول", later: "وروسته",
+      refresh: "وروستۍ نسخه راوړه", refreshing: "تازه کېږي…",
     },
     installPrompt: {
       androidTitle: "د برفي اپ نصب کړه",
@@ -229,6 +231,7 @@ const EXTRA = {
       title: "A new Barfi is here! 🎉", body: (v: string) => `Barfi ${v} is ready with new features. Update to start using them.`,
       required: "This version is no longer supported. Please update Barfi to keep learning.",
       update: "Update", later: "Later",
+      refresh: "Get the latest version", refreshing: "Refreshing…",
     },
     installPrompt: {
       androidTitle: "Get the Barfi app",
