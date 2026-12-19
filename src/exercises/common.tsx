@@ -9,6 +9,7 @@ import { noticesBreak } from "../lib/combo";
 import { Bidi } from "../components/Bidi";
 import { MascotReaction } from "../components/MascotReaction";
 import type { CodeEx } from "../lib/codeExercises";
+import { tier } from "../lib/haptics";
 
 export type Step =
   | { kind: "intro" | "concept"; lesson: Lesson }
@@ -48,7 +49,7 @@ export function useEnter(fn: () => void, active = true) {
 export function ContinueButton({ onClick, disabled, danger = false, label }: { onClick(): void; disabled?: boolean; danger?: boolean; label?: string }) {
   const t = useT();
   useEnter(onClick, !disabled);
-  return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={onClick}>{label ?? t.continue}</button>;
+  return <button className={`btn wide big-cta ${danger ? "danger" : "primary"}`} autoFocus onClick={() => { tier.light(); onClick(); }}>{label ?? t.continue}</button>;
 }
 
 /** Energy the last wrong answer cost (0 when none, e.g. practice or Barfi Super), so the feedback can say why. */

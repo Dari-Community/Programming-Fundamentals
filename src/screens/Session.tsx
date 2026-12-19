@@ -4,12 +4,12 @@ import { Icon, Loading, sayCard, Speech, useT, useCourse, useLang, Art } from ".
 import { fd } from "../lib/text";
 import { canRecognize, canSpeak } from "../lib/speech";
 import { sfx } from "../lib/sound";
-import { haptic } from "../lib/haptics";
+import { tier } from "../lib/haptics";
 import { pathItems, doneChecker, examQuestions, findItem, type PathItem } from "../lib/path";
 import { recordAnswer, sessionOutcome, startStats } from "../lib/session";
 import { reviewQuestions } from "../lib/mistakes";
 import { lessonExercises } from "../lib/curve";
-import { comboHit, comboMiss, startCombo, celebrates, celebrationLevel, noticesBreak, type Combo } from "../lib/combo";
+import { comboHit, comboMiss, startCombo, celebrates, noticesBreak, type Combo } from "../lib/combo";
 import { answerCost, canAnswer, LESSON_START_COST, msToFull, msToNext, winsEnergy, formatCountdown, MAX_ENERGY } from "../lib/energy";
 import { itemById } from "../lib/shop";
 import { checkPayConfigured, startCheckout, usePay, PAY_PRICES, type CheckoutProblem } from "../lib/pay";
@@ -165,15 +165,15 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
           setTimeout(() => useStore.getState().gainEnergy(1), lands);
           setTimeout(() => sfx.energy(), Math.max(0, lands - 120));
         }
-        haptic.combo(3 + celebrationLevel(c.count));
+        tier.medium();
         setBlast({ key: Date.now(), count: c.count, energy: bolt, bonus: bonusActive && c.bonus > before ? c.bonus - before : null });
-      } else haptic.correct();
+      } else tier.light();
       setBroke(0);
     } else {
       const { combo: c, broke: b } = comboMiss(combo.current);
       combo.current = c;
       setBroke(b);
-      sfx.wrong(); haptic.wrong();
+      sfx.wrong(); tier.wrong();
       if (noticesBreak(b)) setTimeout(() => sfx.comboBreak(), 260);
       if (isQuestion) {
         const q = step.q;
@@ -199,7 +199,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   // Out of energy in the middle of a match or order step: when energy is back that step starts again.
   const [emptyMid, setEmptyMid] = useState(false);
   const [round, setRound] = useState(0);
-  const outOfEnergy = useCallback(() => { sfx.lose(); setEmptyMid(true); setPhase("empty"); }, []);
+  const outOfEnergy = useCallback(() => { sfx.lose(); tier.error(); setEmptyMid(true); setPhase("empty"); }, []);
   // Starting a lesson, review or exam costs LESSON_START_COST (practice and Barfi Super are free). Paid once, when the
   // session opens; with no energy the out-of-energy screen comes first and the start is paid when energy is back.
   const startPaid = useRef(false);

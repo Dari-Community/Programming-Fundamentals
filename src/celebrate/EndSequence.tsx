@@ -225,12 +225,12 @@ function Streak({ state, streakBefore, streakAfter, history, milestoneGems }: St
   const flame = useRef<HTMLDivElement>(null);
   const stamp = useRef<HTMLSpanElement>(null);
   const milestone = isStreakMilestone(streakAfter);
-  useOnBeat(state, "ignite", () => { sfx.streak(); feel.ignite(); if (!state.instant) burst(flame.current, milestone ? 1.6 : 1.1, FIRE); });
+  useOnBeat(state, "ignite", () => { sfx.streak(); feel.ignite(streakAfter); if (!state.instant) burst(flame.current, milestone ? 1.6 : 1.1, FIRE); });
   useOnBeat(state, "roll", () => { if (!state.instant) sfx.tick(); });
   useOnBeat(state, "stamp", () => { feel.stamp(); sfx.match(); if (!state.instant) sparkle(stamp.current, FIRE); });
   useOnBeat(state, milestone ? "burst" : "stamp", () => {
     if (!milestone) return;
-    feel.milestone(); sfx.achievement();
+    feel.milestone(streakAfter); sfx.achievement();
     if (!state.instant) { confetti(streakAfter >= 100 ? 220 : 150, FIRE); burst(flame.current, 2, FIRE); }
   });
 

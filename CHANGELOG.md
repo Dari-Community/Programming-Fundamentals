@@ -9,6 +9,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - **Invite friends on the profile.** A card under the follow counts opens the invite sheet (code, link, share and the
   200-gem prize) at any time, so the invite can be found again after the level-2 popup is closed.
+- **Haptics that match the moment.** Vibration now has six strengths, used across the app: a faint selection tick
+  (choosing an answer, switching tabs, settings switches), light (a correct answer, Continue), a soft double pulse
+  (a wrong answer), medium (a combo, a finished lesson, a purchase, a new badge, a shield that saved the streak), a
+  heavy success (streak extended, level up, unit complete, certificate; strongest at 7, 30, 100 and 365 days) and an
+  error buzz (out of energy, a failed exam). Android uses the native haptics, the web `navigator.vibrate`; the
+  existing vibration switch in Settings (لرزش گوشی) and reduced motion turn all of it off.
 - **Live Barfi and friends.** Barfi and the unit guides (Ali, Gulnaz, Aryan, Aida) are now rigged, animated SVG
   characters (`src/mascot`) that share one small engine: idle breathing and blinks, plus
   reaction states (correct, wrong, combo, streak, complete, wave, think, talk and more). They replace the still
