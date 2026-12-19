@@ -150,7 +150,9 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
   const courses = courseStats(s.completed, lang);
   const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + doneTracks(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
   const stats = achievementStats(s);
-  const reason = t.onb.reasons[s.profile?.reason ?? 3];
+  // The "why" the learner gave, in the words of their course (the alphabet counts as English's first part).
+  const reasonList = s.course === "code" ? (t.onb.reasons as [string, string][]) : t.whyBy[s.course as "en" | "ds" | "abc"]?.reasons ?? (t.onb.reasons as [string, string][]);
+  const reason = reasonList[s.profile?.reason ?? 3];
   const box = (ic: IconName | string, val: number, label: string, cls: string) => (
     <div className={`card stat-box ${cls}`}>{ic.length > 2 ? <Icon name={ic as IconName} /> : <span className="emoji-ic">{ic}</span>}<strong><CountUp value={val} from={0} /></strong><span>{label}</span></div>
   );

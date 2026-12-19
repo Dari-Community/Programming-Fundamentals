@@ -1009,3 +1009,17 @@ circle.trace-ink { fill: var(--orange); stroke: none; }
 :root[data-theme="dark"] .certs-link { background: var(--card); }
 :root[data-theme="dark"] .certs-link strong { color: #f3d27a; }
 .certs-seal { width: 42px; height: 42px; flex: none; border-radius: 50%; background: radial-gradient(circle, #d43a3a 0 46%, #9b1c22 58%, #f3d27a 62%, #c9962a 74%, #9c6f16 76%); box-shadow: 0 2px 6px rgba(110,15,20,.25); }
+
+/* Friends page: each friend in a round portrait (the 3D art, cropped to the face), never squeezed into an oval. */
+.friend > .char-art { width: 84px; height: 84px; flex: none; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #e8f1ff, #cfe0f7);
+  border: 3px solid #fff; box-shadow: 0 4px 12px rgba(30, 60, 110, .18); }
+.friend > .char-art .char-body { width: 100%; height: 100%; }
+.friend > .char-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 6%; border-radius: 0; background: none; }
+.friend > .char-art.art-barfi img { object-fit: contain; object-position: 50% 80%; }
+.friend > .char-art .char-lid { display: none; } /* the blink is placed for the whole figure, not the crop */
+:root[data-theme="dark"] .friend > .char-art { border-color: var(--line); background: linear-gradient(180deg, #24324a, #1a2436); }
+/* The two parts of English in the course sheet: the alphabet, then A1 to B2. */
+.cs-parts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: .25rem 0 .9rem; }
+.cs-part { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 46px; padding: .4rem .6rem; border-radius: 14px; border: 2px solid var(--line); background: var(--card); font: inherit; font-weight: 800; color: var(--text); cursor: pointer; }
+.cs-part .art { width: 26px; height: 26px; }
+.cs-part.active { border-color: var(--blue, #3b78c2); background: color-mix(in srgb, var(--blue, #3b78c2) 10%, var(--card)); color: var(--blue, #3b78c2); }
