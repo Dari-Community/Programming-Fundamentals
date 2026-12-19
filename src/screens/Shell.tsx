@@ -243,8 +243,9 @@ function PremiumSoon() {
 // The course's lessons load on demand; show Barfi thinking until they arrive.
 function Learn({ onStart, onQuests, onStreak }: { onStart(id: string): void; onQuests(): void; onStreak(): void }) {
   const { course, failed, retry } = useCourse();
-  if (!course) return <Loading failed={failed} onRetry={retry} />;
+  // Every hook before the early return: a hook after it crashes React (#310) once the course loads (white page).
   const t = useT();
+  if (!course) return <Loading failed={failed} onRetry={retry} />;
   // Pull down on the home screen: merge progress with the cloud, refresh today's missions and new congratulations.
   const refresh = () => Promise.allSettled([
     cloudEnabled ? import("../lib/sync").then((m) => m.syncNow()) : Promise.resolve(),
