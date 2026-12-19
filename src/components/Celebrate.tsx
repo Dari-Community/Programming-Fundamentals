@@ -1,7 +1,8 @@
 // Full-screen moments (level up, streak milestone) and small toasts (achievement unlocked, quest ready, energy back).
+import { Live3D, StillArt } from "../three/Live3D";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { create } from "zustand";
-import { useT, Art } from "./ui";
+import { useT, Art, mascotImg } from "./ui";
 import { Flame, AnimatedBar, CountUp } from "./motion";
 import { confetti, burst } from "../lib/fx";
 import { sfx } from "../lib/sound";
@@ -52,7 +53,7 @@ export function StreakMilestone({ days, gems, onDone }: { days: number; gems: nu
   return (
     <div className={`celebrate streak-up ${big ? "epic" : ""}`} role="dialog" aria-modal="true" aria-labelledby="streak-title" onClick={onDone}>
       <div className="celebrate-card" onClick={(e) => e.stopPropagation()}>
-        <Barfi className="streak-barfi lv-loop" state="streak" />
+        <Live3D who="barfi" moment={big ? "milestone" : "streak"} className="streak-barfi" still={<StillArt src={mascotImg("celebrate")} />} />
         <BigFlame days={days} milestone size={big ? 140 : 110} />
         <h2 id="streak-title">{t.streakMilestone(fd(days))}</h2>
         <p>{t.streakMilestoneSub}</p>

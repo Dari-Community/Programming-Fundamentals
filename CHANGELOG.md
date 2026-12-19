@@ -6,11 +6,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- **The 3D characters are in the app.** Barfi, Saad, Zaid, Gulnaz and Aida are real 3D models (`public/3d/<who>.glb`,
+  meshopt-compressed, 1024 px JPEG textures, about 1.3 MB each) with 30 animation clips each: 3 variations of every mood
+  (idle, cheer, celebrate, wave, dance, sad, think, surprised, clap, encourage), picked at random and never the same clip
+  twice in a row. Reactions are longer: cheer, wave and sad about 3 s, the celebration about 4 s; idle, dance and think loop.
+- **Expressive faces and confetti.** Each clip has a face timeline (open-mouth grins and laughs, smiles, blinks, a sad
+  face, surprise), swapped as face textures on the model, and the celebrations fire 3D confetti around the character.
+  All five characters have their own 10 face textures (`scripts/sync-3d-faces.sh` copies them from the art branch).
+  A flattened face normal map (Aida, Gulnaz, Saad) keeps the old eyes and lips from showing under new expressions.
+- Rig fixes from the art branch: Gulnaz has no skin strings between arms and dress with her arms raised, and Zaid's
+  vest no longer stretches into flaps when his arms rise.
+- **Each mood in its own place:** combo 5 cheer, 10 and 15 dance, 20+ celebrate; lesson complete celebrates with
+  confetti; the streak milestone dialog cheers (30+ days: the full celebration); a wrong answer gets a short, gentle sad
+  Barfi that never blocks; the lesson start (the guide) and the home path (Barfi) wave; the arrange-step hints show the
+  guide thinking.
+- **دوستان برفی (Barfi's Friends):** a new row at the top of the page with every character full body, standing and
+  animated in 3D, blinking while idle; a tap makes them cheer.
+
 ### Changed
 - **Guides are assigned by code, Zaid first.** In every course the first two units are hosted by Zaid (guide id
-  `aryan`); from the third unit on, the four guides take turns round-robin in a fixed order (Ali, Gulnaz, Zaid, Aida),
+  `aryan`); from the third unit on, the four guides take turns round-robin in a fixed order (Saad, Gulnaz, Zaid, Aida),
   so each gets an equal share. The hand-picked `units` lists were removed from `content/characters.json`;
   `src/guides.ts` works it out from the unit's position in its course. New tests in `src/guides.test.ts`.
+- Ali is now **Saad** and Aryan is now **Zaid** (names, new portraits from their 3D look; Saad has a new bio). Their ids
+  stay `ali` and `aryan`, so saved progress is untouched. *Pashto strings need a native-speaker check.*
+- Where 3D can't run (no WebGL, reduced motion, model not loaded) these moments show the picture standing still, or
+  nothing for the wrong-answer reaction, never a flat picture moved with CSS. Cheap phones draw fewer pixels, keep one
+  face texture on the GPU and fewer confetti pieces.
+- The 3D models and faces are cached by the service worker the first time they are used (cache `barfi-3d`), not
+  precached, so installs stay small.
 
 ## [0.15.3] - 2026-12-19
 

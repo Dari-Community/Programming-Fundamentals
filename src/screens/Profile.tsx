@@ -35,7 +35,9 @@ import { cloudEnabled, useCloud } from "../lib/supabase";
 import { isNative } from "../lib/platform";
 import { profileLink } from "../lib/profileLink";
 import type { PeoplePage } from "../lib/socialStore";
-import { Barfi, Mascot } from "../mascot";
+import { Mascot } from "../mascot";
+import { Live3D, StillArt } from "../three/Live3D";
+import type { CharacterId } from "../three/CharacterStage";
 import { useC } from "../i18n/celebrate";
 import { useSeasonPrefs } from "../celebrate/season";
 
@@ -427,12 +429,13 @@ function Friends({ onBack }: { onBack(): void }) {
     <>
       <BackLink onBack={onBack} />
       <h1 className="page-title">{t.friendsTitle}</h1><p className="page-sub">{t.friendsSub}</p>
-      <article className="card friend mascot-card"><Barfi /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
+      <FriendsStage />
+      <article className="card friend mascot-card"><StillArt src={img(mascot.images.wave)} className="friend-still" /><div><h3>{mascot.name[lang]}</h3><p>{mascot.bio[lang]}</p></div></article>
       <div className="friends-grid">
         {characters.guides.map((c) => {
           const nums = [...new Set(course.units.map((u, i) => (guideFor(course, u.id, lang).name === c.name[lang] ? groupOf(course, i) + 1 : 0)).filter(Boolean))].map(fd);
           return (
-            <article key={c.id} className="card friend"><Mascot src={img(c.image)} label={c.name[lang]} />
+            <article key={c.id} className="card friend"><StillArt src={img(c.image)} className="friend-still" />
               <div><h3>{c.name[lang]} <small>{c.home[lang]}</small></h3><p>{c.bio[lang]}</p>
                 {nums.length > 0 && <span className="tag">{t.courses[course.id][1]} · {t.guides} {t.unit} {nums.join("، ")}</span>}</div>
             </article>
@@ -440,6 +443,35 @@ function Friends({ onBack }: { onBack(): void }) {
         })}
       </div>
     </>
+  );
+}
+
+/** Barfi's Friends, all together: every character full body, standing and animated in real 3D (idle with blinks;
+ *  a tap cheers). Where 3D can't run, each stands still as its picture. */
+function FriendsStage() {
+  const lang = useLang();
+  const cast: { who: CharacterId; src: string; name: string }[] = [
+    { who: "barfi", src: img(mascot.images.wave), name: mascot.name[lang] },
+    ...characters.guides.map((c) => ({ who: c.id as CharacterId, src: img(c.image), name: c.name[lang] })),
+  ];
+  return (
+    <div className="friends-stage">
+      {cast.map((c) => <FriendLive key={c.who} {...c} />)}
+    </div>
+  );
+}
+
+function FriendLive({ who, src, name }: { who: CharacterId; src: string; name: string }) {
+  const [tap, setTap] = useState(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const cheer = () => { tier.light(); setTap((n) => n + 1); clearTimeout(timer.current); timer.current = setTimeout(() => setTap(0), 3200); };
+  return (
+    <div className="fs-one">
+      <Live3D who={who} moment={tap ? "friendsTap" : "friendsIdle"} play={tap} confetti={false} onTap={cheer} label={name}
+        still={<StillArt src={src} />} />
+      <span className="fs-name">{name}</span>
+    </div>
   );
 }
 

@@ -67,6 +67,17 @@ export default defineConfig(({ mode }) => ({
         globIgnores: ["**/*.woff"],
         runtimeCaching: [
           {
+            // The 3D characters (public/3d: meshopt GLBs ~1.3 MB each and their face textures) are not precached, so
+            // an install stays small; each one is cached the first time a 3D moment loads it, then works offline.
+            urlPattern: ({ url }) => url.pathname.startsWith(`${base}3d/`) && /\.(glb|jpg)$/.test(url.pathname),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "barfi-3d",
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 60 },
+            },
+          },
+          {
             urlPattern: ({ url }) => url.pathname.startsWith(`${base}sfx/`) && url.pathname.endsWith(".mp3"),
             handler: "CacheFirst",
             options: {

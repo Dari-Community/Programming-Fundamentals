@@ -301,7 +301,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
   switch (step.kind) {
     case "intro":
       return frame(<><p className="kicker">{t.intro}</p><h1 className="step-title"><Bidi text={step.lesson.title} /></h1>
-        <Speech image={guide.image}><strong>{guide.name}</strong><Bidi text={step.lesson.lead} /></Speech></>, cont);
+        <Speech image={guide.image} moment="lessonStart"><strong>{guide.name}</strong><Bidi text={step.lesson.lead} /></Speech></>, cont);
     case "concept":
       return frame(<><p className="kicker">{t.newWords}</p><h1 className="step-title"><Bidi text={step.lesson.title} /></h1>
         <div className="concepts grid2">{step.lesson.concept.map((c, i) => (
