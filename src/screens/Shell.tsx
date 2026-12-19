@@ -45,11 +45,11 @@ const People = lazy(() => import("./People"));
 // ?view=league, ?view=feed and anything else that opens them still lands on the right half.
 export type Tab = "learn" | "practice" | "community" | "teacher" | "profile";
 export type CommunitySegment = "league" | "feed";
-export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "friends" | "badges" | "settings" | "admin" | "people";
+export type View = Exclude<Tab, "community"> | CommunitySegment | "shop" | "quests" | "friends" | "badges" | "certificates" | "settings" | "admin" | "people";
 const TABS: { id: Tab; icon: IconName }[] = [
   { id: "learn", icon: "home" }, { id: "practice", icon: "dumbbell" }, { id: "community", icon: "users" }, { id: "teacher", icon: "teacher" }, { id: "profile", icon: "user" },
 ];
-const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
+const parentOf = (v: View): Tab => (v === "shop" || v === "friends" || v === "badges" || v === "certificates" || v === "settings" || v === "admin" ? "profile" : v === "quests" ? "learn" : v === "people" || v === "league" || v === "feed" ? "community" : v);
 const SEGMENT_KEY = "barfi-community-segment";
 /** The half of the community tab the learner chose last (the league the first time). */
 export function lastSegment(): CommunitySegment {
@@ -127,7 +127,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "teacher" ? (TEACHER_ENABLED ? <Teacher draft={teacherDraft} clearDraft={clearDraft} /> : <PremiumSoon />)
     : view === "shop" ? <Shop onBack={() => go("profile")} />
     : view === "quests" ? <Quests onBack={() => go("learn")} />
-    : <Profile page={view === "friends" || view === "badges" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
+    : <Profile page={view === "friends" || view === "badges" || view === "certificates" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
   return (
     <div className={`shell ${winter ? "season-winter" : ""}`}>
       {winter && view === "learn" && <Snow />}

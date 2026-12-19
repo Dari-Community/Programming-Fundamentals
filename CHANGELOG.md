@@ -12,8 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - **New certificate design.** Cream paper with red silk ribbons and gold edges, a gold double frame, the Laal Community
   and Barfi logos side by side (unchanged), a red and gold title, the name in deep red, and a gold rosette seal with red
   ribbons. The certificate tiles in the app use the same red and gold.
-- **Certificates sit right under the name card on the profile**, with the share cards; they are no longer on the badges
-  page (the separate Certificates card from 0.15.1 is gone).
+- **Certificates have their own page.** A Certificates card right under the name card on the profile (with how many you
+  have) opens a page with all your certificates and share cards; they are no longer on the badges page.
 
 [0.15.2]: https://github.com/Laal-Community/barfi/compare/v0.15.1...v0.15.2
 

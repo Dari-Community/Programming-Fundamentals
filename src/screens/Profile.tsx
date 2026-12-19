@@ -1,6 +1,6 @@
 // Profile: character, level, stats, calendar, course progress, and links to the badges, friends and settings pages.
 // Badges, "Barfi's friends" (the four guides) and settings are pages of their own. Loaded on demand.
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useStore, streakNow, GOALS, avatarOf, syncedOf, gemsOf, type ThemeMode } from "../store";
 import { Icon, useT, useLang, useOutline, mascot, type IconName, Art } from "../components/ui";
 import { fd, today, weave } from "../lib/text";
@@ -14,12 +14,14 @@ import { ACHIEVEMENTS } from "../lib/achievements";
 import { THEMES } from "../lib/shop";
 import { THEME_LEVELS, themeUnlocked } from "../lib/themes";
 import { useX } from "../i18n/extra";
+import { CARD_TEXT } from "../share/text";
+import { doneTracks } from "../share/milestones";
 import { ResetConfirm } from "../components/ResetUndo";
 import { useBack } from "../lib/back";
 import { listVoices, say, canSpeak, type Voice } from "../lib/speech";
 import { FriendStreaksLine } from "../components/FriendStreaks";
 import { guideFor } from "../guides";
-import { characters, groupOf, img } from "../content";
+import { characters, groupOf, img, getOutline, COURSE_IDS } from "../content";
 import { Avatar } from "../components/Avatar";
 import { AvatarBuilder } from "../components/AvatarBuilder";
 import { BadgeGrid } from "../components/BadgeGrid";
@@ -37,8 +39,8 @@ import { Barfi, Mascot } from "../mascot";
 import { useC } from "../i18n/celebrate";
 import { useSeasonPrefs } from "../celebrate/season";
 
-type Page = "main" | "friends" | "badges" | "settings" | "admin";
-type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop" | "admin") => void;
+type Page = "main" | "friends" | "badges" | "certificates" | "settings" | "admin";
+type Go = (v: "profile" | "friends" | "badges" | "certificates" | "settings" | "shop" | "admin") => void;
 const Admin = lazy(() => import("./Admin"));
 const InviteEntry = lazy(() => import("../components/StudyBuddies").then((m) => ({ default: m.InviteEntry })));
 const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ default: m.ShareGallery })));
@@ -46,7 +48,7 @@ const ShareGallery = lazy(() => import("../share/ShareMoments").then((m) => ({ d
 export default function Profile({ page, go, onPeople }: { page: Page; go: Go; onPeople?(p: PeoplePage): void }) {
   const back = () => go("profile");
   if (page === "admin") return <Suspense fallback={null}><Admin onBack={back} /></Suspense>;
-  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
+  return page === "friends" ? <Friends onBack={back} /> : page === "badges" ? <Badges onBack={back} /> : page === "certificates" ? <Certificates onBack={back} /> : page === "settings" ? <Settings onBack={back} /> : <ProfileMain go={go} onPeople={onPeople} />;
 }
 
 /** Followers, following and courses in one row, then Find friends and sharing the profile (signed-in learners). */
@@ -146,6 +148,7 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
   const [nameEdit, setNameEdit] = useState<string | null>(null);
   const lvl = levelOf(s.xp);
   const courses = courseStats(s.completed, lang);
+  const certCount = useMemo(() => COURSE_IDS.reduce((n, c) => n + doneTracks(getOutline(c, lang), s.completed).length, 0), [s.completed, lang]);
   const stats = achievementStats(s);
   const reason = t.onb.reasons[s.profile?.reason ?? 3];
   const box = (ic: IconName | string, val: number, label: string, cls: string) => (
@@ -189,8 +192,11 @@ function ProfileMain({ go, onPeople }: { go: Go; onPeople?(p: PeoplePage): void 
         </div>
       </div>
 
-      {/* Certificates and share cards, right under the name card (moved here from the badges page). */}
-      <Suspense fallback={null}><ShareGallery /></Suspense>
+      {/* Certificates: one card right under the name card; it opens the page with all of them. */}
+      <button className="card link-card certs-link" onClick={() => go("certificates")}>
+        <span className="certs-seal" aria-hidden="true" />
+        <span className="lc-main"><strong>{CARD_TEXT[lang].certsTitle}</strong><small>{fd(certCount)} · {CARD_TEXT[lang].cardsTitle}</small></span><span className="lc-arrow" aria-hidden="true">‹</span>
+      </button>
 
       {onPeople && <FollowCard onPeople={onPeople} courses={courses.filter((c) => c.done > 0).length} />}
       {onPeople && cloudEnabled && <Suspense fallback={null}><InviteEntry /></Suspense>}
@@ -296,6 +302,16 @@ function AppFooter() {
           </div>
         </div>
       )}
+    </>
+  );
+}
+
+/** All certificates (and the share cards), on their own page. */
+function Certificates({ onBack }: { onBack(): void }) {
+  return (
+    <>
+      <BackLink onBack={onBack} />
+      <Suspense fallback={null}><ShareGallery /></Suspense>
     </>
   );
 }
