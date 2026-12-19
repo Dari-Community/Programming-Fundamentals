@@ -44,25 +44,56 @@ export const isGlb = (bytes: ArrayBuffer | Uint8Array) => {
   return b.length >= 12 && b[0] === 0x67 && b[1] === 0x6c && b[2] === 0x54 && b[3] === 0x46;
 };
 
-const glbs = new Map<string, Promise<ArrayBuffer | null>>();
+/** A download that failed for a passing reason (no signal, a dropped 3G connection, a server hiccup): try again. */
+export class GlbNetworkError extends Error {}
 
-/** The character's GLB bytes, or null while the model does not exist yet. Fetched once per page load. */
+const glbs = new Map<string, Promise<ArrayBuffer | null>>();
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+/** Pauses between download attempts inside one loadGlb() call (a slow phone network drops big files now and then). */
+export const GLB_RETRY_MS = [1500, 4000];
+
+/**
+ * The character's GLB bytes, or null when the model does not exist (a 404 or the app's index.html). A failed download
+ * (network error, 5xx, a connection dropped mid-file) is tried again a few times and then rejects with
+ * GlbNetworkError, and is NOT remembered: the next call downloads afresh. Only a good model or a missing one is kept
+ * for the page's life, so one bad moment on a slow network never leaves a character as a picture for good.
+ */
 export function loadGlb(who: string): Promise<ArrayBuffer | null> {
   let p = glbs.get(who);
   if (!p) {
     p = (async () => {
-      try {
-        const r = await fetch(glbUrl(who));
-        if (!r.ok || /text\/html/i.test(r.headers.get("content-type") ?? "")) return null;
-        const buf = await r.arrayBuffer();
-        return isGlb(buf) ? buf : null;
-      } catch {
-        return null;
+      for (let attempt = 0; ; attempt++) {
+        try {
+          const r = await fetch(glbUrl(who));
+          if (r.status === 404 || (r.ok && /text\/html/i.test(r.headers.get("content-type") ?? ""))) return null;
+          if (!r.ok) throw new GlbNetworkError(`HTTP ${r.status}`);
+          const buf = await r.arrayBuffer();
+          // a truncated body or an HTML page: a GLB that exists always starts with "glTF"
+          if (isGlb(buf)) return buf;
+          if (/^\s*</.test(new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(64, buf.byteLength))))) return null;
+          throw new GlbNetworkError("not a GLB");
+        } catch (e) {
+          if (attempt >= GLB_RETRY_MS.length) throw e instanceof GlbNetworkError ? e : new GlbNetworkError(String(e));
+          await wait(GLB_RETRY_MS[attempt]);
+        }
       }
     })();
+    const mine = p;
+    p.catch(() => { if (glbs.get(who) === mine) glbs.delete(who); });
     glbs.set(who, p);
   }
   return p;
+}
+
+/** Tests only: forget the downloaded models. */
+export function resetGlbs(): void {
+  glbs.clear();
+}
+
+/** iPhone / iPad Safari (iPadOS reports a Mac with touch). Its WebGL drops contexts under memory pressure. */
+export function isIOS(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints ?? 0) > 1);
 }
 
 /**

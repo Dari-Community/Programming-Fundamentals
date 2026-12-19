@@ -120,7 +120,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
   const confetti = opts.calm || opts.confetti === false ? null : new Confetti3D(scene, { count: opts.lowEnd ? 70 : 130, size: 0.034 * size.y });
   const fire = () => confetti?.burst({ origin: [center.x, box.min.y + size.y * 0.88, center.z - 0.02 * size.y], spread: 0.34 * size.y, up: 1.8 * Math.sqrt(size.y) });
   faces.onEvent = (e) => { if (e.type === "confetti") fire(); };
-  void faces.ready.then(() => { if (!running) renderer.render(scene, camera); });
+  void faces.ready.then(() => { if (!running && !disposed) renderer.render(scene, camera); });
 
   const byName = new Map<string, AnimationClip>(gltf.animations.map((c) => [c.name, c]));
   let current: AnimationAction | null = null;
@@ -137,7 +137,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
     faces.follow(idle);
   });
 
-  let raf = 0, running = false, last = 0;
+  let raf = 0, running = false, last = 0, disposed = false;
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame);
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
@@ -162,7 +162,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
       if (current && current !== next) current.crossFadeTo(next, 0.25, false);
       current = next;
       faces.follow(next);
-      if (!running) renderer.render(scene, camera);
+      if (!running && !disposed) renderer.render(scene, camera);
     },
     setRunning(on) {
       if (on === running) return;
@@ -171,6 +171,7 @@ export async function createCharacter(host: HTMLElement, who: string, glb: Array
     },
     burst: fire,
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf); running = false;
       faces.dispose(); confetti?.dispose();
       ro?.disconnect();
