@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { legalPages, LEGAL_PAGES } from "./src/legal/plugin.ts";
 import { cssFallbacks } from "./src/build/cssFallbacks.ts";
 import { swNavigateDenylist } from "./src/build/swDenylist.ts";
+import { inviteConfig } from "./src/build/inviteConfig.ts";
 
 // The app is served from the root (Vercel). BASE_PATH overrides it for hosting under a sub-path.
 const base = process.env.BASE_PATH ?? "/";
@@ -27,6 +28,8 @@ export default defineConfig(({ mode }) => ({
     android && legacy({ targets: ANDROID_TARGETS, modernTargets: ["chrome >= 64"], modernPolyfills: true }),
     // Public /privacy and /terms pages (static HTML) and the Google Search Console verification tag (src/legal/plugin.ts).
     legalPages({ ...loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]), ...process.env }),
+    // /i/config.js: the Supabase address and public key for the invite page's pending claim (src/build/inviteConfig.ts).
+    inviteConfig({ ...loadEnv(mode, process.cwd(), ["VITE_"]), ...process.env }),
     VitePWA({
       // The Android app ships every file in the APK and registers no service worker.
       disable: android,

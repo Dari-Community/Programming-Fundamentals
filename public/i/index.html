@@ -14,6 +14,8 @@
   <meta property="og:image" content="https://barfiaf.vercel.app/img/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico">
+  <!-- Supabase address and public key for recording the invite (written at build time, src/build/inviteConfig.ts). -->
+  <script src="/i/config.js"></script>
   <style>
     :root { color-scheme: light dark; }
     * { box-sizing: border-box; }
@@ -37,6 +39,8 @@
     .code { font-size: 28px; font-weight: 800; letter-spacing: 4px; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #1d2433; }
     .copy { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 12px; border: 2px solid #3b78c2; background: transparent; color: #3b78c2; cursor: pointer; white-space: nowrap; }
     .prize { margin-top: 10px; font-weight: 700; color: #1d2433; }
+    .prize .fine { display: block; font-weight: 500; font-size: 13px; color: #5a6478; margin-top: 4px; }
+    .btn.big { font-size: 22px; padding: 18px 20px; }
     .btn {
       display: block; width: 100%; margin: 14px 0 0; padding: 15px 20px;
       font: inherit; font-size: 19px; font-weight: 800; color: #fff; text-decoration: none;
@@ -73,20 +77,26 @@
       <span><small><bdi>کد دعوت</bdi> · <bdi>د بلنې کوډ</bdi> · <bdi>Invite code</bdi></small><span class="code" id="code" dir="ltr">------</span></span>
       <button type="button" class="copy" id="copy">کپی · Copy</button>
     </div>
-    <p class="prize" id="prize">هر دوی شما ۲۰۰ الماس می‌گیرید! 💎<br><span lang="ps">هر یو ۲۰۰ الماس اخلئ!</span><br><span lang="en" dir="ltr">You each get 200 gems!</span></p>
+    <p class="prize" id="prize">هر دوی شما ۲۰۰ الماس می‌گیرید! 💎<br><span lang="ps">هر یو ۲۰۰ الماس اخلئ!</span><br><span lang="en" dir="ltr">You each get 200 gems!</span><small class="fine">وقتی اولین درست را تمام کنی · کله چې لومړی لوست پای ته ورسوې · <span lang="en" dir="ltr">when you finish your first lesson</span></small></p>
 
-    <a class="btn" id="open" href="#" hidden>باز کردن در اپ برفی · په برفي اپ کې پرانیزه<small dir="ltr" lang="en">Open in the Barfi app</small></a>
-    <a class="btn green" id="get" href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk" hidden>دریافت اپ اندروید · د اندروید اپ ترلاسه کړه<small dir="ltr" lang="en">Get the Android app</small></a>
-    <a class="btn ghost" id="web" href="/">ادامه در وب‌سایت · په ویب‌پاڼه کې دوام<small dir="ltr" lang="en">Continue on the website</small></a>
+    <a class="btn green big" id="get" href="https://github.com/Laal-Community/barfi/releases/latest/download/barfi.apk" hidden>دانلود اپ برفی · د برفي اپ ښکته کړه<small dir="ltr" lang="en">Download the Barfi app</small></a>
+    <a class="btn ghost" id="store" href="https://myappkhana.com/en/app/barfi" hidden>دریافت از اپ‌خانه · له اپ‌خانې یې واخله<small dir="ltr" lang="en">Get it on AppKhana</small></a>
+    <a class="btn" id="open" href="#" hidden>اپ را داری؟ باز کن · اپ لرې؟ پرانیزه یې<small dir="ltr" lang="en">Have the app? Open it</small></a>
+    <a class="btn ghost" id="web" href="/">باز کردن در مرورگر · په براوزر کې پرانیزه<small dir="ltr" lang="en">Open in the browser</small></a>
 
-    <p class="note" id="after" hidden>بعد از نصب، دوباره روی لینک دعوت بزن یا این کد را در بخش «هم‌درس‌ها» بنویس.<br><span lang="ps">له لګولو وروسته، بیا د بلنې لینک ووهه یا دا کوډ د «د لوست ملګري» برخه کې ولیکه.</span><br><span lang="en" dir="ltr">After installing, tap the invite link again or enter this code under Study buddies.</span></p>
+    <p class="note" id="after" hidden>بعد از نصب، فقط برفی را باز کن: دعوتت خودش وارد می‌شود. اگر نشد، این کد را در بخش «هم‌درس‌ها» بنویس.<br><span lang="ps">له لګولو وروسته یوازې برفي پرانیزه: ستا بلنه پخپله ورننوځي. که ونه شو، دا کوډ د «د لوست ملګري» برخه کې ولیکه.</span><br><span lang="en" dir="ltr">After installing, just open Barfi: your invite is added by itself. If it isn't, enter this code under Study buddies.</span></p>
   </main>
   <script>
     // A study buddy invite link (https://barfiaf.vercel.app/i/CODE, vercel.json sends every /i/… here) opened in a
     // browser. With the Barfi Android app installed and its App Link verified, the phone opens the app before this page
-    // loads (AndroidManifest.xml, /i/ prefix). Here, it shows the invite and offers: open it in the app (an intent://
-    // link naming the app, which hands it the same https link), get the app, or carry on in the website, which keeps the
-    // invite through sign-in (/?invite=CODE, src/lib/invite.ts). The code is not secret: it is only shown and passed on.
+    // loads (AndroidManifest.xml, /i/ prefix). Here, it shows the invite and leads with downloading the app; it also
+    // offers opening the app (an intent:// link naming the app, for a phone that has it) and the website, which keeps
+    // the invite through sign-in (/?invite=CODE, src/lib/invite.ts). The code is not secret: it is only shown and passed on.
+    //
+    // Deferred invite (supabase/migrations/0011_referral_links.sql, src/lib/deferredInvite.ts): on Android this page
+    // records a pending claim (the code, a random token, and a small device hint; the server keeps a hash of the IP
+    // address) and tapping Download copies a line with the link and token, so the newly installed app finds the invite on
+    // its first launch with nothing to type. The hint here must match deviceHint() in src/lib/deferredInvite.ts.
     (function () {
       var ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ", PACKAGE = "af.barfi.app";
       var $ = function (id) { return document.getElementById(id); };
@@ -100,7 +110,9 @@
       var m = location.pathname.match(/\/i\/([^/]+)\/?$/);
       var code = parse(m ? decodeURIComponent(m[1]) : null) || parse(params.get("invite")) || parse(params.get("code"));
       var noApp = params.has("noapp");
-      var android = /Android/i.test(navigator.userAgent);
+      var ua = navigator.userAgent || "";
+      var android = /Android/i.test(ua);
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
       if (!code) {
         $("title").textContent = "این لینک دعوت درست نیست";
@@ -109,7 +121,7 @@
         $("ps").textContent = "لینک بشپړ نه دی. له ملګري وغواړه بیا یې ولېږي، یا ۶ توري کوډ د «د لوست ملګري» برخه کې ولیکه.";
         $("en").textContent = "This invite link is incomplete. Ask your friend to send it again, or enter the 6-character code under Study buddies.";
         $("codeBox").hidden = true; $("prize").hidden = true;
-        $("get").hidden = !android;
+        $("get").hidden = !android; $("store").hidden = !android;
         return;
       }
 
@@ -117,10 +129,69 @@
       $("code").textContent = code;
       var link = location.origin + "/i/" + code;
       $("web").setAttribute("href", "/?invite=" + code);
+      var copyText = function (text) {
+        // Synchronous copy first (works inside the tap on old browsers), then the async clipboard.
+        try {
+          var el = document.createElement("textarea"); el.value = text; el.setAttribute("readonly", "");
+          el.style.position = "fixed"; el.style.opacity = "0"; document.body.appendChild(el); el.select();
+          document.execCommand && document.execCommand("copy"); el.remove();
+        } catch (e) {}
+        try { return navigator.clipboard.writeText(text); } catch (e) { return null; }
+      };
       $("copy").addEventListener("click", function () {
         var done = function () { $("copy").textContent = "✓"; setTimeout(function () { $("copy").textContent = "کپی · Copy"; }, 1500); };
-        try { navigator.clipboard.writeText(code).then(done, done); } catch (e) { done(); }
+        var p = copyText(code); if (p && p.then) p.then(done, done); else done();
       });
+
+      // ---------- the pending claim for a new install ----------
+      var token = null;
+      try { token = sessionStorage.getItem("barfi-claim:" + code); } catch (e) {}
+      if (!/^[0-9a-f]{32}$/.test(token || "")) {
+        var b = new Uint8Array(16);
+        try { crypto.getRandomValues(b); } catch (e) { for (var k = 0; k < 16; k++) b[k] = Math.floor(Math.random() * 256); }
+        token = Array.prototype.map.call(b, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+        try { sessionStorage.setItem("barfi-claim:" + code, token); } catch (e) {}
+      }
+      var normModel = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().slice(0, 64); };
+      var hint = function () {
+        var h = {};
+        var inside = (ua.match(/\(([^)]*)\)/) || [])[1];
+        if (inside) {
+          var parts = inside.split(";").map(function (p) { return p.trim(); });
+          for (var i = 0; i < parts.length; i++) if (/^Android\s+\d+/i.test(parts[i])) {
+            var os = parts[i].match(/^Android\s+(\d+)/i)[1], model = (parts[i + 1] || "").replace(/\s*Build\/.*$/i, "").trim();
+            if (model && model !== "K" && !/^wv$/i.test(model) && !/^[a-z]{2}[-_][a-z]{2}$/i.test(model)) { h.model = normModel(model); h.os = os; }
+            break;
+          }
+        }
+        var w = screen.width, hh = screen.height, r = window.devicePixelRatio || 1;
+        if (w > 0 && hh > 0 && r > 0) h.screen = Math.round(Math.min(w, hh)) + "x" + Math.round(Math.max(w, hh)) + "@" + Math.round(r * 100) / 100;
+        if (navigator.language) h.lang = navigator.language.slice(0, 16);
+        try { var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if (tz) h.tz = tz.slice(0, 64); } catch (e) {}
+        var uad = navigator.userAgentData;
+        if (!uad || !uad.getHighEntropyValues) return Promise.resolve(h);
+        return uad.getHighEntropyValues(["model", "platformVersion"]).then(function (ch) {
+          if (ch && ch.model) h.model = normModel(ch.model);
+          var major = ch && ch.platformVersion ? ch.platformVersion.split(".")[0] : "";
+          if (/^\d+$/.test(major) && major !== "0") h.os = major;
+          return h;
+        }, function () { return h; });
+      };
+      var recordClaim = function () {
+        var cfg = window.BARFI_INVITE_CFG;
+        if (!cfg || !cfg.url || !cfg.key || typeof fetch !== "function") return;
+        hint().then(function (h) {
+          return fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/referral_link_open", {
+            method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json", apikey: cfg.key },
+            body: JSON.stringify({ p_code: code, p_token: token, p_hint: h })
+          });
+        }).catch(function () {});
+      };
+      var clipLine = "Barfi · برفی " + code + " " + location.origin + "/i/" + code + "?t=" + token;
+      var onDownload = function () { copyText(clipLine); };
+      $("get").addEventListener("click", onDownload);
+      $("store").addEventListener("click", onDownload);
 
       if (android) {
         // Opens the app with the invite link itself (src/lib/native.ts reads /i/CODE); without the app (or with one too
@@ -130,14 +201,17 @@
         $("open").setAttribute("href", target);
         $("open").hidden = noApp;
         $("get").hidden = false;
+        $("store").hidden = false;
         $("after").hidden = false;
+        recordClaim();
         if (noApp) {
-          $("en").textContent = "The Barfi app isn't installed on this phone, or it is out of date. Get it, or continue on the website.";
-          $("fa").textContent = "اپ برفی روی این گوشی نصب نیست یا قدیمی است. آن را دریافت کن یا در وب‌سایت ادامه بده.";
-          $("ps").textContent = "د برفي اپ په دې ګوشي کې نشته یا زوړ دی. ویې اخله یا په ویب‌پاڼه کې دوام ورکړه.";
+          $("en").textContent = "The Barfi app isn't installed on this phone, or it is out of date. Download it: your invite is added when you open it.";
+          $("fa").textContent = "اپ برفی روی این گوشی نصب نیست یا قدیمی است. دانلودش کن: وقتی بازش کنی دعوتت خودش وارد می‌شود.";
+          $("ps").textContent = "د برفي اپ په دې ګوشي کې نشته یا زوړ دی. ښکته یې کړه: کله چې یې پرانیزې ستا بلنه پخپله ورننوځي.";
         }
       }
-      else $("web").className = "btn";
+      else if (ios) $("web").className = "btn";
+      else { $("get").hidden = false; $("store").hidden = false; }
       try { history.replaceState(null, "", "/i/" + code); } catch (e) {}
     })();
   </script>

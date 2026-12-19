@@ -126,7 +126,32 @@ export async function claimReferral(): Promise<string | null> {
     if (error) return null;
     const r = typeof data === "string" ? data : null;
     if (r === "rewarded" || r === "done" || r === "none" || r === "blocked") localStorage.setItem(CLAIMED, c.user.id);
-    if (r === "rewarded") void import("./pay").then((m) => m.refreshEntitlements());
+    if (r === "rewarded") { void import("./pay").then((m) => m.refreshEntitlements()); void prizeToast(null); }
     return r;
   } catch { return null; }
+}
+
+/** The small "+200 gems" toast: for the invited friend (`name` null) or for the inviter (the friend's name). */
+async function prizeToast(name: string | null) {
+  try {
+    const [{ useToasts }, { buddyTextFor }, { useStore }] = await Promise.all([import("../components/Celebrate"), import("../i18n/buddies"), import("../store")]);
+    const b = buddyTextFor(useStore.getState().language);
+    useToasts.getState().push({ kind: "text", icon: "gem", text: name === null ? b.prizeToastMe : b.prizeToastFriend(name || b.yourFriend) });
+  } catch { /* no toast */ }
+}
+
+/**
+ * The inviter's side: referral prizes that landed since last asked (a friend finished their first lesson), each told
+ * once with a toast. A no-op until the backend has 0011_referral_links.sql.
+ */
+export async function takeReferralRewards(): Promise<number> {
+  try {
+    const c = await client();
+    if (!c) return 0;
+    const { data, error } = await c.sb.rpc("referral_rewards_take");
+    if (error || !Array.isArray(data) || !data.length) return 0;
+    void import("./pay").then((m) => m.refreshEntitlements());
+    for (const r of (data as { display_name: string | null }[]).slice(0, 3)) void prizeToast(r.display_name ?? "");
+    return data.length;
+  } catch { return 0; }
 }
