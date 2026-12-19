@@ -7,7 +7,7 @@ front projection of the head and baked back through the mesh.
 Outputs: `faces/zaid-face-<face>.jpg` (neutral smile smile_blink grin grin_blink laugh blink sad sad_blink surprised),
 `faces/zaid-faces.json` (files + the shared face timelines and confetti events from `faces/timelines.json`, checked
 against Zaid's 30 clips), `previews/zaid-faces.png` (every face on the rigged model, front and 3/4, next to the
-reference art), `previews/zaid-reel.mp4` + `previews/zaid-v2-contact.png` (all 30 clips with faces and confetti).
+reference art), `previews/zaid-v2-reel.mp4` + `previews/zaid-v2-contact.png` (all 30 clips, 10 moods x 3, with faces and confetti; captured with `reel.mjs`, 360 px at 15 fps).
 
 Identity rule: every expression is an edit of Zaid's own rendered face (`gen/zaid_front.png`): same dark-brown
 fringe, prominent ears, skin tone and proportions; only the eyes, brows and mouth change. Neutral is the original
@@ -33,3 +33,10 @@ Steps (Blender 4.3 headless, system python3 with numpy/scipy/opencv):
 
 Known minor issue: a faint UV-seam line can show at the right mouth corner in extreme close-ups of sad/surprised
 (not visible at in-app sizes).
+
+Confetti: `faces/zaid-faces.json` `events` (same as Barfi's): two bursts in each celebrate clip, one in each cheer,
+one at the start of each dance (once per play, not per loop), one at the clap_3 finale. `web/confetti.js` is
+character-agnostic (origin at shoulder height of a ~1 m character, which fits Zaid's normalised rig).
+The reel run checks that every burst fired at the timeline's time in all 30 clips.
+Reel: `ART_ROOT=<repo>/art3d node reel.mjs <outdir> 360 15 reel` (run from a dir with playwright + three
+installed; resumable, ~95 s per call), then label + ffmpeg (see the commit that added zaid-v2-reel.mp4).
