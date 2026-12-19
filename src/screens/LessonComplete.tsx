@@ -1,6 +1,6 @@
 // The end of a session: tiered celebration (normal, perfect, unit complete), counting XP, reward cards,
 // new achievements, then the level-up and streak-milestone moments.
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useStore, streakNow } from "../store";
 import { GoalRing, Icon, useT, mascotImg, Art } from "../components/ui";
 import { CountUp, Flame } from "../components/motion";
@@ -14,6 +14,10 @@ import { fd } from "../lib/text";
 import { achievementById } from "../lib/achievements";
 import type { FinishSummary } from "../store";
 import type { RunKind } from "../lib/rewards";
+import type { ShareMoment } from "../share/milestones";
+
+// The share sheet (card drawing, file export) loads only when a milestone offers it.
+const ShareMoments = lazy(() => import("../share/ShareMoments"));
 
 export interface SessionResult {
   kind: RunKind; passed: boolean; accuracy: number; secs: number;
@@ -21,6 +25,8 @@ export interface SessionResult {
   /** Energy left after the run (null in practice), and whether Barfi Super made it unlimited. */
   energy: number | null; plus: boolean; maxCombo: number;
   summary: FinishSummary;
+  /** Share cards / certificates this run earned and that were not offered before (see share/milestones). */
+  shares?: ShareMoment[];
 }
 
 export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { result: SessionResult; onExit(): void; onAgain(): void; onAskTeacher?(): void }) {
@@ -33,12 +39,12 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
   const tier = !passed ? "fail" : unit ? "unit" : perfect ? "perfect" : "normal";
   const title = !passed ? t.examFailed : unit ? t.unitComplete : perfect ? t.perfectLesson
     : result.kind === "exam" ? t.examPassed : result.kind === "review" ? t.reviewDone : t.lessonDone;
-  type Overlay = "level" | "streak" | "daily";
+  type Overlay = "level" | "streak" | "daily" | "share";
   const [overlay, setOverlay] = useState<"none" | Overlay>("none");
   const xpRef = useRef<HTMLDivElement>(null);
   // Milestone days show the milestone (with its gems) instead of the daily streak moment, never both.
   const streakOverlay: Overlay | null = sum.streakMoment === "milestone" && sum.streakMilestone ? "streak" : sum.streakMoment === "daily" ? "daily" : null;
-  const queue = () => [sum.levelAfter > sum.levelBefore ? "level" : null, streakOverlay].filter(Boolean) as Overlay[];
+  const queue = () => [sum.levelAfter > sum.levelBefore ? "level" : null, streakOverlay, result.shares?.length ? "share" : null].filter(Boolean) as Overlay[];
   const [pending, setPending] = useState(queue);
 
   useEffect(() => {
@@ -108,6 +114,7 @@ export function LessonComplete({ result, onExit, onAgain, onAskTeacher }: { resu
       </div>
       {overlay === "level" && <LevelUp level={sum.levelAfter} xp={s.xp} onDone={closeOverlay} />}
       {overlay === "streak" && sum.streakMilestone && <StreakMilestone days={sum.streakMilestone} gems={sum.milestoneGems} onDone={closeOverlay} />}
+      {overlay === "share" && result.shares && <Suspense fallback={null}><ShareMoments moments={result.shares} onDone={closeOverlay} /></Suspense>}
       {overlay === "daily" && <DailyStreak from={sum.streakBefore} to={sum.streakAfter} history={s.history ?? {}} onDone={closeOverlay} />}
     </section>
   );

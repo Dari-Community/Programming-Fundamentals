@@ -32,6 +32,7 @@ import { FlashStep } from "../exercises/Flash";
 import { TraceStep } from "../exercises/Trace";
 import { MeetLetter } from "../exercises/Meet";
 import { LessonComplete, type SessionResult } from "./LessonComplete";
+import { runShareMoments } from "../share/milestones";
 import { useBack } from "../lib/back";
 import type { Course } from "../content";
 import type { Lang } from "../content/schema";
@@ -218,6 +219,7 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     const s = stats.current;
     const accuracy = s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
     const outcome = it ? sessionOutcome(it, s, { alreadyDone, unitLessons: course.units[it.unit].lessons }) : { passed: true, accuracy, earned: 0, extra: [] as string[] };
+    const completedBefore = useStore.getState().completed;
     const summary = store.finishRun({
       sessionId: sessionId.current, kind: it ? it.kind : "practice", itemId: it?.id, course: course.id,
       passed: outcome.passed, correct: s.correct, answered: s.answered, mistakes: s.mistakes,
@@ -230,6 +232,8 @@ function SessionFor({ run, onExit, onRestart, onAskTeacher, course }: Props & { 
     setResult({
       kind: it ? it.kind : "practice", passed: outcome.passed, accuracy: outcome.accuracy, secs: Math.round((Date.now() - s.started) / 1000),
       correct: s.correct, wrong: s.mistakes, answered: s.answered, energy: free ? null : energyOf(useStore.getState()), plus, maxCombo: combo.current.max, summary,
+      shares: summary.duplicate ? [] : runShareMoments({ course, passed: outcome.passed, streakBefore: summary.streakBefore, streakAfter: summary.streakAfter,
+        item: it, firstTime: summary.firstTime, completedBefore, completedAfter: useStore.getState().completed }),
     });
     setPhase("end");
   }
