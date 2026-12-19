@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { fallbackState, groupClips, moodChain, moodOfClip, nextClip, pickClip, resetClipMemory } from "./moods";
+import { groupClips, moodChain, moodOfClip, nextClip, pickClip, resetClipMemory } from "./moods";
 
 const BARFI = ["idle_1", "idle_2", "cheer_1", "cheer_2", "cheer_3", "dance_1", "dance_2", "dance_3", "sad_1", "sad_2", "sad_3", "wave_1"];
 const seq = (...xs: number[]) => { let i = 0; return () => xs[i++ % xs.length]; };
@@ -63,15 +63,5 @@ describe("nextClip", () => {
       expect(c).not.toBe(prev);
       prev = c;
     }
-  });
-});
-
-describe("fallbackState", () => {
-  it("maps moods to the SVG character's states", () => {
-    expect(fallbackState("cheer")).toBe("correct");
-    expect(fallbackState("celebrate")).toBe("complete");
-    expect(fallbackState("dance")).toBe("complete");
-    expect(fallbackState("sad")).toBe("wrong");
-    expect(fallbackState("unknown")).toBe("idle");
   });
 });

@@ -2,8 +2,6 @@
 // named <mood>_<n>: cheer_1, cheer_2, cheer_3, sad_1, ... A stage asks for a MOOD; this picks one of its clips at
 // random, never the same clip twice in a row for one character, and falls back to a related mood, then to idle.
 // Pure (no three.js), so it is cheap to import and easy to test.
-import type { LiveState } from "../mascot";
-
 /** Moods a stage can ask for. Any other name works too when the GLB has clips for it. */
 export type Mood =
   | "idle" | "cheer" | "dance" | "celebrate" | "wave" | "sad" | "think" | "surprised" | "proud" | "sleepy"
@@ -81,19 +79,3 @@ export function nextClip(who: string, names: readonly string[], mood: string, ra
   return p;
 }
 export const resetClipMemory = () => lastClip.clear();
-
-/** The SVG character's state for a mood, used until the character's GLB exists (or without WebGL). */
-export function fallbackState(mood: string): LiveState {
-  switch (mood.toLowerCase()) {
-    case "dance": case "celebrate": case "laugh": return "complete";
-    case "cheer": case "proud": case "nod": return "correct";
-    case "jump": return "streak";
-    case "wave": return "wave";
-    case "sad": case "oops": case "shy": return "wrong";
-    case "think": return "think";
-    case "curious": case "surprised": return "curious";
-    case "sleepy": return "sleepy";
-    case "talk": return "talk";
-    default: return "idle";
-  }
-}

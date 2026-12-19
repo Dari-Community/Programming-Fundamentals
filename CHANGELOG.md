@@ -22,6 +22,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   idle. Until a model lands it shows the current character. three.js loads in its own chunk, never in the main bundle.
 
 ### Changed
+- **The combo drop shows Barfi only in real 3D.** Barfi drops in only when his rigged 3D model is there and WebGL
+  works; without the model, without WebGL, or with reduced motion there is no Barfi at all (no flat artwork moved
+  around), and the count, combo word, bonus, confetti and energy bolt show on their own.
 - **Sign-up asks "why" in each course's own words.** English, data science and the alphabet get their own reasons and
   replies (travel, exams, films and books for English; reports and AI for data science; a child, school or starting
   from zero for the alphabet) instead of the programming ones. The profile shows the reason in the course's words.

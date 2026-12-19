@@ -1,7 +1,7 @@
 // The combo meter in the session header (only from 5 in a row) and the combo celebration (every 5): Barfi drops in.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Icon, useT } from "./ui";
-import { CharacterStage, preloadCharacter } from "../three/CharacterStage";
+import { CharacterStage, characterReady } from "../three/CharacterStage";
 import { DROP_MS, dropEnergy, dropTotalMs, moodForCombo } from "../three/levels";
 import { celebrationLevel, noticesBreak, showsMeter } from "../lib/combo";
 import { burst, reducedMotion } from "../lib/fx";
@@ -65,26 +65,35 @@ function dropBox(): { top: number; size: number } | null {
  * The combo moment at 5, 10, 15, 20, ... in a row: Barfi drops in from the top of the lesson, lands with a spring,
  * celebrates (a cheer at 5, a dance at 10 and 15, the full celebration from 20; see moodForCombo) with the count and
  * the combo word under him, then rises back out of view, all in about 2.2 s. It lives in the upper part of the
- * screen and takes no taps, so answering is never blocked. With reduced motion it simply fades in and out.
- * Barfi is the 3D character once public/3d/barfi.glb exists (CharacterStage), the current Barfi until then.
+ * screen and takes no taps, so answering is never blocked.
+ * Barfi drops in ONLY as the real 3D character (public/3d/barfi.glb loaded, WebGL working; see characterReady).
+ * Without the model, without WebGL, or with reduced motion there is no Barfi at all, never the flat artwork moved by
+ * CSS: the count, the combo word, the bonus, the confetti and the energy bolt show on their own (a fade with reduced
+ * motion).
  */
 export function ComboBlast({ blast }: { blast: Blast | null }) {
   const t = useT();
   const [show, setShow] = useState<Blast | null>(null);
   const [calm, setCalm] = useState(false);
   const [box, setBox] = useState<{ top: number; size: number } | null>(null);
+  /** The 3D Barfi model is there and drawable (checked when the lesson starts). */
+  const model = useRef(false);
+  const [barfi, setBarfi] = useState(false);
   const boltRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   // Barfi's 3D model (once it exists) is fetched and parsed when the lesson starts, not at the combo itself.
   useEffect(() => {
+    let gone = false;
+    const check = () => { void characterReady("barfi").then((ok) => { if (!gone) model.current = ok; }); };
     const idle = (window as Window & { requestIdleCallback?(cb: () => void): number }).requestIdleCallback;
-    const id = idle ? idle(() => preloadCharacter("barfi")) : window.setTimeout(() => preloadCharacter("barfi"), 1500);
-    return () => { if (!idle) clearTimeout(id); };
+    const id = idle ? idle(check) : window.setTimeout(check, 1500);
+    return () => { gone = true; if (!idle) clearTimeout(id); };
   }, []);
   useEffect(() => {
     if (!blast) return;
     const quiet = reducedMotion();
     setCalm(quiet);
+    setBarfi(model.current && !quiet);
     setBox(dropBox());
     setShow(blast);
     const lvl = celebrationLevel(blast.count);
@@ -117,11 +126,14 @@ export function ComboBlast({ blast }: { blast: Blast | null }) {
       <div className="sr-only" role="status" aria-live="polite">
         {t.combo} {fd(show.count)} {t.comboTiers[WORD_TIER[lvl]]} {show.energy ? t.energyCombo(show.count) : ""}
       </div>
-      <div key={show.key} ref={slotRef} className={`combo-drop lvl-${lvl} ${calm ? "calm" : ""}`} style={style} aria-hidden="true">
+      <div key={show.key} ref={slotRef} className={`combo-drop lvl-${lvl} ${calm ? "calm" : ""} ${barfi ? "has-barfi" : "no-barfi"}`} style={style} aria-hidden="true">
         <div className="cd-fall">
-          <div className="cd-moves">
-            <CharacterStage who="barfi" mood={moodForCombo(show.count)} play={show.key} speed={dropEnergy(show.count).speed} className="cd-barfi" />
-          </div>
+          {barfi && (
+            <div className="cd-moves">
+              <CharacterStage who="barfi" mood={moodForCombo(show.count)} play={show.key} speed={dropEnergy(show.count).speed} className="cd-barfi"
+                onFail={() => { setBarfi(false); model.current = false; }} />
+            </div>
+          )}
           <div className="cd-badge">
             <span className="cd-num" dir="ltr">{fd(show.count)}<span className="cd-x">x</span></span>
             <strong className="cd-word">{t.comboTiers[WORD_TIER[lvl]]}</strong>
