@@ -34,6 +34,8 @@ import { isNative } from "../lib/platform";
 import { profileLink } from "../lib/profileLink";
 import type { PeoplePage } from "../lib/socialStore";
 import { Barfi, Mascot } from "../mascot";
+import { useC } from "../i18n/celebrate";
+import { useSeasonPrefs } from "../celebrate/season";
 
 type Page = "main" | "friends" | "badges" | "settings" | "admin";
 type Go = (v: "profile" | "friends" | "badges" | "settings" | "shop" | "admin") => void;
@@ -362,6 +364,7 @@ function Settings({ onBack }: { onBack(): void }) {
           <button className={`chip-btn ${!s.haptics ? "active" : ""}`} aria-pressed={!s.haptics} onClick={() => s.setHaptics(false)}><strong><Art name="bell-off" className="art-lead" />{t.off}</strong></button>
         </div>
       </>}
+      <WinterSetting />
       {notificationsSupported() && <>
         <h3 className="sub-title">{isNative() ? x.remindersTitle : t.reminders}</h3>
         <div className="card reminder-card">
@@ -471,6 +474,21 @@ function VoicePicker() {
           <span className="voice-dot" aria-hidden="true" />
         </button>
       ))}
+    </div>
+  </>;
+}
+
+/** Winter decorations (snow and snowy caps on the path): on by itself in winter, and the learner can turn them off. */
+function WinterSetting() {
+  const c = useC(), t = useT();
+  const off = useSeasonPrefs((p) => p.winterOff);
+  const setOff = useSeasonPrefs((p) => p.setWinterOff);
+  return <>
+    <h3 className="sub-title">{c.winterTitle}</h3>
+    <p className="hint-line winter-hint">{c.winterHint}</p>
+    <div className="goal-chips two">
+      <button className={`chip-btn ${!off ? "active" : ""}`} aria-pressed={!off} onClick={() => setOff(false)}><strong><Art name="snowflake" className="art-lead" />{t.on}</strong></button>
+      <button className={`chip-btn ${off ? "active" : ""}`} aria-pressed={off} onClick={() => setOff(true)}><strong><Art name="sun" className="art-lead" />{t.off}</strong></button>
     </div>
   </>;
 }

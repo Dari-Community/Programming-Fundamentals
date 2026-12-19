@@ -28,6 +28,8 @@ import { useP } from "../i18n/polish";
 import { MissionPill } from "../components/MissionPill";
 import { Bidi } from "../components/Bidi";
 import { PullToRefresh } from "../components/PullToRefresh";
+import { useWinter } from "../celebrate/season";
+import { Snow } from "../celebrate/Snow";
 
 const Practice = lazy(() => import("./Practice"));
 const Leaderboard = lazy(() => import("./Leaderboard"));
@@ -93,6 +95,7 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
   const go = (x: View) => { setView(x); window.scrollTo({ top: 0 }); };
   const tab = parentOf(view);
   const unseen = useCongratsBadge();
+  const winter = useWinter();
   const people = (p: PeoplePage) => { useSocial.getState().openPeople(p, true); go("people"); };
   const label = (id: Tab) => (id === "practice" ? t.practiceTab : id === "community" ? p.communityTab : id === "teacher" ? t.teacher : t[id]);
   useEffect(() => { if (view === "league" || view === "feed") rememberSegment(view); }, [view]);
@@ -125,7 +128,8 @@ export function Shell({ view, setView, onStart, onPractice, teacherDraft, clearD
     : view === "quests" ? <Quests onBack={() => go("learn")} />
     : <Profile page={view === "friends" || view === "badges" || view === "settings" || view === "admin" ? view : "main"} go={go} onPeople={people} />;
   return (
-    <div className="shell">
+    <div className={`shell ${winter ? "season-winter" : ""}`}>
+      {winter && view === "learn" && <Snow />}
       <nav className="sidenav" aria-label={t.learn}>
         <a className="logo" href="#" onClick={(e) => { e.preventDefault(); go("learn"); }}><img src={`${import.meta.env.BASE_URL}img/barfi-logo.webp`} alt="" /><span>{mascot.name[lang]}</span></a>
         {nav}
